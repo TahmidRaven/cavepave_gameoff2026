@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://couonaykf1lg3"]
+
+[ext_resource type="PackedScene" uid="uid://cf8yk7gcrb008" path="res://scenes/levels/coastal_road.tscn" id="1_qk5ko"]
+[ext_resource type="PackedScene" path="res://scenes/characters/arthur.tscn" id="2_arthur"]
+
+[node name="Main" type="Node2D" unique_id=934475339]
+
+[node name="CoastalRoad" parent="." unique_id=1917159152 instance=ExtResource("1_qk5ko")]
+
+[node name="Arthur" parent="." instance=ExtResource("2_arthur")]
+position = Vector2(1000, 683)
+z_index = 1
+movement_bounds = Rect2(0, 0, 2000, 1100)

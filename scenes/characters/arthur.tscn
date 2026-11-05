@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dt6oos2ak4tfe"]
+
+[ext_resource type="SpriteFrames" path="res://character_animations/arthur/arthur_sprite_frames.tres" id="1_animations"]
+[ext_resource type="Script" uid="uid://cimanj6m6rcjb" path="res://scripts/characters/arthur_controller.gd" id="2_controller"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_footprint"]
+size = Vector2(28, 12)
+
+[node name="Arthur" type="CharacterBody2D" unique_id=290631548]
+texture_filter = 1
+motion_mode = 1
+script = ExtResource("2_controller")
+
+[node name="GroundShadow" type="Polygon2D" parent="." unique_id=1861436299]
+visible = false
+position = Vector2(2, -3)
+color = Color(0, 0, 0, 0.35)
+polygon = PackedVector2Array(18, 0, 16.63, 2.3, 12.73, 4.24, 6.89, 5.54, 0, 6, -6.89, 5.54, -12.73, 4.24, -16.63, 2.3, -18, 0, -16.63, -2.3, -12.73, -4.24, -6.89, -5.54, 0, -6, 6.89, -5.54, 12.73, -4.24, 16.63, -2.3)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2057271870]
+position = Vector2(0, -45)
+sprite_frames = ExtResource("1_animations")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1580482542]
+position = Vector2(2, -5)
+shape = SubResource("RectangleShape2D_footprint")
