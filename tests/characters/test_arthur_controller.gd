@@ -19,7 +19,7 @@ func run_controller_lifecycle() -> void:
 	expect(not camera.keyboard_pan_enabled, "Player keys must not also pan the camera")
 	expect(arthur.state == arthur.State.IDLE, "Arthur starts idle")
 	expect(sprite.animation == &"idle", "Idle animation starts automatically")
-	expect(sprite.sprite_frames.get_frame_texture(&"idle", 0) == sprite.sprite_frames.get_frame_texture(&"walk", 0), "Idle uses walk frame 0")
+	check_animation_ranges(sprite.sprite_frames)
 	Input.action_press("run")
 	await physics_steps(2)
 	expect(arthur.state == arthur.State.IDLE, "Shift alone does not start running")
@@ -118,6 +118,19 @@ func physics_steps(count: int) -> void:
 
 func record_transition(previous_state: int, current_state: int) -> void:
 	transitions.append(Vector2i(previous_state, current_state))
+
+func check_animation_ranges(frames: SpriteFrames) -> void:
+	var ranges := {&"idle": Vector2i(0, 5), &"walk": Vector2i(17, 23), &"run": Vector2i(17, 23), &"attack": Vector2i(5, 16)}
+	for animation in ranges:
+		var bounds: Vector2i = ranges[animation]
+		expect(frames.get_frame_count(animation) == bounds.y - bounds.x, "%s frame count" % animation)
+		for index in range(frames.get_frame_count(animation)):
+			var texture := frames.get_frame_texture(animation, index)
+			var expected_path := "res://character_animations/arthur/frames/pixil-frame-%d.png" % (bounds.x + index)
+			expect(texture.resource_path == expected_path, "%s frame %d source order" % [animation, index])
+			expect(texture.get_size() == Vector2(125, 100), "%s uses the updated canvas" % animation)
+		expect(frames.get_animation_loop(animation) == (animation != &"attack"), "%s looping mode" % animation)
+	expect(frames.get_frame_count(&"jump") == 1, "Existing jump pose retained")
 
 func expect(condition: bool, message: String) -> void:
 	if condition:

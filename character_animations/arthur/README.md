@@ -24,18 +24,47 @@ This is a top-down jump: the sprite rises and falls while the feet collider and
 shadow remain at ground level. It is not a platformer jump, does not clear ground
 colliders, and does not add ocean/road collision rules.
 
-`idle` uses walk frame 0; `run` reuses all seven walk frames at 16 FPS; `jump` holds a
-walk pose while the controller animates its height. These are working states,
-not newly drawn run/jump art. The original `stand` animation remains available.
+The active scene uses the updated `idle` (frames 0-4) and `walk` (17-22) animations.
+`run` reuses frames 17-22 at 16 FPS. `jump` retains its existing single pose while
+the controller animates its height; no new jump range was specified. The original
+`stand` animation remains available.
+
+`attack` contains frames 5-15, non-looping. It is ready to preview in the
+SpriteFrames editor, but no attack input, combat state, hitbox, or damage logic
+has been added to the controller.
 
 ## Source assets
+
+### Updated 23-frame delivery
+
+- `frames/pixil-frame-0.png` through `frames/pixil-frame-22.png`: 23 original
+  **125 x 100 px RGBA** frames with transparency, copied unchanged.
+- `arthur_frames_review.tres`: a `review` animation containing all 23 frames in
+  numeric order. Its 10 FPS speed is only a review default, not supplied timing.
+  It is non-looping and is not a combined gameplay walk animation.
+- Confirmed active ranges in `arthur_sprite_frames.tres`:
+
+  | Animation | Source frames | Playback |
+  | --- | --- | --- |
+  | idle | 0-4 | 10 FPS, looping |
+  | walk | 17-22 | 10 FPS, looping |
+  | run | 17-22 | 16 FPS, looping |
+  | attack | 5-15 | 10 FPS, non-looping |
+
+- Timing uses project defaults; source PNGs do not contain animation timing.
+- Frame 16 remains imported and available in the review resource, but is not
+  assigned to a gameplay animation.
+- The new canvas is 25 px wider but remains 100 px tall. No cropping, rescaling,
+  or background replacement has been applied.
+
+### Retained original sources
 
 - `stand/arthur_stand.png`: 100 x 100 px, one RGB still image.
 - `walk/pixil-frame-0.png` through `walk/pixil-frame-6.png`: seven 100 x 100 px
   RGBA frames, copied unchanged and ordered numerically from 0 through 6.
 - `arthur_sprite_frames.tres`: a Godot SpriteFrames resource with `idle`, `walk`,
-  `run`, `jump`, and the original `stand`. Walk loops at 10 FPS, matching the
-  timing of the accompanying reference GIF.
+  `run`, `jump`, `attack`, and the original `stand`. Idle, walk, run, and attack use
+  the confirmed updated ranges above; original files are retained without edits.
 
 Assign `arthur_sprite_frames.tres` to an `AnimatedSprite2D` node's **Sprite Frames**
 property to preview its animations. Use **Nearest** texture filtering.

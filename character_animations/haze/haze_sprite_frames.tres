@@ -1,0 +1,60 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://character_animations/haze/frames/pixil-frame-0.png" id="1_3c2dl"]
+[ext_resource type="Texture2D" path="res://character_animations/haze/frames/pixil-frame-1.png" id="2_rjq5w"]
+[ext_resource type="Texture2D" path="res://character_animations/haze/frames/pixil-frame-2.png" id="3_vyo3d"]
+[ext_resource type="Texture2D" path="res://character_animations/haze/frames/pixil-frame-3.png" id="4_vph1o"]
+[ext_resource type="Texture2D" path="res://character_animations/haze/frames/pixil-frame-4.png" id="5_wtk5e"]
+[ext_resource type="Texture2D" path="res://character_animations/haze/frames/pixil-frame-5.png" id="6_5q7oe"]
+[ext_resource type="Texture2D" path="res://character_animations/haze/frames/pixil-frame-6.png" id="7_3knft"]
+[ext_resource type="Texture2D" path="res://character_animations/haze/frames/pixil-frame-7.png" id="8_htpmg"]
+[ext_resource type="Texture2D" path="res://character_animations/haze/frames/pixil-frame-8.png" id="9_fg7n2"]
+[ext_resource type="Texture2D" path="res://character_animations/haze/frames/pixil-frame-9.png" id="10_ng5ts"]
+[ext_resource type="Texture2D" path="res://character_animations/haze/frames/pixil-frame-10.png" id="11_4vcaf"]
+
+[resource]
+resource_name = "Haze - idle and prep"
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_3c2dl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_rjq5w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_vyo3d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_vph1o")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_wtk5e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_5q7oe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_3knft")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_htpmg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_fg7n2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ng5ts")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_4vcaf")
+}],
+"loop": 0,
+"name": &"prep",
+"speed": 10.0
+}]

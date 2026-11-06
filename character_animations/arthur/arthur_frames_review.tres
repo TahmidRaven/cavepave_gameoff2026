@@ -1,0 +1,103 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://character_animations/arthur/frames/pixil-frame-0.png" id="1_ljsps"]
+[ext_resource type="Texture2D" path="res://character_animations/arthur/frames/pixil-frame-1.png" id="2_h1rms"]
+[ext_resource type="Texture2D" path="res://character_animations/arthur/frames/pixil-frame-2.png" id="3_a8t3a"]
+[ext_resource type="Texture2D" path="res://character_animations/arthur/frames/pixil-frame-3.png" id="4_dpf72"]
+[ext_resource type="Texture2D" path="res://character_animations/arthur/frames/pixil-frame-4.png" id="5_p3g5q"]
+[ext_resource type="Texture2D" path="res://character_animations/arthur/frames/pixil-frame-5.png" id="6_wgk0w"]
+[ext_resource type="Texture2D" path="res://character_animations/arthur/frames/pixil-frame-6.png" id="7_3qubl"]
+[ext_resource type="Texture2D" path="res://character_animations/arthur/frames/pixil-frame-7.png" id="8_puq74"]
+[ext_resource type="Texture2D" path="res://character_animations/arthur/frames/pixil-frame-8.png" id="9_amglq"]
+[ext_resource type="Texture2D" path="res://character_animations/arthur/frames/pixil-frame-9.png" id="10_0lxos"]
+[ext_resource type="Texture2D" path="res://character_animations/arthur/frames/pixil-frame-10.png" id="11_5o650"]
+[ext_resource type="Texture2D" path="res://character_animations/arthur/frames/pixil-frame-11.png" id="12_6uiw3"]
+[ext_resource type="Texture2D" path="res://character_animations/arthur/frames/pixil-frame-12.png" id="13_vm31h"]
+[ext_resource type="Texture2D" path="res://character_animations/arthur/frames/pixil-frame-13.png" id="14_6co5c"]
+[ext_resource type="Texture2D" path="res://character_animations/arthur/frames/pixil-frame-14.png" id="15_ma5fj"]
+[ext_resource type="Texture2D" path="res://character_animations/arthur/frames/pixil-frame-15.png" id="16_jv4um"]
+[ext_resource type="Texture2D" path="res://character_animations/arthur/frames/pixil-frame-16.png" id="17_4oiup"]
+[ext_resource type="Texture2D" path="res://character_animations/arthur/frames/pixil-frame-17.png" id="18_8asla"]
+[ext_resource type="Texture2D" path="res://character_animations/arthur/frames/pixil-frame-18.png" id="19_tk4tg"]
+[ext_resource type="Texture2D" path="res://character_animations/arthur/frames/pixil-frame-19.png" id="20_36dqv"]
+[ext_resource type="Texture2D" path="res://character_animations/arthur/frames/pixil-frame-20.png" id="21_tjtut"]
+[ext_resource type="Texture2D" path="res://character_animations/arthur/frames/pixil-frame-21.png" id="22_vkohw"]
+[ext_resource type="Texture2D" path="res://character_animations/arthur/frames/pixil-frame-22.png" id="23_2fmd1"]
+
+[resource]
+resource_name = "Arthur - 23 source frames for review"
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ljsps")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_h1rms")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_a8t3a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_dpf72")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_p3g5q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_wgk0w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_3qubl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_puq74")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_amglq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_0lxos")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_5o650")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_6uiw3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_vm31h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_6co5c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_ma5fj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_jv4um")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_4oiup")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_8asla")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_tk4tg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_36dqv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_tjtut")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_vkohw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_2fmd1")
+}],
+"loop": 0,
+"name": &"review",
+"speed": 10.0
+}]
