@@ -77,5 +77,15 @@ This is a mechanics demonstration, not the final village chapter or canon story.
 Playback timing and simple streak/hit/disabled effects are provisional; the
 delivery has no authored timing or separate projectile/impact/death art.
 No new audio was generated. Branches, shops, crafting, Arc, weapon charge,
-additional enemies, persistence, and release exports remain outside this slice.
+additional enemies and persistence remain outside this mechanics slice.
 Confirm final art/audio redistribution permissions and credits before release.
+
+### itch.io browser export
+
+The **Web** preset targets Godot 4.7.2 HTML5 with threading disabled, so itch.io
+does not need SharedArrayBuffer isolation headers. Export to
+`builds/itch-html5/index.html`, then ZIP that folder's contents with `index.html`
+at the archive root. Generated files under `builds/` are ignored by Git.
+Use itch.io's **HTML** project type and mark the ZIP **This file will be played
+in the browser**; the intended viewport is **1280 × 864**. See
+[build notes](docs/builds/itch-html5.md) for commands and validation limits.

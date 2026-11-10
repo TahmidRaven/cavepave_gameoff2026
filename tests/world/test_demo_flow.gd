@@ -96,6 +96,7 @@ func _run() -> void:
 	expect(visible_scene_prompts(demo) == ["Press E to enter the forest."], "The village exit explicitly tells the player to press E")
 	await capture("02a-forest-exit-prompt")
 	expect(demo.interact() and demo.get_demo_state().zone == &"forest", "The village trail reaches the supplied forest scene")
+	expect(visible_scene_prompts(demo) == ["Press E to return to the village."], "Changing zones refreshes its prompt immediately, without waiting for _process")
 	await process_frame
 	expect(visible_scene_prompts(demo) == ["Press E to return to the village."], "The forest entrance explicitly shows the return input")
 	await capture("02b-village-return-prompt")

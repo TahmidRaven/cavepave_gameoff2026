@@ -58,6 +58,7 @@ func _ready() -> void:
 		{"speaker": "Arthur", "text": "A quiet village. A restless forest. Something is guarding the path ahead."},
 		{"speaker": "Field notes", "text": "Walk to the right-hand trail and face your opponent . press E"},
 	])
+	_update_prompt()
 
 func get_demo_state() -> Dictionary:
 	return {"mode": _mode, "zone": _zone, "arthur_position": _arthur.position, "dialogue_active": _dialogue.is_active(), "dialogue_text": _dialogue.get_current_text(), "battle": _battle.get_state(), "tutorial": _battle.get_tutorial_state(), "available_actions": _battle.get_available_actions(), "action_preview": _battle.get_action_preview(), "music": {"track": _music_track, "playing": _music.playing, "muted": _music_muted}}
@@ -126,6 +127,7 @@ func _open_dialogue(lines: Array, next_mode: StringName) -> void:
 	_arthur.velocity = Vector2.ZERO
 	_arthur.set_physics_process(false)
 	_dialogue.open(lines)
+	_update_prompt()
 
 func _set_zone(zone: StringName, position_in_zone: Vector2) -> void:
 	_zone = zone
@@ -137,6 +139,7 @@ func _set_zone(zone: StringName, position_in_zone: Vector2) -> void:
 	_arthur.velocity = Vector2.ZERO
 	_arthur.movement_bounds = Rect2(70, 635, 1140, 55)
 	_title.text = "SHIFT / VILLAGE APPROACH" if zone == &"village" else "SHIFT / FLUTTERING FOREST"
+	_update_prompt()
 
 func _on_dialogue_finished() -> void:
 	_mode = _after_dialogue
@@ -150,6 +153,7 @@ func _on_dialogue_finished() -> void:
 			_battle.start_coached_battle()
 		else:
 			_battle.start_battle()
+	_update_prompt()
 
 func _on_battle_return(outcome: StringName) -> void:
 	_battle.hide()
@@ -158,8 +162,13 @@ func _on_battle_return(outcome: StringName) -> void:
 	_open_dialogue([{"speaker": "Arthur", "text": line}], &"exploration")
 
 func _process(_delta: float) -> void:
+	_update_prompt()
+
+func _update_prompt() -> void:
 	if _mode == &"dialogue":
 		_prompt.text = "Read the field notes below."
+	elif _mode != &"exploration":
+		_prompt.text = ""
 	elif _zone == &"village":
 		_prompt.text = "Press E to enter the forest." if _arthur.position.x > 1040 else "Follow the path to the right."
 	else:

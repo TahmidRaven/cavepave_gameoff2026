@@ -81,6 +81,8 @@ Use the existing exploration prompt to show "Press E" when Arthur is in range to
 enter the forest, return to the village, or talk to Scar. Hide that contextual
 instruction outside those interaction ranges and during dialogue/battle; do not
 restore the permanent controls strip or change transition/input behavior.
+Refresh the prompt synchronously when a zone or mode changes, not only in the
+next `_process` callback, so an old Press E instruction cannot linger.
 
 ### Fight-screen clarity follow-up
 
@@ -114,6 +116,17 @@ the preview cleanly. Do not change combat rules or story dialogue for this pass.
 3. **Animation resource loading/playback:** named clips, supplied ordering, dimensions, alpha, and ability to load/play imported deliveries. This does not establish artistic intent or final playback timing.
 
 Work one failing behavior test and minimum implementation at a time. Do not mock owned modules or test private helpers. Keep existing controller/import regressions.
+
+## Approved HTML5 packaging follow-up
+
+The user requested saving/pushing the finished changes, closing the running demo,
+and building an itch.io ZIP, then selected **Browser / HTML5**. Add a Web preset
+with threads disabled, use matching Godot 4.7.2 templates, and export from a clean
+committed snapshot. Package `index.html` and all companions at the ZIP root; keep
+generated binaries out of Git and record the source commit/checksum. Verify the
+export and browser launch as far as the available environment permits; explicitly
+report checks that could not be run. This does not authorize an itch.io upload,
+publication, more story/combat scope, or a claim of final asset-rights approval.
 
 ## Out of scope
 

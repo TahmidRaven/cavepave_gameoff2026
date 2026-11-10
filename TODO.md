@@ -21,7 +21,8 @@ Review baseline: `b3562e3b20d111f9a8d4af880e7bafad0f5b45cc`.
 - [ ] DEMO-16 Move Arthur one tile down after clarifying village/forest placement versus battle-grid placement. (blocked: location not specified)
 - [x] DEMO-17 Applied the user's exact D2/D4 Field notes revisions, preserving D4's line break, ampersand, and all other dialogue. Exact-string red/green checks, eight headless suites, and two rendered demo/coaching journeys pass; revised text fits the dialogue box. Separate standards/specification reviews: no findings. Saved in `858a51a`; README/spec/test notes and Notion Progression updated.
 - [ ] DEMO-18 Change the victory dialogue to “Shifting the battlefield” and center-align dialogue body text without changing speaker/controls placement, wording, or E/touch continuation. (in progress)
-- [ ] DEMO-19 Show explicit contextual Press E prompts at the village/forest exits and Scar interaction, not between them. (in progress)
+- [ ] DEMO-19 Added contextual Press E prompts at the village/forest exits and Scar interaction. Rendered review caught stale prompts between transitions; prompt refresh is now synchronous on zone/mode changes. Immediate-update regression and rendered demo journey pass; final complete checks/re-review remain. (in progress)
+- [ ] DEMO-20 User selected Browser / HTML5 for the itch.io ZIP. Added a single-threaded Web preset, ignored generated builds, and documented clean-snapshot export/root ZIP layout. Installed matching official Godot 4.7.2 web templates and closed the verified running demo gracefully. Final save/push, export, ZIP integrity, and browser checks remain. No itch.io upload/publication authorized. (in progress)
 
 ## Deferred
 
