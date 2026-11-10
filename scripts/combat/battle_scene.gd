@@ -163,24 +163,25 @@ func _update_tutorial() -> void:
 	for action in _action_buttons:
 		_action_buttons[action].disabled = action != lesson.action
 	for entry in _shift_buttons:
-		entry.button.disabled = lesson.step != &"shift" or entry.row != 1 or entry.direction != -1
+		var reason: String = _tutorial.rejection_reason(&"shift", {"row": entry.row, "direction": entry.direction})
+		entry.button.disabled = not reason.is_empty()
 	if lesson.step == &"complete":
 		_action_grid.hide()
 
 func _build_ui() -> void:
-	_title_label = DemoTheme.label("SHIFT / ARTHUR vs SCAR", 32)
+	_title_label = DemoTheme.label("SHIFT / ARTHUR vs SCAR", 48)
 	_title_label.position = Vector2(44, 32)
 	add_child(_title_label)
-	var subtitle := DemoTheme.label("MOVE THE FIELD. NOT THE WARNING.", 15, DemoTheme.GOLD)
+	var subtitle := DemoTheme.label("MOVE THE FIELD. NOT THE WARNING.", 32, DemoTheme.GOLD)
 	subtitle.position = Vector2(46, 78)
 	add_child(subtitle)
-	_round_label = DemoTheme.label("", 17, DemoTheme.MUTED)
+	_round_label = DemoTheme.label("", 32, DemoTheme.MUTED)
 	_round_label.position = Vector2(46, 118)
 	add_child(_round_label)
-	_arthur_label = DemoTheme.label("", 18, DemoTheme.FRIEND)
+	_arthur_label = DemoTheme.label("", 32, DemoTheme.FRIEND)
 	_arthur_label.position = Vector2(46, 160)
 	add_child(_arthur_label)
-	_scar_label = DemoTheme.label("", 18, DemoTheme.DANGER)
+	_scar_label = DemoTheme.label("", 32, DemoTheme.DANGER)
 	_scar_label.position = Vector2(450, 160)
 	add_child(_scar_label)
 	var initial: Dictionary = _rules.get_state()
@@ -189,13 +190,13 @@ func _build_ui() -> void:
 	_board = BoardView.new()
 	_board.position = Vector2(46, 232)
 	add_child(_board)
-	var legend := DemoTheme.label("A: Arthur tiles   S: Scar tiles   !: locked warning", 15, DemoTheme.MUTED)
+	var legend := DemoTheme.label("A: Arthur tiles   S: Scar tiles   !: locked warning", 32, DemoTheme.MUTED)
 	legend.position = Vector2(46, 586)
 	add_child(legend)
-	var help := DemoTheme.label("WASD/arrows: step | 1 Attack  2 Claim  3 Shift  4 Wait", 15)
+	var help := DemoTheme.label("WASD/arrows: step | 1 Attack  2 Claim  3 Shift  4 Wait", 32)
 	help.position = Vector2(46, 622)
 	add_child(help)
-	var note := DemoTheme.label("Move + Shift to escape barrage. Shift uses your action.", 14, DemoTheme.GOLD)
+	var note := DemoTheme.label("Move + Shift to escape barrage. Shift uses your action.", 32, DemoTheme.GOLD)
 	note.position = Vector2(46, 652)
 	add_child(note)
 	var panel := PanelContainer.new()
@@ -206,8 +207,8 @@ func _build_ui() -> void:
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 12)
 	panel.add_child(column)
-	column.add_child(DemoTheme.label("TACTICAL ORDERS", 19, DemoTheme.GOLD))
-	_description = DemoTheme.label("", 18)
+	column.add_child(DemoTheme.label("TACTICAL ORDERS", 32, DemoTheme.GOLD))
+	_description = DemoTheme.label("", 32)
 	_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_description.custom_minimum_size = Vector2(420, 112)
 	column.add_child(_description)
@@ -232,7 +233,7 @@ func _build_ui() -> void:
 	for row in range(3):
 		var line := HBoxContainer.new()
 		_row_controls.add_child(line)
-		var label := DemoTheme.label("Row %d" % (row + 1), 17)
+		var label := DemoTheme.label("Row %d" % (row + 1), 32)
 		label.custom_minimum_size.x = 80
 		line.add_child(label)
 		for direction in [-1, 1]:
@@ -273,7 +274,7 @@ func _build_ui() -> void:
 	var guidance := HBoxContainer.new()
 	guidance.add_theme_constant_override("separation", 20)
 	_tutorial_panel.add_child(guidance)
-	_tutorial_text = DemoTheme.label("", 18, DemoTheme.GOLD)
+	_tutorial_text = DemoTheme.label("", 32, DemoTheme.GOLD)
 	_tutorial_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_tutorial_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	guidance.add_child(_tutorial_text)

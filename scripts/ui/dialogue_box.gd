@@ -36,7 +36,7 @@ func _ready() -> void:
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.add_theme_constant_override("separation", 4)
 	row.add_child(column)
-	_speaker = DemoTheme.label("", 21, DemoTheme.GOLD)
+	_speaker = DemoTheme.label("", 32, DemoTheme.GOLD)
 	column.add_child(_speaker)
 	_text = RichTextLabel.new()
 	_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -50,7 +50,7 @@ func _ready() -> void:
 	actions.custom_minimum_size.x = 176
 	actions.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_child(actions)
-	_hint = DemoTheme.label("E  Continue", 14, DemoTheme.MUTED)
+	_hint = DemoTheme.label("E  Continue", 32, DemoTheme.MUTED)
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	actions.add_child(_hint)
 	_continue = DemoTheme.button("Continue")

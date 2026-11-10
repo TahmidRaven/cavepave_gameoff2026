@@ -21,12 +21,11 @@ static func panel(fill: Color, border := Color("64533e")) -> StyleBoxFlat:
 	style.content_margin_bottom = 14
 	return style
 
-static func label(text: String, font_size := 18, color := PAPER) -> Label:
+static func label(text: String, font_size := 32, color := PAPER) -> Label:
 	var result := Label.new()
 	result.text = text
 	result.add_theme_font_override("font", FONT)
-	# Keep the existing text hierarchy on m5x7's native 16-pixel size grid.
-	result.add_theme_font_size_override("font_size", 48 if font_size >= 28 else 32)
+	result.add_theme_font_size_override("font_size", font_size)
 	result.add_theme_color_override("font_color", color)
 	result.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return result
