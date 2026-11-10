@@ -57,10 +57,13 @@ Hide Claim initially, including its shortcut. Beginner shortcuts are 1 Attack,
 stay unchanged. Do not add later enemies, harder combinations, or an easier
 damage setting merely to implement this onboarding change.
 
-Preserve Arthur's introduction, Scar line, and aftermath dialogue. The user has
-reviewed and replaced Field notes D2 (trail/opponent/E instruction) and D4 (one
-step then Attack/Shift/Wait; a separate line explains that Shift carries tiles &
-fighters, not the attack warning). Use those exact supplied replacements,
+Preserve Arthur's introduction, Scar line, and non-victory aftermath dialogue.
+The reviewed victory line is "Scar is disabled. Shifting the battlefield changed
+the outcome." Center-align dialogue body paragraphs, including explicit D4 line
+breaks, while keeping speaker and controls placement, typing, and continuation.
+The user has reviewed and replaced Field notes D2 (trail/opponent/E instruction)
+and D4 (one step then Attack/Shift/Wait; a separate line explains that Shift
+carries tiles & fighters, not the attack warning). Use those exact supplied replacements,
 including D4's explicit line break. Coaching guidance is separate from story dialogue.
 
 Keep the compact translucent dialogue over the area's ground extension, E-only keyboard
@@ -74,6 +77,10 @@ open; no permanent controls strip or its dark backing during exploration. Keep
 the existing 144-pixel dock and readable speaker/text/E or touch Continue. Extend
 each area's own ground beneath it: village road only in the village, leaf-covered
 floor in the forest, including after battle return and when switching zones.
+Use the existing exploration prompt to show "Press E" when Arthur is in range to
+enter the forest, return to the village, or talk to Scar. Hide that contextual
+instruction outside those interaction ranges and during dialogue/battle; do not
+restore the permanent controls strip or change transition/input behavior.
 
 ### Fight-screen clarity follow-up
 

@@ -20,6 +20,9 @@ func _run() -> void:
 	for hint in visible_control_hints(demo):
 		expect(Rect2(32, 730, 1216, 124).encloses(hint.get_global_rect()), "The controls belong inside the dialogue panel, not a separate HUD strip")
 		expect(hint.get_theme_color("font_color") == Color.WHITE, "The dialogue's exploration control reminder is pure white")
+	for text in demo.find_children("*", "RichTextLabel", true, false):
+		if text.is_visible_in_tree():
+			expect(text.horizontal_alignment == HORIZONTAL_ALIGNMENT_CENTER, "Dialogue body paragraphs are center-aligned without adding text markup")
 	expect(initial.has("music"), "The encounter exposes supplied music playback and mute state")
 	if not initial.has("music"):
 		demo.queue_free()
@@ -75,6 +78,8 @@ func _run() -> void:
 			break
 		demo.advance_dialogue()
 	expect(demo.get_demo_state().mode == &"exploration", "Completing dialogue safely returns to exploration")
+	await process_frame
+	expect(visible_scene_prompts(demo).is_empty(), "No Press E transition prompt appears away from an interaction")
 	expect(visible_control_hints(demo).is_empty(), "Exploration has no persistent controls strip after the dialogue closes")
 	expect(demo.get_demo_state().music.track == "res://assets/audio/predemo.mp3" and demo.get_demo_state().music.playing, "Exploration uses the supplied demo music")
 	await capture("02-village")
@@ -87,14 +92,25 @@ func _run() -> void:
 	expect(demo.get_demo_state().arthur_position.x > before_keyboard.x, "A real keyboard event moves Arthur through the configured bindings")
 	Engine.time_scale = 8.0
 	await walk_right_until(demo, 1080.0)
+	await process_frame
+	expect(visible_scene_prompts(demo) == ["Press E to enter the forest."], "The village exit explicitly tells the player to press E")
+	await capture("02a-forest-exit-prompt")
 	expect(demo.interact() and demo.get_demo_state().zone == &"forest", "The village trail reaches the supplied forest scene")
+	await process_frame
+	expect(visible_scene_prompts(demo) == ["Press E to return to the village."], "The forest entrance explicitly shows the return input")
+	await capture("02b-village-return-prompt")
 	expect(demo.interact() and demo.get_demo_state().zone == &"village", "The forest entrance still returns to the village")
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
 		var village_image := root.get_texture().get_image()
 		expect(village_image.get_region(Rect2i(8, 640, 32, 32)).get_data() == village_image.get_region(Rect2i(8, 790, 32, 32)).get_data(), "Returning to the village restores its own continuous road")
 	expect(demo.interact() and demo.get_demo_state().zone == &"forest", "Re-entering the forest selects its own floor again")
+	await walk_right_until(demo, 500.0)
+	await process_frame
+	expect(visible_scene_prompts(demo).is_empty(), "The scene-change prompt disappears while walking between interaction points")
 	await walk_right_until(demo, 860.0)
+	await process_frame
+	expect(visible_scene_prompts(demo) == ["Press E to talk to Scar."], "Scar's interaction explicitly shows Press E before dialogue and battle")
 	var encounter_position: Vector2 = demo.get_demo_state().arthur_position
 	await capture("03-forest")
 	expect(visible_control_hints(demo).is_empty(), "Forest exploration does not bring the persistent controls strip back")
@@ -108,6 +124,7 @@ func _run() -> void:
 	await process_frame
 	send_key(KEY_E, false)
 	expect(demo.get_demo_state().mode == &"dialogue", "Interacting with Scar opens pre-battle dialogue")
+	expect(visible_scene_prompts(demo).is_empty(), "The exploration transition prompt is dismissed once dialogue opens")
 	expect(visible_control_hints(demo).size() == 1, "The controls return with Scar's dialogue")
 	if demo.get_demo_state().mode != &"dialogue":
 		demo.queue_free()
@@ -218,6 +235,9 @@ func _run() -> void:
 	expect(demo.get_demo_state().battle.outcome == &"victory", "The real scene reaches victory after four hits")
 	await capture("07-victory")
 	expect(demo.return_from_battle(), "Victory can return to the forest")
+	demo.advance_dialogue()
+	expect(demo.get_demo_state().dialogue_text == "Scar is disabled. Shifting the battlefield changed the outcome.", "The victory dialogue uses Shifting the battlefield")
+	await capture("08-victory-dialogue")
 	for step in range(12):
 		if demo.get_demo_state().mode != &"dialogue":
 			break
@@ -259,6 +279,13 @@ func visible_control_hints(demo) -> Array[Label]:
 		if label.is_visible_in_tree() and label.text.begins_with("WASD"):
 			hints.append(label)
 	return hints
+
+func visible_scene_prompts(demo) -> Array[String]:
+	var prompts: Array[String] = []
+	for label in demo.find_children("*", "Label", true, false):
+		if label.is_visible_in_tree() and label.text.begins_with("Press E"):
+			prompts.append(label.text)
+	return prompts
 
 func click_at(at: Vector2) -> void:
 	for pressed in [true, false]:

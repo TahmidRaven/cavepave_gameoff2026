@@ -48,6 +48,7 @@ func _ready() -> void:
 		controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		header.add_child(controls)
 	_text = RichTextLabel.new()
+	_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_text.add_theme_font_override("normal_font", DemoTheme.FONT)
 	_text.add_theme_font_size_override("normal_font_size", 32)

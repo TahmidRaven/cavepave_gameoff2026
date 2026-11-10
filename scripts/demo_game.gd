@@ -154,19 +154,19 @@ func _on_dialogue_finished() -> void:
 func _on_battle_return(outcome: StringName) -> void:
 	_battle.hide()
 	$UI/HUD.show()
-	var line := "Scar is disabled. Changing the battlefield changed the outcome." if outcome == &"victory" else "Back in the forest. Scar is ready for another test when I am."
+	var line := "Scar is disabled. Shifting the battlefield changed the outcome." if outcome == &"victory" else "Back in the forest. Scar is ready for another test when I am."
 	_open_dialogue([{"speaker": "Arthur", "text": line}], &"exploration")
 
 func _process(_delta: float) -> void:
 	if _mode == &"dialogue":
 		_prompt.text = "Read the field notes below."
 	elif _zone == &"village":
-		_prompt.text = "E  /  Take the forest trail" if _arthur.position.x > 1040 else "Follow the path to the right."
+		_prompt.text = "Press E to enter the forest." if _arthur.position.x > 1040 else "Follow the path to the right."
 	else:
 		if _arthur.position.distance_to(_scar.position) < 150:
-			_prompt.text = "E  /  Talk to Scar and start the field test"
+			_prompt.text = "Press E to talk to Scar."
 		else:
-			_prompt.text = "E  /  Return to the village" if _arthur.position.x < 210 else "Scar waits ahead."
+			_prompt.text = "Press E to return to the village." if _arthur.position.x < 210 else "Scar waits ahead."
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo:

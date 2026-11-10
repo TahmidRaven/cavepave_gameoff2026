@@ -47,6 +47,10 @@ Visible controls are checked inside the dialogue panel and absent during village
 forest exploration and battle, including aftermath reopening/closing. Rendered
 ground-patch comparisons verify continuity beneath the dock in each zone and on
 village/forest re-entry, so a village-road band cannot remain in the forest.
+The visible dialogue body uses center paragraph alignment; victory return checks
+the exact "Shifting the battlefield" wording and captures the revealed line.
+Transition prompts explicitly say Press E at both area exits and Scar, and are
+absent between interaction points and once the conversation starts.
 
 Keyboard dialogue uses E only; Enter/Space are checked not to advance it. The
 rendered run additionally sends real screen-touch events to reveal/advance/end

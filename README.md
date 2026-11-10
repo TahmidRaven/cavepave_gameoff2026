@@ -12,6 +12,7 @@ The old coastal prototype remains available in `scenes/main.tscn`.
 The demo keeps its 1280 × 720 playfield above a compact 144-pixel ground extension
 (1280 × 864 total). Translucent dialogue sits over each area's own ground, not the
 characters: village road in the village, leaf-covered floor in the forest.
+Dialogue body text is centered; speaker names and controls keep their positions.
 Dialogue, HUD, buttons, and board labels use the supplied **m5x7** pixel font;
 [font provenance and license evidence](assets/fonts/README.md) are recorded.
 
@@ -27,6 +28,8 @@ Dialogue, HUD, buttons, and board labels use the supplied **m5x7** pixel font;
 
 White exploration controls appear inside the dialogue header only while a conversation
 is open. There is no permanent bottom controls strip during exploration or combat.
+At the forest trail, village return, or Scar interaction, the existing top prompt
+explicitly says **Press E**; it does not show that instruction between interactions.
 
 ### Learn inside the first fight
 
@@ -49,7 +52,8 @@ round. Completing the lessons also continues the same fight. Retry resets the
 encounter; skipped/completed coaching is not forced on later attempts. There is
 no separate practice battle or Start fight transition anymore.
 
-Arthur's opening, Scar line, and aftermath wording are unchanged. The Field notes
+Arthur's opening and Scar line are unchanged. The victory line now says
+"Shifting the battlefield changed the outcome." The Field notes
 use the user's reviewed trail/combat wording, including a line break before the
 Shift explanation. Coaching is displayed separately.
 
