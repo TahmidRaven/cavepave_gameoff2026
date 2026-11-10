@@ -19,8 +19,7 @@ Review baseline: `b3562e3b20d111f9a8d4af880e7bafad0f5b45cc`.
 - [x] DEMO-14 Moved exploration controls into the dialogue header so they hide with the box; removed the permanent bottom strip/backing. Each area extends its own ground beneath dialogue: village road in the village, leaves in the forest. Dialogue wording, combat, m5x7 sizes, and E/touch continuation are preserved. Clean import, eight suites, and three rendered checks pass, including control visibility/containment, aftermath, zone re-entry, and ground continuity. Separate standards/specification reviews: no findings. Code saved in `9f2985f`; updated the short Notion dashboard and Progression without replacing history/subpages. Closed the verified older game gracefully and relaunched. The known normal-close audio-reference warnings remain deferred.
 - [x] DEMO-15 Changed the dialogue's exploration control reminder to pure white (#FFFFFF), leaving all other text colors unchanged. Red/green color assertion, all eight headless suites, and the rendered demo/touch journey pass. Separate standards/specification reviews: no findings. Code saved in `bd80dd7`; README/spec/font notes and Notion Progression record the white-text exception.
 - [ ] DEMO-16 Move Arthur one tile down after clarifying village/forest placement versus battle-grid placement. (blocked: location not specified)
-
-- [ ] DEMO-17 Apply the user's exact D2/D4 Field notes revisions, preserving D4's line break and all other dialogue. (in progress)
+- [x] DEMO-17 Applied the user's exact D2/D4 Field notes revisions, preserving D4's line break, ampersand, and all other dialogue. Exact-string red/green checks, eight headless suites, and two rendered demo/coaching journeys pass; revised text fits the dialogue box. Separate standards/specification reviews: no findings. Saved in `858a51a`; README/spec/test notes and Notion Progression updated.
 
 ## Deferred
 
