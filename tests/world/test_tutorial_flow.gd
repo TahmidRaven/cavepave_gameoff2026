@@ -57,10 +57,14 @@ func _run() -> void:
 	else:
 		send_key(KEY_2)
 		await process_frame
-		click_at(Vector2(940, 386))
+		for button in demo.find_children("*", "Button", true, false):
+			if button.is_visible_in_tree() and button.text == "<  Left":
+				click_at(button.get_global_rect().get_center())
 		await process_frame
 		expect(demo.get_demo_state().action_preview.label == "Safe", "The live Shift lesson previews Safe without a preparatory move")
 		await capture("tutorial-04-confirm-shift")
+		await create_timer(1.0).timeout
+		await capture("tutorial-04-slide-preview")
 		send_key(KEY_ENTER)
 		await demo.battle_action_finished
 	expect(not demo.get_demo_state().tutorial.active and demo.get_demo_state().mode == &"battle", "Completing coaching continues the same real encounter")

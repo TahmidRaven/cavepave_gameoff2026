@@ -143,7 +143,9 @@ func _run() -> void:
 	send_key(KEY_2, true)
 	send_key(KEY_2, false)
 	await process_frame
-	click_at(Vector2(940, 386))
+	for button in demo.find_children("*", "Button", true, false):
+		if button.is_visible_in_tree() and button.text == "<  Left":
+			click_at(button.get_global_rect().get_center())
 	await process_frame
 	await capture("04b-shift-preview")
 	send_key(KEY_ESCAPE, true)

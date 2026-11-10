@@ -36,7 +36,7 @@ The authoritative handoff is `10thNov_jamAssets`. Use the supplied assets and ex
 - A lethal Arthur attack wins before Scar can retaliate. Defeat stops further commands.
 - Scar alternates a single-column shot and a two-column barrage: Arthur's announced column and the next column to its right, wrapping at the board edge. One correctly directed Shift of Arthur's row must suffice to escape; Move + Shift combinations are deferred to later enemy designs.
 - Retry restores HP, tile IDs and ownership, positions, movement allowance, warning, round counter, presentation, and pending actions.
-- Selecting Attack, Shift, or Wait does not execute it. Before confirmation, show "Safe" or "Arthur will take 2 damage." next to Confirm and in the feedback strip. Illegal targets show their rejection reason instead of Safe. Cancel spends nothing; moving cancels any stale action selection. Finishing blows correctly predict no retaliation.
+- Selecting Attack, Shift, or Wait does not execute it. Before confirmation, show "Safe" or "Arthur will take 2 damage." once, next to Confirm. Illegal targets show their rejection reason instead of Safe. Cancel spends nothing; moving cancels any stale action selection. Finishing blows correctly predict no retaliation.
 - Forecast the actual command outcome without modifying live state; confirmation is the only point at which the selected action spends the turn.
 
 ## Presentation and asset limitations
@@ -64,6 +64,23 @@ Coaching guidance is separate from story dialogue.
 Keep the compact translucent dialogue over the road extension, E-only keyboard
 advance, and a touch Continue button. Use the supplied m5x7 font; previously white
 text is #A1B2EA. Test tutorial flow through the existing command/encounter seams.
+
+### Fight-screen clarity follow-up
+
+The user reported too much fight-screen information and could not understand
+Shift or the warnings. Replace the permanent slogan, legend, action-help lines,
+long tactical paragraphs, lesson heading, and duplicated forecast with one short
+contextual instruction and one consequence label. Keep HP, actions, retry/leave,
+and skippable live coaching; show only the relevant action during a lesson.
+
+Show warnings as continuous red **SHOT** strips with downward markers, distinct
+from territory borders. Remove per-tile ownership letters. Choosing Shift
+highlights Arthur's row and offers Left/Right. Another row remains selectable by
+clicking the board outside the constrained lesson. Preview the entire row sliding
+with its tiles and actors while the shot strips visibly stay fixed. This is a
+looping presentation only: no movement allowance, damage, ownership, or round is
+spent until confirmation. Cancel, row/action changes, retry, and return must stop
+the preview cleanly. Do not change combat rules or story dialogue for this pass.
 
 - Preserve source pixels, alpha, numeric frame order, supplied duplicate frames, and all original files. Do not guess new animation partitions when the delivery has explicit action folders.
 - Arthur base idle 0–4, melee preview 5–15, and walk 17–22 retain their existing partitions. Frame 16 remains available for review without inventing a new gameplay action.

@@ -23,15 +23,16 @@ var _arthur_bar: ProgressBar
 var _scar_bar: ProgressBar
 var _description: Label
 var _action_grid: GridContainer
+var _orders_panel: PanelContainer
 var _row_controls: VBoxContainer
+var _row_label: Label
+var _shift_target_row := -1
 var _confirm: Button
 var _cancel: Button
 var _buttons: Array[Button] = []
 var _tutorial: RefCounted
 var _feedback_panel: PanelContainer
-var _tutorial_text: Label
 var _tutorial_button: Button
-var _forecast_label: Label
 var _confirmation_risk: Label
 var _title_label: Label
 var _action_buttons: Dictionary = {}
@@ -136,25 +137,24 @@ func perform(action: StringName, arguments: Dictionary = {}) -> Dictionary:
 	_busy = true
 	_set_buttons_disabled(true)
 	_reset_selection()
-	_forecast_label.text = "Resolving action..."
 	var display: Dictionary = result.before.duplicate(true)
 	for event in result.events:
 		match event.kind:
 			&"move":
 				await _board.animate_move(result.before, result.after, presentation_speed)
 			&"attack":
-				_description.text = "Arthur fires. One attack, two damage."
+				_description.text = "Arthur fires."
 				await _board.animate_attack(event.source, event.target, presentation_speed)
 				display.scar_hp = result.after.scar_hp
 			&"shift":
-				_description.text = "Tiles and actors move. The warning stays where it was."
+				_description.text = "The row moves. The red strips stay."
 				display.arthur_cell = result.after.arthur_cell
 				display.scar_cell = result.after.scar_cell
 				display.ownership = result.after.ownership.duplicate(true)
 				display.tile_ids = result.after.tile_ids.duplicate(true)
 				await _board.animate_shift(result.before, display, event.row, event.direction, presentation_speed)
 			&"enemy_attack":
-				_description.text = "Scar fires at the announced cells."
+				_description.text = "Scar fires down the red strips."
 				await _board.animate_enemy_attack(event.columns, event.damage, presentation_speed)
 				display.arthur_hp = result.after.arthur_hp
 		_update_stats(display)
@@ -174,12 +174,14 @@ func perform(action: StringName, arguments: Dictionary = {}) -> Dictionary:
 	return result
 
 func _update_tutorial() -> void:
-	_tutorial_text.visible = _tutorial != null
 	_tutorial_button.visible = _tutorial != null
+	_orders_panel.visible = _rules.get_state().outcome == &"active" and (_tutorial == null or _tutorial.get_state().action != &"move")
+	for action in _action_buttons:
+		_action_buttons[action].visible = _tutorial == null or action == _tutorial.get_state().action
 	if _tutorial == null:
+		_update_instruction()
 		return
 	var lesson: Dictionary = _tutorial.get_state()
-	_tutorial_text.text = lesson.title
 	if _pending_action == &"":
 		_description.text = lesson.instruction
 	_board.highlight_cell(lesson.target)
@@ -187,18 +189,15 @@ func _update_tutorial() -> void:
 	for action in _action_buttons:
 		_action_buttons[action].disabled = action != lesson.action
 	for entry in _shift_buttons:
-		var reason: String = _tutorial.rejection_reason(&"shift", {"row": entry.row, "direction": entry.direction})
+		var reason: String = _tutorial.rejection_reason(&"shift", {"row": _shift_target_row, "direction": entry.direction})
 		entry.button.disabled = not reason.is_empty()
 
 func _build_ui() -> void:
 	_title_label = DemoTheme.label("SHIFT / ARTHUR vs SCAR", 48)
 	_title_label.position = Vector2(44, 32)
 	add_child(_title_label)
-	var subtitle := DemoTheme.label("MOVE THE FIELD. NOT THE WARNING.", 32, DemoTheme.GOLD)
-	subtitle.position = Vector2(46, 78)
-	add_child(subtitle)
 	_round_label = DemoTheme.label("", 32, DemoTheme.MUTED)
-	_round_label.position = Vector2(46, 118)
+	_round_label.position = Vector2(46, 98)
 	add_child(_round_label)
 	_arthur_label = DemoTheme.label("", 32, DemoTheme.FRIEND)
 	_arthur_label.position = Vector2(46, 160)
@@ -212,28 +211,14 @@ func _build_ui() -> void:
 	_board = BoardView.new()
 	_board.position = Vector2(46, 232)
 	add_child(_board)
-	var legend := DemoTheme.label("A: Arthur tiles   S: Scar tiles   !: locked warning", 32, DemoTheme.MUTED)
-	legend.position = Vector2(46, 586)
-	add_child(legend)
-	var help := DemoTheme.label("WASD/arrows: step | 1 Attack  2 Shift  3 Wait", 32)
-	help.position = Vector2(46, 622)
-	add_child(help)
-	var note := DemoTheme.label("One Shift can escape. Check the preview before acting.", 32, DemoTheme.GOLD)
-	note.position = Vector2(46, 652)
-	add_child(note)
-	var panel := PanelContainer.new()
-	panel.position = Vector2(762, 126)
-	panel.size = Vector2(470, 548)
-	panel.add_theme_stylebox_override("panel", DemoTheme.panel(Color(0.08, 0.065, 0.05, 0.94)))
-	add_child(panel)
+	_orders_panel = PanelContainer.new()
+	_orders_panel.position = Vector2(762, 232)
+	_orders_panel.size = Vector2(470, 336)
+	_orders_panel.add_theme_stylebox_override("panel", DemoTheme.panel(Color(0.08, 0.065, 0.05, 0.94)))
+	add_child(_orders_panel)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 8)
-	panel.add_child(column)
-	column.add_child(DemoTheme.label("TACTICAL ORDERS", 32, DemoTheme.GOLD))
-	_description = DemoTheme.label("", 32)
-	_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_description.custom_minimum_size = Vector2(420, 112)
-	column.add_child(_description)
+	_orders_panel.add_child(column)
 	_action_grid = GridContainer.new()
 	_action_grid.columns = 1
 	_action_grid.add_theme_constant_override("h_separation", 10)
@@ -253,19 +238,17 @@ func _build_ui() -> void:
 		_action_buttons[action] = button
 	_row_controls = VBoxContainer.new()
 	column.add_child(_row_controls)
-	for row in range(3):
-		var line := HBoxContainer.new()
-		_row_controls.add_child(line)
-		var label := DemoTheme.label("Row %d" % (row + 1), 32)
-		label.custom_minimum_size.x = 80
-		line.add_child(label)
-		for direction in [-1, 1]:
-			var button := DemoTheme.button("<  Left" if direction < 0 else "Right  >")
-			button.custom_minimum_size = Vector2(148, 38)
-			button.pressed.connect(_preview_shift.bind(row, direction))
-			line.add_child(button)
-			_buttons.append(button)
-			_shift_buttons.append({"button": button, "row": row, "direction": direction})
+	_row_label = DemoTheme.label("Your row", 32, DemoTheme.GOLD)
+	_row_controls.add_child(_row_label)
+	var directions := HBoxContainer.new()
+	_row_controls.add_child(directions)
+	for direction in [-1, 1]:
+		var button := DemoTheme.button("<  Left" if direction < 0 else "Right  >")
+		button.custom_minimum_size = Vector2(212, 48)
+		button.pressed.connect(func(): _preview_shift(_shift_target_row, direction))
+		directions.add_child(button)
+		_buttons.append(button)
+		_shift_buttons.append({"button": button, "direction": direction})
 	_confirmation_risk = DemoTheme.label("", 32)
 	_confirmation_risk.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(_confirmation_risk)
@@ -277,17 +260,15 @@ func _build_ui() -> void:
 	_cancel.pressed.connect(_reset_selection)
 	column.add_child(_cancel)
 	_buttons.append(_cancel)
-	var spacer := Control.new()
-	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	column.add_child(spacer)
 	var bottom := HBoxContainer.new()
-	column.add_child(bottom)
-	var retry := DemoTheme.button("Retry encounter")
+	bottom.position = Vector2(780, 610)
+	add_child(bottom)
+	var retry := DemoTheme.button("Retry")
 	retry.custom_minimum_size.x = 204
 	retry.pressed.connect(retry_encounter)
 	bottom.add_child(retry)
 	_buttons.append(retry)
-	var back := DemoTheme.button("Return to forest")
+	var back := DemoTheme.button("Leave")
 	back.custom_minimum_size.x = 204
 	back.pressed.connect(request_return)
 	bottom.add_child(back)
@@ -300,17 +281,11 @@ func _build_ui() -> void:
 	var guidance := HBoxContainer.new()
 	guidance.add_theme_constant_override("separation", 20)
 	_feedback_panel.add_child(guidance)
-	var feedback_text := VBoxContainer.new()
-	feedback_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	feedback_text.alignment = BoxContainer.ALIGNMENT_CENTER
-	feedback_text.add_theme_constant_override("separation", 8)
-	guidance.add_child(feedback_text)
-	_tutorial_text = DemoTheme.label("", 32, DemoTheme.GOLD)
-	_tutorial_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	feedback_text.add_child(_tutorial_text)
-	_forecast_label = DemoTheme.label("", 32)
-	_forecast_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	feedback_text.add_child(_forecast_label)
+	_description = DemoTheme.label("", 32)
+	_description.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_description.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	guidance.add_child(_description)
 	_tutorial_button = DemoTheme.button("Skip guide")
 	_tutorial_button.custom_minimum_size.x = 232
 	_tutorial_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -336,16 +311,30 @@ func _update_stats(state: Dictionary) -> void:
 
 func _update_ui(state: Dictionary) -> void:
 	_update_stats(state)
-	_round_label.text = "ROUND %02d   /   %s   /   %s" % [state.round, "COLUMN SHOT" if state.warning_pattern == &"column" else "WIDE BARRAGE", "ONE STEP AVAILABLE" if state.can_move else "STEP USED"]
+	_round_label.text = "Round %d" % state.round
 	if state.outcome == &"victory":
-		_description.text = "SCAR DISABLED\nYou shifted the battlefield, not the warning. Retry to experiment, or return to the forest."
 		_action_grid.hide()
 	elif state.outcome == &"defeat":
-		_description.text = "ARTHUR DOWN\nA shot costs 2 HP. Retry, then check Safe before confirming each action."
 		_action_grid.hide()
-	else:
-		_description.text = "Scar marks one column. Step aside, then preview Attack." if state.warning_pattern == &"column" else "Two columns are locked. One Shift can carry you clear. Choose your row and check Safe."
+	_update_instruction()
 	_refresh_preview()
+
+func _update_instruction() -> void:
+	var state: Dictionary = _rules.get_state()
+	if state.outcome != &"active":
+		_description.text = "You won. Leave or try again." if state.outcome == &"victory" else "Arthur is down. Retry when ready."
+	elif _pending_action == &"shift":
+		_description.text = "The row slides %s. The red strips stay put." % ("left" if _pending_arguments.direction < 0 else "right")
+	elif _pending_action != &"":
+		_description.text = "Confirm to %s, or go back." % String(_pending_action)
+	elif _selection == &"shift":
+		_description.text = "Shift slides a whole row. Choose left or right."
+	elif _tutorial != null:
+		_description.text = _tutorial.get_state().instruction
+	elif state.warning_pattern == &"barrage":
+		_description.text = "Scar shoots the red strips. Shift your row to get out."
+	else:
+		_description.text = "Scar shoots the red strip. Step out, then attack." if state.can_move else "Choose an action."
 
 func _set_buttons_disabled(value: bool) -> void:
 	for button in _buttons:
@@ -353,6 +342,7 @@ func _set_buttons_disabled(value: bool) -> void:
 
 func _reset_selection() -> void:
 	_selection = &"normal"
+	_shift_target_row = -1
 	_pending_action = &""
 	_pending_arguments = {}
 	_action_preview = {}
@@ -362,6 +352,7 @@ func _reset_selection() -> void:
 	_confirmation_risk.hide()
 	_cancel.hide()
 	_action_grid.visible = _rules.get_state().outcome == &"active"
+	_update_instruction()
 	_refresh_preview()
 
 func _choose_action(action: StringName) -> void:
@@ -376,9 +367,9 @@ func _choose_action(action: StringName) -> void:
 		_action_grid.hide()
 		_row_controls.show()
 		_cancel.show()
-		_description.text = "Choose a row and direction. Rings preview actor destinations; the warning stays fixed."
+		_select_shift_row(_rules.get_state().arthur_cell.y)
+		_update_instruction()
 	else:
-		_description.text = "%s selected. Check the consequence below, then confirm or cancel." % String(action).capitalize()
 		_action_grid.hide()
 		_cancel.show()
 		_select_pending_action(action)
@@ -386,9 +377,25 @@ func _choose_action(action: StringName) -> void:
 func _preview_shift(row: int, direction: int) -> void:
 	if _busy:
 		return
+	if _tutorial != null and not _tutorial.rejection_reason(&"shift", {"row": row, "direction": direction}).is_empty():
+		return
 	_board.preview_shift(row, direction)
 	_select_pending_action(&"shift", {"row": row, "direction": direction})
-	_description.text = "Preview: row %d, one cell %s. Actors and territory wrap together. Confirm to spend the action." % [row + 1, "left" if direction < 0 else "right"]
+	_update_instruction()
+
+func _select_shift_row(row: int) -> void:
+	if _tutorial != null and row != _tutorial.get_state().arguments.get("row", -1):
+		return
+	_shift_target_row = row
+	_pending_action = &""
+	_pending_arguments = {}
+	_confirm.hide()
+	_board.clear_preview()
+	_board.highlight_row(row)
+	_row_label.text = "Your row" if row == _rules.get_state().arthur_cell.y else ("Top row" if row == 0 else "Middle row" if row == 1 else "Bottom row")
+	_update_tutorial()
+	_update_instruction()
+	_refresh_preview()
 
 func _select_pending_action(action: StringName, arguments: Dictionary = {}) -> void:
 	_pending_action = action
@@ -397,20 +404,18 @@ func _select_pending_action(action: StringName, arguments: Dictionary = {}) -> v
 	_confirm.show()
 	_confirmation_risk.show()
 	_refresh_preview()
+	_update_instruction()
 
 func _refresh_preview() -> void:
 	if _pending_action == &"":
 		_action_preview = {}
-		var outcome: StringName = _rules.get_state().outcome
-		_forecast_label.text = "Choose an action to see if it is safe." if outcome == &"active" else String(outcome).capitalize()
-		_forecast_label.add_theme_color_override("font_color", DemoTheme.PAPER)
+		_confirmation_risk.hide()
 		return
 	var forecast: Dictionary = _rules.preview_command(_pending_action, _pending_arguments)
 	var text: String = forecast.reason if not forecast.accepted else ("Safe" if forecast.predicted_damage == 0 else "Arthur will take %d damage." % forecast.predicted_damage)
 	_action_preview = {"action": _pending_action, "arguments": _pending_arguments.duplicate(true), "accepted": forecast.accepted, "predicted_damage": forecast.predicted_damage, "label": text}
-	for label in [_forecast_label, _confirmation_risk]:
-		label.text = text
-		label.add_theme_color_override("font_color", DemoTheme.FRIEND if forecast.accepted and forecast.predicted_damage == 0 else DemoTheme.DANGER)
+	_confirmation_risk.text = text
+	_confirmation_risk.add_theme_color_override("font_color", DemoTheme.FRIEND if forecast.accepted and forecast.predicted_damage == 0 else DemoTheme.DANGER)
 	_confirm.disabled = not forecast.accepted
 
 func _confirm_action() -> void:
@@ -418,7 +423,9 @@ func _confirm_action() -> void:
 		await perform(_pending_action, _pending_arguments.duplicate(true))
 
 func _on_cell_selected(cell: Vector2i) -> void:
-	if _selection == &"normal":
+	if _selection == &"shift":
+		_select_shift_row(cell.y)
+	elif _selection == &"normal":
 		await perform(&"move", {"cell": cell})
 
 func _unhandled_input(event: InputEvent) -> void:

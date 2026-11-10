@@ -25,7 +25,8 @@ An action that slides one battlefield row left or right, wrapping its tiles and 
 _Avoid_: Epoch Shift, weapon transformation, sprint
 
 **Warning**:
-The fixed battlefield coordinates threatened by Scar's announced attack. A warning does not travel with a shifted tile.
+Where Scar will shoot after Arthur's action: every tile in the marked columns. A warning stays in place when a row shifts; it is not tile ownership.
+_Also called_: shot strip
 
 **Round**:
 Scar's warning, Arthur's optional step and one action, followed by Scar's surviving retaliation.

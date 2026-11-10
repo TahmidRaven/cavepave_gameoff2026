@@ -32,6 +32,11 @@ feedback suite checks hidden Claim, exact Safe/damage text, selection versus
 confirmation, cancel, switching actions, repeated keys, and invalid confirmations.
 Its rendered run also selects Shift directions with real pointer events and
 checks both dangerous and safe previews against the confirmed outcome.
+It also checks the idle text budget, a single consequence label, just two Shift
+direction choices, selecting other rows on the board, stale-row confirmation
+clearing, and state isolation/cancellation during the looping slide preview.
+Rendered coaching captures show the stationary SHOT strips before and after the
+preview slides a complete row. These checks do not prove newcomer comprehension.
 
 The demo-flow suite runs the actual village/forest/dialogue/battle scenes with
 real physics, animation playback, and keyboard/mouse events. It covers mode
