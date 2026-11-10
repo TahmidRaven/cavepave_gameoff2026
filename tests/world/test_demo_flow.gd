@@ -16,6 +16,9 @@ func _run() -> void:
 	await process_frame
 	var initial: Dictionary = demo.get_demo_state()
 	expect(initial.mode == &"dialogue" and initial.zone == &"village", "The village introduction starts in the dialogue system")
+	expect(visible_control_hints(demo).size() == 1, "Exploration controls are shown once with the opening dialogue")
+	for hint in visible_control_hints(demo):
+		expect(Rect2(32, 730, 1216, 124).encloses(hint.get_global_rect()), "The controls belong inside the dialogue panel, not a separate HUD strip")
 	expect(initial.has("music"), "The encounter exposes supplied music playback and mute state")
 	if not initial.has("music"):
 		demo.queue_free()
@@ -71,6 +74,7 @@ func _run() -> void:
 			break
 		demo.advance_dialogue()
 	expect(demo.get_demo_state().mode == &"exploration", "Completing dialogue safely returns to exploration")
+	expect(visible_control_hints(demo).is_empty(), "Exploration has no persistent controls strip after the dialogue closes")
 	expect(demo.get_demo_state().music.track == "res://assets/audio/predemo.mp3" and demo.get_demo_state().music.playing, "Exploration uses the supplied demo music")
 	await capture("02-village")
 	var before_keyboard: Vector2 = demo.get_demo_state().arthur_position
@@ -83,15 +87,27 @@ func _run() -> void:
 	Engine.time_scale = 8.0
 	await walk_right_until(demo, 1080.0)
 	expect(demo.interact() and demo.get_demo_state().zone == &"forest", "The village trail reaches the supplied forest scene")
+	expect(demo.interact() and demo.get_demo_state().zone == &"village", "The forest entrance still returns to the village")
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		var village_image := root.get_texture().get_image()
+		expect(village_image.get_region(Rect2i(8, 640, 32, 32)).get_data() == village_image.get_region(Rect2i(8, 790, 32, 32)).get_data(), "Returning to the village restores its own continuous road")
+	expect(demo.interact() and demo.get_demo_state().zone == &"forest", "Re-entering the forest selects its own floor again")
 	await walk_right_until(demo, 860.0)
 	var encounter_position: Vector2 = demo.get_demo_state().arthur_position
 	await capture("03-forest")
+	expect(visible_control_hints(demo).is_empty(), "Forest exploration does not bring the persistent controls strip back")
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		var forest_image := root.get_texture().get_image()
+		expect(forest_image.get_region(Rect2i(8, 610, 32, 32)).get_data() == forest_image.get_region(Rect2i(8, 760, 32, 32)).get_data(), "Forest floor continues beneath dialogue without a village-road band")
 	if not OS.get_cmdline_user_args().is_empty():
 		Engine.time_scale = 1.0
 	send_key(KEY_E, true)
 	await process_frame
 	send_key(KEY_E, false)
 	expect(demo.get_demo_state().mode == &"dialogue", "Interacting with Scar opens pre-battle dialogue")
+	expect(visible_control_hints(demo).size() == 1, "The controls return with Scar's dialogue")
 	if demo.get_demo_state().mode != &"dialogue":
 		demo.queue_free()
 		quit(1)
@@ -109,6 +125,7 @@ func _run() -> void:
 			tap_at(Vector2(1130, 792))
 			await process_frame
 	expect(demo.get_demo_state().mode == &"battle" and demo.get_demo_state().tutorial.active, "The first Scar fight starts with skippable inline coaching")
+	expect(visible_control_hints(demo).is_empty(), "Exploration controls are hidden during battle")
 	if demo.get_demo_state().mode != &"battle":
 		demo.queue_free()
 		await process_frame
@@ -165,11 +182,13 @@ func _run() -> void:
 	expect(demo.retry_battle(), "The encounter can be retried without re-entering the world")
 	expect(demo.get_demo_state().battle.arthur_hp == 6 and demo.get_demo_state().battle.round == 1, "Scene retry clears the previous encounter")
 	expect(demo.return_from_battle(), "Battle has a safe return control")
+	expect(visible_control_hints(demo).size() == 1, "Returning from battle shows the controls with aftermath dialogue")
 	for step in range(12):
 		if demo.get_demo_state().mode != &"dialogue":
 			break
 		demo.advance_dialogue()
 	expect(demo.get_demo_state().mode == &"exploration" and demo.get_demo_state().zone == &"forest", "Aftermath dialogue returns to the same exploration zone")
+	expect(visible_control_hints(demo).is_empty(), "Aftermath completion hides the controls again")
 	expect(demo.get_demo_state().arthur_position == encounter_position, "Returning preserves Arthur's exploration position")
 	expect(demo.interact(), "A fresh interaction can replay the encounter")
 	for step in range(12):
@@ -232,6 +251,13 @@ func send_key(key: Key, pressed: bool) -> void:
 	event.pressed = pressed
 	Input.parse_input_event(event)
 	Input.flush_buffered_events()
+
+func visible_control_hints(demo) -> Array[Label]:
+	var hints: Array[Label] = []
+	for label in demo.find_children("*", "Label", true, false):
+		if label.is_visible_in_tree() and label.text.begins_with("WASD"):
+			hints.append(label)
+	return hints
 
 func click_at(at: Vector2) -> void:
 	for pressed in [true, false]:

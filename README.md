@@ -9,8 +9,9 @@ project. Read the village introduction, follow the path right, and press **E**
 at the forest trail. Approach Scar and press **E** again to start the field test.
 The old coastal prototype remains available in `scenes/main.tscn`.
 
-The demo keeps its 1280 × 720 playfield above a compact 144-pixel road extension
-(1280 × 864 total). Translucent dialogue sits over that road, not the characters.
+The demo keeps its 1280 × 720 playfield above a compact 144-pixel ground extension
+(1280 × 864 total). Translucent dialogue sits over each area's own ground, not the
+characters: village road in the village, leaf-covered floor in the forest.
 Dialogue, HUD, buttons, and board labels use the supplied **m5x7** pixel font;
 [font provenance and license evidence](assets/fonts/README.md) are recorded.
 
@@ -23,6 +24,9 @@ Dialogue, HUD, buttons, and board labels use the supplied **m5x7** pixel font;
 | Confirmation | Read Safe/damage, then click Confirm or press Enter; Esc cancels without spending an action |
 | Music | M or the music button toggles the supplied tracks |
 | Results | Retry or Leave; a fresh interaction replays Scar |
+
+Exploration controls appear inside the dialogue header only while a conversation
+is open. There is no permanent bottom controls strip during exploration or combat.
 
 ### Learn inside the first fight
 

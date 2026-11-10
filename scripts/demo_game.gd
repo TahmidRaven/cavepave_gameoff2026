@@ -34,13 +34,11 @@ func _ready() -> void:
 	music_overlay.add_child(_music_button)
 	_play_music("res://assets/audio/titlescreen.mp3")
 	var ui := $UI/HUD
-	for area in [Rect2(0, 0, 1280, 152), Rect2(0, 682, 1280, 38)]:
-		var shade := ColorRect.new()
-		shade.position = area.position
-		shade.size = area.size
-		shade.color = Color(0.04, 0.035, 0.03, 0.55)
-		shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		ui.add_child(shade)
+	var shade := ColorRect.new()
+	shade.size = Vector2(1280, 152)
+	shade.color = Color(0.04, 0.035, 0.03, 0.55)
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.add_child(shade)
 	_title = DemoTheme.label("SHIFT / A FIELD TEST", 48, DemoTheme.PAPER)
 	_title.position = Vector2(42, 28)
 	ui.add_child(_title)
@@ -50,9 +48,6 @@ func _ready() -> void:
 	_prompt = DemoTheme.label("", 32)
 	_prompt.position = Vector2(44, 112)
 	ui.add_child(_prompt)
-	var controls := DemoTheme.label("WASD / arrows  move     Shift  run     Space  hop     E  interact", 32, DemoTheme.PAPER)
-	controls.position = Vector2(42, 692)
-	ui.add_child(controls)
 	_dialogue.finished.connect(_on_dialogue_finished)
 	_battle.return_requested.connect(_on_battle_return)
 	_battle.tutorial_finished.connect(_on_tutorial_finished)

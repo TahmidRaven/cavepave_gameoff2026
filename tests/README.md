@@ -43,6 +43,10 @@ real physics, animation playback, and keyboard/mouse events. It covers mode
 gating, dialogue reveal/advance, supplied music/mute, Shift preview cancellation,
 defeat, retry, victory, replay, and return to the forest. It does not prove
 artistic quality, speaker output, balance, redistribution rights, or exports.
+Visible controls are checked inside the dialogue panel and absent during village/
+forest exploration and battle, including aftermath reopening/closing. Rendered
+ground-patch comparisons verify continuity beneath the dock in each zone and on
+village/forest re-entry, so a village-road band cannot remain in the forest.
 
 Keyboard dialogue uses E only; Enter/Space are checked not to advance it. The
 rendered run additionally sends real screen-touch events to reveal/advance/end
@@ -71,4 +75,4 @@ godot --path . --script res://tests/world/test_demo_flow.gd -- PATH_TO_SCREENSHO
 
 The screenshot path is optional. Captures cover dialogue transparency, village,
 forest, battle, preview, shifted rounds, defeat, and victory. The current demo
-uses 1280 × 864: a 1280 × 720 playfield plus a compact 144-pixel road/dialogue strip.
+uses 1280 × 864: a 1280 × 720 playfield plus a compact 144-pixel ground/dialogue strip.

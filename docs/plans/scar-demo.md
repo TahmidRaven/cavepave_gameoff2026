@@ -61,9 +61,15 @@ Preserve Arthur's introduction, Scar line, and aftermath dialogue. Update only
 the Field notes control instruction to remove the now-hidden Claim action.
 Coaching guidance is separate from story dialogue.
 
-Keep the compact translucent dialogue over the road extension, E-only keyboard
+Keep the compact translucent dialogue over the area's ground extension, E-only keyboard
 advance, and a touch Continue button. Use the supplied m5x7 font; previously white
 text is #A1B2EA. Test tutorial flow through the existing command/encounter seams.
+
+Show the exploration control reminder inside the dialogue panel only while it is
+open; no permanent controls strip or its dark backing during exploration. Keep
+the existing 144-pixel dock and readable speaker/text/E or touch Continue. Extend
+each area's own ground beneath it: village road only in the village, leaf-covered
+floor in the forest, including after battle return and when switching zones.
 
 ### Fight-screen clarity follow-up
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/demo_game.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/characters/arthur.tscn" id="arthur"]
@@ -7,8 +7,6 @@
 [ext_resource type="PackedScene" path="res://scenes/levels/fluttering_forest.tscn" id="forest"]
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="dialogue"]
 [ext_resource type="PackedScene" path="res://scenes/combat/battle.tscn" id="battle"]
-[ext_resource type="Script" path="res://scripts/environments/demo_ground.gd" id="road_script"]
-[ext_resource type="Texture2D" path="res://assets/tiles/village/pixil-frame-0.png" id="road_texture"]
 
 [node name="ScarDemo" type="Node2D"]
 script = ExtResource("1")
@@ -37,14 +35,8 @@ offset_bottom = 864.0
 mouse_filter = 2
 clip_contents = true
 
-[node name="Road" type="Node2D" parent="UI/DialogueDock"]
-position = Vector2(0, -10)
-texture_filter = 1
-script = ExtResource("road_script")
-ground = ExtResource("road_texture")
-ground_size = Vector2(1280, 154)
-
 [node name="DialogueBox" parent="UI/DialogueDock" instance=ExtResource("dialogue")]
+context_hint = "WASD / arrows  move     Shift  run     Space  hop     E  interact"
 
 [node name="HUD" type="Control" parent="UI"]
 layout_mode = 3

@@ -5,6 +5,7 @@ signal finished
 const DemoTheme = preload("res://scripts/ui/demo_theme.gd")
 
 @export_range(1.0, 120.0) var characters_per_second := 48.0
+@export var context_hint := ""
 
 var _lines: Array = []
 var _index := 0
@@ -36,8 +37,16 @@ func _ready() -> void:
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.add_theme_constant_override("separation", 4)
 	row.add_child(column)
+	var header := HBoxContainer.new()
+	header.add_theme_constant_override("separation", 16)
+	column.add_child(header)
 	_speaker = DemoTheme.label("", 32, DemoTheme.GOLD)
-	column.add_child(_speaker)
+	header.add_child(_speaker)
+	if not context_hint.is_empty():
+		var controls := DemoTheme.label(context_hint, 32, DemoTheme.PAPER)
+		controls.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		header.add_child(controls)
 	_text = RichTextLabel.new()
 	_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_text.add_theme_font_override("normal_font", DemoTheme.FONT)
