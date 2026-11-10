@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/village/bg_intro.webp" id="1"]
+[ext_resource type="Script" path="res://scripts/environments/demo_ground.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/tiles/village/pixil-frame-0.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/environments/village/props/pixil-frame-1.png" id="well"]
+
+[node name="VillageApproach" type="Node2D"]
+texture_filter = 1
+
+[node name="Ground" type="Node2D" parent="."]
+position = Vector2(0, 610)
+script = ExtResource("2")
+ground = ExtResource("3")
+ground_size = Vector2(1280, 110)
+
+[node name="Backdrop" type="Sprite2D" parent="."]
+position = Vector2(0, -10)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1")
+centered = false
+
+[node name="VillageWell" type="Sprite2D" parent="."]
+position = Vector2(500, 455)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("well")
+centered = false

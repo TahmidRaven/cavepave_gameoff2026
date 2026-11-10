@@ -1,0 +1,182 @@
+extends SceneTree
+
+var failed := false
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+func _run() -> void:
+	var path := "res://scenes/demo.tscn"
+	if not ResourceLoader.exists(path):
+		push_error("FAIL: The playable demonstration scene exists")
+		quit(1)
+		return
+	var demo = load(path).instantiate()
+	root.add_child(demo)
+	await process_frame
+	var initial: Dictionary = demo.get_demo_state()
+	expect(initial.mode == &"dialogue" and initial.zone == &"village", "The village introduction starts in the dialogue system")
+	expect(initial.has("music"), "The encounter exposes supplied music playback and mute state")
+	if not initial.has("music"):
+		demo.queue_free()
+		quit(1)
+		return
+	expect(initial.music.track == "res://assets/audio/titlescreen.mp3" and initial.music.playing, "The introduction plays supplied title music")
+	demo.set_music_muted(true)
+	expect(demo.get_demo_state().music.muted, "Music can be muted without changing encounter state")
+	demo.set_music_muted(false)
+	expect(not demo.get_demo_state().music.muted, "Music can be restored")
+	Input.action_press(&"move_right")
+	for frame in range(20):
+		await physics_frame
+	Input.action_release(&"move_right")
+	expect(demo.get_demo_state().arthur_position == initial.arthur_position, "Dialogue freezes exploration movement")
+	demo.advance_dialogue()
+	expect(demo.get_demo_state().mode == &"dialogue", "The first advance reveals a typing line without skipping dialogue")
+	await capture("01-village-dialogue")
+	for step in range(12):
+		if demo.get_demo_state().mode != &"dialogue":
+			break
+		demo.advance_dialogue()
+	expect(demo.get_demo_state().mode == &"exploration", "Completing dialogue safely returns to exploration")
+	expect(demo.get_demo_state().music.track == "res://assets/audio/predemo.mp3" and demo.get_demo_state().music.playing, "Exploration uses the supplied demo music")
+	await capture("02-village")
+	var before_keyboard: Vector2 = demo.get_demo_state().arthur_position
+	send_key(KEY_D, true)
+	for frame in range(12):
+		await physics_frame
+	send_key(KEY_D, false)
+	await process_frame
+	expect(demo.get_demo_state().arthur_position.x > before_keyboard.x, "A real keyboard event moves Arthur through the configured bindings")
+	Engine.time_scale = 8.0
+	await walk_right_until(demo, 1080.0)
+	expect(demo.interact() and demo.get_demo_state().zone == &"forest", "The village trail reaches the supplied forest scene")
+	await walk_right_until(demo, 860.0)
+	var encounter_position: Vector2 = demo.get_demo_state().arthur_position
+	await capture("03-forest")
+	send_key(KEY_E, true)
+	await process_frame
+	send_key(KEY_E, false)
+	expect(demo.get_demo_state().mode == &"dialogue", "Interacting with Scar opens pre-battle dialogue")
+	if demo.get_demo_state().mode != &"dialogue":
+		demo.queue_free()
+		quit(1)
+		return
+	for step in range(12):
+		if demo.get_demo_state().mode != &"dialogue":
+			break
+		send_key(KEY_ENTER, true)
+		await process_frame
+		send_key(KEY_ENTER, false)
+	expect(demo.get_demo_state().mode == &"battle", "Dialogue completion opens the reusable battle scene once")
+	expect(demo.get_demo_state().battle.round == 1 and demo.get_demo_state().battle.scar_hp == 8, "The dialogue-completion key does not also issue a battle action")
+	if demo.get_demo_state().mode != &"battle":
+		demo.queue_free()
+		quit(1)
+		return
+	await capture("04-battle")
+	send_key(KEY_3, true)
+	send_key(KEY_3, false)
+	await process_frame
+	click_at(Vector2(940, 410))
+	await process_frame
+	await capture("04b-shift-preview")
+	send_key(KEY_ESCAPE, true)
+	send_key(KEY_ESCAPE, false)
+	await process_frame
+	expect(demo.get_demo_state().battle.round == 1, "Previewing and cancelling Shift spends no action")
+	Input.action_press(&"move_right")
+	for frame in range(10):
+		await physics_frame
+	Input.action_release(&"move_right")
+	expect(demo.get_demo_state().arthur_position == encounter_position, "Battle keeps exploration movement frozen")
+	for turn in range(3):
+		await demo.battle_command(&"wait")
+	expect(demo.get_demo_state().battle.outcome == &"defeat", "The actual battle scene reaches defeat")
+	await capture("05-defeat")
+	expect(demo.retry_battle(), "The encounter can be retried without re-entering the world")
+	expect(demo.get_demo_state().battle.arthur_hp == 6 and demo.get_demo_state().battle.round == 1, "Scene retry clears the previous encounter")
+	expect(demo.return_from_battle(), "Battle has a safe return control")
+	for step in range(12):
+		if demo.get_demo_state().mode != &"dialogue":
+			break
+		demo.advance_dialogue()
+	expect(demo.get_demo_state().mode == &"exploration" and demo.get_demo_state().zone == &"forest", "Aftermath dialogue returns to the same exploration zone")
+	expect(demo.get_demo_state().arthur_position == encounter_position, "Returning preserves Arthur's exploration position")
+	expect(demo.interact(), "A fresh interaction can replay the encounter")
+	for step in range(12):
+		if demo.get_demo_state().mode != &"dialogue":
+			break
+		demo.advance_dialogue()
+	expect(demo.get_demo_state().battle.scar_hp == 8, "Replay starts with an undamaged Scar")
+	var winning_route: Array = [
+		[&"move", {"cell": Vector2i(0, 1)}], [&"attack", {}],
+		[&"move", {"cell": Vector2i(1, 1)}], [&"shift", {"row": 1, "direction": 1}],
+		[&"move", {"cell": Vector2i(3, 1)}], [&"attack", {}],
+		[&"move", {"cell": Vector2i(2, 1)}], [&"shift", {"row": 1, "direction": -1}],
+		[&"move", {"cell": Vector2i(0, 1)}], [&"attack", {}],
+		[&"move", {"cell": Vector2i(1, 1)}], [&"shift", {"row": 1, "direction": 1}],
+		[&"attack", {}],
+	]
+	for step in winning_route:
+		var result: Dictionary = await demo.battle_command(step[0], step[1])
+		expect(result.accepted, "The real scene presents each step of the winning route")
+		if step[0] == &"shift":
+			await capture("06-shift-round-%d" % demo.get_demo_state().battle.round)
+	expect(demo.get_demo_state().battle.outcome == &"victory", "The real scene reaches victory after four hits")
+	await capture("07-victory")
+	expect(demo.return_from_battle(), "Victory can return to the forest")
+	for step in range(12):
+		if demo.get_demo_state().mode != &"dialogue":
+			break
+		demo.advance_dialogue()
+	expect(demo.get_demo_state().mode == &"exploration", "Victory aftermath completes normally")
+	if not failed:
+		print("PASS: Village, forest, dialogue, battle, defeat, retry, replay, victory, return, and input gating.")
+	demo.queue_free()
+	await process_frame
+	await create_timer(0.1, true, false, true).timeout
+	quit(1 if failed else 0)
+
+func capture(label: String) -> void:
+	var arguments := OS.get_cmdline_user_args()
+	if arguments.is_empty():
+		return
+	var directory := arguments[0]
+	DirAccess.make_dir_recursive_absolute(directory)
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png(directory.path_join(label + ".png"))
+
+func send_key(key: Key, pressed: bool) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = key
+	event.keycode = key
+	event.pressed = pressed
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+func click_at(at: Vector2) -> void:
+	for pressed in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.position = at
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.pressed = pressed
+		Input.parse_input_event(event)
+		Input.flush_buffered_events()
+
+func walk_right_until(demo, target: float) -> void:
+	Input.action_press(&"move_right")
+	Input.action_press(&"run")
+	for frame in range(160):
+		if demo.get_demo_state().arthur_position.x >= target:
+			break
+		await physics_frame
+	Input.action_release(&"move_right")
+	Input.action_release(&"run")
+	for frame in range(3):
+		await physics_frame
+
+func expect(condition: bool, message: String) -> void:
+	if not condition:
+		failed = true
+		push_error("FAIL: " + message)

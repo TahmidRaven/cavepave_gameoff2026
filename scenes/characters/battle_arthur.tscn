@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/actor_view.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/character_animations/arthur/arthur_sprite_frames.tres" id="2"]
+
+[node name="ArthurView" type="Node2D"]
+script = ExtResource("1")
+sprite_frames = ExtResource("2")
+firing_clip = &"ranged"
+firing_frame = 7

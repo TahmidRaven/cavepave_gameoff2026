@@ -1,0 +1,75 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/environments/demo_ground.gd" id="ground_script"]
+[ext_resource type="Texture2D" path="res://assets/tiles/village/pixil-frame-1.png" id="ground"]
+[ext_resource type="Texture2D" path="res://assets/environments/forest/layers/pixil-layer-0.png" id="layer0"]
+[ext_resource type="Texture2D" path="res://assets/environments/forest/layers/pixil-layer-1.png" id="layer1"]
+[ext_resource type="Texture2D" path="res://assets/environments/forest/layers/pixil-layer-2.png" id="layer2"]
+[ext_resource type="Texture2D" path="res://assets/environments/forest/layers/pixil-layer-3.png" id="layer3"]
+[ext_resource type="Texture2D" path="res://assets/environments/forest/layers/pixil-layer-5.png" id="layer5"]
+[ext_resource type="Texture2D" path="res://assets/environments/forest/layers/pixil-layer-6.png" id="layer6"]
+[ext_resource type="Texture2D" path="res://assets/environments/forest/layers/pixil-layer-7.png" id="layer7"]
+[ext_resource type="Texture2D" path="res://assets/environments/forest/layers/pixil-layer-10.png" id="layer10"]
+[ext_resource type="Texture2D" path="res://assets/environments/forest/layers/pixil-layer-11.png" id="layer11"]
+[ext_resource type="Texture2D" path="res://assets/environments/forest/layers/pixil-layer-13.png" id="layer13"]
+[ext_resource type="Texture2D" path="res://assets/environments/forest/layers/pixil-layer-15.png" id="layer15"]
+
+[node name="FlutteringForest" type="Node2D"]
+texture_filter = 1
+
+[node name="HeaderBacking" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 64, 0, 64)
+color = Color(0.1, 0.07, 0.045, 1)
+
+[node name="Ground" type="Node2D" parent="."]
+position = Vector2(0, 540)
+script = ExtResource("ground_script")
+ground = ExtResource("ground")
+
+[node name="Layers" type="Node2D" parent="."]
+position = Vector2(0, 60)
+scale = Vector2(2.56, 2.56)
+
+[node name="Background" type="Sprite2D" parent="Layers"]
+texture = ExtResource("layer0")
+centered = false
+
+[node name="TreesA" type="Sprite2D" parent="Layers"]
+texture = ExtResource("layer5")
+centered = false
+
+[node name="TreesB" type="Sprite2D" parent="Layers"]
+texture = ExtResource("layer6")
+centered = false
+
+[node name="TreesC" type="Sprite2D" parent="Layers"]
+texture = ExtResource("layer10")
+centered = false
+
+[node name="EdgeTrunks" type="Sprite2D" parent="Layers"]
+texture = ExtResource("layer7")
+centered = false
+
+[node name="Light" type="Sprite2D" parent="Layers"]
+texture = ExtResource("layer2")
+centered = false
+
+[node name="Specks" type="Sprite2D" parent="Layers"]
+texture = ExtResource("layer3")
+centered = false
+
+[node name="GroundStrip" type="Sprite2D" parent="Layers"]
+texture = ExtResource("layer1")
+centered = false
+
+[node name="LeavesA" type="Sprite2D" parent="Layers"]
+texture = ExtResource("layer11")
+centered = false
+
+[node name="LeavesB" type="Sprite2D" parent="Layers"]
+texture = ExtResource("layer13")
+centered = false
+
+[node name="ForegroundGrass" type="Sprite2D" parent="Layers"]
+texture = ExtResource("layer15")
+centered = false
