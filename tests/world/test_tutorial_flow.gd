@@ -20,47 +20,58 @@ func _run() -> void:
 	demo.advance_dialogue()
 	expect(demo.get_demo_state().dialogue_text == "Scar's cannon is waking up. The marked columns show where the next shot will land.", "The original Scar dialogue is preserved")
 	finish_dialogue(demo)
-	expect(demo.get_demo_state().mode == &"tutorial", "Practice precedes the first real encounter")
+	expect(demo.get_demo_state().mode == &"battle" and demo.get_demo_state().tutorial.active, "Coaching begins inside the real Scar encounter, not a separate practice fight")
+	if failed:
+		demo.queue_free()
+		await process_frame
+		quit(1)
+		return
 	if not OS.get_cmdline_user_args().is_empty():
 		Engine.time_scale = 1.0
 	await capture("tutorial-01-step")
 	var fresh_battle: Dictionary = demo.get_demo_state().battle
 	await demo.battle_command(&"move", {"cell": Vector2i(2, 1)})
 	await capture("tutorial-02-attack")
-	expect(demo.retry_battle(), "Retry during practice restarts the lessons rather than bypassing them")
+	expect(demo.retry_battle(), "Retry during coaching restarts the encounter and lessons")
 	if failed:
 		demo.queue_free()
 		await process_frame
 		quit(1)
 		return
-	expect(demo.get_demo_state().tutorial.step == &"move" and demo.get_demo_state().battle == fresh_battle, "Practice retry restores the first lesson and starting board")
+	expect(demo.get_demo_state().tutorial.step == &"move" and demo.get_demo_state().battle == fresh_battle, "A coached retry restores the first lesson and starting board")
 	await demo.battle_command(&"move", {"cell": Vector2i(2, 1)})
-	expect((await demo.battle_command(&"attack")).accepted, "The second lesson accepts a same-row shot")
-	expect(demo.get_demo_state().tutorial.step == &"move_for_shift", "The shot advances to the wide-barrage lesson")
+	send_key(KEY_1)
+	await process_frame
+	expect(demo.get_demo_state().action_preview.label == "Safe" and demo.get_demo_state().battle.scar_hp == 8, "The attack lesson teaches its real consequence before confirmation")
+	await capture("tutorial-03-confirm-attack")
+	send_key(KEY_ENTER)
+	await demo.battle_action_finished
+	expect(demo.get_demo_state().tutorial.step == &"shift", "The shot teaches Shift directly, without another movement combination")
 	expect(demo.get_demo_state().battle.arthur_hp == 6 and demo.get_demo_state().battle.scar_hp == 6, "Stepping out first avoids retaliation while teaching actual damage")
-	expect(demo.get_demo_state().battle.warning_columns == [1, 2, 3], "Practice uses the real fixed wide-barrage warning")
-	await capture("tutorial-03-barrage-step")
-	expect((await demo.battle_command(&"move", {"cell": Vector2i(1, 1)})).accepted, "The barrage lesson accepts one preparatory step")
+	expect(demo.get_demo_state().battle.warning_columns == [2, 3], "The first encounter threatens two adjacent columns")
 	await capture("tutorial-04-shift")
 	var before_shift: Dictionary = demo.get_demo_state().battle
 	expect(not (await demo.battle_command(&"shift", {"row": 0, "direction": -1})).accepted and demo.get_demo_state().battle == before_shift, "A different row cannot accidentally spend the tutorial action")
-	expect((await demo.battle_command(&"shift", {"row": 1, "direction": -1})).accepted, "The practice row Shift carries Arthur beyond the locked barrage")
-	expect(demo.get_demo_state().tutorial.step == &"complete" and demo.get_demo_state().mode == &"tutorial", "The completed lesson waits for Start fight instead of surprising the player")
-	expect(demo.get_demo_state().battle.arthur_cell == Vector2i(0, 1) and demo.get_demo_state().battle.arthur_hp == 6, "The taught movement plus Shift avoids the actual barrage")
+	if DisplayServer.get_name() == "headless":
+		expect((await demo.battle_command(&"shift", {"row": 1, "direction": -1})).accepted, "One coached Shift escapes the barrage")
+	else:
+		send_key(KEY_2)
+		await process_frame
+		click_at(Vector2(940, 386))
+		await process_frame
+		expect(demo.get_demo_state().action_preview.label == "Safe", "The live Shift lesson previews Safe without a preparatory move")
+		await capture("tutorial-04-confirm-shift")
+		send_key(KEY_ENTER)
+		await demo.battle_action_finished
+	expect(not demo.get_demo_state().tutorial.active and demo.get_demo_state().mode == &"battle", "Completing coaching continues the same real encounter")
+	expect(demo.get_demo_state().battle.arthur_cell == Vector2i(1, 1) and demo.get_demo_state().battle.arthur_hp == 6, "One Shift alone avoids the actual barrage")
+	expect(demo.get_demo_state().battle.scar_hp == 6 and demo.get_demo_state().battle.round == 3, "The attack damage and elapsed rounds remain real after coaching ends")
 	await capture("tutorial-05-complete")
-	var completed: Dictionary = demo.get_demo_state().battle
-	expect(not (await demo.battle_command(&"attack")).accepted and demo.get_demo_state().battle == completed, "Practice accepts no stray commands after the lessons are complete")
-	var start := InputEventKey.new()
-	start.physical_keycode = KEY_E
-	start.pressed = true
-	Input.parse_input_event(start)
-	Input.flush_buffered_events()
-	await process_frame
-	start.pressed = false
-	Input.parse_input_event(start)
-	Input.flush_buffered_events()
-	expect(demo.get_demo_state().mode == &"battle" and demo.get_demo_state().battle == fresh_battle, "E starts a completely fresh Scar fight, clearing practice damage and shifts")
-	await capture("tutorial-06-fresh-fight")
+	await demo.battle_command(&"move", {"cell": Vector2i(0, 1)})
+	expect((await demo.battle_command(&"attack")).accepted and demo.get_demo_state().battle.scar_hp == 4, "Normal combat continues without restarting or leaving coaching")
+	for step in [[&"shift", {"row": 1, "direction": -1}], [&"move", {"cell": Vector2i(4, 1)}], [&"attack", {}], [&"shift", {"row": 1, "direction": -1}], [&"attack", {}]]:
+		expect((await demo.battle_command(step[0], step[1])).accepted, "The encounter can be completed using single-Shift escapes")
+	expect(demo.get_demo_state().battle.outcome == &"victory" and demo.get_demo_state().battle.arthur_hp == 6, "The actual coached encounter is winnable without Move plus Shift combinations")
 	demo.queue_free()
 	await process_frame
 	var skipped = load("res://scenes/demo.tscn").instantiate()
@@ -73,28 +84,29 @@ func _run() -> void:
 	await walk_right(skipped, 860.0)
 	skipped.interact()
 	finish_dialogue(skipped)
-	expect(skipped.return_from_battle(), "A player may leave practice and return later")
+	expect(skipped.return_from_battle(), "A player may leave the coached encounter and return later")
 	finish_dialogue(skipped)
-	expect(skipped.get_demo_state().mode == &"exploration" and not skipped.get_demo_state().tutorial.active, "Leaving practice clears active tutorial guidance")
+	expect(skipped.get_demo_state().mode == &"exploration" and not skipped.get_demo_state().tutorial.active, "Leaving the encounter clears active coaching")
 	skipped.interact()
 	finish_dialogue(skipped)
-	expect(skipped.get_demo_state().mode == &"tutorial" and skipped.get_demo_state().tutorial.step == &"move", "An abandoned tutorial restarts cleanly on the next interaction")
+	expect(skipped.get_demo_state().mode == &"battle" and skipped.get_demo_state().tutorial.step == &"move", "An abandoned coaching session restarts inside the next encounter")
 	var skip_start: Dictionary = skipped.get_demo_state().battle
 	var world_position: Vector2 = skipped.get_demo_state().arthur_position
 	Input.action_press(&"move_right")
 	for frame in range(5):
 		await physics_frame
 	Input.action_release(&"move_right")
-	expect(skipped.get_demo_state().arthur_position == world_position, "Practice freezes exploration just like the real fight")
+	expect(skipped.get_demo_state().arthur_position == world_position, "The coached encounter freezes exploration movement")
 	skipped.battle_command(&"move", {"cell": Vector2i(2, 1)})
-	expect(await skipped.skip_tutorial(), "Skip during a practice animation waits safely and still enters the fight")
+	expect(await skipped.skip_tutorial(), "Skip during a coached animation waits safely and continues the fight")
 	await create_timer(0.3).timeout
-	expect(skipped.get_demo_state().mode == &"battle" and skipped.get_demo_state().battle == skip_start, "A late practice animation cannot overwrite the fresh real fight")
+	expect(skipped.get_demo_state().mode == &"battle" and skipped.get_demo_state().battle.arthur_cell == Vector2i(2, 1) and not skipped.get_demo_state().battle.can_move, "Skipping coaching preserves the actual move instead of resetting the fight")
+	expect(skipped.get_demo_state().battle.scar_hp == skip_start.scar_hp and not skipped.get_demo_state().tutorial.active, "Skipping dismisses guidance, not the encounter")
 	skipped.queue_free()
 	await process_frame
 	await create_timer(0.1, true, false, true).timeout
 	if not failed:
-		print("PASS: Original dialogue, guided practice, safe skip/completion, reset, and input gating.")
+		print("PASS: Inline coaching, actual fight progress, single-Shift escapes, skip/retry, and victory.")
 	quit(1 if failed else 0)
 
 func capture(label: String) -> void:
@@ -104,6 +116,24 @@ func capture(label: String) -> void:
 	DirAccess.make_dir_recursive_absolute(arguments[0])
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png(arguments[0].path_join(label + ".png"))
+
+func send_key(key: Key) -> void:
+	for pressed in [true, false]:
+		var event := InputEventKey.new()
+		event.physical_keycode = key
+		event.keycode = key
+		event.pressed = pressed
+		Input.parse_input_event(event)
+		Input.flush_buffered_events()
+
+func click_at(at: Vector2) -> void:
+	for pressed in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.position = at
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.pressed = pressed
+		Input.parse_input_event(event)
+		Input.flush_buffered_events()
 
 func finish_dialogue(demo) -> void:
 	for step in range(12):

@@ -1,5 +1,7 @@
 extends Node2D
 
+signal battle_action_finished
+
 const DemoTheme = preload("res://scripts/ui/demo_theme.gd")
 
 var _mode: StringName = &"dialogue"
@@ -54,6 +56,7 @@ func _ready() -> void:
 	_dialogue.finished.connect(_on_dialogue_finished)
 	_battle.return_requested.connect(_on_battle_return)
 	_battle.tutorial_finished.connect(_on_tutorial_finished)
+	_battle.action_finished.connect(battle_action_finished.emit)
 	_set_zone(&"village", Vector2(160, 660))
 	_arthur.set_physics_process(false)
 	_dialogue.open([
@@ -62,7 +65,7 @@ func _ready() -> void:
 	])
 
 func get_demo_state() -> Dictionary:
-	return {"mode": _mode, "zone": _zone, "arthur_position": _arthur.position, "dialogue_active": _dialogue.is_active(), "dialogue_text": _dialogue.get_current_text(), "battle": _battle.get_state(), "tutorial": _battle.get_tutorial_state(), "music": {"track": _music_track, "playing": _music.playing, "muted": _music_muted}}
+	return {"mode": _mode, "zone": _zone, "arthur_position": _arthur.position, "dialogue_active": _dialogue.is_active(), "dialogue_text": _dialogue.get_current_text(), "battle": _battle.get_state(), "tutorial": _battle.get_tutorial_state(), "available_actions": _battle.get_available_actions(), "action_preview": _battle.get_action_preview(), "music": {"track": _music_track, "playing": _music.playing, "muted": _music_muted}}
 
 func set_music_muted(muted: bool) -> void:
 	_music_muted = muted
@@ -98,31 +101,29 @@ func interact() -> bool:
 	if _zone == &"forest" and _arthur.position.distance_to(_scar.position) < 150:
 		_open_dialogue([
 			{"speaker": "Arthur", "text": "Scar's cannon is waking up. The marked columns show where the next shot will land."},
-			{"speaker": "Field notes", "text": "Take one step, then Attack, Claim, Shift, or Wait. Shift carries tiles and actors, but never moves the attack warning."},
-		], &"battle" if _tutorial_seen else &"tutorial")
+			{"speaker": "Field notes", "text": "Take one step, then Attack, Shift, or Wait. Shift carries tiles and actors, but never moves the attack warning."},
+		], &"battle")
 		return true
 	return false
 
 func battle_command(action: StringName, arguments: Dictionary = {}) -> Dictionary:
-	if _mode not in [&"battle", &"tutorial"]:
+	if _mode != &"battle":
 		return {"accepted": false, "reason": "No battle is active."}
 	return await _battle.perform(action, arguments)
 
 func retry_battle() -> bool:
-	return _battle.retry_encounter() if _mode in [&"battle", &"tutorial"] else false
+	return _battle.retry_encounter() if _mode == &"battle" else false
 
 func return_from_battle() -> bool:
-	return _battle.request_return() if _mode in [&"battle", &"tutorial"] else false
+	return _battle.request_return() if _mode == &"battle" else false
 
 func skip_tutorial() -> bool:
-	if _mode != &"tutorial":
+	if _mode != &"battle":
 		return false
 	return await _battle.skip_tutorial()
 
 func _on_tutorial_finished() -> void:
 	_tutorial_seen = true
-	_mode = &"battle"
-	_battle.start_battle()
 
 func _open_dialogue(lines: Array, next_mode: StringName) -> void:
 	_mode = &"dialogue"
@@ -147,11 +148,11 @@ func _on_dialogue_finished() -> void:
 	_play_music("res://assets/audio/predemo.mp3")
 	_arthur.velocity = Vector2.ZERO
 	_arthur.set_physics_process(_mode == &"exploration")
-	if _mode in [&"battle", &"tutorial"]:
+	if _mode == &"battle":
 		$UI/HUD.hide()
 		_battle.show()
-		if _mode == &"tutorial":
-			_battle.start_tutorial()
+		if not _tutorial_seen:
+			_battle.start_coached_battle()
 		else:
 			_battle.start_battle()
 

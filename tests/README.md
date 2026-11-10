@@ -7,6 +7,8 @@ godot --headless --path . --script res://tests/characters/test_arthur_controller
 godot --headless --path . --script res://tests/characters/test_animation_imports.gd
 godot --headless --path . --script res://tests/characters/test_demo_assets.gd
 godot --headless --path . --script res://tests/combat/test_battle_rules.gd
+godot --headless --path . --script res://tests/combat/test_battle_preview.gd
+godot --headless --path . --script res://tests/combat/test_action_feedback.gd
 godot --headless --path . --script res://tests/world/test_demo_flow.gd
 godot --headless --path . --script res://tests/world/test_tutorial_flow.gd
 ```
@@ -24,6 +26,13 @@ completion, and firing cues. The battle-command suite covers movement, Claim,
 row wrapping, ownership/occupancy, fixed warnings, both outcomes, invalid inputs,
 snapshot isolation, and full reset, including a worked winning route.
 
+The command-preview suite checks non-mutating damage forecasts, safe movement,
+wrapping, invalid actions, and lethal shots that cancel retaliation. The action-
+feedback suite checks hidden Claim, exact Safe/damage text, selection versus
+confirmation, cancel, switching actions, repeated keys, and invalid confirmations.
+Its rendered run also selects Shift directions with real pointer events and
+checks both dangerous and safe previews against the confirmed outcome.
+
 The demo-flow suite runs the actual village/forest/dialogue/battle scenes with
 real physics, animation playback, and keyboard/mouse events. It covers mode
 gating, dialogue reveal/advance, supplied music/mute, Shift preview cancellation,
@@ -36,11 +45,14 @@ dialogue through the Continue button, including protection against double advanc
 GUI touch checks require a real display backend and are skipped in headless mode;
 they do not establish packaged-phone compatibility or mobile exploration controls.
 
-The tutorial-flow suite exercises the original dialogue, guided movement/attack/
-barrage escape, rejected off-lesson commands, practice retry, abandonment/re-entry,
-completion, skipping during animation, fresh real-fight reset, and input gating.
+The tutorial-flow suite exercises Arthur's original dialogue and coaching inside
+the actual encounter: movement, confirmed Attack, a single Shift, rejected off-
+lesson commands, retry, abandonment/re-entry, and input gating. Finishing/skipping
+coaching preserves real damage/rounds/positions, including a queued skip during
+animation. The coached route wins without Move + Shift combinations.
 It uses the same public encounter/command seams and real scenes as the demo suite.
-Pass the screenshot output folder to this script too for practice-stage captures.
+Pass the screenshot folder to this script or `test_action_feedback.gd` as well
+for coaching and consequence-confirmation captures.
 
 After adding resources, run `godot --headless --editor --path . --import` first.
 Check its log for parser/resource errors even if Godot returns exit code zero.

@@ -108,41 +108,42 @@ func _run() -> void:
 		else:
 			tap_at(Vector2(1130, 792))
 			await process_frame
-	expect(demo.get_demo_state().mode == &"tutorial", "The first Scar introduction opens skippable practice before the real fight")
-	if demo.get_demo_state().mode != &"tutorial":
+	expect(demo.get_demo_state().mode == &"battle" and demo.get_demo_state().tutorial.active, "The first Scar fight starts with skippable inline coaching")
+	if demo.get_demo_state().mode != &"battle":
 		demo.queue_free()
 		await process_frame
 		quit(1)
 		return
 	var practice_start: Dictionary = demo.get_demo_state().battle
-	await capture("03c-practice-move")
+	await capture("03c-coached-move")
 	var early_attack: Dictionary = await demo.battle_command(&"attack")
-	expect(not early_attack.accepted and demo.get_demo_state().battle == practice_start, "Practice first asks for a safe step; an early attack spends nothing")
+	expect(not early_attack.accepted and demo.get_demo_state().battle == practice_start, "Coaching first asks for a safe step; an early attack spends nothing")
 	if failed:
 		demo.queue_free()
 		await process_frame
 		quit(1)
 		return
-	expect((await demo.battle_command(&"move", {"cell": Vector2i(2, 1)})).accepted, "Practice accepts the highlighted step out of the warning")
+	expect((await demo.battle_command(&"move", {"cell": Vector2i(2, 1)})).accepted, "Coaching accepts the highlighted step out of the warning")
 	expect(demo.get_demo_state().tutorial.step == &"attack", "Taking the safe step advances to the attack lesson")
-	await capture("03d-practice-attack")
+	await capture("03d-coached-attack")
+	var before_skip: Dictionary = demo.get_demo_state().battle
 	if DisplayServer.get_name() == "headless":
-		expect(await demo.skip_tutorial(), "Practice can be skipped between lessons")
+		expect(await demo.skip_tutorial(), "Coaching can be skipped between lessons")
 	else:
 		click_at(Vector2(1130, 792))
 		await process_frame
-	expect(demo.get_demo_state().mode == &"battle", "Skipping practice opens the real fight")
-	expect(demo.get_demo_state().battle == practice_start, "Skipping clears the tutorial step and restores every real-fight field")
+	expect(demo.get_demo_state().mode == &"battle" and not demo.get_demo_state().tutorial.active, "Skipping dismisses coaching without leaving the encounter")
+	expect(demo.get_demo_state().battle == before_skip, "Skipping preserves all actual encounter progress")
 	expect(demo.get_demo_state().battle.round == 1 and demo.get_demo_state().battle.scar_hp == 8, "The dialogue-completion key does not also issue a battle action")
 	if demo.get_demo_state().mode != &"battle":
 		demo.queue_free()
 		quit(1)
 		return
 	await capture("04-battle")
-	send_key(KEY_3, true)
-	send_key(KEY_3, false)
+	send_key(KEY_2, true)
+	send_key(KEY_2, false)
 	await process_frame
-	click_at(Vector2(940, 410))
+	click_at(Vector2(940, 386))
 	await process_frame
 	await capture("04b-shift-preview")
 	send_key(KEY_ESCAPE, true)
@@ -154,6 +155,7 @@ func _run() -> void:
 		await physics_frame
 	Input.action_release(&"move_right")
 	expect(demo.get_demo_state().arthur_position == encounter_position, "Battle keeps exploration movement frozen")
+	expect(demo.retry_battle() and demo.get_demo_state().battle == practice_start, "Retry restores the fight and does not force skipped coaching again")
 	for turn in range(3):
 		await demo.battle_command(&"wait")
 	expect(demo.get_demo_state().battle.outcome == &"defeat", "The actual battle scene reaches defeat")
@@ -174,12 +176,12 @@ func _run() -> void:
 		demo.advance_dialogue()
 	expect(demo.get_demo_state().battle.scar_hp == 8, "Replay starts with an undamaged Scar")
 	var winning_route: Array = [
+		[&"move", {"cell": Vector2i(2, 1)}], [&"attack", {}],
+		[&"shift", {"row": 1, "direction": -1}],
 		[&"move", {"cell": Vector2i(0, 1)}], [&"attack", {}],
-		[&"move", {"cell": Vector2i(1, 1)}], [&"shift", {"row": 1, "direction": 1}],
-		[&"move", {"cell": Vector2i(3, 1)}], [&"attack", {}],
-		[&"move", {"cell": Vector2i(2, 1)}], [&"shift", {"row": 1, "direction": -1}],
-		[&"move", {"cell": Vector2i(0, 1)}], [&"attack", {}],
-		[&"move", {"cell": Vector2i(1, 1)}], [&"shift", {"row": 1, "direction": 1}],
+		[&"shift", {"row": 1, "direction": -1}],
+		[&"move", {"cell": Vector2i(4, 1)}], [&"attack", {}],
+		[&"shift", {"row": 1, "direction": -1}],
 		[&"attack", {}],
 	]
 	for step in winning_route:

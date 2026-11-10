@@ -23,7 +23,7 @@ func _initialize() -> void:
 	var after_attack: Dictionary = battle.get_state()
 	expect(after_attack.scar_hp == 6, "One ranged hit deals two damage")
 	expect(after_attack.arthur_hp == 4, "Scar retaliates against the fixed threatened column")
-	expect(after_attack.round == 2 and after_attack.warning_columns == [0, 1, 2], "The next round announces the wide barrage before Arthur acts")
+	expect(after_attack.round == 2 and after_attack.warning_columns == [1, 2], "The first-encounter barrage announces two adjacent columns")
 	battle.reset()
 	battle.command(&"move", {"cell": Vector2i(0, 1)})
 	var shift: Dictionary = battle.command(&"shift", {"row": 1, "direction": -1})
@@ -58,8 +58,13 @@ func _initialize() -> void:
 		return
 	battle.command(&"move", {"cell": Vector2i(2, 1)})
 	var barrage_escape: Dictionary = battle.command(&"shift", {"row": 1, "direction": 1})
-	expect(barrage_escape.events[1].columns == [0, 1, 2], "A wide warning stays at all three announced columns")
+	expect(barrage_escape.events[1].columns == [1, 2], "A barrage warning stays at both announced columns")
 	expect(battle.get_state().arthur_cell == Vector2i(3, 1) and battle.get_state().arthur_hp == 4, "Moving then shifting escapes the wide barrage without attacking")
+	battle.reset()
+	battle.command(&"move", {"cell": Vector2i(2, 1)})
+	battle.command(&"attack")
+	var single_shift: Dictionary = battle.command(&"shift", {"row": 1, "direction": -1})
+	expect(single_shift.accepted and battle.get_state().arthur_hp == 6 and battle.get_state().arthur_cell == Vector2i(1, 1), "One Shift alone escapes the first-encounter barrage without a preparatory step")
 	battle.reset()
 	for turn in range(3):
 		battle.command(&"wait")

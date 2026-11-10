@@ -26,7 +26,7 @@ The authoritative handoff is `10thNov_jamAssets`. Use the supplied assets and ex
 - Arthur has 6 HP; Scar has 8 HP. Each successful attack deals 2 damage. These are prototype tuning values.
 - Scar announces a warning before Arthur acts. There is no reaction timer.
 - Arthur may move at most one orthogonal cell, or stay. Normal movement requires an unoccupied friendly tile.
-- Arthur then chooses Attack, Claim, Shift, or Wait. Invalid commands change nothing and consume no allowance.
+- The first encounter exposes Attack, Shift, and Wait. Claim is hidden and blocked by the encounter interface; its model rule is retained for later design. Invalid commands change nothing and consume no allowance.
 - Attack is one ranged attack against Scar when both actors share a row; intervening ownership does not block the shot.
 - Claim converts one orthogonally adjacent, unoccupied enemy tile to Arthur's ownership. It costs the action, deals no damage, and makes that tile available for movement in a later round.
 - Shift selects any row and moves it one cell left or right. Tiles, tile ownership, and actors travel together. The row wraps across the entire shared board. It costs the action but has no additional resource cost.
@@ -34,22 +34,32 @@ The authoritative handoff is `10thNov_jamAssets`. Use the supplied assets and ex
 - Wait consumes the action without changing the board.
 - After Arthur's action, a surviving Scar resolves its previously announced warning against Arthur's resulting position.
 - A lethal Arthur attack wins before Scar can retaliate. Defeat stops further commands.
-- Scar alternates a single-column shot and a three-column barrage centered on Arthur's announced column; the neighboring columns wrap at board edges.
+- Scar alternates a single-column shot and a two-column barrage: Arthur's announced column and the next column to its right, wrapping at the board edge. One correctly directed Shift of Arthur's row must suffice to escape; Move + Shift combinations are deferred to later enemy designs.
 - Retry restores HP, tile IDs and ownership, positions, movement allowance, warning, round counter, presentation, and pending actions.
+- Selecting Attack, Shift, or Wait does not execute it. Before confirmation, show "Safe" or "Arthur will take 2 damage." next to Confirm and in the feedback strip. Illegal targets show their rejection reason instead of Safe. Cancel spends nothing; moving cancels any stale action selection. Finishing blows correctly predict no retaliation.
+- Forecast the actual command outcome without modifying live state; confirmation is the only point at which the selected action spends the turn.
 
 ## Presentation and asset limitations
 
 ### Approved tutorial and UI follow-up
 
-The user approved a short, skippable interactive practice sequence before the
-Scar fight. Preserve the existing introduction, pre-battle, and aftermath dialogue
-wording. Add guidance separately: step out of a warning, fire in the same row,
-then use movement plus a row Shift to escape a wide barrage. Claim is an optional
-tip, not a mandatory fourth lesson. Skipping or finishing starts the real fight
-with a fully reset board/HP; practice cannot spend the real encounter's resources.
-Offer a visible Skip tutorial control throughout practice and a Start fight
-control on completion. Replays/retries need not repeat a tutorial already seen
-in this session. Keep exploration input frozen during practice.
+The latest user approval replaces the separate practice battle with skippable
+coaching **inside the actual first Scar encounter**. Teach one safe step, a
+same-row Attack with consequence confirmation, then a single Shift that escapes
+the two-column barrage. Damage, movement, and elapsed rounds are real and persist
+when coaching finishes or is skipped. Do not restart the encounter at that point.
+Offer Skip guide throughout coaching, including a safe queued skip during an
+animation. A retry still resets the encounter; once coaching is seen or skipped,
+replays/retries need not force it again. Keep exploration frozen during combat.
+
+Hide Claim initially, including its shortcut. Beginner shortcuts are 1 Attack,
+2 Shift, 3 Wait; Enter confirms a selected action and Esc cancels. HP and damage
+stay unchanged. Do not add later enemies, harder combinations, or an easier
+damage setting merely to implement this onboarding change.
+
+Preserve Arthur's introduction, Scar line, and aftermath dialogue. Update only
+the Field notes control instruction to remove the now-hidden Claim action.
+Coaching guidance is separate from story dialogue.
 
 Keep the compact translucent dialogue over the road extension, E-only keyboard
 advance, and a touch Continue button. Use the supplied m5x7 font; previously white
@@ -65,8 +75,8 @@ text is #A1B2EA. Test tutorial flow through the existing command/encounter seams
 
 ## Approved TDD seams
 
-1. **Battle commands and observable state:** legal and illegal movement/actions, ownership, simultaneous wrapping shifts, fixed warnings, damage, results, and reset. This does not evaluate artistic readability or balance.
-2. **Encounter and dialogue flow:** real scene transitions, dialogue advance/skip, input gating, battle outcomes/retry/return, and prevention of repeat activation from one key press. This does not exhaustively test combat rules or audio quality.
+1. **Battle commands and observable state:** legal and illegal movement/actions, ownership, simultaneous wrapping shifts, fixed warnings, non-mutating consequence forecasts, damage, results, and reset. This does not evaluate artistic readability or balance.
+2. **Encounter and dialogue flow:** real scene transitions, dialogue advance/skip, inline coaching, action selection/cancel/confirmation, input gating, battle outcomes/retry/return, and prevention of repeat activation from one key press. This does not exhaustively test combat rules or audio quality.
 3. **Animation resource loading/playback:** named clips, supplied ordering, dimensions, alpha, and ability to load/play imported deliveries. This does not establish artistic intent or final playback timing.
 
 Work one failing behavior test and minimum implementation at a time. Do not mock owned modules or test private helpers. Keep existing controller/import regressions.
@@ -81,6 +91,7 @@ Real-time combat, Arc/tile spending, weapon charge modes, crafting, shops, branc
 - The existing regression suites and new public-seam suites pass.
 - The complete village/forest/dialogue/battle/retry/return journey is exercised in Godot.
 - Shift can be demonstrated avoiding a fixed warning at the cost of the attack action.
+- One Shift alone can escape the first barrage; consequence previews agree with actual resolution and do not spend an action. Coaching ends/skips without resetting real progress.
 - Dialogue remains translucent and prevents simultaneous exploration/combat input.
 - Supplied music plays and can be muted.
 - Standards and specification reviews remain separate; defects are addressed before the final push.

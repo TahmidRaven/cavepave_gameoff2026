@@ -19,29 +19,34 @@ Dialogue, HUD, buttons, and board labels use the supplied **m5x7** pixel font;
 | Exploration | WASD / arrows to walk, Shift to run, Space to hop, E to interact |
 | Dialogue | E reveals the current line, then advances; touch devices show a tappable Continue button |
 | Battle | Tap WASD / arrows, or click a friendly tile, for one orthogonal step |
-| Actions | 1 Attack, 2 Claim then click an adjacent enemy tile, 3 Shift then select a row/direction and confirm, 4 Wait |
-| Shift preview | Enter confirms; Esc cancels without spending an action |
+| Actions | 1 Attack, 2 Shift then choose a row/direction, 3 Wait; Claim is hidden in this encounter |
+| Confirmation | Read Safe/damage, then click Confirm or press Enter; Esc cancels without spending an action |
 | Music | M or the music button toggles the supplied tracks |
 | Results | Retry encounter or Return to forest; a fresh interaction replays Scar |
 
-### Before the first fight
+### Learn inside the first fight
 
-Scar's original conversation is followed by a short **practice board**, separate
-from the real fight. Follow the gold STEP marker, fire once, then use a step plus
-**Row 2 → Left Shift** to escape the barrage. Only the relevant action is enabled.
-**Skip tutorial** is available throughout practice, including during animations.
-On completion, press **E** or **Start fight**. Both paths restore the full starting
-board and HP. Retry restarts practice; after skipping/completing, encounter replays
-and fight retries do not force the tutorial again. Claim is only an optional tip.
+After Scar's conversation, skippable coaching teaches a safe step, Attack, and
+one **Row 2 → Left Shift** during the **real encounter**. The gold STEP marker
+shows where to move; only the relevant action is enabled while teaching it.
+The action preview says **Safe** or **Arthur will take 2 damage.** before you
+confirm. Invalid attacks show why they cannot be confirmed. A warning covers an
+entire column: moving up/down within it does not dodge the shot.
 
-The opening, Scar conversation, and aftermath dialogue wording are unchanged;
-tutorial guidance is displayed separately.
+**Skip guide** dismisses coaching without resetting your HP, damage, tiles, or
+round. Completing the lessons also continues the same fight. Retry resets the
+encounter; skipped/completed coaching is not forced on later attempts. There is
+no separate practice battle or Start fight transition anymore.
+
+Arthur's opening, Scar line, and aftermath wording are unchanged; only the Field
+notes controls line was updated to remove Claim. Coaching is displayed separately.
 
 Scar warns before each round. Arthur may step once, then take one action.
-Attack deals 2 damage when Arthur and Scar share a row. Claim converts one empty
-adjacent enemy tile. Shift wraps a row, carrying its tiles, ownership, and actors;
-the warning **stays fixed**. A step plus a Shift can escape the wide barrage,
-but Shift replaces your attack that round. Arthur has 6 HP; Scar has 8 HP.
+Attack deals 2 damage when Arthur and Scar share a row. Shift wraps a row,
+carrying its tiles, ownership, and actors; the warning **stays fixed**. The barrage
+covers two adjacent columns so **one Shift can escape**, without combining it
+with a step. Shift still replaces your attack that round. Arthur has 6 HP; Scar
+has 8 HP. Claim remains implemented in the rules model, not this beginner UI.
 
 ### Implementation
 

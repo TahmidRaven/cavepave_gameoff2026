@@ -34,4 +34,4 @@ Scar's warning, Arthur's optional step and one action, followed by Scar's surviv
 Scar's attack against the column Arthur occupied when the warning was announced.
 
 **Wide barrage**:
-Scar's attack against Arthur's announced column and its two neighboring columns, wrapping across the battlefield edges.
+Scar's beginner attack against Arthur's announced column and the next column to its right, wrapping at the battlefield edge. One correctly directed Shift can escape it without a preparatory step.

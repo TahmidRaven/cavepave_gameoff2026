@@ -37,6 +37,13 @@ func reset() -> void:
 func get_state() -> Dictionary:
 	return _state.duplicate(true)
 
+func preview_command(action: StringName, arguments: Dictionary = {}) -> Dictionary:
+	var simulation = get_script().new(_size)
+	simulation._state = get_state()
+	var result: Dictionary = simulation.command(action, arguments)
+	result.predicted_damage = maxi(0, int(_state.arthur_hp) - int(result.after.arthur_hp))
+	return result
+
 func command(action: StringName, arguments: Dictionary = {}) -> Dictionary:
 	var before := get_state()
 	if _state.outcome != &"active":
@@ -107,7 +114,7 @@ func _complete_action(before: Dictionary, events: Array) -> Dictionary:
 func _announce_warning() -> void:
 	var column: int = _state.arthur_cell.x
 	_state.warning_pattern = &"column" if _state.round % 2 == 1 else &"barrage"
-	_state.warning_columns = [column] if _state.warning_pattern == &"column" else [posmod(column - 1, _size.x), column, posmod(column + 1, _size.x)]
+	_state.warning_columns = [column] if _state.warning_pattern == &"column" else [column, posmod(column + 1, _size.x)]
 
 func _inside(cell: Vector2i) -> bool:
 	return cell.x >= 0 and cell.y >= 0 and cell.x < _size.x and cell.y < _size.y
