@@ -33,7 +33,39 @@ func _run() -> void:
 	expect(demo.get_demo_state().arthur_position == initial.arthur_position, "Dialogue freezes exploration movement")
 	demo.advance_dialogue()
 	expect(demo.get_demo_state().mode == &"dialogue", "The first advance reveals a typing line without skipping dialogue")
+	var revealed: String = demo.get_demo_state().dialogue_text
+	for key in [KEY_ENTER, KEY_SPACE]:
+		send_key(key, true)
+		send_key(key, false)
+		await process_frame
+	expect(demo.get_demo_state().mode == &"dialogue" and demo.get_demo_state().dialogue_text == revealed, "Only E advances dialogue; Enter and Space do not")
+	if failed:
+		demo.queue_free()
+		await process_frame
+		quit(1)
+		return
 	await capture("01-village-dialogue")
+	# Exercise actual GUI touch routing with a real display, not the dummy backend.
+	if DisplayServer.get_name() != "headless":
+		tap_at(Vector2(20, 20))
+		await process_frame
+		await process_frame
+		await capture("01a-touch-button")
+		tap_at(Vector2(1130, 792))
+		await process_frame
+		expect(demo.get_demo_state().mode == &"dialogue" and demo.get_demo_state().dialogue_text != revealed, "The touch Continue button advances a revealed line once")
+		if failed:
+			demo.queue_free()
+			await process_frame
+			quit(1)
+			return
+		tap_at(Vector2(1130, 792))
+		await process_frame
+		expect(demo.get_demo_state().dialogue_text.begins_with("Walk to the right-hand trail"), "The touch button reveals the next typing line without skipping it")
+		await capture("01b-touch-dialogue")
+		tap_at(Vector2(1130, 792))
+		await process_frame
+		expect(demo.get_demo_state().mode == &"exploration", "A final Continue tap closes dialogue without reopening it")
 	for step in range(12):
 		if demo.get_demo_state().mode != &"dialogue":
 			break
@@ -69,10 +101,38 @@ func _run() -> void:
 	for step in range(12):
 		if demo.get_demo_state().mode != &"dialogue":
 			break
-		send_key(KEY_ENTER, true)
+		if DisplayServer.get_name() == "headless":
+			send_key(KEY_E, true)
+			await process_frame
+			send_key(KEY_E, false)
+		else:
+			tap_at(Vector2(1130, 792))
+			await process_frame
+	expect(demo.get_demo_state().mode == &"tutorial", "The first Scar introduction opens skippable practice before the real fight")
+	if demo.get_demo_state().mode != &"tutorial":
+		demo.queue_free()
 		await process_frame
-		send_key(KEY_ENTER, false)
-	expect(demo.get_demo_state().mode == &"battle", "Dialogue completion opens the reusable battle scene once")
+		quit(1)
+		return
+	var practice_start: Dictionary = demo.get_demo_state().battle
+	await capture("03c-practice-move")
+	var early_attack: Dictionary = await demo.battle_command(&"attack")
+	expect(not early_attack.accepted and demo.get_demo_state().battle == practice_start, "Practice first asks for a safe step; an early attack spends nothing")
+	if failed:
+		demo.queue_free()
+		await process_frame
+		quit(1)
+		return
+	expect((await demo.battle_command(&"move", {"cell": Vector2i(2, 1)})).accepted, "Practice accepts the highlighted step out of the warning")
+	expect(demo.get_demo_state().tutorial.step == &"attack", "Taking the safe step advances to the attack lesson")
+	await capture("03d-practice-attack")
+	if DisplayServer.get_name() == "headless":
+		expect(await demo.skip_tutorial(), "Practice can be skipped between lessons")
+	else:
+		click_at(Vector2(1130, 792))
+		await process_frame
+	expect(demo.get_demo_state().mode == &"battle", "Skipping practice opens the real fight")
+	expect(demo.get_demo_state().battle == practice_start, "Skipping clears the tutorial step and restores every real-fight field")
 	expect(demo.get_demo_state().battle.round == 1 and demo.get_demo_state().battle.scar_hp == 8, "The dialogue-completion key does not also issue a battle action")
 	if demo.get_demo_state().mode != &"battle":
 		demo.queue_free()
@@ -174,6 +234,15 @@ func click_at(at: Vector2) -> void:
 		var event := InputEventMouseButton.new()
 		event.position = at
 		event.button_index = MOUSE_BUTTON_LEFT
+		event.pressed = pressed
+		Input.parse_input_event(event)
+		Input.flush_buffered_events()
+
+func tap_at(at: Vector2) -> void:
+	for pressed in [true, false]:
+		var event := InputEventScreenTouch.new()
+		event.position = at
+		event.index = 0
 		event.pressed = pressed
 		Input.parse_input_event(event)
 		Input.flush_buffered_events()

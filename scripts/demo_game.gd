@@ -11,6 +11,7 @@ var _music: AudioStreamPlayer
 var _music_button: Button
 var _music_muted := false
 var _music_track := ""
+var _tutorial_seen := false
 
 @onready var _arthur = $Exploration/Arthur
 @onready var _scar = $Exploration/Scar
@@ -52,6 +53,7 @@ func _ready() -> void:
 	ui.add_child(controls)
 	_dialogue.finished.connect(_on_dialogue_finished)
 	_battle.return_requested.connect(_on_battle_return)
+	_battle.tutorial_finished.connect(_on_tutorial_finished)
 	_set_zone(&"village", Vector2(160, 660))
 	_arthur.set_physics_process(false)
 	_dialogue.open([
@@ -60,7 +62,7 @@ func _ready() -> void:
 	])
 
 func get_demo_state() -> Dictionary:
-	return {"mode": _mode, "zone": _zone, "arthur_position": _arthur.position, "dialogue_active": _dialogue.is_active(), "dialogue_text": _dialogue.get_current_text(), "battle": _battle.get_state(), "music": {"track": _music_track, "playing": _music.playing, "muted": _music_muted}}
+	return {"mode": _mode, "zone": _zone, "arthur_position": _arthur.position, "dialogue_active": _dialogue.is_active(), "dialogue_text": _dialogue.get_current_text(), "battle": _battle.get_state(), "tutorial": _battle.get_tutorial_state(), "music": {"track": _music_track, "playing": _music.playing, "muted": _music_muted}}
 
 func set_music_muted(muted: bool) -> void:
 	_music_muted = muted
@@ -97,20 +99,30 @@ func interact() -> bool:
 		_open_dialogue([
 			{"speaker": "Arthur", "text": "Scar's cannon is waking up. The marked columns show where the next shot will land."},
 			{"speaker": "Field notes", "text": "Take one step, then Attack, Claim, Shift, or Wait. Shift carries tiles and actors, but never moves the attack warning."},
-		], &"battle")
+		], &"battle" if _tutorial_seen else &"tutorial")
 		return true
 	return false
 
 func battle_command(action: StringName, arguments: Dictionary = {}) -> Dictionary:
-	if _mode != &"battle":
+	if _mode not in [&"battle", &"tutorial"]:
 		return {"accepted": false, "reason": "No battle is active."}
 	return await _battle.perform(action, arguments)
 
 func retry_battle() -> bool:
-	return _battle.start_battle() if _mode == &"battle" else false
+	return _battle.retry_encounter() if _mode in [&"battle", &"tutorial"] else false
 
 func return_from_battle() -> bool:
-	return _battle.request_return() if _mode == &"battle" else false
+	return _battle.request_return() if _mode in [&"battle", &"tutorial"] else false
+
+func skip_tutorial() -> bool:
+	if _mode != &"tutorial":
+		return false
+	return await _battle.skip_tutorial()
+
+func _on_tutorial_finished() -> void:
+	_tutorial_seen = true
+	_mode = &"battle"
+	_battle.start_battle()
 
 func _open_dialogue(lines: Array, next_mode: StringName) -> void:
 	_mode = &"dialogue"
@@ -135,10 +147,13 @@ func _on_dialogue_finished() -> void:
 	_play_music("res://assets/audio/predemo.mp3")
 	_arthur.velocity = Vector2.ZERO
 	_arthur.set_physics_process(_mode == &"exploration")
-	if _mode == &"battle":
+	if _mode in [&"battle", &"tutorial"]:
 		$UI/HUD.hide()
 		_battle.show()
-		_battle.start_battle()
+		if _mode == &"tutorial":
+			_battle.start_tutorial()
+		else:
+			_battle.start_battle()
 
 func _on_battle_return(outcome: StringName) -> void:
 	_battle.hide()
@@ -164,7 +179,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key == KEY_M:
 		set_music_muted(not _music_muted)
 		get_viewport().set_input_as_handled()
-	elif _mode == &"dialogue" and key in [KEY_E, KEY_ENTER, KEY_SPACE]:
+	elif _mode == &"dialogue" and key == KEY_E:
 		advance_dialogue()
 		get_viewport().set_input_as_handled()
 	elif _mode == &"exploration" and key == KEY_E:

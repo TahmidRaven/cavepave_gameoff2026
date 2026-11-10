@@ -12,9 +12,11 @@ Review baseline: `b3562e3b20d111f9a8d4af880e7bafad0f5b45cc`.
 - [x] DEMO-07 Updated the short Notion dashboard and all seven existing subpages, preserving historical research. Asset, mechanic, and review milestones pushed as TahmidRaven (`84c07f4`, `653abb2`, `93a0f3b`).
 - [x] DEMO-08 Reserved a separate 240-pixel lower dialogue dock beneath the unchanged 1280 × 720 playfield. Village/Scar dialogue and battle captures checked at 1280 × 960; all five suites pass, including the rendered encounter journey. Clipped ground tiles to their declared bounds so scenery cannot spill into the dock.
 - [x] DEMO-09 Imported m5x7 unchanged with a SHA-256 record, applied it throughout dialogue/HUD/buttons/board at native-grid sizes, and documented upstream CC0 evidence plus local-file verification limits. Clean import, all five suites, and rendered font/layout checks pass; font and dialogue-spacing changes are included in the progress commit.
+- [x] DEMO-10 Reduced the dialogue/road strip to 144 pixels with translucent compact text, E-only keyboard advance, and a touch Continue button. Replaced white text with #A1B2EA; m5x7 remains applied. Clean import, all five headless suites, and rendered touch reveal/advance/close checks pass. Saved changes, closed the older preview, and relaunched the current game.
+- [ ] DEMO-11 Implemented skippable movement/attack/Move + Shift practice with gold targets and a separate guidance panel. Original dialogue wording is preserved. Clean import, six suites, and both rendered journeys pass, including pointer skip and queued skip during animation. Final separate reviews/save/relaunch remain. (in progress)
 
 ## Deferred
 
 - [ ] Confirm final asset redistribution permissions and credits before release.
-- [ ] Verify an export and run independent newcomer/balance/audio-quality playtests. Forced CLI startup/exit smoke loaded the main scene but logged two audio-reference cleanup warnings; the five-suite run and gracefully torn-down rendered journey were clean. Recheck normal exit on the release target.
+- [ ] Verify an export and run independent newcomer/balance/audio-quality playtests. Forced CLI exit and a normal desktop-window close both logged two audio-reference cleanup warnings; the five-suite run and explicitly torn-down rendered journey were clean. Investigate audio cleanup before release.
 - [ ] Revisit the remaining team proposals only after the demonstration is ready.

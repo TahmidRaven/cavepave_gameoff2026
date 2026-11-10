@@ -3,7 +3,7 @@ extends RefCounted
 const FONT = preload("res://assets/fonts/m5x7.ttf")
 
 const INK := Color("17140f")
-const PAPER := Color("f7edd9")
+const PAPER := Color("a1b2ea")
 const MUTED := Color("baad94")
 const GOLD := Color("f2b35f")
 const FRIEND := Color("7dccbc")

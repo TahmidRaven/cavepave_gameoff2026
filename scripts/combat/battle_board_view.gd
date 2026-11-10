@@ -22,6 +22,7 @@ var _flash_columns: Array = []
 var _flash_alpha := 0.0
 var _effect_speed := 1.0
 var _enemy_damage := 0
+var _highlighted_cell := Vector2i(-1, -1)
 
 func _ready() -> void:
 	clip_contents = true
@@ -60,6 +61,10 @@ func preview_shift(row: int, direction: int) -> void:
 
 func clear_preview() -> void:
 	_preview_row = -1
+	queue_redraw()
+
+func highlight_cell(cell: Vector2i) -> void:
+	_highlighted_cell = cell
 	queue_redraw()
 
 func prepare_scar() -> void:
@@ -175,6 +180,10 @@ func _draw() -> void:
 			draw_rect(rect, Color(1, 0.94, 0.75, 0.2))
 			draw_rect(rect, Color(1, 0.95, 0.77, 0.9), false, 2)
 			draw_string(font, rect.position + Vector2(CELL - 28, 23), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, 32, DemoTheme.PAPER)
+	if _highlighted_cell.x >= 0:
+		var target := Rect2(Vector2(_highlighted_cell) * CELL + Vector2(3, 3), Vector2(CELL - 9, CELL - 9))
+		draw_rect(target, DemoTheme.GOLD, false, 4)
+		draw_string(font, target.position + Vector2(20, 58), "STEP", HORIZONTAL_ALIGNMENT_LEFT, -1, 32, DemoTheme.GOLD)
 	if _preview_row >= 0:
 		draw_rect(Rect2(1, _preview_row * CELL + 1, width - 7, CELL - 7), DemoTheme.GOLD, false, 3)
 		for key in ["arthur_cell", "scar_cell"]:

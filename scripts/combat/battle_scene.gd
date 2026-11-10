@@ -1,10 +1,13 @@
 extends Control
 
 signal return_requested(outcome: StringName)
+signal tutorial_finished
+signal action_finished
 
 const Rules = preload("res://scripts/combat/battle_rules.gd")
 const BoardView = preload("res://scripts/combat/battle_board_view.gd")
 const DemoTheme = preload("res://scripts/ui/demo_theme.gd")
+const Tutorial = preload("res://scripts/combat/battle_tutorial.gd")
 
 @export_range(0.25, 30.0) var presentation_speed := 1.0
 
@@ -25,6 +28,14 @@ var _row_controls: VBoxContainer
 var _confirm: Button
 var _cancel: Button
 var _buttons: Array[Button] = []
+var _tutorial: RefCounted
+var _tutorial_panel: PanelContainer
+var _tutorial_text: Label
+var _tutorial_button: Button
+var _title_label: Label
+var _action_buttons: Dictionary = {}
+var _shift_buttons: Array[Dictionary] = []
+var _tutorial_skip_requested := false
 
 func _ready() -> void:
 	_build_ui()
@@ -34,12 +45,48 @@ func _ready() -> void:
 func start_battle() -> bool:
 	if _busy:
 		return false
+	_tutorial = null
+	_tutorial_skip_requested = false
+	_tutorial_button.disabled = false
+	_tutorial_panel.hide()
+	_title_label.text = "SHIFT / ARTHUR vs SCAR"
 	_rules.reset()
+	_set_buttons_disabled(false)
 	_reset_selection()
 	_board.reset_presentation()
+	_board.highlight_cell(Vector2i(-1, -1))
 	_board.show_state(_rules.get_state())
 	_board.prepare_scar()
 	_update_ui(_rules.get_state())
+	return true
+
+func start_tutorial() -> bool:
+	if not start_battle():
+		return false
+	_tutorial = Tutorial.new()
+	_title_label.text = "SHIFT / PRACTICE"
+	_tutorial_button.text = "Skip tutorial"
+	_tutorial_panel.show()
+	_update_tutorial()
+	return true
+
+func get_tutorial_state() -> Dictionary:
+	return _tutorial.get_state() if _tutorial != null else {"active": false}
+
+func retry_encounter() -> bool:
+	return start_tutorial() if _tutorial != null else start_battle()
+
+func skip_tutorial() -> bool:
+	if _tutorial == null or _tutorial_skip_requested:
+		return false
+	if _busy:
+		_tutorial_skip_requested = true
+		_tutorial_button.disabled = true
+		_tutorial_button.text = "Starting fight..."
+		await action_finished
+	_tutorial = null
+	_tutorial_panel.hide()
+	tutorial_finished.emit()
 	return true
 
 func get_state() -> Dictionary:
@@ -48,12 +95,19 @@ func get_state() -> Dictionary:
 func request_return() -> bool:
 	if _busy:
 		return false
+	_tutorial = null
+	_tutorial_panel.hide()
 	return_requested.emit(_rules.get_state().outcome)
 	return true
 
 func perform(action: StringName, arguments: Dictionary = {}) -> Dictionary:
 	if _busy:
 		return {"accepted": false, "reason": "Wait for the current action to finish."}
+	if _tutorial != null:
+		var reason: String = _tutorial.rejection_reason(action, arguments)
+		if not reason.is_empty():
+			_description.text = reason
+			return {"accepted": false, "reason": reason, "after": _rules.get_state()}
 	var result: Dictionary = _rules.command(action, arguments)
 	if not result.accepted:
 		_description.text = result.reason
@@ -91,13 +145,32 @@ func perform(action: StringName, arguments: Dictionary = {}) -> Dictionary:
 		_board.prepare_scar()
 	_busy = false
 	_set_buttons_disabled(false)
+	if _tutorial != null:
+		_tutorial.advance()
 	_update_ui(result.after)
+	_update_tutorial()
+	action_finished.emit()
 	return result
 
+func _update_tutorial() -> void:
+	if _tutorial == null:
+		return
+	var lesson: Dictionary = _tutorial.get_state()
+	_tutorial_text.text = lesson.title + "\n" + lesson.instruction
+	_description.text = lesson.instruction
+	_board.highlight_cell(lesson.target)
+	_tutorial_button.text = "Start fight" if lesson.step == &"complete" else "Skip tutorial"
+	for action in _action_buttons:
+		_action_buttons[action].disabled = action != lesson.action
+	for entry in _shift_buttons:
+		entry.button.disabled = lesson.step != &"shift" or entry.row != 1 or entry.direction != -1
+	if lesson.step == &"complete":
+		_action_grid.hide()
+
 func _build_ui() -> void:
-	var title := DemoTheme.label("SHIFT / ARTHUR vs SCAR", 32)
-	title.position = Vector2(44, 32)
-	add_child(title)
+	_title_label = DemoTheme.label("SHIFT / ARTHUR vs SCAR", 32)
+	_title_label.position = Vector2(44, 32)
+	add_child(_title_label)
 	var subtitle := DemoTheme.label("MOVE THE FIELD. NOT THE WARNING.", 15, DemoTheme.GOLD)
 	subtitle.position = Vector2(46, 78)
 	add_child(subtitle)
@@ -153,6 +226,7 @@ func _build_ui() -> void:
 		button.pressed.connect(_choose_action.bind(entry[1]))
 		_action_grid.add_child(button)
 		_buttons.append(button)
+		_action_buttons[entry[1]] = button
 	_row_controls = VBoxContainer.new()
 	column.add_child(_row_controls)
 	for row in range(3):
@@ -167,6 +241,7 @@ func _build_ui() -> void:
 			button.pressed.connect(_preview_shift.bind(row, direction))
 			line.add_child(button)
 			_buttons.append(button)
+			_shift_buttons.append({"button": button, "row": row, "direction": direction})
 	_confirm = DemoTheme.button("Confirm Shift  /  Enter")
 	_confirm.pressed.connect(_confirm_shift)
 	column.add_child(_confirm)
@@ -182,7 +257,7 @@ func _build_ui() -> void:
 	column.add_child(bottom)
 	var retry := DemoTheme.button("Retry encounter")
 	retry.custom_minimum_size.x = 204
-	retry.pressed.connect(start_battle)
+	retry.pressed.connect(retry_encounter)
 	bottom.add_child(retry)
 	_buttons.append(retry)
 	var back := DemoTheme.button("Return to forest")
@@ -190,6 +265,23 @@ func _build_ui() -> void:
 	back.pressed.connect(request_return)
 	bottom.add_child(back)
 	_buttons.append(back)
+	_tutorial_panel = PanelContainer.new()
+	_tutorial_panel.position = Vector2(32, 730)
+	_tutorial_panel.size = Vector2(1216, 124)
+	_tutorial_panel.add_theme_stylebox_override("panel", DemoTheme.panel(Color(0.065, 0.055, 0.045, 0.72)))
+	add_child(_tutorial_panel)
+	var guidance := HBoxContainer.new()
+	guidance.add_theme_constant_override("separation", 20)
+	_tutorial_panel.add_child(guidance)
+	_tutorial_text = DemoTheme.label("", 18, DemoTheme.GOLD)
+	_tutorial_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_tutorial_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	guidance.add_child(_tutorial_text)
+	_tutorial_button = DemoTheme.button("Skip tutorial")
+	_tutorial_button.custom_minimum_size.x = 232
+	_tutorial_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_tutorial_button.pressed.connect(skip_tutorial)
+	guidance.add_child(_tutorial_button)
 
 func _health_bar(at: Vector2, maximum: int, color: Color) -> ProgressBar:
 	var bar := ProgressBar.new()
@@ -236,6 +328,9 @@ func _reset_selection() -> void:
 func _choose_action(action: StringName) -> void:
 	if _busy or _rules.get_state().outcome != &"active":
 		return
+	if _tutorial != null and action != _tutorial.get_state().action:
+		_description.text = _tutorial.get_state().instruction
+		return
 	if action == &"shift":
 		_selection = &"shift"
 		_action_grid.hide()
@@ -274,6 +369,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	var directions := {KEY_A: Vector2i.LEFT, KEY_LEFT: Vector2i.LEFT, KEY_D: Vector2i.RIGHT, KEY_RIGHT: Vector2i.RIGHT, KEY_W: Vector2i.UP, KEY_UP: Vector2i.UP, KEY_S: Vector2i.DOWN, KEY_DOWN: Vector2i.DOWN}
 	if directions.has(key):
 		await perform(&"move", {"cell": _rules.get_state().arthur_cell + directions[key]})
+	elif key == KEY_E and _tutorial != null and _tutorial.get_state().step == &"complete":
+		skip_tutorial()
 	elif key in [KEY_1, KEY_2, KEY_3, KEY_4]:
 		_choose_action([&"attack", &"claim", &"shift", &"wait"][key - KEY_1])
 	elif key == KEY_ENTER and _selection == &"shift":

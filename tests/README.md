@@ -8,6 +8,7 @@ godot --headless --path . --script res://tests/characters/test_animation_imports
 godot --headless --path . --script res://tests/characters/test_demo_assets.gd
 godot --headless --path . --script res://tests/combat/test_battle_rules.gd
 godot --headless --path . --script res://tests/world/test_demo_flow.gd
+godot --headless --path . --script res://tests/world/test_tutorial_flow.gd
 ```
 
 The in-engine test runs Main and verifies Arthur's complete input/state lifecycle,
@@ -29,6 +30,18 @@ gating, dialogue reveal/advance, supplied music/mute, Shift preview cancellation
 defeat, retry, victory, replay, and return to the forest. It does not prove
 artistic quality, speaker output, balance, redistribution rights, or exports.
 
+Keyboard dialogue uses E only; Enter/Space are checked not to advance it. The
+rendered run additionally sends real screen-touch events to reveal/advance/end
+dialogue through the Continue button, including protection against double advance.
+GUI touch checks require a real display backend and are skipped in headless mode;
+they do not establish packaged-phone compatibility or mobile exploration controls.
+
+The tutorial-flow suite exercises the original dialogue, guided movement/attack/
+barrage escape, rejected off-lesson commands, practice retry, abandonment/re-entry,
+completion, skipping during animation, fresh real-fight reset, and input gating.
+It uses the same public encounter/command seams and real scenes as the demo suite.
+Pass the screenshot output folder to this script too for practice-stage captures.
+
 After adding resources, run `godot --headless --editor --path . --import` first.
 Check its log for parser/resource errors even if Godot returns exit code zero.
 
@@ -41,4 +54,4 @@ godot --path . --script res://tests/world/test_demo_flow.gd -- PATH_TO_SCREENSHO
 
 The screenshot path is optional. Captures cover dialogue transparency, village,
 forest, battle, preview, shifted rounds, defeat, and victory. The current demo
-uses 1280 × 960: a 1280 × 720 playfield plus a separate 240-pixel dialogue dock.
+uses 1280 × 864: a 1280 × 720 playfield plus a compact 144-pixel road/dialogue strip.

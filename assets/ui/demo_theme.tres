@@ -5,3 +5,9 @@
 [resource]
 default_font = ExtResource("font")
 default_font_size = 32
+Label/colors/font_color = Color(0.6313726, 0.6980392, 0.9176471, 1)
+Button/colors/font_color = Color(0.6313726, 0.6980392, 0.9176471, 1)
+Button/colors/font_hover_color = Color(0.6313726, 0.6980392, 0.9176471, 1)
+Button/colors/font_pressed_color = Color(0.6313726, 0.6980392, 0.9176471, 1)
+Button/colors/font_focus_color = Color(0.6313726, 0.6980392, 0.9176471, 1)
+RichTextLabel/colors/default_color = Color(0.6313726, 0.6980392, 0.9176471, 1)

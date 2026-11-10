@@ -39,6 +39,22 @@ The authoritative handoff is `10thNov_jamAssets`. Use the supplied assets and ex
 
 ## Presentation and asset limitations
 
+### Approved tutorial and UI follow-up
+
+The user approved a short, skippable interactive practice sequence before the
+Scar fight. Preserve the existing introduction, pre-battle, and aftermath dialogue
+wording. Add guidance separately: step out of a warning, fire in the same row,
+then use movement plus a row Shift to escape a wide barrage. Claim is an optional
+tip, not a mandatory fourth lesson. Skipping or finishing starts the real fight
+with a fully reset board/HP; practice cannot spend the real encounter's resources.
+Offer a visible Skip tutorial control throughout practice and a Start fight
+control on completion. Replays/retries need not repeat a tutorial already seen
+in this session. Keep exploration input frozen during practice.
+
+Keep the compact translucent dialogue over the road extension, E-only keyboard
+advance, and a touch Continue button. Use the supplied m5x7 font; previously white
+text is #A1B2EA. Test tutorial flow through the existing command/encounter seams.
+
 - Preserve source pixels, alpha, numeric frame order, supplied duplicate frames, and all original files. Do not guess new animation partitions when the delivery has explicit action folders.
 - Arthur base idle 0–4, melee preview 5–15, and walk 17–22 retain their existing partitions. Frame 16 remains available for review without inventing a new gameplay action.
 - Scar's supplied folders define idle 0–1, prep 2–15, shoot 0–4, and walk 5–18.
