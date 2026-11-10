@@ -19,6 +19,7 @@ func _run() -> void:
 	expect(visible_control_hints(demo).size() == 1, "Exploration controls are shown once with the opening dialogue")
 	for hint in visible_control_hints(demo):
 		expect(Rect2(32, 730, 1216, 124).encloses(hint.get_global_rect()), "The controls belong inside the dialogue panel, not a separate HUD strip")
+		expect(hint.get_theme_color("font_color") == Color.WHITE, "The dialogue's exploration control reminder is pure white")
 	expect(initial.has("music"), "The encounter exposes supplied music playback and mute state")
 	if not initial.has("music"):
 		demo.queue_free()

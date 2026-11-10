@@ -43,7 +43,7 @@ func _ready() -> void:
 	_speaker = DemoTheme.label("", 32, DemoTheme.GOLD)
 	header.add_child(_speaker)
 	if not context_hint.is_empty():
-		var controls := DemoTheme.label(context_hint, 32, DemoTheme.PAPER)
+		var controls := DemoTheme.label(context_hint, 32, Color.WHITE)
 		controls.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		header.add_child(controls)

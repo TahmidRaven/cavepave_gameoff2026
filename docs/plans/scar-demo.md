@@ -64,6 +64,8 @@ Coaching guidance is separate from story dialogue.
 Keep the compact translucent dialogue over the area's ground extension, E-only keyboard
 advance, and a touch Continue button. Use the supplied m5x7 font; previously white
 text is #A1B2EA. Test tutorial flow through the existing command/encounter seams.
+The exploration control reminder is an explicit exception: pure white (#FFFFFF)
+inside the dialogue header; leave all other text and accent colors unchanged.
 
 Show the exploration control reminder inside the dialogue panel only while it is
 open; no permanent controls strip or its dark backing during exploration. Keep

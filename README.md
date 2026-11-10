@@ -25,7 +25,7 @@ Dialogue, HUD, buttons, and board labels use the supplied **m5x7** pixel font;
 | Music | M or the music button toggles the supplied tracks |
 | Results | Retry or Leave; a fresh interaction replays Scar |
 
-Exploration controls appear inside the dialogue header only while a conversation
+White exploration controls appear inside the dialogue header only while a conversation
 is open. There is no permanent bottom controls strip during exploration or combat.
 
 ### Learn inside the first fight
