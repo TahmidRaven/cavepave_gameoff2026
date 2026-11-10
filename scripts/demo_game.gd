@@ -14,18 +14,19 @@ var _music_track := ""
 
 @onready var _arthur = $Exploration/Arthur
 @onready var _scar = $Exploration/Scar
-@onready var _dialogue = $UI/DialogueBox
+@onready var _dialogue = $UI/DialogueDock/DialogueBox
 @onready var _battle = $UI/Battle
 
 func _ready() -> void:
+	get_window().theme = preload("res://assets/ui/demo_theme.tres")
 	_music = AudioStreamPlayer.new()
 	add_child(_music)
 	var music_overlay := Control.new()
 	music_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	$UI.add_child(music_overlay)
 	_music_button = DemoTheme.button("Music: on  /  M")
-	_music_button.position = Vector2(1040, 28)
-	_music_button.custom_minimum_size.x = 192
+	_music_button.position = Vector2(1000, 28)
+	_music_button.custom_minimum_size.x = 232
 	_music_button.pressed.connect(func(): set_music_muted(not _music_muted))
 	music_overlay.add_child(_music_button)
 	_play_music("res://assets/audio/titlescreen.mp3")

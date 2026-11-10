@@ -14,6 +14,8 @@ Source images, transparency, duplicate frames, and audio are copied unchanged.
 - `ui/attack_icons/`: supplied attack-category images. The Arc icon does not
   imply an implemented Arc attack.
 - `audio/`: the supplied title music, earlier music demo, and footstep examples.
+- `fonts/`: the separately supplied m5x7 font, source hash, author, and upstream
+  license evidence. See `fonts/README.md`; it is not part of the 124-file manifest.
 
 Arthur's existing 23 base frames match the delivery. The ranged canvas is wider;
 presentation uses explicit ground anchors instead of cropping or resizing files.

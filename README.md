@@ -9,6 +9,11 @@ project. Read the village introduction, follow the path right, and press **E**
 at the forest trail. Approach Scar and press **E** again to start the field test.
 The old coastal prototype remains available in `scenes/main.tscn`.
 
+The demo keeps its 1280 × 720 playfield above a dedicated 240-pixel dialogue
+dock (1280 × 960 total), so translucent dialogue never covers the characters.
+Dialogue, HUD, buttons, and board labels use the supplied **m5x7** pixel font;
+[font provenance and license evidence](assets/fonts/README.md) are recorded.
+
 | Context | Controls |
 | --- | --- |
 | Exploration | WASD / arrows to walk, Shift to run, Space to hop, E to interact |

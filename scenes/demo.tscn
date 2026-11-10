@@ -27,6 +27,32 @@ position = Vector2(160, 660)
 
 [node name="UI" type="CanvasLayer" parent="."]
 
+[node name="DialogueDock" type="Control" parent="UI"]
+layout_mode = 0
+offset_top = 720.0
+offset_right = 1280.0
+offset_bottom = 960.0
+mouse_filter = 2
+
+[node name="Backing" type="ColorRect" parent="UI/DialogueDock"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.075, 0.06, 0.045, 1)
+
+[node name="Divider" type="ColorRect" parent="UI/DialogueDock"]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.95, 0.7, 0.37, 0.3)
+
+[node name="DialogueBox" parent="UI/DialogueDock" instance=ExtResource("dialogue")]
+
 [node name="HUD" type="Control" parent="UI"]
 layout_mode = 3
 anchors_preset = 15
@@ -35,8 +61,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-
-[node name="DialogueBox" parent="UI" instance=ExtResource("dialogue")]
 
 [node name="Battle" parent="UI" instance=ExtResource("battle")]
 visible = false

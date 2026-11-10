@@ -31,7 +31,8 @@ func _ready() -> void:
 	column.add_child(_speaker)
 	_text = RichTextLabel.new()
 	_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_text.add_theme_font_size_override("normal_font_size", 23)
+	_text.add_theme_font_override("normal_font", DemoTheme.FONT)
+	_text.add_theme_font_size_override("normal_font_size", 48)
 	_text.add_theme_color_override("default_color", DemoTheme.PAPER)
 	_text.scroll_active = false
 	_text.mouse_filter = Control.MOUSE_FILTER_IGNORE

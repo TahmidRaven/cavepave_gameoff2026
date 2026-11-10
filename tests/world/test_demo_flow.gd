@@ -64,6 +64,8 @@ func _run() -> void:
 		demo.queue_free()
 		quit(1)
 		return
+	demo.advance_dialogue()
+	await capture("03b-forest-dialogue")
 	for step in range(12):
 		if demo.get_demo_state().mode != &"dialogue":
 			break

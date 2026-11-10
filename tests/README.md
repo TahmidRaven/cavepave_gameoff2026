@@ -40,4 +40,5 @@ godot --path . --script res://tests/world/test_demo_flow.gd -- PATH_TO_SCREENSHO
 ```
 
 The screenshot path is optional. Captures cover dialogue transparency, village,
-forest, battle, preview, shifted rounds, defeat, and victory at 1280 × 720.
+forest, battle, preview, shifted rounds, defeat, and victory. The current demo
+uses 1280 × 960: a 1280 × 720 playfield plus a separate 240-pixel dialogue dock.

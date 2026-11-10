@@ -157,7 +157,7 @@ func _set_flash_alpha(value: float) -> void:
 func _draw() -> void:
 	if _state.is_empty():
 		return
-	var font := ThemeDB.fallback_font
+	var font: Font = DemoTheme.FONT
 	var width: float = _state.size.x * CELL
 	for row in range(_state.size.y):
 		for column in range(_state.size.x):
@@ -174,7 +174,7 @@ func _draw() -> void:
 			var rect := Rect2(Vector2(column * CELL + 3, row * CELL + 3), Vector2(CELL - 9, CELL - 9))
 			draw_rect(rect, Color(1, 0.94, 0.75, 0.2))
 			draw_rect(rect, Color(1, 0.95, 0.77, 0.9), false, 2)
-			draw_string(font, rect.position + Vector2(CELL - 28, 23), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, 21, DemoTheme.PAPER)
+			draw_string(font, rect.position + Vector2(CELL - 28, 23), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, 32, DemoTheme.PAPER)
 	if _preview_row >= 0:
 		draw_rect(Rect2(1, _preview_row * CELL + 1, width - 7, CELL - 7), DemoTheme.GOLD, false, 3)
 		for key in ["arthur_cell", "scar_cell"]:
@@ -184,7 +184,7 @@ func _draw() -> void:
 				var center := _foot(next) - Vector2(0, 48)
 				draw_circle(center, 27, Color(0.95, 0.7, 0.37, 0.3))
 				draw_arc(center, 27, 0, TAU, 24, DemoTheme.GOLD, 2)
-				draw_string(font, center + Vector2(-5, 6), "A" if key == "arthur_cell" else "S", HORIZONTAL_ALIGNMENT_LEFT, -1, 17, DemoTheme.PAPER)
+				draw_string(font, center + Vector2(-5, 6), "A" if key == "arthur_cell" else "S", HORIZONTAL_ALIGNMENT_LEFT, -1, 32, DemoTheme.PAPER)
 	if _beam_alpha > 0:
 		draw_line(_beam_from, _beam_to, Color(1, 0.82, 0.42, _beam_alpha), 5)
 	for column in _flash_columns:
@@ -203,7 +203,7 @@ func _draw_tile(position_in_grid: Vector2, tile_id: int, owner: int) -> void:
 	draw_rect(clipped, Color(tint, 0.18))
 	draw_rect(clipped, Color(tint, 0.8), false, 1.5)
 	if rect.position.x >= 0 and rect.end.x <= size.x:
-		draw_string(ThemeDB.fallback_font, rect.position + Vector2(8, 19), "A" if owner == 0 else "S", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, tint)
+		draw_string(DemoTheme.FONT, rect.position + Vector2(8, 19), "A" if owner == 0 else "S", HORIZONTAL_ALIGNMENT_LEFT, -1, 32, tint)
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and not _state.is_empty():

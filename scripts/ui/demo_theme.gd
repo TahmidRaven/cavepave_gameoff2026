@@ -1,5 +1,7 @@
 extends RefCounted
 
+const FONT = preload("res://assets/fonts/m5x7.ttf")
+
 const INK := Color("17140f")
 const PAPER := Color("f7edd9")
 const MUTED := Color("baad94")
@@ -22,7 +24,9 @@ static func panel(fill: Color, border := Color("64533e")) -> StyleBoxFlat:
 static func label(text: String, font_size := 18, color := PAPER) -> Label:
 	var result := Label.new()
 	result.text = text
-	result.add_theme_font_size_override("font_size", font_size)
+	result.add_theme_font_override("font", FONT)
+	# Keep the existing text hierarchy on m5x7's native 16-pixel size grid.
+	result.add_theme_font_size_override("font_size", 48 if font_size >= 28 else 32)
 	result.add_theme_color_override("font_color", color)
 	result.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return result
@@ -32,7 +36,8 @@ static func button(text: String) -> Button:
 	result.text = text
 	result.custom_minimum_size = Vector2(120, 44)
 	result.focus_mode = Control.FOCUS_NONE
-	result.add_theme_font_size_override("font_size", 17)
+	result.add_theme_font_override("font", FONT)
+	result.add_theme_font_size_override("font_size", 32)
 	result.add_theme_color_override("font_color", PAPER)
 	result.add_theme_stylebox_override("normal", panel(Color("30291f")))
 	result.add_theme_stylebox_override("hover", panel(Color("493b28"), GOLD))
