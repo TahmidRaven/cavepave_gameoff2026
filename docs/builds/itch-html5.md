@@ -34,6 +34,21 @@ Do not commit generated binaries or silently overwrite an earlier release ZIP.
 
 ## Verification and limits
 
+Delivered archive: `builds/SHIFT-demo-html5.zip` (18,383,780 bytes), built from
+clean pushed source commit `db645aa85bbed3eb53730e03ca1e286ea0c43adb`.
+SHA-256: `90bd439094703f9a01c762e4d56fa2fdfc43c2d305f35ee879bcb1d24d7db912`.
+The sidecar `builds/SHIFT-demo-html5.build.json` records file/template hashes,
+source identity, checks performed, and exclusions. ZIP CRCs and required root
+files passed; native validation passed eight suites and three rendered journeys.
+
+Actual Chromium smoke passed engine/canvas startup without cross-origin
+isolation, centered dialogue/white controls, keyboard village-to-forest travel,
+Press E prompts, forest ground, encounter entry/coached movement, confirmed Attack
+(Scar 8 → 6 HP), and a Safe left-Shift preview. No browser console warnings/errors
+were reported. The tab closed before Shift confirmation or a complete browser
+victory; the hosted itch.io iframe was not tested. Native game/test tab/temporary
+HTTP server are closed. Nothing was uploaded or published.
+
 Check import/export logs for errors, verify ZIP structure and CRCs, and serve the
 export over HTTP for a browser smoke test. Opening `index.html` via `file://` is
 not a valid WebAssembly test. Check browser console/network errors and play the
