@@ -18,7 +18,7 @@ Ocean occupies rows 0-4, shoreline row 5, and road rows 8-13 (center y = 550 px)
 The road continues through both side boundaries. Its top/bottom borders use the
 supplied top and bottom edge art, with a two-tile sand strip below the shoreline.
 The level has no placeholder ground textures or navigation setup. Main instances
-the controllable Arthur scene; see `res://character_animations/arthur/README.md`.
+the controllable Arthur scene; see `res://assets/character_animations/arthur/README.md`.
 
 - **WASD / arrow keys:** move Arthur in Main; **Shift** runs, **Space** jumps.
 - **Middle/right mouse drag:** pan.

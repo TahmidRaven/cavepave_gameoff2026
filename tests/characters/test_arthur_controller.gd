@@ -126,7 +126,7 @@ func check_animation_ranges(frames: SpriteFrames) -> void:
 		expect(frames.get_frame_count(animation) == bounds.y - bounds.x, "%s frame count" % animation)
 		for index in range(frames.get_frame_count(animation)):
 			var texture := frames.get_frame_texture(animation, index)
-			var expected_path := "res://character_animations/arthur/frames/pixil-frame-%d.png" % (bounds.x + index)
+			var expected_path := "res://assets/character_animations/arthur/frames/pixil-frame-%d.png" % (bounds.x + index)
 			expect(texture.resource_path == expected_path, "%s frame %d source order" % [animation, index])
 			expect(texture.get_size() == Vector2(125, 100), "%s uses the updated canvas" % animation)
 		expect(frames.get_animation_loop(animation) == (animation != &"attack"), "%s looping mode" % animation)

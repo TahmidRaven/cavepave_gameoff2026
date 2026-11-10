@@ -21,7 +21,7 @@ func _initialize() -> void:
 	quit(1 if failed else 0)
 
 func check_frames(resource_file: String, directory: String, size: Vector2, ranges: Dictionary, non_looping: Array) -> void:
-	var frames := load("res://character_animations/" + resource_file) as SpriteFrames
+	var frames := load("res://assets/character_animations/" + resource_file) as SpriteFrames
 	if frames == null:
 		expect(false, "Cannot load " + resource_file)
 		return
@@ -34,7 +34,7 @@ func check_frames(resource_file: String, directory: String, size: Vector2, range
 		expect(frames.get_animation_loop(animation) == (not non_looping.has(animation)), "%s / %s loop mode" % [resource_file, animation])
 		for index in range(frames.get_frame_count(animation)):
 			var texture := frames.get_frame_texture(animation, index)
-			var expected_path := "res://character_animations/%s/pixil-frame-%d.png" % [directory, bounds.x + index]
+			var expected_path := "res://assets/character_animations/%s/pixil-frame-%d.png" % [directory, bounds.x + index]
 			expect(texture.resource_path == expected_path, "%s / %s frame %d source" % [resource_file, animation, index])
 			expect(texture.get_size() == size, "Frame dimensions: " + expected_path)
 			# The headless rendering stub does not report texture alpha reliably.

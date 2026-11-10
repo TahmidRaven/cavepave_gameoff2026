@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dt6oos2ak4tfe"]
 
-[ext_resource type="SpriteFrames" path="res://character_animations/arthur/arthur_sprite_frames.tres" id="1_animations"]
+[ext_resource type="SpriteFrames" path="res://assets/character_animations/arthur/arthur_sprite_frames.tres" id="1_animations"]
 [ext_resource type="Script" uid="uid://cimanj6m6rcjb" path="res://scripts/characters/arthur_controller.gd" id="2_controller"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_footprint"]

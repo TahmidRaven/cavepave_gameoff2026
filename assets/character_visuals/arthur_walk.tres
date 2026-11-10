@@ -1,0 +1,54 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/character_visuals/arthur_walk_sheet.png" id="1_ws1cq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ugwlg"]
+atlas = ExtResource("1_ws1cq")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tukly"]
+atlas = ExtResource("1_ws1cq")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2px37"]
+atlas = ExtResource("1_ws1cq")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0r6xt"]
+atlas = ExtResource("1_ws1cq")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dw5m2"]
+atlas = ExtResource("1_ws1cq")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1r1r0"]
+atlas = ExtResource("1_ws1cq")
+region = Rect2(500, 0, 100, 100)
+
+[resource]
+resource_name = "arthur_walk - original GIF timing"
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ugwlg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tukly")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2px37")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0r6xt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dw5m2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1r1r0")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]
