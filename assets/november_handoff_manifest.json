@@ -1,0 +1,997 @@
+{
+  "source_delivery": "10thNov_jamAssets",
+  "files": [
+    {
+      "source": "10thNov_jamAssets/attack_icons/arc.webp",
+      "asset": "assets/ui/attack_icons/arc.webp",
+      "bytes": 2368,
+      "sha256": "4f50ce1f3999e32923cd20db9126f662ff5979dafe8e04dadaec80891fbf10f3",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/attack_icons/melee.webp",
+      "asset": "assets/ui/attack_icons/melee.webp",
+      "bytes": 2626,
+      "sha256": "94c22cc7bc2fadef983155d7151bc6adef2ae6242c62ddb6b2185f0bdfabaf93",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/attack_icons/ranged.webp",
+      "asset": "assets/ui/attack_icons/ranged.webp",
+      "bytes": 2474,
+      "sha256": "a50a91d7be84489694c8a69339e31c7194e24f430a9da1c681841c477e58263c",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/audio/footsteps_example1_1-Instrument_Rack.mp3",
+      "asset": "assets/audio/footsteps_example1_1-Instrument_Rack.mp3",
+      "bytes": 80456,
+      "sha256": "f991ac4714127d2d4c4d86c499e97c556fd4772cf1a3bba749a267d1afceacf6",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/audio/footsteps_example2_1-Instrument_Rack.mp3",
+      "asset": "assets/audio/footsteps_example2_1-Instrument_Rack.mp3",
+      "bytes": 80456,
+      "sha256": "b644f8ec9c7689dc933a29ceea1938d78c177d1fcd89fe1248eed9a4b75013a3",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/audio/footsteps_example3_1-Instrument_Rack.mp3",
+      "asset": "assets/audio/footsteps_example3_1-Instrument_Rack.mp3",
+      "bytes": 80456,
+      "sha256": "3220daaae3dcac90af87dc8eaba19b3f3ac0ffbc8c34cc799dbfea2b985873d9",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/audio/predemo.mp3",
+      "asset": "assets/audio/predemo.mp3",
+      "bytes": 3701027,
+      "sha256": "bfe6fc2222a84305b709d9fba75b359b26532955528e28a1065ff95df8350ff9",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/audio/titlescreen.mp3",
+      "asset": "assets/audio/titlescreen.mp3",
+      "bytes": 3701027,
+      "sha256": "83b23f2dced1102ec5e490da1fb5aae063ace0b2eae0ecabbc7e706b17930f4e",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/bg_intro.webp",
+      "asset": "assets/environments/village/bg_intro.webp",
+      "bytes": 48042,
+      "sha256": "f2e8888100c61b405962cca5926cff16993d2486162ea8a2d5f1936b6c03c0f0",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/fluttering_forest_ref.webp",
+      "asset": "assets/environments/forest/fluttering_forest_ref.webp",
+      "bytes": 45438,
+      "sha256": "46fb24f955f505503465e90a29050c68b26a2ba04fc16addb99cea414274d327",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/forest_pieces/pixil-layer-0.png",
+      "asset": "assets/environments/forest/layers/pixil-layer-0.png",
+      "bytes": 122516,
+      "sha256": "1f775a246583149907084767928f175bb5b283e37f9e1ce05c9fb3dd3364a571",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/forest_pieces/pixil-layer-1.png",
+      "asset": "assets/environments/forest/layers/pixil-layer-1.png",
+      "bytes": 4103,
+      "sha256": "5260a51f4ef6c6e7318a27a91d192055057060338ea6dc668404b84d5e827bd7",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/forest_pieces/pixil-layer-10.png",
+      "asset": "assets/environments/forest/layers/pixil-layer-10.png",
+      "bytes": 40224,
+      "sha256": "c3a432d929a04b1286f82817f164a642678114552e2031f9b7303f4449465a7d",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/forest_pieces/pixil-layer-11.png",
+      "asset": "assets/environments/forest/layers/pixil-layer-11.png",
+      "bytes": 8416,
+      "sha256": "5aff2a1133865d55508d88902f350c7f869ecd898936a5ad665e090c771315ef",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/forest_pieces/pixil-layer-12.png",
+      "asset": "assets/environments/forest/layers/pixil-layer-12.png",
+      "bytes": 2817,
+      "sha256": "ec7a487fe391b8ea7c0b5484d8cd59cccb8381bd8f882f6c77302de811406749",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/forest_pieces/pixil-layer-13.png",
+      "asset": "assets/environments/forest/layers/pixil-layer-13.png",
+      "bytes": 10934,
+      "sha256": "f53238e4b00f4d0741219c1d445de29ad76acb05c34490a0169088dcbf88584e",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/forest_pieces/pixil-layer-14.png",
+      "asset": "assets/environments/forest/layers/pixil-layer-14.png",
+      "bytes": 2817,
+      "sha256": "ec7a487fe391b8ea7c0b5484d8cd59cccb8381bd8f882f6c77302de811406749",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/forest_pieces/pixil-layer-15.png",
+      "asset": "assets/environments/forest/layers/pixil-layer-15.png",
+      "bytes": 32266,
+      "sha256": "b3c491c9a6d0357c3eac115add36693283fcd21573ac7d35c31aad2d2c0e9700",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/forest_pieces/pixil-layer-2.png",
+      "asset": "assets/environments/forest/layers/pixil-layer-2.png",
+      "bytes": 85432,
+      "sha256": "d0ebb1b09ded2ccf34634e695cc6d99ec75553bdef1e4977096961fbb6ae9b42",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/forest_pieces/pixil-layer-3.png",
+      "asset": "assets/environments/forest/layers/pixil-layer-3.png",
+      "bytes": 6857,
+      "sha256": "9167deae2524deb0ac974a644bc666cc2a2476e0bc68c7e9f86902dbd938c73a",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/forest_pieces/pixil-layer-4.png",
+      "asset": "assets/environments/forest/layers/pixil-layer-4.png",
+      "bytes": 2817,
+      "sha256": "ec7a487fe391b8ea7c0b5484d8cd59cccb8381bd8f882f6c77302de811406749",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/forest_pieces/pixil-layer-5.png",
+      "asset": "assets/environments/forest/layers/pixil-layer-5.png",
+      "bytes": 42337,
+      "sha256": "4b1df338131547dc352a21e2df96e575c3674c0a3352e0bfcfc4f86b0320a4f2",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/forest_pieces/pixil-layer-6.png",
+      "asset": "assets/environments/forest/layers/pixil-layer-6.png",
+      "bytes": 29190,
+      "sha256": "0e9c070201f97cf0273e81d70d293c179cdf241f08bffcface5c0f34f462b48a",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/forest_pieces/pixil-layer-7.png",
+      "asset": "assets/environments/forest/layers/pixil-layer-7.png",
+      "bytes": 4162,
+      "sha256": "55027320165db713efa3b18f2d02fc1b2558253dbea4702d46b6ddcf4396be0f",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/forest_pieces/pixil-layer-8.png",
+      "asset": "assets/environments/forest/layers/pixil-layer-8.png",
+      "bytes": 2817,
+      "sha256": "ec7a487fe391b8ea7c0b5484d8cd59cccb8381bd8f882f6c77302de811406749",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/forest_pieces/pixil-layer-9.png",
+      "asset": "assets/environments/forest/layers/pixil-layer-9.png",
+      "bytes": 2817,
+      "sha256": "ec7a487fe391b8ea7c0b5484d8cd59cccb8381bd8f882f6c77302de811406749",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/town_pieces/pixil-frame-0.png",
+      "asset": "assets/environments/village/props/pixil-frame-0.png",
+      "bytes": 22716,
+      "sha256": "fcbb6e2f9e30dc557bff3cd8c9435ce578a2e0986465068334033d5defc0c679",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/town_pieces/pixil-frame-1.png",
+      "asset": "assets/environments/village/props/pixil-frame-1.png",
+      "bytes": 11638,
+      "sha256": "49f14e617a443cb9c415fc892ca76f24c0f1083bdbcbf03f1a7f800c4b4086e0",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/town_pieces/pixil-frame-2.png",
+      "asset": "assets/environments/village/props/pixil-frame-2.png",
+      "bytes": 12870,
+      "sha256": "d9b9f5019ee11d7b76c1d440160a3e1fcc162d6fdbbe8fd3f6cbbd0242e9d4bf",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/village_tiles/pixil-frame-0.png",
+      "asset": "assets/tiles/village/pixil-frame-0.png",
+      "bytes": 4217,
+      "sha256": "4df34e04045a2d28788b1c6b48ab346582041bda1c51462b2c6dc054a873b76f",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/village_tiles/pixil-frame-1.png",
+      "asset": "assets/tiles/village/pixil-frame-1.png",
+      "bytes": 6806,
+      "sha256": "1e1265b8fd738d403f3d01998c9d259a7f8fd0263d5fd06b4f0766082f683e9b",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/village_tiles/pixil-frame-2.png",
+      "asset": "assets/tiles/village/pixil-frame-2.png",
+      "bytes": 6732,
+      "sha256": "47e8992fb16d72c50b776e6480521ed6e38467af022358a799d2d3b6dbe8586f",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/village_tiles/pixil-frame-3.png",
+      "asset": "assets/tiles/village/pixil-frame-3.png",
+      "bytes": 6739,
+      "sha256": "76cabb29c5e807a3c8d675d2609b429572b87b19f71fe1c8a99d06b4ba62243a",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/village_tiles/pixil-frame-4.png",
+      "asset": "assets/tiles/village/pixil-frame-4.png",
+      "bytes": 6717,
+      "sha256": "370d57c7140bb479103e8b8eadd264e05c899c81fbc62e3b6d8970f8a7bf0fa1",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/village_tiles/pixil-frame-5.png",
+      "asset": "assets/tiles/village/pixil-frame-5.png",
+      "bytes": 6773,
+      "sha256": "031a2766b01079a2192104b3907c77338458c18b8b855a513605ac75c315f6ab",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/village_tiles/pixil-frame-6.png",
+      "asset": "assets/tiles/village/pixil-frame-6.png",
+      "bytes": 6679,
+      "sha256": "742d33cccf2d28c4a46618d18a035ceb2949c6fd5f3ec2287d100f3c9d37ae4d",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/village_tiles/pixil-frame-7.png",
+      "asset": "assets/tiles/village/pixil-frame-7.png",
+      "bytes": 6686,
+      "sha256": "d2adb3b5e304fefaba116994ce4ca365aa3ec29ced83f930330ec80c77fc223e",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/village_tiles/pixil-frame-8.png",
+      "asset": "assets/tiles/village/pixil-frame-8.png",
+      "bytes": 6819,
+      "sha256": "cb73557dbe22cd36d684e7c3c39b4e8080484cee332171958a1a550be2ec41f5",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/environment/village_tiles/pixil-frame-9.png",
+      "asset": "assets/tiles/village/pixil-frame-9.png",
+      "bytes": 6816,
+      "sha256": "ce38d6a8bd66e0ebd1744ea29c46bba499251b9e725fa07c6e0841504a383d83",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/lumen_fly/dive/pixil-frame-4.png",
+      "asset": "assets/character_animations/lumen_fly/dive/pixil-frame-4.png",
+      "bytes": 2484,
+      "sha256": "f9ca479b3bcc42c445dd5fe190da41d77f8bc23c599b59ed965e9f51438f56be",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/lumen_fly/dive/pixil-frame-5.png",
+      "asset": "assets/character_animations/lumen_fly/dive/pixil-frame-5.png",
+      "bytes": 2741,
+      "sha256": "87681f19798e47b0941e93c6c7de218c6d44d17c112750ebcc0466d8b8ad0bed",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/lumen_fly/flying/pixil-frame-0.png",
+      "asset": "assets/character_animations/lumen_fly/flying/pixil-frame-0.png",
+      "bytes": 2556,
+      "sha256": "1fb3cbdcab6bf98cecea3be384cfe5492f6183058c6427b13063926ce0ae982c",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/lumen_fly/flying/pixil-frame-1.png",
+      "asset": "assets/character_animations/lumen_fly/flying/pixil-frame-1.png",
+      "bytes": 2331,
+      "sha256": "d986ef31efcfe89f21f33c845b21391187e26c9208ee2ee16236db68baa65901",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/lumen_fly/flying/pixil-frame-2.png",
+      "asset": "assets/character_animations/lumen_fly/flying/pixil-frame-2.png",
+      "bytes": 2301,
+      "sha256": "faccade42ce739cb3185a32530242881f80c6c280cacd9b9df1db900b749d894",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/lumen_fly/flying/pixil-frame-3.png",
+      "asset": "assets/character_animations/lumen_fly/flying/pixil-frame-3.png",
+      "bytes": 2237,
+      "sha256": "90ff7a90eabbdd5da90da4661e68a184c752f5d568899ba2986155b981328237",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/rats_melee_enemies/Ratsguard.png",
+      "asset": "assets/character_visuals/rats/Ratsguard.png",
+      "bytes": 10573,
+      "sha256": "8cfe1d232e20834640c8537564f4fc2ddaaa08b3396bbf5e69db02cb4f81c4fe",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/rats_melee_enemies/Ratsman.png",
+      "asset": "assets/character_visuals/rats/Ratsman.png",
+      "bytes": 7954,
+      "sha256": "9effe7495912162558422c6fbdf9bfbddb6fb990e13c7a4b572c3c55cd02f231",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/rats_melee_enemies/ratsman_anim/pixil-frame-0.png",
+      "asset": "assets/character_animations/ratsman/idle/pixil-frame-0.png",
+      "bytes": 2569,
+      "sha256": "2a32867a200f068a27038629d938d85ff7e2bf1eaf53d20786b8ab6a7e22c3ba",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/rats_melee_enemies/ratsman_anim/pixil-frame-1.png",
+      "asset": "assets/character_animations/ratsman/idle/pixil-frame-1.png",
+      "bytes": 2633,
+      "sha256": "6c5e469728532cd251618b6e1298ed8cfc922aaa81752c9add49ac452eee6155",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/rats_melee_enemies/ratsman_anim/pixil-frame-2.png",
+      "asset": "assets/character_animations/ratsman/idle/pixil-frame-2.png",
+      "bytes": 2629,
+      "sha256": "13bf8dd9b4d995cdca37bc9f6c008ec72b172b90b352500a8d451af779f7c64f",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/rats_melee_enemies/ratsman_anim/pixil-frame-3.png",
+      "asset": "assets/character_animations/ratsman/idle/pixil-frame-3.png",
+      "bytes": 2620,
+      "sha256": "9892d2e82c48fc4fd01e2cff17fbffed73d26c13f24d2332af2f2ef861f66e74",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/idle/pixil-frame-0.png",
+      "asset": "assets/character_animations/scar/idle/pixil-frame-0.png",
+      "bytes": 4802,
+      "sha256": "567e780df43cdc20f79eba414f0070cd8c84a144b94e52078b212dd4058e2d15",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/idle/pixil-frame-1.png",
+      "asset": "assets/character_animations/scar/idle/pixil-frame-1.png",
+      "bytes": 4849,
+      "sha256": "b3f1c6157ff141a699bd06b5dd029847c13b933b113bb0c45923eb14221afc92",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/prep/pixil-frame-10.png",
+      "asset": "assets/character_animations/scar/prep/pixil-frame-10.png",
+      "bytes": 5022,
+      "sha256": "66b3dc7aa6e556b94a2c1241cc6d3ee0953ee60870dda2d515d1924cd07aaf88",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/prep/pixil-frame-11.png",
+      "asset": "assets/character_animations/scar/prep/pixil-frame-11.png",
+      "bytes": 5078,
+      "sha256": "a5a8d4a606f413ae835c8b470e35ee62a9be798540e99d0a983cf51014c9c89c",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/prep/pixil-frame-12.png",
+      "asset": "assets/character_animations/scar/prep/pixil-frame-12.png",
+      "bytes": 5013,
+      "sha256": "c3793e2ebca51b35e0ff9447a696ca70a2eb3167ebd01d3a14a066325240e70e",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/prep/pixil-frame-13.png",
+      "asset": "assets/character_animations/scar/prep/pixil-frame-13.png",
+      "bytes": 5159,
+      "sha256": "bb624a017f05acd613396c5a8de89b4c2b908ebf4370ebb8ea94c04288bbaf87",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/prep/pixil-frame-14.png",
+      "asset": "assets/character_animations/scar/prep/pixil-frame-14.png",
+      "bytes": 5173,
+      "sha256": "38539e1ffd8491181fc898705db6f71d94bcc219be7efcc2119295ed446c8404",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/prep/pixil-frame-15.png",
+      "asset": "assets/character_animations/scar/prep/pixil-frame-15.png",
+      "bytes": 5213,
+      "sha256": "558c84d054a8c4ed869a148d92062ce3ab27298aff17d927f0f2cd4371f66ea1",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/prep/pixil-frame-2.png",
+      "asset": "assets/character_animations/scar/prep/pixil-frame-2.png",
+      "bytes": 4889,
+      "sha256": "6923591d84c81ed6d62247f9eeb64cd5c04d078447a4c1f5d408c872e4226453",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/prep/pixil-frame-3.png",
+      "asset": "assets/character_animations/scar/prep/pixil-frame-3.png",
+      "bytes": 4796,
+      "sha256": "83b80ded56c24bedf8fbe35f4c5b49fa4067c4570038cb84c236b633e6c8e85b",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/prep/pixil-frame-4.png",
+      "asset": "assets/character_animations/scar/prep/pixil-frame-4.png",
+      "bytes": 4900,
+      "sha256": "4ef8b44489e609049a337692e389ad8a1442a960a38f874cd60067df008bff1c",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/prep/pixil-frame-5.png",
+      "asset": "assets/character_animations/scar/prep/pixil-frame-5.png",
+      "bytes": 4867,
+      "sha256": "d384825d39cd27cde58bdc8a5a683dd45210c55cddd824faac603d2cc3b9b598",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/prep/pixil-frame-6.png",
+      "asset": "assets/character_animations/scar/prep/pixil-frame-6.png",
+      "bytes": 4960,
+      "sha256": "c0390e02f6d69848e51f4c2b3bdecd6c7123ff15c22933fb3ab37da43faa8218",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/prep/pixil-frame-7.png",
+      "asset": "assets/character_animations/scar/prep/pixil-frame-7.png",
+      "bytes": 4945,
+      "sha256": "52ed8aa4feaebe77fd21363bf3beace725bf99c338b88a06672324e1f20d28f0",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/prep/pixil-frame-8.png",
+      "asset": "assets/character_animations/scar/prep/pixil-frame-8.png",
+      "bytes": 5006,
+      "sha256": "ab4dcc9c7189831ae1a16d71e90885c218dcc7a238f71251dae54a35c4228428",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/prep/pixil-frame-9.png",
+      "asset": "assets/character_animations/scar/prep/pixil-frame-9.png",
+      "bytes": 5014,
+      "sha256": "d37a7aedd523b8ed03eebed95026a82ceb846986800d0db930b7c830aa01440f",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/shoot/pixil-frame-0.png",
+      "asset": "assets/character_animations/scar/shoot/pixil-frame-0.png",
+      "bytes": 5454,
+      "sha256": "630039f577605d6c17db85afadda0384c1858430413f150c59d0e41f0fd78654",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/shoot/pixil-frame-1.png",
+      "asset": "assets/character_animations/scar/shoot/pixil-frame-1.png",
+      "bytes": 5474,
+      "sha256": "22709b83758d49a903e24e83b1530bf51b35ad5d81bea2fda166ecb49b673bbc",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/shoot/pixil-frame-2.png",
+      "asset": "assets/character_animations/scar/shoot/pixil-frame-2.png",
+      "bytes": 6263,
+      "sha256": "1ad98e63660c2115d767e5e16d8c4d02a627438b036a504cfd6465dd9acffb23",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/shoot/pixil-frame-3.png",
+      "asset": "assets/character_animations/scar/shoot/pixil-frame-3.png",
+      "bytes": 6970,
+      "sha256": "161a5b7d440378373092abc4673eb2b9e602d68112244ff9d95d2b51f8e32c73",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/shoot/pixil-frame-4.png",
+      "asset": "assets/character_animations/scar/shoot/pixil-frame-4.png",
+      "bytes": 5474,
+      "sha256": "22709b83758d49a903e24e83b1530bf51b35ad5d81bea2fda166ecb49b673bbc",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/walk/pixil-frame-10.png",
+      "asset": "assets/character_animations/scar/walk/pixil-frame-10.png",
+      "bytes": 5432,
+      "sha256": "e4179d3035f8275759455f0521f62730076e32f9fbfd111437c15495abc3305a",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/walk/pixil-frame-11.png",
+      "asset": "assets/character_animations/scar/walk/pixil-frame-11.png",
+      "bytes": 5221,
+      "sha256": "7bff143c6419851b9283bd7c0e6ad286880a5eca1d81b7ff39f60a931494dbf8",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/walk/pixil-frame-12.png",
+      "asset": "assets/character_animations/scar/walk/pixil-frame-12.png",
+      "bytes": 5197,
+      "sha256": "3faad8f899bc18dfd10936a2cb6800bb7e2da5997ee7686cfd5b957e3f5d38b4",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/walk/pixil-frame-13.png",
+      "asset": "assets/character_animations/scar/walk/pixil-frame-13.png",
+      "bytes": 5226,
+      "sha256": "c4830f1047f3f6eaa8d75c74be6d362e88842aacca24840a45c402c89796c02a",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/walk/pixil-frame-14.png",
+      "asset": "assets/character_animations/scar/walk/pixil-frame-14.png",
+      "bytes": 5350,
+      "sha256": "260f177e527e08f8e276b88f146ff07145e0ef5082a6e24d51a5d27dd50e9797",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/walk/pixil-frame-15.png",
+      "asset": "assets/character_animations/scar/walk/pixil-frame-15.png",
+      "bytes": 5521,
+      "sha256": "b322062667285ae362e553123a5c4db50e670a753da1213f4573dbb363c84f85",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/walk/pixil-frame-16.png",
+      "asset": "assets/character_animations/scar/walk/pixil-frame-16.png",
+      "bytes": 5444,
+      "sha256": "e242c1e9cf76463cdd58cca8113018b4e5f4fa8db490b0a4d6dcf69ce59f57c6",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/walk/pixil-frame-17.png",
+      "asset": "assets/character_animations/scar/walk/pixil-frame-17.png",
+      "bytes": 5534,
+      "sha256": "e6822f64cacbd57cc574f89a041aa53edbf777ff18696b7514b75ff8c8002cdc",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/walk/pixil-frame-18.png",
+      "asset": "assets/character_animations/scar/walk/pixil-frame-18.png",
+      "bytes": 5510,
+      "sha256": "656eb532c97b3a377bd1041d743e490064b527dadf0ababea3de5d9cebcaf57f",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/walk/pixil-frame-5.png",
+      "asset": "assets/character_animations/scar/walk/pixil-frame-5.png",
+      "bytes": 5221,
+      "sha256": "7bff143c6419851b9283bd7c0e6ad286880a5eca1d81b7ff39f60a931494dbf8",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/walk/pixil-frame-6.png",
+      "asset": "assets/character_animations/scar/walk/pixil-frame-6.png",
+      "bytes": 5288,
+      "sha256": "40a2d7953116b04c16ed9f36a57d12ffe830d3ec5a635266172280020c5128fa",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/walk/pixil-frame-7.png",
+      "asset": "assets/character_animations/scar/walk/pixil-frame-7.png",
+      "bytes": 5353,
+      "sha256": "f69d5d0c6412d5bae39d78bb0cff9d7f86fff416212c2afa390460412d5f6676",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/walk/pixil-frame-8.png",
+      "asset": "assets/character_animations/scar/walk/pixil-frame-8.png",
+      "bytes": 5410,
+      "sha256": "7e99004dd852842549941620dffa310b9dac51226ae09317e42a6e9d48921e72",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/scar/walk/pixil-frame-9.png",
+      "asset": "assets/character_animations/scar/walk/pixil-frame-9.png",
+      "bytes": 5404,
+      "sha256": "349e38221d43bbbf75916609616e38d03f4c72ffe2211b24c5983cc319353e65",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/arthur_ranged/pixil-frame-0.png",
+      "asset": "assets/character_animations/arthur/ranged/pixil-frame-0.png",
+      "bytes": 3843,
+      "sha256": "93c829e0d1a100c14122a64717d02118328eb23d2bc5116d0fbd27681d3f1578",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/arthur_ranged/pixil-frame-1.png",
+      "asset": "assets/character_animations/arthur/ranged/pixil-frame-1.png",
+      "bytes": 3662,
+      "sha256": "67c6813c7593c06a9febdd1c3286c91be4f5e3747f6558b3427ea60fd7614dfb",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/arthur_ranged/pixil-frame-10.png",
+      "asset": "assets/character_animations/arthur/ranged/pixil-frame-10.png",
+      "bytes": 4031,
+      "sha256": "80e22c5ddce2f56164c32f4b18e5e96a5543865939e75de1801f48f40f8356a1",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/arthur_ranged/pixil-frame-11.png",
+      "asset": "assets/character_animations/arthur/ranged/pixil-frame-11.png",
+      "bytes": 3671,
+      "sha256": "bf38114c134569fb6cc15decde89315b99b566190f4d165d06b1621e82ebe18f",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/arthur_ranged/pixil-frame-2.png",
+      "asset": "assets/character_animations/arthur/ranged/pixil-frame-2.png",
+      "bytes": 3737,
+      "sha256": "54efbffa04e77a9da95b8ba8e6ec5e9a0c12aa0f919ef1a194655d9bd9c53502",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/arthur_ranged/pixil-frame-3.png",
+      "asset": "assets/character_animations/arthur/ranged/pixil-frame-3.png",
+      "bytes": 4007,
+      "sha256": "80a4261535c6b5e3a9356b2641055339bb2b14f84bc402153a97cdc276bb70a4",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/arthur_ranged/pixil-frame-4.png",
+      "asset": "assets/character_animations/arthur/ranged/pixil-frame-4.png",
+      "bytes": 4224,
+      "sha256": "79c68532940fe2ab5cc7d241d2c862568c59a7e872bb01ac63d9770723f0a768",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/arthur_ranged/pixil-frame-5.png",
+      "asset": "assets/character_animations/arthur/ranged/pixil-frame-5.png",
+      "bytes": 4112,
+      "sha256": "83a6682474f032acbc8a9418e3da04767da1f37336aee114a2a6332fdc0938a3",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/arthur_ranged/pixil-frame-6.png",
+      "asset": "assets/character_animations/arthur/ranged/pixil-frame-6.png",
+      "bytes": 4139,
+      "sha256": "c4b846f51d087bc82f5982115bb2c2759bce9141ff77feae13e0d3fe8669030b",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/arthur_ranged/pixil-frame-7.png",
+      "asset": "assets/character_animations/arthur/ranged/pixil-frame-7.png",
+      "bytes": 4164,
+      "sha256": "c3de073230830f68eb859cca6e187d0102e2852e9464b6aeca43740d80382c24",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/arthur_ranged/pixil-frame-8.png",
+      "asset": "assets/character_animations/arthur/ranged/pixil-frame-8.png",
+      "bytes": 4484,
+      "sha256": "385f33302c8ac7dd5cee2c1ba75ebfca398527b082eb1481ec3c855c5ad1cc7a",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/arthur_ranged/pixil-frame-9.png",
+      "asset": "assets/character_animations/arthur/ranged/pixil-frame-9.png",
+      "bytes": 4599,
+      "sha256": "5c70f78e5999fe4afb5d70b4f46498a62cc2335074421b2d604e17bcf4e8c75f",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/pixil-frame-0.png",
+      "asset": "assets/character_animations/arthur/frames/pixil-frame-0.png",
+      "bytes": 3802,
+      "sha256": "f980f60c1c5eebc7ea1567618d1ef86fe00d094b1a72d38506f2cb430d15cf2a",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/pixil-frame-1.png",
+      "asset": "assets/character_animations/arthur/frames/pixil-frame-1.png",
+      "bytes": 3795,
+      "sha256": "77d6d2f25e8528151060e6794e88f3e778f915d7b65f5caeb684ca509b3b7e60",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/pixil-frame-10.png",
+      "asset": "assets/character_animations/arthur/frames/pixil-frame-10.png",
+      "bytes": 4186,
+      "sha256": "04bb47e41c09441a0beff2fbe6275e29a9975f5670aa24f5763e355566e1801c",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/pixil-frame-11.png",
+      "asset": "assets/character_animations/arthur/frames/pixil-frame-11.png",
+      "bytes": 4323,
+      "sha256": "5bf4909a7ceca1c4152b68f39e2c9c164b22a6fc7574bb0760c9f6ef9cc226d2",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/pixil-frame-12.png",
+      "asset": "assets/character_animations/arthur/frames/pixil-frame-12.png",
+      "bytes": 4167,
+      "sha256": "e5293a029ef4d0786e9697b30622be7539152e97ea622dec5380c3c87ed77627",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/pixil-frame-13.png",
+      "asset": "assets/character_animations/arthur/frames/pixil-frame-13.png",
+      "bytes": 4225,
+      "sha256": "a9cc8078c2ac530a4ffea528f0cb6cc3af701c490725bf132c57a9473a3f0dc1",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/pixil-frame-14.png",
+      "asset": "assets/character_animations/arthur/frames/pixil-frame-14.png",
+      "bytes": 4950,
+      "sha256": "0b6e086450ae58799bff5a8e64ab893e865e6de7d1f42f38dfda8c8451e86ddb",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/pixil-frame-15.png",
+      "asset": "assets/character_animations/arthur/frames/pixil-frame-15.png",
+      "bytes": 4922,
+      "sha256": "fbafb953b1e5aff522ac63b53c5fcab50dee1b2bfc231785390cce78c69a8100",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/pixil-frame-16.png",
+      "asset": "assets/character_animations/arthur/frames/pixil-frame-16.png",
+      "bytes": 3955,
+      "sha256": "8e9736d941c78214a0e398ff7c5e52f32f55b7de3a6d9615be74dfcdc7dea7aa",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/pixil-frame-17.png",
+      "asset": "assets/character_animations/arthur/frames/pixil-frame-17.png",
+      "bytes": 3941,
+      "sha256": "14250481c5d78e7e24f00ba5ed295d2e491ec1f9ca8d53aa4aeb6831eaaf3362",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/pixil-frame-18.png",
+      "asset": "assets/character_animations/arthur/frames/pixil-frame-18.png",
+      "bytes": 4010,
+      "sha256": "456b246c7bc2223e6db2fa52466c3b42eecf8dc92d1ffd8c60ac867627a283be",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/pixil-frame-19.png",
+      "asset": "assets/character_animations/arthur/frames/pixil-frame-19.png",
+      "bytes": 4676,
+      "sha256": "82e1971798b34ba5094bcc3ec98633244c9642e870b0aaf956fb1b84231a649a",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/pixil-frame-2.png",
+      "asset": "assets/character_animations/arthur/frames/pixil-frame-2.png",
+      "bytes": 3837,
+      "sha256": "bb100b03731e5e11ccff1fa730500d321f6d1cc5c0930f80ac114489af2d1966",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/pixil-frame-20.png",
+      "asset": "assets/character_animations/arthur/frames/pixil-frame-20.png",
+      "bytes": 4011,
+      "sha256": "880bcc5e5f2b39928b9efe0e9e2570fc0379ac98f40de631128eac549d5f24e3",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/pixil-frame-21.png",
+      "asset": "assets/character_animations/arthur/frames/pixil-frame-21.png",
+      "bytes": 4054,
+      "sha256": "a914e87240c15c2ced09ed325c30512a1c4b45493fe4f5466f56970c6c95ffc1",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/pixil-frame-22.png",
+      "asset": "assets/character_animations/arthur/frames/pixil-frame-22.png",
+      "bytes": 4170,
+      "sha256": "3c530717caad85e2031b6739018b26f100ea9d88e6ea5b50ff433eeb81c3bd9d",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/pixil-frame-3.png",
+      "asset": "assets/character_animations/arthur/frames/pixil-frame-3.png",
+      "bytes": 3795,
+      "sha256": "77d6d2f25e8528151060e6794e88f3e778f915d7b65f5caeb684ca509b3b7e60",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/pixil-frame-4.png",
+      "asset": "assets/character_animations/arthur/frames/pixil-frame-4.png",
+      "bytes": 3802,
+      "sha256": "f980f60c1c5eebc7ea1567618d1ef86fe00d094b1a72d38506f2cb430d15cf2a",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/pixil-frame-5.png",
+      "asset": "assets/character_animations/arthur/frames/pixil-frame-5.png",
+      "bytes": 3874,
+      "sha256": "b44fde8cb304bdb8c45f4db3f84cf5dc6d8e6cb34011e1203c18a32ca1c95275",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/pixil-frame-6.png",
+      "asset": "assets/character_animations/arthur/frames/pixil-frame-6.png",
+      "bytes": 3634,
+      "sha256": "ff00f9d8e9ecca10adb3d1875812daddc3aef4d6bcc8ce38dc465f2c1dc0a09e",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/pixil-frame-7.png",
+      "asset": "assets/character_animations/arthur/frames/pixil-frame-7.png",
+      "bytes": 3608,
+      "sha256": "0ba2ae25f7db6a23c189c2b3b4cf358d385d827b5bc923ec27a2b1997a900d2b",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/pixil-frame-8.png",
+      "asset": "assets/character_animations/arthur/frames/pixil-frame-8.png",
+      "bytes": 3882,
+      "sha256": "785da8fbab1550c1295ea4e4bd98dee36f3fd4ee12317672eb42325cc5b43621",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/updated_arthur/pixil-frame-9.png",
+      "asset": "assets/character_animations/arthur/frames/pixil-frame-9.png",
+      "bytes": 4247,
+      "sha256": "97ff9281d550f1e23ff9d346e17d2bc291f90b95fb9a79be66eb7778018e5c89",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/villagers_npc/elphy.webp",
+      "asset": "assets/character_visuals/villagers/elphy.webp",
+      "bytes": 10932,
+      "sha256": "e41f1515a3a89c4611299c1a1731ef5096205f7c679e4b543c8ce7d8bd8f827f",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/villagers_npc/snake_lady.webp",
+      "asset": "assets/character_visuals/villagers/snake_lady.webp",
+      "bytes": 7508,
+      "sha256": "a32ffacd22248daee870e5e4ebdd218b5dae1c9d14da16a4a0c21d4768b5e5e9",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    },
+    {
+      "source": "10thNov_jamAssets/villagers_npc/wabbles.png",
+      "asset": "assets/character_visuals/villagers/wabbles.png",
+      "bytes": 15786,
+      "sha256": "47d0073d05c5712a65809f6154447f352d93aaa55bd40504cd83a4c1024e9bb4",
+      "source_bytes_preserved": true,
+      "license": "No license file supplied; confirm team redistribution permissions."
+    }
+  ]
+}

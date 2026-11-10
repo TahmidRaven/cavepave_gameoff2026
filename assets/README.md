@@ -1,0 +1,34 @@
+# November demo assets
+
+`november_handoff_manifest.json` records every source file from the approved
+`10thNov_jamAssets` delivery, its project destination, size, and SHA-256 hash.
+Source images, transparency, duplicate frames, and audio are copied unchanged.
+
+- `character_animations/`: gameplay frame deliveries, including Arthur ranged
+  and Scar's explicitly named idle/prep/shoot/walk folders.
+- `character_visuals/`: portraits and visual references, not automatically world
+  actors. Wabbles is one image containing three figures.
+- `environments/`: village props/backdrop and scene-sized forest layers.
+- `tiles/village/`: ground and leaf variants; collision is defined by the demo,
+  not supplied by these images.
+- `ui/attack_icons/`: supplied attack-category images. The Arc icon does not
+  imply an implemented Arc attack.
+- `audio/`: the supplied title music, earlier music demo, and footstep examples.
+
+Arthur's existing 23 base frames match the delivery. The ranged canvas is wider;
+presentation uses explicit ground anchors instead of cropping or resizing files.
+Scar is the display name. Animation rates are prototype defaults, not artist-
+authored timing. Fully transparent forest layers are retained but not drawn.
+
+No license/attribution files were included in the delivery. Confirm final team
+credits and public redistribution permissions before the jam release. No new
+music, voice, or sound-effect assets are generated for this demonstration.
+
+To verify/reproduce an import with Python:
+
+```sh
+python tools/import_november_assets.py PATH_TO_10thNov_jamAssets
+```
+
+The importer refuses to overwrite differing assets or a manually edited Scar
+animation resource. Open Godot afterward to import native textures/audio.

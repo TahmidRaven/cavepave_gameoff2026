@@ -1,32 +1,44 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cigbxd2nvmy4x"]
 
-[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/frames/pixil-frame-5.png" id="1_8rf47"]
-[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/stand/arthur_stand.png" id="1_f2x5j"]
-[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/frames/pixil-frame-6.png" id="2_dnhfp"]
-[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/frames/pixil-frame-7.png" id="3_553dq"]
-[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/frames/pixil-frame-8.png" id="4_0db8y"]
-[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/walk/pixil-frame-2.png" id="4_4i563"]
-[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/frames/pixil-frame-9.png" id="5_y1ijn"]
-[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/frames/pixil-frame-10.png" id="6_2cx7c"]
-[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/frames/pixil-frame-11.png" id="7_jb3a2"]
-[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/frames/pixil-frame-12.png" id="8_jch1h"]
-[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/frames/pixil-frame-13.png" id="9_ltog7"]
-[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/frames/pixil-frame-14.png" id="10_e7fcr"]
-[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/frames/pixil-frame-15.png" id="11_clr1x"]
-[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/frames/pixil-frame-0.png" id="12_hfe2v"]
-[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/frames/pixil-frame-1.png" id="13_asecm"]
-[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/frames/pixil-frame-2.png" id="14_ljiq1"]
-[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/frames/pixil-frame-3.png" id="15_dokmf"]
-[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/frames/pixil-frame-4.png" id="16_hbacr"]
-[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/frames/pixil-frame-17.png" id="18_52jpv"]
-[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/frames/pixil-frame-18.png" id="19_55dsf"]
-[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/frames/pixil-frame-19.png" id="20_hg5lf"]
-[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/frames/pixil-frame-20.png" id="21_3nm0o"]
-[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/frames/pixil-frame-21.png" id="22_veoih"]
-[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/frames/pixil-frame-22.png" id="23_e7oun"]
+[ext_resource type="Texture2D" uid="uid://d2hrbp43kaovy" path="res://assets/character_animations/arthur/frames/pixil-frame-5.png" id="1_8rf47"]
+[ext_resource type="Texture2D" uid="uid://njf6sxmnp54e" path="res://assets/character_animations/arthur/stand/arthur_stand.png" id="1_f2x5j"]
+[ext_resource type="Texture2D" uid="uid://cm7vohd5rt0oh" path="res://assets/character_animations/arthur/frames/pixil-frame-6.png" id="2_dnhfp"]
+[ext_resource type="Texture2D" uid="uid://dg6xbkcv8twa8" path="res://assets/character_animations/arthur/frames/pixil-frame-7.png" id="3_553dq"]
+[ext_resource type="Texture2D" uid="uid://dn1n3tjywnhrs" path="res://assets/character_animations/arthur/frames/pixil-frame-8.png" id="4_0db8y"]
+[ext_resource type="Texture2D" uid="uid://04hfhy6tpo5d" path="res://assets/character_animations/arthur/walk/pixil-frame-2.png" id="4_4i563"]
+[ext_resource type="Texture2D" uid="uid://h6ku2wgt6kxp" path="res://assets/character_animations/arthur/frames/pixil-frame-9.png" id="5_y1ijn"]
+[ext_resource type="Texture2D" uid="uid://varlrhh74nye" path="res://assets/character_animations/arthur/frames/pixil-frame-10.png" id="6_2cx7c"]
+[ext_resource type="Texture2D" uid="uid://bamjbmig52ag3" path="res://assets/character_animations/arthur/frames/pixil-frame-11.png" id="7_jb3a2"]
+[ext_resource type="Texture2D" uid="uid://5qx7dcqdrfl4" path="res://assets/character_animations/arthur/frames/pixil-frame-12.png" id="8_jch1h"]
+[ext_resource type="Texture2D" uid="uid://bbge5ig5fydyl" path="res://assets/character_animations/arthur/frames/pixil-frame-13.png" id="9_ltog7"]
+[ext_resource type="Texture2D" uid="uid://cs2x1mo3i5wkt" path="res://assets/character_animations/arthur/frames/pixil-frame-14.png" id="10_e7fcr"]
+[ext_resource type="Texture2D" uid="uid://wivley4si3yf" path="res://assets/character_animations/arthur/frames/pixil-frame-15.png" id="11_clr1x"]
+[ext_resource type="Texture2D" uid="uid://dcrmnkjdhvxut" path="res://assets/character_animations/arthur/frames/pixil-frame-0.png" id="12_hfe2v"]
+[ext_resource type="Texture2D" uid="uid://capckj1470gna" path="res://assets/character_animations/arthur/frames/pixil-frame-1.png" id="13_asecm"]
+[ext_resource type="Texture2D" uid="uid://10vt0pvsnaot" path="res://assets/character_animations/arthur/frames/pixil-frame-2.png" id="14_ljiq1"]
+[ext_resource type="Texture2D" uid="uid://bea628npudf42" path="res://assets/character_animations/arthur/frames/pixil-frame-3.png" id="15_dokmf"]
+[ext_resource type="Texture2D" uid="uid://b3dj2effhgg0s" path="res://assets/character_animations/arthur/frames/pixil-frame-4.png" id="16_hbacr"]
+[ext_resource type="Texture2D" uid="uid://brrcjbxbr3hx5" path="res://assets/character_animations/arthur/frames/pixil-frame-17.png" id="18_52jpv"]
+[ext_resource type="Texture2D" uid="uid://irhpoxi42ynl" path="res://assets/character_animations/arthur/frames/pixil-frame-18.png" id="19_55dsf"]
+[ext_resource type="Texture2D" uid="uid://b1uovbegrr58n" path="res://assets/character_animations/arthur/frames/pixil-frame-19.png" id="20_hg5lf"]
+[ext_resource type="Texture2D" uid="uid://c8b0fajae4iix" path="res://assets/character_animations/arthur/frames/pixil-frame-20.png" id="21_3nm0o"]
+[ext_resource type="Texture2D" uid="uid://bnn1gh2sxmjvk" path="res://assets/character_animations/arthur/frames/pixil-frame-21.png" id="22_veoih"]
+[ext_resource type="Texture2D" uid="uid://dti48k6lbbxoo" path="res://assets/character_animations/arthur/frames/pixil-frame-22.png" id="23_e7oun"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/ranged/pixil-frame-0.png" id="ranged_0"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/ranged/pixil-frame-1.png" id="ranged_1"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/ranged/pixil-frame-2.png" id="ranged_2"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/ranged/pixil-frame-3.png" id="ranged_3"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/ranged/pixil-frame-4.png" id="ranged_4"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/ranged/pixil-frame-5.png" id="ranged_5"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/ranged/pixil-frame-6.png" id="ranged_6"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/ranged/pixil-frame-7.png" id="ranged_7"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/ranged/pixil-frame-8.png" id="ranged_8"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/ranged/pixil-frame-9.png" id="ranged_9"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/ranged/pixil-frame-10.png" id="ranged_10"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/ranged/pixil-frame-11.png" id="ranged_11"]
 
 [resource]
-resource_name = "Arthur - idle, walk, run, jump, attack"
+resource_name = "Arthur - idle, walk, run, jump, attack, ranged"
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -93,6 +105,47 @@ animations = [{
 "loop": 0,
 "name": &"jump",
 "speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("ranged_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("ranged_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("ranged_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("ranged_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("ranged_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("ranged_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("ranged_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("ranged_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("ranged_8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("ranged_9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("ranged_10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("ranged_11")
+}],
+"loop": 0,
+"name": &"ranged",
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,

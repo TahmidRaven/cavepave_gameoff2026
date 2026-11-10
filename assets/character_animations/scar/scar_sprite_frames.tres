@@ -1,0 +1,166 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/idle/pixil-frame-0.png" id="idle_0"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/idle/pixil-frame-1.png" id="idle_1"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/prep/pixil-frame-2.png" id="prep_2"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/prep/pixil-frame-3.png" id="prep_3"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/prep/pixil-frame-4.png" id="prep_4"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/prep/pixil-frame-5.png" id="prep_5"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/prep/pixil-frame-6.png" id="prep_6"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/prep/pixil-frame-7.png" id="prep_7"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/prep/pixil-frame-8.png" id="prep_8"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/prep/pixil-frame-9.png" id="prep_9"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/prep/pixil-frame-10.png" id="prep_10"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/prep/pixil-frame-11.png" id="prep_11"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/prep/pixil-frame-12.png" id="prep_12"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/prep/pixil-frame-13.png" id="prep_13"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/prep/pixil-frame-14.png" id="prep_14"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/prep/pixil-frame-15.png" id="prep_15"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/shoot/pixil-frame-0.png" id="shoot_0"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/shoot/pixil-frame-1.png" id="shoot_1"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/shoot/pixil-frame-2.png" id="shoot_2"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/shoot/pixil-frame-3.png" id="shoot_3"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/shoot/pixil-frame-4.png" id="shoot_4"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/walk/pixil-frame-5.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/walk/pixil-frame-6.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/walk/pixil-frame-7.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/walk/pixil-frame-8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/walk/pixil-frame-9.png" id="walk_9"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/walk/pixil-frame-10.png" id="walk_10"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/walk/pixil-frame-11.png" id="walk_11"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/walk/pixil-frame-12.png" id="walk_12"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/walk/pixil-frame-13.png" id="walk_13"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/walk/pixil-frame-14.png" id="walk_14"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/walk/pixil-frame-15.png" id="walk_15"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/walk/pixil-frame-16.png" id="walk_16"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/walk/pixil-frame-17.png" id="walk_17"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/scar/walk/pixil-frame-18.png" id="walk_18"]
+
+[resource]
+resource_name = "Scar - supplied actions; prototype timing"
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("idle_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_1")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("prep_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("prep_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("prep_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("prep_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("prep_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("prep_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("prep_8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("prep_9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("prep_10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("prep_11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("prep_12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("prep_13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("prep_14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("prep_15")
+}],
+"loop": false,
+"name": &"prep",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("shoot_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("shoot_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("shoot_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("shoot_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("shoot_4")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("walk_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_17")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_18")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 12.0
+}]

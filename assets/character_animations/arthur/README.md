@@ -72,6 +72,19 @@ property to preview its animations. Use **Nearest** texture filtering.
 Original backgrounds and alpha are preserved. The stand image is RGB and has an
 opaque dark background; it has not been cut out or made transparent.
 
+### November demo ranged delivery
+
+`ranged/pixil-frame-0.png` through `ranged/pixil-frame-11.png` retain the supplied
+150 x 100 canvas and alpha. The non-looping `ranged` clip uses a provisional
+12 FPS; the delivery does not supply authored timing. Its visible firing flash
+appears on frame 7. Battle presentation must use a consistent ground anchor
+when changing between the 125-pixel base canvas and 150-pixel ranged canvas.
+
+The 23 base frames already match the new delivery and were not replaced.
+The review clip is restored to numeric 0-22 order, retaining resource UIDs.
+The exploration controller still supplies movement only; combat belongs to the
+separate battle scene.
+
 The similarly named terrain files in `res://assets/tiles/terrain/` are untouched.
 The GIF visualization has six frames and is retained separately; it is not used
 to replace or omit any of these seven supplied walking PNGs.
