@@ -110,8 +110,9 @@ func _build_ui() -> void:
 	_scar_label = DemoTheme.label("", 18, DemoTheme.DANGER)
 	_scar_label.position = Vector2(450, 160)
 	add_child(_scar_label)
-	_arthur_bar = _health_bar(Vector2(46, 190), 6, DemoTheme.FRIEND)
-	_scar_bar = _health_bar(Vector2(450, 190), 8, DemoTheme.DANGER)
+	var initial: Dictionary = _rules.get_state()
+	_arthur_bar = _health_bar(Vector2(46, 190), initial.arthur_max_hp, DemoTheme.FRIEND)
+	_scar_bar = _health_bar(Vector2(450, 190), initial.scar_max_hp, DemoTheme.DANGER)
 	_board = BoardView.new()
 	_board.position = Vector2(46, 232)
 	add_child(_board)
@@ -202,8 +203,8 @@ func _health_bar(at: Vector2, maximum: int, color: Color) -> ProgressBar:
 	return bar
 
 func _update_stats(state: Dictionary) -> void:
-	_arthur_label.text = "ARTHUR   %d / 6" % state.arthur_hp
-	_scar_label.text = "SCAR   %d / 8" % state.scar_hp
+	_arthur_label.text = "ARTHUR   %d / %d" % [state.arthur_hp, state.arthur_max_hp]
+	_scar_label.text = "SCAR   %d / %d" % [state.scar_hp, state.scar_max_hp]
 	_arthur_bar.value = state.arthur_hp
 	_scar_bar.value = state.scar_hp
 

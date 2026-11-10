@@ -54,6 +54,8 @@ func _run() -> void:
 	await walk_right_until(demo, 860.0)
 	var encounter_position: Vector2 = demo.get_demo_state().arthur_position
 	await capture("03-forest")
+	if not OS.get_cmdline_user_args().is_empty():
+		Engine.time_scale = 1.0
 	send_key(KEY_E, true)
 	await process_frame
 	send_key(KEY_E, false)
@@ -119,6 +121,10 @@ func _run() -> void:
 		[&"attack", {}],
 	]
 	for step in winning_route:
+		if step[0] == &"shift":
+			capture_after(0.23, "motion-shift-round-%d" % demo.get_demo_state().battle.round)
+		elif step[0] == &"attack":
+			capture_after(0.64, "motion-attack-round-%d" % demo.get_demo_state().battle.round)
 		var result: Dictionary = await demo.battle_command(step[0], step[1])
 		expect(result.accepted, "The real scene presents each step of the winning route")
 		if step[0] == &"shift":
@@ -146,6 +152,12 @@ func capture(label: String) -> void:
 	DirAccess.make_dir_recursive_absolute(directory)
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png(directory.path_join(label + ".png"))
+
+func capture_after(seconds: float, label: String) -> void:
+	if OS.get_cmdline_user_args().is_empty():
+		return
+	await create_timer(seconds).timeout
+	await capture(label)
 
 func send_key(key: Key, pressed: bool) -> void:
 	var event := InputEventKey.new()

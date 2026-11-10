@@ -2,6 +2,8 @@ extends RefCounted
 
 const ARTHUR := 0
 const SCAR := 1
+const ARTHUR_MAX_HP := 6
+const SCAR_MAX_HP := 8
 
 var _size: Vector2i
 var _state: Dictionary
@@ -26,7 +28,9 @@ func reset() -> void:
 		"size": _size, "arthur_cell": Vector2i(1, mini(1, _size.y - 1)),
 		"scar_cell": Vector2i(_size.x - 2, mini(1, _size.y - 1)),
 		"ownership": ownership, "tile_ids": tile_ids, "can_move": true,
-		"arthur_hp": 6, "scar_hp": 8, "round": 1, "outcome": &"active",
+		"arthur_hp": ARTHUR_MAX_HP, "scar_hp": SCAR_MAX_HP,
+		"arthur_max_hp": ARTHUR_MAX_HP, "scar_max_hp": SCAR_MAX_HP,
+		"round": 1, "outcome": &"active",
 	}
 	_announce_warning()
 
