@@ -11,6 +11,10 @@ func _run() -> void:
 	await process_frame
 	demo.advance_dialogue()
 	expect(demo.get_demo_state().dialogue_text == "A quiet village. A restless forest. Something is guarding the path ahead.", "The original opening dialogue is preserved")
+	demo.advance_dialogue()
+	demo.advance_dialogue()
+	expect(demo.get_demo_state().dialogue_text == "Walk to the right-hand trail and face your opponent . press E", "The village Field notes use the user's reviewed D2 wording")
+	await capture("tutorial-00-trail-notes")
 	finish_dialogue(demo)
 	Engine.time_scale = 8.0
 	await walk_right(demo, 1080.0)
@@ -19,6 +23,10 @@ func _run() -> void:
 	expect(demo.interact(), "Scar still starts the original pre-battle conversation")
 	demo.advance_dialogue()
 	expect(demo.get_demo_state().dialogue_text == "Scar's cannon is waking up. The marked columns show where the next shot will land.", "The original Scar dialogue is preserved")
+	demo.advance_dialogue()
+	demo.advance_dialogue()
+	expect(demo.get_demo_state().dialogue_text == "Take one step, then Attack, Shift, or Wait.\nShift carries tiles & fighters, but never moves the attack warning.", "The pre-battle Field notes preserve the user's D4 wording and line break")
+	await capture("tutorial-00-battle-notes")
 	finish_dialogue(demo)
 	expect(demo.get_demo_state().mode == &"battle" and demo.get_demo_state().tutorial.active, "Coaching begins inside the real Scar encounter, not a separate practice fight")
 	if failed:

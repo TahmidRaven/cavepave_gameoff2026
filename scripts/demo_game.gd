@@ -56,7 +56,7 @@ func _ready() -> void:
 	_arthur.set_physics_process(false)
 	_dialogue.open([
 		{"speaker": "Arthur", "text": "A quiet village. A restless forest. Something is guarding the path ahead."},
-		{"speaker": "Field notes", "text": "Walk to the right-hand trail and press E. This short demonstration ends with Arthur facing Scar on a shifting battlefield."},
+		{"speaker": "Field notes", "text": "Walk to the right-hand trail and face your opponent . press E"},
 	])
 
 func get_demo_state() -> Dictionary:
@@ -96,7 +96,7 @@ func interact() -> bool:
 	if _zone == &"forest" and _arthur.position.distance_to(_scar.position) < 150:
 		_open_dialogue([
 			{"speaker": "Arthur", "text": "Scar's cannon is waking up. The marked columns show where the next shot will land."},
-			{"speaker": "Field notes", "text": "Take one step, then Attack, Shift, or Wait. Shift carries tiles and actors, but never moves the attack warning."},
+			{"speaker": "Field notes", "text": "Take one step, then Attack, Shift, or Wait.\nShift carries tiles & fighters, but never moves the attack warning."},
 		], &"battle")
 		return true
 	return false

@@ -62,6 +62,8 @@ animation. The coached route wins without Move + Shift combinations.
 It uses the same public encounter/command seams and real scenes as the demo suite.
 Pass the screenshot folder to this script or `test_action_feedback.gd` as well
 for coaching and consequence-confirmation captures.
+It also checks the exact user-reviewed D2/D4 Field notes and D4's explicit newline;
+rendered captures include both revised lines for clipping/readability review.
 
 After adding resources, run `godot --headless --editor --path . --import` first.
 Check its log for parser/resource errors even if Godot returns exit code zero.

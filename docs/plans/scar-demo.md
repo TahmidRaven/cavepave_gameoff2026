@@ -57,9 +57,11 @@ Hide Claim initially, including its shortcut. Beginner shortcuts are 1 Attack,
 stay unchanged. Do not add later enemies, harder combinations, or an easier
 damage setting merely to implement this onboarding change.
 
-Preserve Arthur's introduction, Scar line, and aftermath dialogue. Update only
-the Field notes control instruction to remove the now-hidden Claim action.
-Coaching guidance is separate from story dialogue.
+Preserve Arthur's introduction, Scar line, and aftermath dialogue. The user has
+reviewed and replaced Field notes D2 (trail/opponent/E instruction) and D4 (one
+step then Attack/Shift/Wait; a separate line explains that Shift carries tiles &
+fighters, not the attack warning). Use those exact supplied replacements,
+including D4's explicit line break. Coaching guidance is separate from story dialogue.
 
 Keep the compact translucent dialogue over the area's ground extension, E-only keyboard
 advance, and a touch Continue button. Use the supplied m5x7 font; previously white

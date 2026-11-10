@@ -49,8 +49,9 @@ round. Completing the lessons also continues the same fight. Retry resets the
 encounter; skipped/completed coaching is not forced on later attempts. There is
 no separate practice battle or Start fight transition anymore.
 
-Arthur's opening, Scar line, and aftermath wording are unchanged; only the Field
-notes controls line was updated to remove Claim. Coaching is displayed separately.
+Arthur's opening, Scar line, and aftermath wording are unchanged. The Field notes
+use the user's reviewed trail/combat wording, including a line break before the
+Shift explanation. Coaching is displayed separately.
 
 Scar warns before each round. Arthur may step once, then take one action.
 Attack deals 2 damage when Arthur and Scar share a row. Shift wraps a row,
