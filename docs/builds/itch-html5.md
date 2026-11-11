@@ -3,10 +3,56 @@
 Requested target: browser-playable ZIP, not a Windows download. Building a package
 does not authorize uploading or publishing it to itch.io.
 
-## Realtime Scar slice
+## Current reference-based replacement
+
+Runtime source: **`9cb1a3e75708988799d597ad3fd3510f3499cd95`**, on
+`feature/realtime-scar`, following the rejection of custom row Shift. Current
+contract: [reference combat](../plans/reference-combat.md). No legacy gameplay
+mode remains; the previous archives below are retained only as history.
+
+- Package: **`builds/SHIFT-reference-scar-9cb1a3e-html5.zip`**, **18,396,713 bytes**.
+- SHA-256: `cc208187d2dbd5421e82fb6b68a258cbf8eddd5f099d8a3143ede208479e7adc`.
+- Manifest: `builds/SHIFT-reference-scar-9cb1a3e-html5.build.json`.
+- Matching Godot 4.7.2 single-threaded Compatibility export has no log warnings/
+  errors. Nine runtime companions are at ZIP root; CRCs pass. ZIP/manifest copied
+  without overwriting to `T:\GODOT\PROJECTS\github-gameoff-2026\builds\`.
+- All **124 handoff files / 8,661,925 bytes** rehashed unchanged. Both `demoV1.zip`
+  and `SHIFT-realtime-scar-1d37368-html5.zip` still match their historical hashes.
+- **13 headless suites pass**. The two accelerated world suites retain four
+  ObjectDB leaks at exit; do not call those logs clean. Two normal-speed rendered
+  journeys pass: production-default victory/retry/defeat and actual village/forest
+  handoff/coaching/physical input/pause/focus/retry/return/replay. Final scripted
+  native fight: **37.97 seconds, 39 casts, six shuffles**. This is not a human
+  balance or newcomer-comprehension result.
+- Separate standards/specification reviews against `2768d90` resolved an ignored
+  terrain flag, bomb occupancy, breaking Scar's tile without leaving, frozen-shot
+  collisions and invalid attack shapes; regressions were red then green. Both
+  follow-up reviews report no actionable findings.
+- Actual final-export Chromium HTTP smoke, without isolation headers: village/
+  forest/dialogue, Q/W hand/costs/power/shield, arrows/whole-board movement, E weapon,
+  automatic/manual shuffle/charm, Esc, defeat, retry/reset and forest return pass.
+  Final browser console has no warnings/errors. The first export exposed the
+  exploration music button overlapping Scar's HP; the final source hides it during
+  combat and restores it afterward, with a real-flow regression and visual check.
+- A DOM-dispatched window `blur` event reaches the retained Web guard and pauses
+  until explicit Resume. Tool tab switching did not reliably change document
+  visibility, and canvas `blur()` did not emit a blur in that environment; **actual
+  OS/tab visibility focus transitions remain a manual release check**, not a
+  claimed result of that probe.
+- No full replacement-browser victory was completed in this bounded smoke.
+  Native victory/reset/defeat are verified separately. Hosted itch.io/platform
+  matrix, independent human balance/audio, exit cleanup, rights/credits and
+  publication remain open. Nothing was uploaded or published. Full village/
+  economy/Raze/Ker content is not delivered by this ZIP.
+
+The existing short Notion dashboard and all seven subpages now distinguish this
+replacement from rejected gameplay history, planned chapter content and release
+checks. The previous Discord audit was not rerun.
+
+## Rejected realtime row-Shift slice · historical package
 
 The realtime build is separate from the preserved legacy `builds/demoV1.zip`.
-Current package: `builds/SHIFT-realtime-scar-1d37368-html5.zip`, **18,378,694 bytes**,
+Historical package: `builds/SHIFT-realtime-scar-1d37368-html5.zip`, **18,378,694 bytes**,
 SHA-256 `b71d9261fe812d443079c556cee8350237b4fdf1b8fbc4b14b1002daddf643ed`.
 Source: clean feature-branch commit
 `1d37368db91531cc68c68034f84fd6188a5ca6f5` (`feature/realtime-scar`).
