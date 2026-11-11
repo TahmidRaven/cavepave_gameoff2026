@@ -54,6 +54,10 @@ func _run() -> void:
 	send_key(KEY_ESCAPE, false)
 	await process_frame
 	expect(not demo.get_demo_state().battle.suspended, "Escape resumes without consuming an action")
+	root.focus_exited.emit()
+	expect(demo.get_demo_state().battle.suspended,
+		"The engine window-focus signal pauses combat, including the Web canvas blur path")
+	demo.get_node("UI/Battle").set_paused(false)
 	demo.get_node("UI/Battle").notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
 	var backgrounded: Dictionary = demo.get_demo_state().battle
 	await frames(60)

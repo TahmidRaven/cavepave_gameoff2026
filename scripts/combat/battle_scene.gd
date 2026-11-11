@@ -8,7 +8,6 @@ signal tutorial_finished
 
 var _running := false
 var _coaching := false
-var _focus_lost := false
 var _encounter_valid := false
 
 @onready var _arena = $Arena
@@ -17,6 +16,7 @@ var _encounter_valid := false
 @onready var _guide: HBoxContainer = %Guide
 
 func _ready() -> void:
+	get_window().focus_exited.connect(_on_focus_lost)
 	_arena.finished.connect(_on_finished)
 	%Resume.pressed.connect(func(): set_paused(false))
 	%Retry.pressed.connect(retry_encounter)
@@ -31,7 +31,6 @@ func _ready() -> void:
 
 func start_battle() -> bool:
 	_running = true
-	_focus_lost = false
 	_menu.hide()
 	$GuideClock.paused = false
 	if _coaching:
@@ -134,13 +133,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not _running or not is_visible_in_tree():
 		return
 	if event.is_action_pressed(&"combat_pause") and not event.is_echo():
-		if _focus_lost:
-			_focus_lost = false
 		set_paused(not get_state().suspended)
 		get_viewport().set_input_as_handled()
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and _running:
-		_focus_lost = true
-		set_paused(true)
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_on_focus_lost()
 	# Focus returning never resumes combat implicitly. The player chooses Resume.
+
+func _on_focus_lost() -> void:
+	if _running:
+		set_paused(true)
