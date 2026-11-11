@@ -20,6 +20,8 @@ Run each scene suite with `godot --headless --path . --script res://<path>`:
 | `tests/combat/test_spatial_attacks.gd` | Multi-row travelling waves/dodge, vertical shots, neutral bomb chain and cleanup |
 | `tests/combat/test_realtime_lifecycle.gd` | Outcomes/hazard cleanup, retry, input release gating, suspension, simultaneous knockout |
 | `tests/combat/test_combat_authoring.gd` | Packed scene sprites/UI, actual configurable 6×3 encounter, stats, invalid spawn rejection |
+| `tests/combat/test_combat_presentation.gd` | Distinct editable pixel tiles, actual impact/cast/break VFX, pause/charm, animation cleanup, shared cap and invalid configuration |
+| `tests/combat/test_boss_balance.gd` | Authored 800-HP Scar / unchanged 200-HP Arthur and 60s ideal free-weapon budget |
 | `tests/combat/test_realtime_playthrough.gd` | Full production-default victory, retry, defeat via actual running battle |
 | `tests/world/test_demo_flow.gd` | Preserved dialogue/music/exploration, controls, immediate prompts, rendered touch/floor check |
 | `tests/world/test_ker_opening.gd` | Actual opening uses Ker and all supplied verse lines; exact source, eleven two-line pages, speaker, compact fit and exploration handoff |
@@ -53,3 +55,10 @@ focus; the separate encounter-flow suite tests actual suspension and input gatin
 Rendered captures support layout/visibility judgments, not final animation/audio
 quality. Native focus notification tests complement, not replace, actual exported
 browser focus/input checks. See [HTML5 checks](../docs/builds/itch-html5.md).
+
+Pass `-- --weapon-only` to the production playthrough for a no-spell/no-shuffle
+route (a capture directory may precede the flag). Current 800-HP measurements:
+headless full kit 17.23–18.77s, 21–23 casts, three shuffles, 200 HP remaining;
+weapon-only 74.08s headless / 74.03s rendered, zero casts/shuffles, 80 HP remaining. A normal-speed rendered
+full-kit final recheck took 17.47s, 22 casts, three shuffles, 200 HP. Production deck order
+is randomized; these are observed runs, not guaranteed deterministic timing.

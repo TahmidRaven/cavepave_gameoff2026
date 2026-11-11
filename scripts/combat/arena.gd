@@ -27,6 +27,7 @@ var _broken: Dictionary[Vector2i, float] = {}
 @onready var _board = $Board
 @onready var _deck: SpellDeck = $Deck
 @onready var _sequence = $EnemySequence
+@onready var _effects = $Effects
 @onready var _move_clock: Timer = $MoveClock
 @onready var _fire_clock: Timer = $FireClock
 @onready var _blast_clock: Timer = $BlastClock
@@ -57,6 +58,7 @@ func start() -> bool:
 	_chrono_remaining = 0.0
 	_set_world_paused(false)
 	_pending_shots.clear()
+	_effects.clear()
 	_deck.reset(loadout)
 	_move_clock.stop()
 	_fire_clock.stop()
@@ -113,6 +115,9 @@ func configuration_errors() -> PackedStringArray:
 			errors.append("Bomb scene must have a CombatBomb root.")
 		candidate.free()
 	return errors
+
+func presentation_errors() -> PackedStringArray:
+	return _effects.configuration_errors()
 
 func stop() -> void:
 	_active = false
@@ -223,6 +228,7 @@ func _physics_process(delta: float) -> void:
 	_sync_view()
 
 func _clear_hazards() -> void:
+	_effects.clear()
 	_pending_shots.clear()
 	_sequence.stop()
 	for timer: Timer in [_move_clock, _fire_clock, _blast_clock]:
@@ -264,7 +270,11 @@ func _fire_pattern(step: Dictionary, pattern: AttackPattern) -> void:
 		for bomb: CombatBomb in $Bombs.get_children():
 			if not step.has("shots") and step.cells.has(bomb.cell):
 				_damage(bomb, pattern.damage)
-	_board.blast_cells.assign(step.cells)
+	if not step.has("shots") and not step.has("spawn_bombs"):
+		_board.blast_cells.assign(step.cells)
+		if not step.has("detonate"):
+			for cell: Vector2i in step.cells:
+				_effects.spark(_board.cell_center(Vector2(cell)) - Vector2(0, _board.cell_size().y * 0.2), Color("ffad83"), 1.1)
 	if pattern.cracks_tiles:
 		for cell: Vector2i in step.cells:
 			if not _broken.has(cell) and not _cracked.has(cell):
@@ -285,8 +295,13 @@ func _damage(fighter: Node2D, amount: int) -> void:
 		var absorbed := mini(_shield, amount)
 		_shield -= absorbed
 		amount -= absorbed
-	fighter.take_hit(amount)
+		if absorbed > 0:
+			_effects.spark(_board.fighter_center(fighter.cell) - Vector2(0, 40), Color("77ccff"), 2.0)
+	if amount > 0:
+		fighter.take_hit(amount)
+		_effects.spark(_board.fighter_center(fighter.cell) - Vector2(0, 40), Color("ffc677"), 2.0)
 	if fighter is CombatBomb and fighter.hp == 0:
+		_effects.explode(_board.cell_center(Vector2(fighter.cell)) - Vector2(0, _board.cell_size().y * 0.2))
 		for axis in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
 			_launch_vector(-1, Vector2(fighter.cell), axis, fighter.damage, fighter.projectile_speed, Color("f5c875"))
 		fighter.free()
@@ -301,6 +316,7 @@ func _leave_tile(cell: Vector2i) -> void:
 	if _cracked.has(cell):
 		_cracked.erase(cell)
 		_broken[cell] = layout.repair_seconds
+		_effects.spark(_board.cell_center(Vector2(cell)) - Vector2(0, _board.cell_size().y * 0.2), Color("c0b4a3"), 3.0)
 
 func _move_fighter(fighter: CombatFighter, target: Vector2i) -> bool:
 	var other := _enemy if fighter == _player else _player
@@ -321,9 +337,11 @@ func _on_shuffle() -> void:
 func _set_world_paused(value: bool) -> void:
 	_sequence.set_frozen(value)
 	_blast_clock.paused = value
+	_effects.set_world_frozen(value)
 
 func _cast_spell(card: SpellCard, cast_count: int) -> void:
 	_player.shoot(_player.stats.fire_interval)
+	_effects.spark(_board.fighter_center(_player.cell) - Vector2(0, 40), card.color, 2.0, false)
 	match card.effect:
 		SpellCard.Effect.POWER:
 			_spell_power += card.amount
@@ -335,6 +353,7 @@ func _cast_spell(card: SpellCard, cast_count: int) -> void:
 			var cell := _player.cell + Vector2i(_player.facing * card.forward_tiles, 0)
 			if layout.contains(cell):
 				_board.blast_cells.assign([cell])
+				_effects.spark(_board.cell_center(Vector2(cell)) - Vector2(0, _board.cell_size().y * 0.2), card.color, 2.5, false)
 				_blast_clock.start(0.18)
 				if _enemy.cell == cell:
 					_damage(_enemy, card.amount + _spell_power)

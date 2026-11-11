@@ -39,7 +39,7 @@ func _run() -> void:
 	send_key(KEY_X, true)
 	await frames(30)
 	send_key(KEY_X, false)
-	expect(demo.get_demo_state().battle.scar_hp < 2000, "Physical fire works during coaching without waiting for a lesson")
+	expect(demo.get_demo_state().battle.scar_hp < state.battle.scar_hp, "Physical fire works during coaching without waiting for a lesson")
 	expect(demo.get_demo_state().arthur_position == world_position, "Exploration remains frozen during the realtime fight")
 	var progress: Dictionary = demo.get_demo_state().battle
 	expect(demo.skip_tutorial(), "Coaching is skippable while combat is running")
@@ -71,7 +71,7 @@ func _run() -> void:
 	send_key(KEY_ESCAPE, false)
 	await process_frame
 	expect(demo.retry_battle(), "Retry is available in the actual encounter")
-	expect(demo.get_demo_state().battle.arthur == Vector2i(1, 2) and demo.get_demo_state().battle.scar_hp == 2000 and demo.get_demo_state().battle.deck.casts == 0, "Retry restores spawn, HP and the spell deck")
+	expect(demo.get_demo_state().battle.arthur == Vector2i(1, 2) and demo.get_demo_state().battle.scar_hp == 800 and demo.get_demo_state().battle.deck.casts == 0, "Retry restores spawn, HP and the spell deck")
 	expect(demo.return_from_battle(), "Leave safely returns through aftermath dialogue")
 	finish_dialogue(demo)
 	expect(demo.get_demo_state().mode == &"exploration" and demo.get_demo_state().arthur_position == world_position, "Aftermath restores the same exploration position")

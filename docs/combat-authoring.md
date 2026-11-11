@@ -51,6 +51,24 @@ blank lines ending a stanza/page. Ordinary DialogueLine resources default to zer
 (no pagination), so existing conversations are unchanged. Ker's idle view and
 village placement are authored in `scenes/characters/ker.tscn` and `demo.tscn`.
 
+Board **Intact/Cracked/Broken Texture** and **Texture Tint** are Inspector fields;
+the default AtlasTextures and broken-hole derivative use documented CC0 art.
+`resources/combat/presentation/` holds ordered SpriteFrames. The authored
+`scenes/combat/effects/effects.tscn` exposes spark/explosion PackedScenes and a
+48-effect shared cap. The presenter starts playback and frees sprites on animation
+end, including plain replacement AnimatedSprite2D scenes without custom scripts.
+Use nonlooping positive-speed animations and a positive speed scale. Optional VFX
+diagnostics are available through `presentation_errors()`; invalid effects are
+skipped without blocking the encounter. World impacts freeze with shuffle charm;
+casting feedback continues. Whole-arena pause freezes both; stop/results/retry clear
+both. Scene order keeps effects behind the battle HUD. VFX never gate input or
+determine damage, collision or attack timing. Source/license/hash records and the
+reproducible importer are under `assets/external/combat_polish/` and `tools/`.
+
+Scar defaults to **800 HP** (Arthur remains 200). The free weapon's ideal budget is
+60s, down from 150s at the superseded 2,000 HP. Production scripted routes take
+about 17–19s full-kit and 74s weapon-only; human balance/audio testing remains open.
+
 ## Timing and reset
 
 Each physics tick accepts player input/casts, advances travelling projectiles,

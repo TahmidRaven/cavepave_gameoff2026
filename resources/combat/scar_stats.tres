@@ -5,4 +5,4 @@
 [resource]
 script = ExtResource("1")
 display_name = "Scar"
-max_hp = 2000
+max_hp = 800

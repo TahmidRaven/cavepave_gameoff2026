@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/combat_effects.gd" id="effects"]
+[ext_resource type="PackedScene" path="res://scenes/combat/effects/spark.tscn" id="spark"]
+[ext_resource type="PackedScene" path="res://scenes/combat/effects/explosion.tscn" id="explosion"]
+
+[node name="Effects" type="Node2D"]
+script = ExtResource("effects")
+spark_scene = ExtResource("spark")
+explosion_scene = ExtResource("explosion")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Casting" type="Node2D" parent="."]

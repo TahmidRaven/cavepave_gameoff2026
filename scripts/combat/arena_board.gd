@@ -11,6 +11,10 @@ extends Control
 		queue_redraw()
 @export var tile_color := Color("384149")
 @export var border_color := Color("8f969b")
+@export var intact_texture: Texture2D
+@export var cracked_texture: Texture2D
+@export var broken_texture: Texture2D
+@export var texture_tint := Color(0.66, 0.68, 0.66)
 
 var warning_cells: Array[Vector2i] = []
 var warning_progress := 0.0
@@ -38,17 +42,18 @@ func _draw() -> void:
 		for column in range(layout.columns):
 			var rect := Rect2(Vector2(column, row) * step, step).grow(-3)
 			var cell := Vector2i(column, row)
-			draw_rect(rect, tile_color)
-			draw_rect(rect, border_color, false, 2.0)
+			var texture := intact_texture
 			if broken_cells.has(cell):
-				draw_rect(rect.grow(-3), Color("11191e"))
-				draw_rect(rect.grow(-12), Color("596169"), false, 2.0)
+				texture = broken_texture
 			elif cracked_cells.has(cell):
-				var center := rect.get_center()
-				draw_polyline(PackedVector2Array([rect.position + Vector2(10, 0), center + Vector2(-8, -8), center + Vector2(8, 8), rect.end - Vector2(12, 0)]), border_color, 3.0)
-				draw_line(center, Vector2(rect.end.x, rect.position.y + 8), border_color, 2.0)
+				texture = cracked_texture
+			if texture != null:
+				draw_texture_rect(texture, rect, false, texture_tint)
+			else:
+				draw_rect(rect, tile_color)
+			draw_rect(rect, border_color, false, 2.0)
 			if warning_cells.has(cell):
 				draw_rect(rect, Color(0.94, 0.25, 0.27, 0.22 + warning_progress * 0.35))
 				draw_rect(rect.grow(-6), Color("ff8880"), false, 3.0)
 			if blast_cells.has(cell):
-				draw_rect(rect, Color(1, 0.6, 0.3, 0.8))
+				draw_rect(rect, Color(1, 0.6, 0.3, 0.22))

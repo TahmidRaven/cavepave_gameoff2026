@@ -1,0 +1,174 @@
+{
+  "license": "CC0-1.0",
+  "files": [
+    {
+      "path": "kenney_cave/roguelikeDungeon_transparent.png",
+      "bytes": 31160,
+      "sha256": "3abd8d294c523fe78078e2123146a2b9d2c0f2dd3cfbbd60dec8f508c3fe8c2c",
+      "source": "kenney",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "path": "kenney_cave/License.txt",
+      "bytes": 634,
+      "sha256": "245cb769fa3d5f541c382bed8cf9f4c2c3247d7feeaa1ad673c106d849dedfb7",
+      "source": "kenney",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "path": "derived/broken_floor.png",
+      "bytes": 294,
+      "sha256": "9f4c3a7ba2700510c34db116025de7cdbad91369a26a760cd8d3fd8633168926",
+      "source": "kenney",
+      "modification": "Copy tile (11,3), enlarge jagged opening with original hole color from tile (12,3); add pixel rim"
+    },
+    {
+      "path": "kurohina/spark_sprite_strip9.png",
+      "bytes": 583,
+      "sha256": "dfd8156433c0b1942ac2c48484435c4c97807e88f05ae7b5cc7bd97606a7e26d",
+      "source": "spark",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "path": "derived/spark_neutral.png",
+      "bytes": 608,
+      "sha256": "98465b1603de25cf344b7ca29a76176cf2942932abe95f19fa44e05000b9633b",
+      "source": "spark",
+      "modification": "RGB set to white for runtime tinting; original alpha, 9 frames, order and duplicates preserved"
+    },
+    {
+      "path": "cpt_drunk_bear/explosion_00.png",
+      "bytes": 1435,
+      "sha256": "d8057600f2140f6e02fae971848a94e3a13529df261d56dd37071c2053c88e49",
+      "source": "explosion",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "path": "cpt_drunk_bear/explosion_01.png",
+      "bytes": 1523,
+      "sha256": "8d5327da76f6f550f6e2b9605f30029202170385760eb9efcf5e9fd396909c6f",
+      "source": "explosion",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "path": "cpt_drunk_bear/explosion_02.png",
+      "bytes": 2170,
+      "sha256": "651935ef2ca656d8cb8d724b25cb53fce11d5c8c5d92e8da0b6d8f2d797482a9",
+      "source": "explosion",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "path": "cpt_drunk_bear/explosion_03.png",
+      "bytes": 2719,
+      "sha256": "d4e647c6c73d5eba58a418d54c5c65d3ce2ba9b8108719278fe6026f2eb62695",
+      "source": "explosion",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "path": "cpt_drunk_bear/explosion_04.png",
+      "bytes": 2994,
+      "sha256": "81557442661aab5f62cc18b68b52bcffe82a0ca4d9302b8ae904d006f6ad9a1e",
+      "source": "explosion",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "path": "cpt_drunk_bear/explosion_05.png",
+      "bytes": 3735,
+      "sha256": "e9007a31072d0aee59fe810949f92b06d728c9a4d29f5414c9014473e336310f",
+      "source": "explosion",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "path": "cpt_drunk_bear/explosion_06.png",
+      "bytes": 4409,
+      "sha256": "7fff37b8f86eb9bb75a34de5df04c87d636475be96f806bc12034ceabd0a518a",
+      "source": "explosion",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "path": "cpt_drunk_bear/explosion_07.png",
+      "bytes": 4947,
+      "sha256": "8f313be07906aeb7f314f586ee468284104ada140dd8fb8057f53e026b4f5b66",
+      "source": "explosion",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "path": "cpt_drunk_bear/explosion_08.png",
+      "bytes": 4873,
+      "sha256": "b5b27088f325cf028faff3a84ea05861670e2e3b613f0f731d9ebba0638560a0",
+      "source": "explosion",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "path": "cpt_drunk_bear/explosion_09.png",
+      "bytes": 5111,
+      "sha256": "e0239967322521fd1d8db957e2d356c3e59cb4a8263a609175c70c973bc62fc8",
+      "source": "explosion",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "path": "cpt_drunk_bear/explosion_10.png",
+      "bytes": 6194,
+      "sha256": "10c7f22bc018f0cc872aa25162ccd0feee077f8ee4317ca863d6e647e4a44c61",
+      "source": "explosion",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "path": "cpt_drunk_bear/explosion_11.png",
+      "bytes": 6432,
+      "sha256": "1176c0525fd95d2ad64b75657b07e28af9d5f37e8d55835e230ed0c5c4feec1f",
+      "source": "explosion",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "path": "cpt_drunk_bear/explosion_12.png",
+      "bytes": 6924,
+      "sha256": "a0e31d0c03769eaad54f7af46ebab777d72fb0853bb9fd16a9d056f05fe5343a",
+      "source": "explosion",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "path": "cpt_drunk_bear/explosion_13.png",
+      "bytes": 7493,
+      "sha256": "73705cf82571b3183f648b7ad76e317a2d1433cdf03ce2ac864f4e77b22d420d",
+      "source": "explosion",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "path": "cpt_drunk_bear/explosion_14.png",
+      "bytes": 6692,
+      "sha256": "712d6b879170a1abb408c209a46a81e0065b72780dfcde300be7d23cacf65a7c",
+      "source": "explosion",
+      "modification": "Unmodified source bytes"
+    }
+  ],
+  "sources": {
+    "kenney": {
+      "creator": "Kenney Vleugels / Kenney",
+      "page": "https://opengameart.org/content/roguelike-caves-dungeons-pack",
+      "url": "https://opengameart.org/sites/default/files/Roguelike%20Cave%20pack.zip",
+      "cache": "roguelike-cave.zip",
+      "bytes": 188816,
+      "sha256": "8ee0f7ce911e7bc0c425e98783058870d0a49572440ab0b89a5f44e68b74f0bf",
+      "license": "CC0-1.0"
+    },
+    "spark": {
+      "creator": "kurohina",
+      "page": "https://opengameart.org/content/spark-effect",
+      "url": "https://opengameart.org/sites/default/files/spark_sprite_strip9.png",
+      "cache": "spark_sprite_strip9.png",
+      "bytes": 583,
+      "sha256": "dfd8156433c0b1942ac2c48484435c4c97807e88f05ae7b5cc7bd97606a7e26d",
+      "license": "CC0-1.0"
+    },
+    "explosion": {
+      "creator": "CptDrunkBear",
+      "page": "https://opengameart.org/content/pixel-explosion",
+      "url": "https://opengameart.org/sites/default/files/explosion_sprites.zip",
+      "cache": "explosion_sprites.zip",
+      "bytes": 69813,
+      "sha256": "770de2210b9f782aa5276f82bda20cf9a5bd3fcd4511f09b2a054f34c7edf3c6",
+      "license": "CC0-1.0"
+    }
+  }
+}

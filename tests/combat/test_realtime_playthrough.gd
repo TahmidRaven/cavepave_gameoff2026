@@ -8,6 +8,7 @@ func _initialize() -> void:
 	_run.call_deferred()
 
 func _run() -> void:
+	var weapon_only := OS.get_cmdline_user_args().has("--weapon-only")
 	var battle = load("res://scenes/combat/battle.tscn").instantiate()
 	root.add_child(battle)
 	await process_frame
@@ -46,7 +47,7 @@ func _run() -> void:
 		if frame % 12 == 3:
 			Input.action_release(&"cast_left")
 			Input.action_release(&"cast_right")
-		if frame % 12 == 0:
+		if not weapon_only and frame % 12 == 0:
 			for slot in range(state.deck.hand.size()):
 				if not state.deck.hand[slot].is_empty() and state.deck.hand[slot].cost <= state.deck.mana:
 					Input.action_press(&"cast_left" if slot == 0 else &"cast_right")
@@ -56,9 +57,12 @@ func _run() -> void:
 	release_inputs()
 	var result: Dictionary = battle.get_state()
 	expect(result.outcome == &"victory", "The production encounter is winnable through movement, mana spells and the free weapon")
-	expect(result.deck.casts >= 12 and result.deck.shuffles >= 2, "The complete journey exercises repeated deck cycles, not just weapon damage")
+	if weapon_only:
+		expect(result.deck.casts == 0 and result.deck.shuffles == 0, "The weapon-focused journey wins without casting or shuffling")
+	else:
+		expect(result.deck.casts >= 12 and result.deck.shuffles >= 2, "The complete journey exercises repeated deck cycles, not just weapon damage")
 	expect(seen.size() == 5, "All five replacement spatial sequences occur in the production fight")
-	print("Automated reference fight: %.2fs; HP %d; spells %d; shuffles %d" % [elapsed, result.arthur_hp, result.deck.casts, result.deck.shuffles])
+	print("Automated Scar fight (%s): %.2fs; HP %d; spells %d; shuffles %d" % ["weapon only" if weapon_only else "full kit", elapsed, result.arthur_hp, result.deck.casts, result.deck.shuffles])
 	await capture("03-victory")
 	expect(battle.retry_encounter(), "The result menu restarts the entire encounter")
 	expect(battle.get_state().deck.casts == 0 and battle.get_state().spell_power == 0 and battle.get_state().shield == 0,
@@ -104,7 +108,10 @@ func release_inputs() -> void:
 		Input.action_release(action)
 
 func capture(label: String) -> void:
-	var arguments := OS.get_cmdline_user_args()
+	var arguments := PackedStringArray()
+	for argument in OS.get_cmdline_user_args():
+		if not argument.begins_with("--"):
+			arguments.append(argument)
 	if arguments.is_empty():
 		return
 	DirAccess.make_dir_recursive_absolute(arguments[0])

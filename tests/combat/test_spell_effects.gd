@@ -34,11 +34,13 @@ func _run() -> void:
 	arena.loadout.cards.assign([load("res://resources/combat/spells/sky_spark.tres"), load("res://resources/combat/spells/mend.tres")])
 	arena.loadout.shuffle_freeze_seconds = 0.0
 	arena.get_node("Fighters/Scar").spawn_cell = Vector2i(5, 2)
+	arena.get_node("Fighters/Scar").stats = arena.get_node("Fighters/Scar").stats.duplicate()
+	arena.get_node("Fighters/Scar").stats.max_hp = 1000
 	root.add_child(arena)
 	await process_frame
 	arena.start()
 	await cast_named(arena, &"sky_spark")
-	expect(arena.get_state().scar_hp == 1950, "Sky Spark strikes exactly four tiles forward, not the nearest target")
+	expect(arena.get_state().scar_hp == 950, "Sky Spark strikes exactly four tiles forward, not the nearest target")
 	await cast_named(arena, &"mend")
 	expect(arena.get_state().arthur_hp == 200, "Mend cannot heal beyond maximum HP")
 	arena.queue_free()

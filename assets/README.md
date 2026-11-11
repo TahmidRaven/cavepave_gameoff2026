@@ -16,6 +16,9 @@ Source images, transparency, duplicate frames, and audio are copied unchanged.
 - `audio/`: the supplied title music, earlier music demo, and footstep examples.
 - `fonts/`: the separately supplied m5x7 font, source hash, author, and upstream
   license evidence. See `fonts/README.md`; it is not part of the 124-file manifest.
+- `external/combat_polish/`: separately imported CC0 Kenney tiles, kurohina sparks
+  and CptDrunkBear explosions, documented derivatives and source/hash manifest.
+  See its README for license declarations and reproducible import instructions.
 
 Arthur's existing 23 base frames match the delivery. The ranged canvas is wider;
 presentation uses explicit ground anchors instead of cropping or resizing files.

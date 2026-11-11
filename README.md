@@ -49,10 +49,19 @@ lock when announced. Coaching is brief/skippable and does not restrict combat.
 Retry resets HP, deck, mana, power, shield, terrain and all pending hazards. The
 complete current hit batch resolves before outcomes; simultaneous KO is defeat.
 
-First-pass tuning: Arthur/Scar **200/2000 HP**, movement **0.10s**, free weapon
+First-miniboss tuning: Arthur/Scar **200/800 HP**, movement **0.10s**, free weapon
 **2 damage / 0.15s**, mana **8 maximum / 1 per second**. All are editable Resources,
 not measured reference timings or independently validated balance. This is not an
 exact port of the video's seven upgraded spells, status catalog or final-boss story.
+
+The arena uses free **CC0 pixel tiles and VFX**: Kenney's cave/dungeon floor,
+kurohina's hit sparks and CptDrunkBear's explosions. Intact, cracked and broken
+tiles have distinct textures; warnings keep their red outlines. See
+[sources, licenses and derivatives](assets/external/combat_polish/README.md).
+Scar's reduction from 2,000 to 800 HP changes the ideal free-weapon budget from
+150s to 60s. Scripted checks win in about 17–19s with the full kit and 74s with
+only the weapon (80/200 HP remaining); randomized hands vary the full-kit result.
+These are automated routes, not human balance approval.
 
 ## Edit in Godot
 
@@ -61,6 +70,8 @@ exact port of the video's seven upgraded spells, status catalog or final-boss st
   scenes, loadout and ordered pattern Resources.
 - `resources/combat/`: layout/terrain, fighter stats, loadout and five patterns.
 - `resources/combat/spells/`: card costs, effects, amounts, descriptions and colors.
+- `resources/combat/presentation/` and `scenes/combat/effects/`: terrain textures,
+  nonlooping pixel animations and bounded world/casting VFX layers.
 - `scenes/characters/`: supplied AnimatedSprite2D frames and firing cues.
 - `scenes/demo.tscn`: prototype HUD, music, spawns and typed dialogue Resources.
 

@@ -51,6 +51,11 @@ Current contract: [Reference combat](docs/plans/reference-combat.md). Baseline `
 
 - [x] DIALOGUE-01 Corrected the omitted supplied Ker opening: yesterday's Arthur/Field notes are replaced, the original Ker idle actor appears in the village, and an editable Resource retains the entire verse including whitespace. Eleven two-line pages fit the compact dock. Independent source comparison, all fourteen headless suites and three normal-speed rendered world checks pass, including actual touch Continue, exact displayed verse order/speaker, immutable source and exploration/combat handoff. Separate standards/spec reviews have no findings. This does not implement unspecified Raze/shop conversations or the complete chapter; previous ZIPs keep their recorded older opening.
 
+## Arena art and HP polish
+
+- [x] POLISH-01 Imported CC0 Kenney floor tiles, kurohina sparks and CptDrunkBear explosions with unchanged selected originals, original Kenney license, documented derivatives and pinned source/file hashes. Distinct intact/cracked/broken tiles, actual impacts/casts/breaks/explosions, shared cap, pause/charm and cleanup pass. Sixteen suites, normal-speed rendered terrain/warnings/VFX/combat/flow, clean import and single-threaded Compatibility export pass. Separate standards/spec reviews resolved optional-VFX gating and replacement-scene cleanup, with no remaining findings. All 124 handoff files and three historical ZIPs rehash unchanged. Local Web startup has no console warnings/errors; browser visual/gameplay verification was limited by the hidden desktop tab. No new release ZIP/publication.
+- [x] POLISH-02 Scar now has 800 HP instead of 2,000; Arthur remains 200, weapon/deck/enemy damage and patterns unchanged. Ideal free-weapon budget 60s instead of 150s. Scripted full-kit runs take about 17–19s with 200 HP remaining; weapon-only takes 74.08s headless / 74.03s rendered with 80 HP remaining, zero casts/shuffles. Both outcomes/full retry pass; all five patterns still occur. Production hands are randomized and human balance/audio approval remains open. Evidence: `docs/plans/combat-polish.md`.
+
 ## Release follow-up
 
 - [ ] Confirm final asset redistribution permissions and credits before release.

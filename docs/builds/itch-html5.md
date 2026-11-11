@@ -5,6 +5,18 @@ does not authorize uploading or publishing it to itch.io.
 
 ## Current reference-based replacement
 
+**Later native arena polish:** current source includes CC0 Kenney floor tiles,
+kurohina sparks, CptDrunkBear explosions and **800-HP Scar** (Arthur remains 200).
+All sixteen headless suites and native rendered combat/flow/VFX checks pass;
+scripted full-kit about 17–19s, weapon-only about 74s/80 HP remaining. See the
+[polish evidence](../plans/combat-polish.md) for limits and provenance.
+A clean Godot 4.7.2 single-threaded Compatibility export was verified locally at
+`builds/qa/combat-polish/web/`. HTTP startup loaded the runtime/canvas without
+isolation headers or console warnings/errors. The desktop browser tab was hidden,
+so screenshots/current Web gameplay were not verified. No new release ZIP or
+publication was made; all three historical ZIPs rehash unchanged. The package
+recorded below does **not** contain this polish, control revision or Ker correction.
+
 **Later native control revision:** current source uses WASD/arrows, Q/C spells,
 and X weapon (Space shuffle / Esc pause). The recorded `9cb1a3e` ZIP below still
 uses its original arrows / Q/W / E controls. It was not rebuilt or overwritten by

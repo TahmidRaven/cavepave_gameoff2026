@@ -1,0 +1,25 @@
+[gd_resource type="SpriteFrames" load_steps=16 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/external/combat_polish/cpt_drunk_bear/explosion_00.png" id="f0"]
+[ext_resource type="Texture2D" path="res://assets/external/combat_polish/cpt_drunk_bear/explosion_01.png" id="f1"]
+[ext_resource type="Texture2D" path="res://assets/external/combat_polish/cpt_drunk_bear/explosion_02.png" id="f2"]
+[ext_resource type="Texture2D" path="res://assets/external/combat_polish/cpt_drunk_bear/explosion_03.png" id="f3"]
+[ext_resource type="Texture2D" path="res://assets/external/combat_polish/cpt_drunk_bear/explosion_04.png" id="f4"]
+[ext_resource type="Texture2D" path="res://assets/external/combat_polish/cpt_drunk_bear/explosion_05.png" id="f5"]
+[ext_resource type="Texture2D" path="res://assets/external/combat_polish/cpt_drunk_bear/explosion_06.png" id="f6"]
+[ext_resource type="Texture2D" path="res://assets/external/combat_polish/cpt_drunk_bear/explosion_07.png" id="f7"]
+[ext_resource type="Texture2D" path="res://assets/external/combat_polish/cpt_drunk_bear/explosion_08.png" id="f8"]
+[ext_resource type="Texture2D" path="res://assets/external/combat_polish/cpt_drunk_bear/explosion_09.png" id="f9"]
+[ext_resource type="Texture2D" path="res://assets/external/combat_polish/cpt_drunk_bear/explosion_10.png" id="f10"]
+[ext_resource type="Texture2D" path="res://assets/external/combat_polish/cpt_drunk_bear/explosion_11.png" id="f11"]
+[ext_resource type="Texture2D" path="res://assets/external/combat_polish/cpt_drunk_bear/explosion_12.png" id="f12"]
+[ext_resource type="Texture2D" path="res://assets/external/combat_polish/cpt_drunk_bear/explosion_13.png" id="f13"]
+[ext_resource type="Texture2D" path="res://assets/external/combat_polish/cpt_drunk_bear/explosion_14.png" id="f14"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("f0")}, {"duration": 1.0, "texture": ExtResource("f1")}, {"duration": 1.0, "texture": ExtResource("f2")}, {"duration": 1.0, "texture": ExtResource("f3")}, {"duration": 1.0, "texture": ExtResource("f4")}, {"duration": 1.0, "texture": ExtResource("f5")}, {"duration": 1.0, "texture": ExtResource("f6")}, {"duration": 1.0, "texture": ExtResource("f7")}, {"duration": 1.0, "texture": ExtResource("f8")}, {"duration": 1.0, "texture": ExtResource("f9")}, {"duration": 1.0, "texture": ExtResource("f10")}, {"duration": 1.0, "texture": ExtResource("f11")}, {"duration": 1.0, "texture": ExtResource("f12")}, {"duration": 1.0, "texture": ExtResource("f13")}, {"duration": 1.0, "texture": ExtResource("f14")}],
+"loop": false,
+"name": &"explosion",
+"speed": 30.0
+}]

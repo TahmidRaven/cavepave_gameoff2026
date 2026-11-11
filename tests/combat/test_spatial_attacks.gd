@@ -72,7 +72,14 @@ func _run() -> void:
 		await frames(8)
 		Input.action_release(&"combat_right")
 		expect(arena.get_state().arthur == Vector2i(1, 0), "Bomb structures occupy their tiles and block movement")
-		await frames(110)
+		await frames(26)
+		var saw_explosion := false
+		for effect in arena.get_node("Effects/World").get_children():
+			if effect is AnimatedSprite2D and effect.animation == &"explosion":
+				saw_explosion = true
+		expect(saw_explosion, "A real bomb detonation plays the imported pixel explosion")
+		await capture("bomb-explosion")
+		await frames(84)
 		expect(arena.get_state().bombs.is_empty(), "Detonating one bomb sends cardinal shots that chain through the others")
 		arena.start()
 		expect(arena.get_state().bombs.is_empty() and arena.get_state().projectiles.is_empty(), "Retry removes bomb structures and every chain projectile")
@@ -90,3 +97,11 @@ func expect(condition: bool, message: String) -> void:
 	if not condition:
 		failed = true
 		push_error("FAIL: " + message)
+
+func capture(label: String) -> void:
+	var arguments := OS.get_cmdline_user_args()
+	if arguments.is_empty():
+		return
+	DirAccess.make_dir_recursive_absolute(arguments[0])
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png(arguments[0].path_join(label + ".png"))

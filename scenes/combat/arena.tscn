@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=25 format=3]
 
 [ext_resource type="Script" path="res://scripts/combat/arena.gd" id="arena"]
 [ext_resource type="Script" path="res://scripts/combat/arena_board.gd" id="board"]
@@ -20,6 +20,10 @@
 [ext_resource type="Script" path="res://scripts/combat/enemy_sequence.gd" id="sequence"]
 [ext_resource type="Resource" path="res://resources/combat/arthur_loadout.tres" id="loadout"]
 [ext_resource type="Script" path="res://scripts/combat/spell_deck.gd" id="deck"]
+[ext_resource type="Texture2D" path="res://resources/combat/presentation/intact_floor.tres" id="intact_floor"]
+[ext_resource type="Texture2D" path="res://resources/combat/presentation/cracked_floor.tres" id="cracked_floor"]
+[ext_resource type="Texture2D" path="res://assets/external/combat_polish/derived/broken_floor.png" id="broken_floor"]
+[ext_resource type="PackedScene" path="res://scenes/combat/effects/effects.tscn" id="effects"]
 
 [node name="Arena" type="Control"]
 layout_mode = 3
@@ -38,6 +42,7 @@ loadout = ExtResource("loadout")
 patterns = Array[ExtResource("pattern")]([ExtResource("charge"), ExtResource("rain"), ExtResource("wave"), ExtResource("vertical"), ExtResource("bombs")])
 
 [node name="Board" type="Control" parent="."]
+texture_filter = 1
 clip_contents = true
 layout_mode = 0
 offset_left = 96.0
@@ -47,6 +52,9 @@ offset_bottom = 608.0
 mouse_filter = 2
 script = ExtResource("board")
 layout = ExtResource("layout")
+intact_texture = ExtResource("intact_floor")
+cracked_texture = ExtResource("cracked_floor")
+broken_texture = ExtResource("broken_floor")
 
 [node name="Fighters" type="Node2D" parent="."]
 y_sort_enabled = true
@@ -90,3 +98,5 @@ one_shot = true
 [node name="BlastClock" type="Timer" parent="."]
 process_callback = 0
 one_shot = true
+
+[node name="Effects" parent="." instance=ExtResource("effects")]
