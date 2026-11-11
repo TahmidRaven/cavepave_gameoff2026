@@ -42,6 +42,18 @@ func _run() -> void:
 	await tap_key(KEY_C)
 	expect(arena.get_state().deck.casts == 2 and arena.get_state().arthur == Vector2i(1, 1),
 		"Physical Q and C cast the two loaded spells without moving Arthur")
+	arena.get_node("Fighters/Arthur").spawn_cell = Vector2i(1, 2)
+	arena.start()
+	await tap_key(KEY_X)
+	expect(arena.get_state().projectiles.is_empty() and arena.get_state().scar_hp == 800,
+		"The old X binding no longer fires")
+	await tap_key(KEY_SPACE, 30)
+	expect(arena.get_state().scar_hp < 800 and arena.get_state().deck.shuffles == 0 and arena.get_state().deck.casts == 0,
+		"Holding physical Space fires repeatedly without shuffling or casting")
+	arena.start()
+	await tap_key(KEY_R)
+	expect(arena.get_state().deck.shuffles == 1 and arena.get_state().projectiles.is_empty(),
+		"Physical R manually shuffles without firing the weapon")
 	arena.queue_free()
 	await process_frame
 	arena = load("res://scenes/combat/arena.tscn").instantiate()
@@ -84,13 +96,13 @@ func frames(count: int) -> void:
 	for frame in range(count):
 		await physics_frame
 
-func tap_key(key: Key) -> void:
+func tap_key(key: Key, held_frames := 3) -> void:
 	var event := InputEventKey.new()
 	event.physical_keycode = key
 	event.pressed = true
 	Input.parse_input_event(event)
 	Input.flush_buffered_events()
-	await frames(3)
+	await frames(held_frames)
 	event = InputEventKey.new()
 	event.physical_keycode = key
 	Input.parse_input_event(event)

@@ -13,7 +13,7 @@ Run each scene suite with `godot --headless --path . --script res://<path>`:
 | `tests/characters/test_animation_imports.gd` | Arthur/Haze/Ker frames, order, transparency, loops |
 | `tests/characters/test_arthur_controller.gd` | Existing exploration input/movement/animation lifecycle |
 | `tests/characters/test_demo_assets.gd` | Original ranged/Scar frame counts, playback, firing cues |
-| `tests/combat/test_realtime_arena.gd` | Whole-board movement, physical WASD without accidental casts, Q/C spell keys, no wrapping, inward half-facing, cracked/broken terrain and repair |
+| `tests/combat/test_realtime_arena.gd` | Whole-board movement, physical WASD/Q/C, Space fire without shuffle, R shuffle without fire, retired X, inward half-facing and terrain |
 | `tests/combat/test_spell_deck.gd` | Two slots, right-slot compaction, empty-slot keys, costs, regeneration, manual/automatic shuffle |
 | `tests/combat/test_spell_effects.gd` | Power/burst scaling, shield loss, explicit shuffle artifact timing, targeted strike, healing cap, reset |
 | `tests/combat/test_realtime_encounter.gd` | Locked charge/rain warnings, independently moving Scar, cardinal splits and terrain damage |
@@ -21,11 +21,11 @@ Run each scene suite with `godot --headless --path . --script res://<path>`:
 | `tests/combat/test_realtime_lifecycle.gd` | Outcomes/hazard cleanup, retry, input release gating, suspension, simultaneous knockout |
 | `tests/combat/test_combat_authoring.gd` | Packed scene sprites/UI, actual configurable 6×3 encounter, stats, invalid spawn rejection |
 | `tests/combat/test_combat_presentation.gd` | Distinct editable pixel tiles, actual impact/cast/break VFX, pause/charm, animation cleanup, shared cap and invalid configuration |
-| `tests/combat/test_boss_balance.gd` | Authored 800-HP Scar / unchanged 200-HP Arthur and 60s ideal free-weapon budget |
+| `tests/combat/test_boss_balance.gd` | Authored 800-HP Scar / 600-HP Arthur and 60s ideal free-weapon budget |
 | `tests/combat/test_realtime_playthrough.gd` | Full production-default victory, retry, defeat via actual running battle |
 | `tests/world/test_demo_flow.gd` | Preserved dialogue/music/exploration, controls, immediate prompts, rendered touch/floor check |
 | `tests/world/test_ker_opening.gd` | Actual opening uses Ker and all supplied verse lines; exact source, eleven two-line pages, speaker, compact fit and exploration handoff |
-| `tests/world/test_realtime_flow.gd` | Actual village/forest → realtime fight, held E, physical fire/pause, nonblocking coaching, focus notification, retry/return/replay |
+| `tests/world/test_realtime_flow.gd` | Actual village/forest → compact realtime fight, held E, physical Space/pause, focus, 600-HP retry/return/replay |
 
 These replace the turn-rule/preview/action-lock and rejected custom row-Shift
 assertions; neither obsolete engine remains as a parallel game mode. Current
@@ -57,7 +57,15 @@ quality. Native focus notification tests complement, not replace, actual exporte
 browser focus/input checks. See [HTML5 checks](../docs/builds/itch-html5.md).
 
 Pass `-- --weapon-only` to the production playthrough for a no-spell/no-shuffle
-route (a capture directory may precede the flag). Current 800-HP measurements:
+route (a capture directory may precede the flag). Current 600/800-HP headless
+measurements: full kit **20.27s / 20.67s, 24 casts, four shuffles, 600 HP**; weapon-only
+**74.08s, zero casts/shuffles, 480 HP**. Both outcomes and full retry pass. Production
+hands are randomized, not a deterministic timing guarantee or human balance test.
+Current rendered full-kit run: **23.48s, 26 casts, four shuffles, 600 HP**.
+The authoring suite also verifies real viewport pointer targeting for both native
+spell tooltips; rendered tooltip capture is available through its capture argument.
+
+Historical 200/800-HP measurements, before the latest control/health/HUD revision:
 headless full kit 17.23–18.77s, 21–23 casts, three shuffles, 200 HP remaining;
 weapon-only 74.08s headless / 74.03s rendered, zero casts/shuffles, 80 HP remaining. A normal-speed rendered
 full-kit final recheck took 17.47s, 22 casts, three shuffles, 200 HP. Production deck order

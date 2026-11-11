@@ -51,7 +51,7 @@ func _run() -> void:
 		Input.action_press(&"combat_left")
 		await frames(10)
 		Input.action_release(&"combat_left")
-		expect(arena.get_state().arthur == Vector2i(0, 0) and arena.get_state().arthur_hp == 200 and arena.get_state().projectiles == frozen_shots,
+		expect(arena.get_state().arthur == Vector2i(0, 0) and arena.get_state().arthur_hp == 600 and arena.get_state().projectiles == frozen_shots,
 			"Walking onto a frozen hostile shot neither damages Arthur nor consumes the shot during artifact time-stop")
 		arena.queue_free()
 		await process_frame

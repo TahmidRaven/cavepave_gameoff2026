@@ -12,7 +12,7 @@ func _run() -> void:
 	var battle = load("res://scenes/combat/battle.tscn").instantiate()
 	root.add_child(battle)
 	await process_frame
-	battle.start_coached_battle()
+	battle.start_battle()
 	await capture("01-spell-hand")
 	var elapsed := 0.0
 	var seen: Dictionary = {}

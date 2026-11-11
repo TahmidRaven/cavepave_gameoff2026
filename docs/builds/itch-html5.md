@@ -5,8 +5,19 @@ does not authorize uploading or publishing it to itch.io.
 
 ## Current reference-based replacement
 
-**Later native arena polish:** current source includes CC0 Kenney floor tiles,
-kurohina sparks, CptDrunkBear explosions and **800-HP Scar** (Arthur remains 200).
+**Latest native control/readability revision:** Space fires (replacing X), R
+manually shuffles, Arthur has **600 HP** and Scar stays **800 HP**. The compact
+HUD removes the coaching panel and permanent card descriptions, repeated warning
+instructions and idle slogans; spell descriptions remain on hover. Earlier ZIPs
+below retain their recorded old controls/health/text. Current contract:
+[controls and readability](../plans/combat-readability.md).
+All sixteen suites and rendered native world/fight/tooltip checks pass. Final
+clean import and single-threaded Compatibility export at
+`builds/qa/combat-readability/web/` pass without warnings/errors. This export was
+not packaged/published or used for a current browser gameplay/visual sign-off.
+
+**Earlier arena polish milestone:** source includes CC0 Kenney floor tiles,
+kurohina sparks, CptDrunkBear explosions and **800-HP Scar** (Arthur was 200).
 All sixteen headless suites and native rendered combat/flow/VFX checks pass;
 scripted full-kit about 17–19s, weapon-only about 74s/80 HP remaining. See the
 [polish evidence](../plans/combat-polish.md) for limits and provenance.
@@ -17,7 +28,7 @@ so screenshots/current Web gameplay were not verified. No new release ZIP or
 publication was made; all three historical ZIPs rehash unchanged. The package
 recorded below does **not** contain this polish, control revision or Ker correction.
 
-**Later native control revision:** current source uses WASD/arrows, Q/C spells,
+**Earlier native control revision:** used WASD/arrows, Q/C spells,
 and X weapon (Space shuffle / Esc pause). The recorded `9cb1a3e` ZIP below still
 uses its original arrows / Q/W / E controls. It was not rebuilt or overwritten by
 the control-only change; its export evidence remains tied to that source.

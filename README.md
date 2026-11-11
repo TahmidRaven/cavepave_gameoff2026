@@ -23,8 +23,8 @@ Our characters, animation frames, music, m5x7 and exploration/dialogue remain.
 | Dialogue | E reveals/advances; touch devices show Continue |
 | Combat movement | WASD or arrows; orthogonal steps anywhere on the neutral 8×4 board |
 | Spells | Q left slot / C right slot; pay the displayed mana cost |
-| Weapon | Hold X; free straight shots while moving or reloading |
-| Shuffle | Space; also automatic when the deck is exhausted |
+| Weapon | Hold Space; free straight shots while moving or reloading |
+| Shuffle | R; also automatic when the deck is exhausted |
 | Pause | Esc; window/browser focus loss pauses until explicit Resume |
 | Music | M or the music button |
 | Results | Retry or return to the forest; interact again to replay Scar |
@@ -45,11 +45,12 @@ or casting; this represents the reference build's artifact, not universal shuffl
 
 Scar cycles through moving column charges, splitting cross rain, multi-row
 travelling waves/pushes, vertical stakes and destructible seed-bomb chains. Targets
-lock when announced. Coaching is brief/skippable and does not restrict combat.
+lock when announced. The fight uses a compact HUD without a coaching panel or
+permanent card descriptions; hover a spell name for its details.
 Retry resets HP, deck, mana, power, shield, terrain and all pending hazards. The
 complete current hit batch resolves before outcomes; simultaneous KO is defeat.
 
-First-miniboss tuning: Arthur/Scar **200/800 HP**, movement **0.10s**, free weapon
+First-miniboss tuning: Arthur/Scar **600/800 HP**, movement **0.10s**, free weapon
 **2 damage / 0.15s**, mana **8 maximum / 1 per second**. All are editable Resources,
 not measured reference timings or independently validated balance. This is not an
 exact port of the video's seven upgraded spells, status catalog or final-boss story.
@@ -59,13 +60,16 @@ kurohina's hit sparks and CptDrunkBear's explosions. Intact, cracked and broken
 tiles have distinct textures; warnings keep their red outlines. See
 [sources, licenses and derivatives](assets/external/combat_polish/README.md).
 Scar's reduction from 2,000 to 800 HP changes the ideal free-weapon budget from
-150s to 60s. Scripted checks win in about 17–19s with the full kit and 74s with
-only the weapon (80/200 HP remaining); randomized hands vary the full-kit result.
-These are automated routes, not human balance approval.
+150s to 60s. Before Arthur's increase to 600 HP, scripted checks won in about
+17–19s with the full kit and 74s with only the weapon (80/200 HP remaining).
+Those are historical automated routes, not human balance approval.
+With Arthur at 600 HP, observed headless runs took 20.27–20.67s full-kit
+(600 HP remaining) or 74.08s weapon-only (480 HP remaining). A rendered full-kit
+run took 23.48s. Random hands vary the route; human testing remains open.
 
 ## Edit in Godot
 
-- `scenes/combat/battle.tscn`: actual card/HUD controls, coaching and result menus.
+- `scenes/combat/battle.tscn`: compact card/HUD controls and pause/result menus.
 - `scenes/combat/arena.tscn`: board rectangle, actor spawns, timers, projectile/bomb
   scenes, loadout and ordered pattern Resources.
 - `resources/combat/`: layout/terrain, fighter stats, loadout and five patterns.

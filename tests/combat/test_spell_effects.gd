@@ -42,7 +42,7 @@ func _run() -> void:
 	await cast_named(arena, &"sky_spark")
 	expect(arena.get_state().scar_hp == 950, "Sky Spark strikes exactly four tiles forward, not the nearest target")
 	await cast_named(arena, &"mend")
-	expect(arena.get_state().arthur_hp == 200, "Mend cannot heal beyond maximum HP")
+	expect(arena.get_state().arthur_hp == 600, "Mend cannot heal beyond maximum HP")
 	arena.queue_free()
 	await process_frame
 	arena = load("res://scenes/combat/arena.tscn").instantiate()

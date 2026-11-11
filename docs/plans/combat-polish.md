@@ -1,5 +1,9 @@
 # Pixel arena polish and first-miniboss balance
 
+Historical milestone: later [controls/readability changes](combat-readability.md)
+raise Arthur to 600 HP and use Space fire/R shuffle. The 200-HP/X results below
+remain evidence of this earlier milestone, not current defaults.
+
 User request: use free online tiles (including broken terrain), pixel VFX, and
 balance the boss HP. Baseline `1491b05`; preserve Ker's supplied opening, supplied
 characters/audio, WASD/QCX controls, reference combat mechanics and old archives.

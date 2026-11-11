@@ -83,7 +83,7 @@ mouse_filter = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "ARTHUR  200 / 200"
+text = "ARTHUR  600 / 600"
 
 [node name="ArthurBar" type="ProgressBar" parent="Header/Row/Arthur"]
 unique_name_in_owner = true
@@ -99,7 +99,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.95, 0.73, 0.4, 1)
-text = "MANA 8 / 8\nSHIELD 0   POWER +0\nDECK 6 / 6"
+text = "MANA 8 / 8"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -132,7 +132,7 @@ offset_top = 152.0
 offset_bottom = 192.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.57, 0.49, 1)
-text = "COLUMN CHARGE  /  MOVE ACROSS COLUMNS"
+text = "COLUMN CHARGE"
 horizontal_alignment = 1
 
 [node name="Footer" type="MarginContainer" parent="."]
@@ -158,7 +158,7 @@ mouse_filter = 2
 theme_override_constants/separation = 16
 
 [node name="LeftCard" type="PanelContainer" parent="Footer/Column/Hand"]
-custom_minimum_size = Vector2(0, 88)
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
@@ -170,17 +170,11 @@ layout_mode = 2
 [node name="LeftSpell" type="Label" parent="Footer/Column/Hand/LeftCard/Column"]
 unique_name_in_owner = true
 layout_mode = 2
+mouse_filter = 1
 text = "Q  /  LEFT SPELL"
 
-[node name="LeftDescription" type="Label" parent="Footer/Column/Hand/LeftCard/Column"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "Next loaded spell"
-autowrap_mode = 2
-
 [node name="RightCard" type="PanelContainer" parent="Footer/Column/Hand"]
-custom_minimum_size = Vector2(0, 88)
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
@@ -192,39 +186,13 @@ layout_mode = 2
 [node name="RightSpell" type="Label" parent="Footer/Column/Hand/RightCard/Column"]
 unique_name_in_owner = true
 layout_mode = 2
+mouse_filter = 1
 text = "C  /  RIGHT SPELL"
-
-[node name="RightDescription" type="Label" parent="Footer/Column/Hand/RightCard/Column"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "Next loaded spell"
-autowrap_mode = 2
 
 [node name="Controls" type="Label" parent="Footer/Column"]
 layout_mode = 2
-text = "WASD / arrows  move     Q / C  cast     X  weapon     Space  shuffle     Esc  pause"
+text = "WASD move    Q / C cast    Space fire    R shuffle    Esc pause"
 horizontal_alignment = 1
-
-[node name="Guide" type="HBoxContainer" parent="Footer/Column"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 24
-
-[node name="GuideText" type="Label" parent="Footer/Column/Guide"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-text = "WASD moves. Q / C cast spells. Hold X to fire freely."
-autowrap_mode = 2
-
-[node name="SkipGuide" type="Button" parent="Footer/Column/Guide"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(160, 48)
-layout_mode = 2
-focus_mode = 0
-text = "Skip guide"
 
 [node name="Menu" type="CenterContainer" parent="."]
 visible = false
@@ -268,9 +236,6 @@ text = "Retry"
 unique_name_in_owner = true
 layout_mode = 2
 text = "Return to forest"
-
-[node name="GuideClock" type="Timer" parent="."]
-one_shot = true
 
 [node name="FocusGuard" type="Node" parent="."]
 script = ExtResource("focus")

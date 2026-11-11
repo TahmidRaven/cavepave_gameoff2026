@@ -23,8 +23,10 @@ func _run() -> void:
 	await frames(2)
 	send_key(KEY_E, false)
 	var state: Dictionary = demo.get_demo_state()
-	expect(state.battle.columns == 8 and state.battle.arthur_hp == 200 and state.tutorial.active,
-		"The actual Scar interaction starts the realtime arena with nonblocking coaching")
+	expect(state.battle.columns == 8 and state.battle.arthur_hp == 600,
+		"The actual Scar interaction starts the realtime arena with Arthur's requested HP")
+	expect(demo.get_node("UI/Battle").find_child("Guide", true, false) == null,
+		"Actual encounter entry has no extra coaching panel")
 	expect(not demo.get_node("UI/MusicButton").is_visible_in_tree(), "The exploration music button cannot overlap Scar's combat HP")
 	expect(state.battle.arthur == Vector2i(1, 2) and state.battle.projectiles.is_empty() and state.battle.deck.casts == 0,
 		"The held dialogue E key does not fire into the fresh encounter")
@@ -34,16 +36,14 @@ func _run() -> void:
 		quit(1)
 		return
 	await capture("01-realtime-entry")
-	# Physical X exercises the weapon mapping independently of dialogue E.
+	# Physical Space exercises the weapon mapping independently of dialogue E.
 	await frames(2)
-	send_key(KEY_X, true)
+	send_key(KEY_SPACE, true)
 	await frames(30)
-	send_key(KEY_X, false)
-	expect(demo.get_demo_state().battle.scar_hp < state.battle.scar_hp, "Physical fire works during coaching without waiting for a lesson")
+	send_key(KEY_SPACE, false)
+	expect(demo.get_demo_state().battle.scar_hp < state.battle.scar_hp and demo.get_demo_state().battle.deck.shuffles == 0,
+		"Physical Space fires immediately without also shuffling")
 	expect(demo.get_demo_state().arthur_position == world_position, "Exploration remains frozen during the realtime fight")
-	var progress: Dictionary = demo.get_demo_state().battle
-	expect(demo.skip_tutorial(), "Coaching is skippable while combat is running")
-	expect(demo.get_demo_state().battle == progress and not demo.get_demo_state().tutorial.active, "Skipping guidance does not reset or pause combat")
 	send_key(KEY_ESCAPE, true)
 	send_key(KEY_ESCAPE, false)
 	await process_frame
@@ -71,19 +71,19 @@ func _run() -> void:
 	send_key(KEY_ESCAPE, false)
 	await process_frame
 	expect(demo.retry_battle(), "Retry is available in the actual encounter")
-	expect(demo.get_demo_state().battle.arthur == Vector2i(1, 2) and demo.get_demo_state().battle.scar_hp == 800 and demo.get_demo_state().battle.deck.casts == 0, "Retry restores spawn, HP and the spell deck")
+	expect(demo.get_demo_state().battle.arthur == Vector2i(1, 2) and demo.get_demo_state().battle.arthur_hp == 600 and demo.get_demo_state().battle.scar_hp == 800 and demo.get_demo_state().battle.deck.casts == 0, "Retry restores spawn, HP and the spell deck")
 	expect(demo.return_from_battle(), "Leave safely returns through aftermath dialogue")
 	finish_dialogue(demo)
 	expect(demo.get_demo_state().mode == &"exploration" and demo.get_demo_state().arthur_position == world_position, "Aftermath restores the same exploration position")
 	expect(demo.get_node("UI/MusicButton").is_visible_in_tree(), "Returning to exploration restores the music button")
 	expect(demo.interact(), "The encounter can be replayed")
 	finish_dialogue(demo)
-	expect(not demo.get_demo_state().tutorial.active, "Dismissed guidance is not forced on replay")
+	expect(demo.get_demo_state().mode == &"battle" and demo.get_demo_state().battle.arthur_hp == 600, "Replay starts cleanly without restoring the removed guide")
 	demo.queue_free()
 	await process_frame
 	await create_timer(0.1, true, false, true).timeout
 	if not failed:
-		print("PASS: Real village/forest realtime handoff, coaching, physical input, pause, retry, return, and replay.")
+		print("PASS: Real village/forest handoff, compact HUD, physical Space, pause, retry, return, and replay.")
 	quit(1 if failed else 0)
 
 func finish_dialogue(demo) -> void:

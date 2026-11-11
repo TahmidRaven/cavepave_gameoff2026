@@ -39,9 +39,9 @@ says exponential, but the creator's stated formula is quadratic.
 - Match this **Serif** encounter's whole-board access, not ordinary Eden's split
   territories. Face right on the left half and left on the right half; weapons
   and spells follow that direction, never auto-aim at an enemy.
-- WASD/arrows move; Q/C cast the two loaded slots; hold X for the free weapon;
-  Space shuffles; Esc pauses. This user-requested control revision supersedes the
-  initial reference-key mapping (arrows, Q/W, E). Exploration WASD/E is unchanged.
+- WASD/arrows move; Q/C cast the two loaded slots; hold Space for the free weapon;
+  R shuffles; Esc pauses. This user-requested revision supersedes X weapon /
+  Space shuffle and the initial arrows/QW/E mapping. Exploration input is unchanged.
 - Two-slot hand, randomized draw pile, mana costs and regeneration. Successful
   casts replace the left slot with the next draw; using the right slot moves the
   previous left card right. Failed casts spend nothing. Empty decks automatically
@@ -63,6 +63,9 @@ says exponential, but the creator's stated formula is quadratic.
 Tuning is our editable first-pass data, not measured reference values or proven
 beginner balance. No reference art/audio, procedural campaign, full upgrade/status
 catalog, Serif resurrection or reference story is copied.
+
+Latest user revision: Arthur **600 HP**, Scar **800 HP**, compact HUD without the
+coaching panel or permanent card descriptions. See [readability/controls contract](combat-readability.md).
 
 ## Verification seams
 

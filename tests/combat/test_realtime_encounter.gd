@@ -35,7 +35,7 @@ func _run() -> void:
 	var split: Dictionary = arena.get_state()
 	expect(split.warning.cells.size() > 3 and split.warning.cells != initial.warning.cells,
 		"The rain splits outward into cardinal neighbors instead of retargeting Arthur")
-	expect(split.cracked.has(Vector2i(1, 2)) and split.arthur_hp == 170,
+	expect(split.cracked.has(Vector2i(1, 2)) and split.arthur_hp == initial.arthur_hp - rain.damage,
 		"Rain impacts damage the occupant and crack terrain")
 	rain.cracks_tiles = false
 	arena.start()

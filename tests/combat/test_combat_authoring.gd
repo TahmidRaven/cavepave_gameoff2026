@@ -57,9 +57,35 @@ func _run() -> void:
 		"Both loaded spell cards are authored HUD controls, not script-generated UI")
 	for label in battle.find_children("*", "Label", true, false):
 		expect(label.get_theme_font_size("font_size") % 16 == 0, "All combat labels retain the documented m5x7 native-grid sizes")
-	battle.get_node("Arena/Fighters/Arthur").stats = null
+	expect(battle.find_child("Guide", true, false) == null and battle.find_child("GuideClock", true, false) == null,
+		"The fight no longer carries the extra coaching panel or its timer")
+	expect(battle.find_child("LeftDescription", true, false) == null and battle.find_child("RightDescription", true, false) == null,
+		"Loaded cards show concise names/costs, not paragraphs under each card")
+	var controls: Label = battle.get_node("Footer/Column/Controls")
+	expect(controls.text.contains("Space") and controls.text.contains("R") and not controls.text.contains("X"),
+		"The compact control reminder uses the new shoot/shuffle keys")
 	root.add_child(battle)
 	await process_frame
+	expect(battle.start_battle(), "The compact fight screen starts the authored encounter")
+	var status: Label = battle.get_node("Header/Row/DeckStatus")
+	expect(status.text.begins_with("MANA") and not status.text.contains("\n"),
+		"Fresh combat omits zero-value shield/power and the redundant deck counter")
+	expect(battle.get_node("Threat").text == "COLUMN CHARGE", "Attack text is only a short warning name")
+	var spell: Label = battle.find_child("LeftSpell", true, false)
+	expect(not spell.tooltip_text.is_empty() and not spell.text.contains("MANA"),
+		"Spell details remain available on hover instead of permanent descriptive text")
+	await process_frame
+	for title: Label in [spell, battle.find_child("RightSpell", true, false)]:
+		var motion := InputEventMouseMotion.new()
+		motion.position = title.get_global_rect().get_center()
+		motion.global_position = motion.position
+		root.push_input(motion, true)
+		await process_frame
+		expect(root.gui_get_hovered_control() == title, "Physical pointer hover reaches each spell label for its native tooltip")
+	for frame in range(45):
+		await physics_frame
+	await capture("spell-tooltip")
+	battle.get_node("Arena/Fighters/Arthur").stats = null
 	expect(battle.start_battle() == false, "The battle screen propagates an invalid encounter rather than pretending to run")
 	expect(battle.get_node("Menu").visible and battle.get_node("Menu/Panel/Column/MenuDescription").text.contains("Arthur"),
 		"A rejected encounter shows actionable configuration diagnostics instead of a broken HUD")
@@ -73,3 +99,11 @@ func expect(condition: bool, message: String) -> void:
 	if not condition:
 		failed = true
 		push_error("FAIL: " + message)
+
+func capture(label: String) -> void:
+	var arguments := OS.get_cmdline_user_args()
+	if arguments.is_empty():
+		return
+	DirAccess.make_dir_recursive_absolute(arguments[0])
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png(arguments[0].path_join(label + ".png"))

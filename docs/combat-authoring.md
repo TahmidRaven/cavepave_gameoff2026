@@ -37,8 +37,13 @@ content is not. This is a two-fighter encounter, not a general campaign editor.
 
 ## Presentation and preserved infrastructure
 
-Card labels, descriptions, stats, guide and pause/results are actual Controls in
+Card labels, stats and pause/results are actual Controls in
 `battle.tscn`; scripts only bind state to them. m5x7 uses native-grid font sizes.
+Cards show key/name/cost; spell descriptions are hover tooltips. The coaching
+panel/timer and its skip flow are removed. Warning names are short; there is no
+idle slogan or deck counter. Shield/power only appear while active, and reload
+status only while shuffling. One compact controls line names Space fire and R
+shuffle. Exploration Space/E remain unchanged.
 Supplied SpriteFrames keep their order, duplicates and transparency. Attack
 animation timing never gates legal input. Dialogue remains scene-authored, centered,
 with white exploration hints and E/touch continuation. Only obsolete combat
@@ -65,9 +70,9 @@ both. Scene order keeps effects behind the battle HUD. VFX never gate input or
 determine damage, collision or attack timing. Source/license/hash records and the
 reproducible importer are under `assets/external/combat_polish/` and `tools/`.
 
-Scar defaults to **800 HP** (Arthur remains 200). The free weapon's ideal budget is
-60s, down from 150s at the superseded 2,000 HP. Production scripted routes take
-about 17–19s full-kit and 74s weapon-only; human balance/audio testing remains open.
+Scar defaults to **800 HP**; Arthur now has **600 HP**. The free weapon's ideal budget is
+60s, down from 150s at the superseded 2,000 HP. Prior 200-HP-Arthur scripted routes
+took about 17–19s full-kit and 74s weapon-only; human balance/audio testing remains open.
 
 ## Timing and reset
 

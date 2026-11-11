@@ -16,7 +16,6 @@ var _zone: StringName = &"village"
 var _after_dialogue: StringName = &"exploration"
 var _music_muted := false
 var _music_track := ""
-var _tutorial_seen := false
 
 @onready var _arthur = $Exploration/Arthur
 @onready var _scar = $Exploration/Scar
@@ -34,14 +33,13 @@ func _ready() -> void:
 	_play_music(title_music)
 	_dialogue.finished.connect(_on_dialogue_finished)
 	_battle.return_requested.connect(_on_battle_return)
-	_battle.tutorial_finished.connect(_on_tutorial_finished)
 	_set_zone(&"village", $Spawns/VillageStart.position)
 	_arthur.set_physics_process(false)
 	_dialogue.open(opening_lines)
 	_update_prompt()
 
 func get_demo_state() -> Dictionary:
-	return {"mode": _mode, "zone": _zone, "arthur_position": _arthur.position, "dialogue_active": _dialogue.is_active(), "dialogue_text": _dialogue.get_current_text(), "battle": _battle.get_state(), "tutorial": _battle.get_tutorial_state(), "music": {"track": _music_track, "playing": _music.playing, "muted": _music_muted}}
+	return {"mode": _mode, "zone": _zone, "arthur_position": _arthur.position, "dialogue_active": _dialogue.is_active(), "dialogue_text": _dialogue.get_current_text(), "battle": _battle.get_state(), "music": {"track": _music_track, "playing": _music.playing, "muted": _music_muted}}
 
 func set_music_muted(muted: bool) -> void:
 	_music_muted = muted
@@ -85,14 +83,6 @@ func retry_battle() -> bool:
 func return_from_battle() -> bool:
 	return _battle.request_return() if _mode == &"battle" else false
 
-func skip_tutorial() -> bool:
-	if _mode != &"battle":
-		return false
-	return _battle.skip_tutorial()
-
-func _on_tutorial_finished() -> void:
-	_tutorial_seen = true
-
 func _open_dialogue(lines: Array[DialogueLine], next_mode: StringName) -> void:
 	_mode = &"dialogue"
 	_after_dialogue = next_mode
@@ -122,10 +112,7 @@ func _on_dialogue_finished() -> void:
 		$UI/HUD.hide()
 		_music_button.hide()
 		_battle.show()
-		if not _tutorial_seen:
-			_battle.start_coached_battle()
-		else:
-			_battle.start_battle()
+		_battle.start_battle()
 	_update_prompt()
 
 func _on_battle_return(outcome: StringName) -> void:
