@@ -16,9 +16,10 @@ license document accompanied this local file. Retain this provenance distinction
 when completing release credits/rights verification; do not infer a license for
 other assets from this font's upstream listing.
 
-The demo uses 32-pixel UI/dialogue text and 48-pixel headings, with unfiltered
+The demo uses 32-pixel conversation/UI text, 16-pixel dialogue speaker/footer
+chrome and 48-pixel headings, with unfiltered
 pixel-font import settings. `assets/ui/demo_theme.tres` sets the demo window's
 default font; the shared UI helpers and board drawing also use it explicitly.
 Previously white UI text uses `#A1B2EA`; gold and territory accents remain distinct.
-The dialogue header's exploration control reminder is white (`#FFFFFF`) by request;
+The dialogue footer's exploration control reminder is white (`#FFFFFF`) by request;
 this exception does not change dialogue body, speaker, or other UI colors.

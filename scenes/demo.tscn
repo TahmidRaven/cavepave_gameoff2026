@@ -35,37 +35,38 @@ opening_lines = Array[ExtResource("line")]([ExtResource("ker_opening")])
 encounter_lines = Array[ExtResource("line")]([SubResource("scar_line"), SubResource("combat_notes")])
 victory_line = SubResource("victory")
 return_line = SubResource("return")
+movement_bounds = Rect2(70, 685, 1140, 55)
 
 [node name="Music" type="AudioStreamPlayer" parent="."]
 
 [node name="Spawns" type="Node2D" parent="."]
 
 [node name="VillageStart" type="Marker2D" parent="Spawns"]
-position = Vector2(160, 660)
+position = Vector2(160, 710)
 
 [node name="ForestStart" type="Marker2D" parent="Spawns"]
-position = Vector2(170, 660)
+position = Vector2(170, 710)
 
 [node name="VillageReturn" type="Marker2D" parent="Spawns"]
-position = Vector2(1080, 660)
+position = Vector2(1080, 710)
 
 [node name="Exploration" type="Node2D" parent="."]
 
 [node name="Village" parent="Exploration" instance=ExtResource("village")]
 
 [node name="Ker" parent="Exploration/Village" instance=ExtResource("ker")]
-position = Vector2(340, 660)
+position = Vector2(340, 710)
 scale = Vector2(1.3, 1.3)
 
 [node name="Forest" parent="Exploration" instance=ExtResource("forest")]
 visible = false
 
 [node name="Scar" parent="Exploration" instance=ExtResource("scar")]
-position = Vector2(970, 652)
+position = Vector2(970, 702)
 scale = Vector2(1.15, 1.15)
 
 [node name="Arthur" parent="Exploration" instance=ExtResource("arthur")]
-position = Vector2(160, 660)
+position = Vector2(160, 710)
 
 [node name="UI" type="CanvasLayer" parent="."]
 
@@ -78,7 +79,7 @@ mouse_filter = 2
 clip_contents = true
 
 [node name="DialogueBox" parent="UI/DialogueDock" instance=ExtResource("dialogue")]
-context_hint = "WASD / arrows  move     Shift  run     Space  hop     E  interact"
+context_hint = "WASD / arrows move | Shift run | Space hop | E interact"
 
 [node name="HUD" type="Control" parent="UI"]
 layout_mode = 3

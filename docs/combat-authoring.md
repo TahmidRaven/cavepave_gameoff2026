@@ -43,10 +43,14 @@ Cards show key/name/cost; spell descriptions are hover tooltips. The coaching
 panel/timer and its skip flow are removed. Warning names are short; there is no
 idle slogan or deck counter. Shield/power only appear while active, and reload
 status only while shuffling. One compact controls line names Space fire and R
-shuffle. Exploration Space/E remain unchanged.
+shuffle, with `|` separators between control groups. Exploration Space/E remain unchanged.
 Supplied SpriteFrames keep their order, duplicates and transparency. Attack
 animation timing never gates legal input. Dialogue remains scene-authored, centered,
-with white exploration hints and E/touch continuation. Only obsolete combat
+with white exploration hints in a bottom footer and E/touch continuation. The
+full-width dialogue body centers independently of footer actions. Speaker/footer
+left edges and desktop continuation baselines align; m5x7 uses 32px body and 16px
+speaker/footer chrome to fit both text and the 44px touch target in the existing
+124px panel. Only obsolete combat
 instructions/aftermath references were replaced.
 
 The subsequent dialogue correction also replaces the old opening with Ker's

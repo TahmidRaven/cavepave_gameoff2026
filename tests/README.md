@@ -23,7 +23,7 @@ Run each scene suite with `godot --headless --path . --script res://<path>`:
 | `tests/combat/test_combat_presentation.gd` | Distinct editable pixel tiles, actual impact/cast/break VFX, pause/charm, animation cleanup, shared cap and invalid configuration |
 | `tests/combat/test_boss_balance.gd` | Authored 800-HP Scar / 600-HP Arthur and 60s ideal free-weapon budget |
 | `tests/combat/test_realtime_playthrough.gd` | Full production-default victory, retry, defeat via actual running battle |
-| `tests/world/test_demo_flow.gd` | Preserved dialogue/music/exploration, controls, immediate prompts, rendered touch/floor check |
+| `tests/world/test_demo_flow.gd` | Preserved dialogue/music/exploration, bottom pipe-separated controls, full-width center/shared edges/baselines, immediate prompts and rendered touch/floor fit |
 | `tests/world/test_ker_opening.gd` | Actual opening uses Ker and all supplied verse lines; exact source, eleven two-line pages, speaker, compact fit and exploration handoff |
 | `tests/world/test_realtime_flow.gd` | Actual village/forest → compact realtime fight, held E, physical Space/pause, focus, 600-HP retry/return/replay |
 

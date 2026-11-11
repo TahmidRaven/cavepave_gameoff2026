@@ -15,9 +15,9 @@ corner_radius_top_right = 10
 corner_radius_bottom_left = 10
 corner_radius_bottom_right = 10
 content_margin_left = 18.0
-content_margin_top = 10.0
+content_margin_top = 5.0
 content_margin_right = 18.0
-content_margin_bottom = 10.0
+content_margin_bottom = 5.0
 
 [node name="DialogueBox" type="Control"]
 layout_mode = 3
@@ -42,58 +42,63 @@ offset_bottom = -10.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("panel")
 
-[node name="Row" type="HBoxContainer" parent="Panel"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 16
-
-[node name="Column" type="VBoxContainer" parent="Panel/Row"]
+[node name="Column" type="VBoxContainer" parent="Panel"]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 2
 
-[node name="Header" type="HBoxContainer" parent="Panel/Row/Column"]
+[node name="Header" type="HBoxContainer" parent="Panel/Column"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 16
 
-[node name="Speaker" type="Label" parent="Panel/Row/Column/Header"]
+[node name="Speaker" type="Label" parent="Panel/Column/Header"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.7, 0.37, 1)
+theme_override_font_sizes/font_size = 16
 
-[node name="ContextHint" type="Label" parent="Panel/Row/Column/Header"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-horizontal_alignment = 2
-
-[node name="Body" type="RichTextLabel" parent="Panel/Row/Column"]
+[node name="Body" type="RichTextLabel" parent="Panel/Column"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 scroll_active = false
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Actions" type="VBoxContainer" parent="Panel/Row"]
+[node name="Footer" type="HBoxContainer" parent="Panel/Column"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="ContextHint" type="Label" parent="Panel/Column/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="Actions" type="VBoxContainer" parent="Panel/Column/Footer"]
 custom_minimum_size = Vector2(176, 0)
 layout_mode = 2
 mouse_filter = 2
 alignment = 1
 
-[node name="ContinueHint" type="Label" parent="Panel/Row/Actions"]
+[node name="ContinueHint" type="Label" parent="Panel/Column/Footer/Actions"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.73, 0.68, 0.58, 1)
+theme_override_font_sizes/font_size = 16
 text = "E  Continue"
 horizontal_alignment = 1
 
-[node name="ContinueButton" type="Button" parent="Panel/Row/Actions"]
+[node name="ContinueButton" type="Button" parent="Panel/Column/Footer/Actions"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(176, 52)
+custom_minimum_size = Vector2(176, 44)
 layout_mode = 2
 focus_mode = 0
+theme_override_font_sizes/font_size = 16
 text = "Continue"

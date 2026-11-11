@@ -9,13 +9,34 @@ func _run() -> void:
 	var demo = load("res://scenes/demo.tscn").instantiate()
 	root.add_child(demo)
 	await process_frame
+	await process_frame
 	var initial: Dictionary = demo.get_demo_state()
 	expect(initial.mode == &"dialogue" and initial.zone == &"village", "The village introduction still starts in dialogue")
+	expect(initial.arthur_position == Vector2(160, 710) and demo.get_node("Exploration/Village/Ker").position == Vector2(340, 710) and demo.get_node("Exploration/Scar").position == Vector2(970, 702),
+		"Arthur, Ker and exploration Scar move down one 50px ground tile, without changing their horizontal placement")
+	for marker in demo.get_node("Spawns").get_children():
+		expect(marker.position.y == 710, "Every exploration entry/return spawn uses the lowered ground line")
+	expect(demo.movement_bounds == Rect2(70, 685, 1140, 55), "Exploration movement bounds follow the 50px shift without narrowing the walking area")
+	expect(demo.get_node("UI/Battle/Arena/Fighters/Arthur").spawn_cell == Vector2i(1, 2) and demo.get_node("UI/Battle/Arena/Fighters/Scar").spawn_cell == Vector2i(6, 2),
+		"The requested visual placement change does not move either battle-grid spawn")
 	expect(initial.music.track.ends_with("titlescreen.mp3") and initial.music.playing, "The supplied title music plays")
 	expect(control_hints(demo).size() == 1, "Exploration controls appear once, inside dialogue")
 	for hint in control_hints(demo):
 		expect(hint.get_theme_color("font_color") == Color.WHITE, "The reviewed exploration controls remain white")
 		expect(Rect2(32, 730, 1216, 124).encloses(hint.get_global_rect()), "Controls remain contained in the compact dialogue dock")
+	var dialogue: Control = demo.get_node("UI/DialogueDock/DialogueBox")
+	var panel: Control = dialogue.get_node("Panel")
+	var body: RichTextLabel = dialogue.find_child("Body", true, false)
+	var speaker: Label = dialogue.find_child("Speaker", true, false)
+	var context: Label = dialogue.find_child("ContextHint", true, false)
+	var continuation: Label = dialogue.find_child("ContinueHint", true, false)
+	expect(context.get_parent().name == "Footer" and context.get_global_rect().position.y >= body.get_global_rect().end.y,
+		"Dialogue controls sit in a bottom footer below the conversation")
+	expect(context.text.count("|") == 3, "Pipes separate all four exploration-control groups")
+	expect(is_equal_approx(body.get_global_rect().get_center().x, panel.get_global_rect().get_center().x),
+		"Dialogue text is centered across the whole panel, not offset by a side action column")
+	expect(is_equal_approx(speaker.get_global_rect().position.x, context.get_global_rect().position.x) and is_equal_approx(context.get_global_rect().get_center().y, continuation.get_global_rect().get_center().y),
+		"Speaker/footer left edges and keyboard continuation/footer baselines align")
 	var bodies: Array[Node] = demo.find_children("*", "RichTextLabel", true, false)
 	expect(bodies[0].horizontal_alignment == HORIZONTAL_ALIGNMENT_CENTER, "Dialogue paragraphs remain centered")
 	Input.action_press(&"move_right")
@@ -40,7 +61,9 @@ func _run() -> void:
 		Input.parse_input_event(touch)
 		Input.flush_buffered_events()
 		await process_frame
-		var button: Button = demo.get_node("UI/DialogueDock/DialogueBox/Panel/Row/Actions/ContinueButton")
+		var button: Button = dialogue.find_child("ContinueButton", true, false)
+		expect(panel.get_global_rect().encloses(button.get_global_rect()) and body.get_content_height() <= body.size.y,
+			"The touch footer fits without clipping the two-line verse or Continue button")
 		for pressed in [true, false]:
 			var click := InputEventMouseButton.new()
 			click.position = button.get_global_rect().get_center()
@@ -69,12 +92,15 @@ func _run() -> void:
 	await walk_right(demo, 1080.0)
 	expect(prompts(demo) == ["Press E to enter the forest."], "The village exit has a contextual Press E prompt")
 	expect(demo.interact(), "The trail enters the forest")
+	expect(demo.get_demo_state().arthur_position.y == 710, "The forest entry preserves the lowered exploration placement")
 	expect(prompts(demo) == ["Press E to return to the village."], "Zone changes refresh prompts synchronously")
 	expect(demo.interact() and demo.get_demo_state().zone == &"village", "The forest entrance still returns to the village")
+	expect(demo.get_demo_state().arthur_position.y == 710, "Returning to the village does not reset the old vertical position")
 	expect(demo.interact(), "The village can enter the forest again")
 	await walk_right(demo, 500.0)
 	expect(prompts(demo).is_empty(), "Prompts disappear between interaction points")
 	await walk_right(demo, 860.0)
+	expect(demo.get_demo_state().arthur_position.y == 710, "Actual movement cannot clamp Arthur back to the old ground line")
 	expect(prompts(demo) == ["Press E to talk to Scar."], "Scar retains his contextual interaction prompt")
 	expect(demo.interact(), "Scar opens dialogue")
 	expect(prompts(demo).is_empty() and control_hints(demo).size() == 1, "Scar dialogue hides the world prompt and shows conversation controls")
@@ -109,7 +135,7 @@ func frames(count: int) -> void:
 func control_hints(demo) -> Array[Label]:
 	var hints: Array[Label] = []
 	for label in demo.find_children("*", "Label", true, false):
-		if label.is_visible_in_tree() and label.text.begins_with("WASD / arrows  move"):
+		if label.is_visible_in_tree() and label.text.begins_with("WASD / arrows"):
 			hints.append(label)
 	return hints
 

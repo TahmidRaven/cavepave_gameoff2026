@@ -5,6 +5,14 @@ does not authorize uploading or publishing it to itch.io.
 
 ## Current reference-based replacement
 
+**Latest native layout/placement revision:** dialogue controls move to a bottom
+footer, dialogue and fight control groups use pipes, and village/forest actors
+and entry/return positions are one 50px ground tile lower. Battle positions are
+unchanged. All sixteen headless suites and four normal-speed rendered suites
+pass; clean import/single-threaded Web export at `builds/qa/dialogue-alignment/web/`
+passes without warnings/errors. No new distributable ZIP/publication or Web
+gameplay/visual approval. See [layout and placement evidence](../plans/dialogue-footer.md).
+
 **Latest native control/readability revision:** Space fires (replacing X), R
 manually shuffles, Arthur has **600 HP** and Scar stays **800 HP**. The compact
 HUD removes the coaching panel and permanent card descriptions, repeated warning

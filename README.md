@@ -10,6 +10,13 @@ its eleven compact pages. `resources/dialogue/ker_opening.tres` retains the
 original wording, spacing and stanza breaks; presentation splits it into two-line
 pages without changing that source.
 
+Dialogue controls now sit in a bottom footer with `|` separators, below the
+full-width centered conversation. Speaker/footer edges and continuation align;
+the touch Continue button remains inside the compact dock. The fight's short
+control line uses the same separators.
+Exploration Arthur/Ker/Scar and entry/return positions sit one 50px ground tile
+lower in the village/forest; combat-grid positions are unchanged.
+
 ## Reference-based Arthur versus Scar
 
 The custom row-Shift design is **removed**, not retained as another mode. Combat

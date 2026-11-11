@@ -45,8 +45,9 @@ func _run() -> void:
 	var ker = demo.get_node_or_null("Exploration/Village/Ker")
 	expect(ker != null and ker.is_visible_in_tree(), "Ker actually appears in the village where he introduces himself")
 	var pages: Array[String] = []
-	var speaker: Label = demo.get_node("UI/DialogueDock/DialogueBox/Panel/Row/Column/Header/Speaker")
-	var body: RichTextLabel = demo.get_node("UI/DialogueDock/DialogueBox/Panel/Row/Column/Body")
+	var dialogue: Control = demo.get_node("UI/DialogueDock/DialogueBox")
+	var speaker: Label = dialogue.find_child("Speaker", true, false)
+	var body: RichTextLabel = dialogue.find_child("Body", true, false)
 	for step in range(40):
 		if demo.get_demo_state().mode != &"dialogue":
 			break

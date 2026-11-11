@@ -64,6 +64,7 @@ func _run() -> void:
 	var controls: Label = battle.get_node("Footer/Column/Controls")
 	expect(controls.text.contains("Space") and controls.text.contains("R") and not controls.text.contains("X"),
 		"The compact control reminder uses the new shoot/shuffle keys")
+	expect(controls.text.count("|") == 4, "Pipes separate all five fight-control groups")
 	root.add_child(battle)
 	await process_frame
 	expect(battle.start_battle(), "The compact fight screen starts the authored encounter")
