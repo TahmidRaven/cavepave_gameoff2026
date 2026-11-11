@@ -41,6 +41,11 @@ docs/Notion with actual evidence and limits; full biome content is not in scope.
 
 ## Observed verification
 
+Implementation saved/pushed in `792059e`; `06da767` protects the upstream license
+from Git EOL normalization so committed bytes also match the manifest. The short
+[Notion dashboard](https://app.notion.com/p/410fcc804130800db25af9f051202fb8) and all
+seven existing subpages are reconciled without removing historical/planned content.
+
 - All **16 Godot 4.7.2 headless suites pass**, including actual authored terrain,
   weapon/cast/break and bomb explosion events, active cap, pause/charm, cleanup,
   optional-effect failure and plain replacement-scene playback/cleanup.
