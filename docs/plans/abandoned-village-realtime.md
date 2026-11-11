@@ -163,7 +163,8 @@ playtesting rather than presenting these values as proven balance.
 
 ## Godot authoring principles
 
-These are design constraints, not a completed architecture or approved rule set.
+These constraints govern the approved first slice; shop/progression authoring
+belongs to later chapter milestones.
 
 - Reusable actor, arena, encounter, dialogue, shop, and UI scenes should be
   inspectable and editable in the Godot scene tree.
@@ -182,7 +183,10 @@ These are design constraints, not a completed architecture or approved rule set.
 - Preserve the quiet UI direction, supplied m5x7, reviewed dialogue behavior, and
   HTML5 target unless a confirmed realtime requirement changes them.
 
-## Current project constraints
+## Migration baseline and remaining content gaps
+
+The first two bullets describe the replaced legacy baseline, not the current
+implementation. The asset/content gaps still apply to the staged chapter.
 
 - The battle rules are a two-actor model with one step, one action, and immediate
   retaliation. The scene waits for presentation before accepting commands. This
@@ -219,6 +223,21 @@ Later chapter rules remain open.
 5. Extend the approved roster, balance/onboarding, and full chapter flow; perform
    separate standards/specification reviews, native/browser checks, and update
    Notion with implemented behavior and remaining work.
+
+## First slice implementation record
+
+The realtime Scar slice is implemented on `feature/realtime-scar`, replacing the
+turn model rather than offering both. See [authoring](../combat-authoring.md) and
+[verification/build evidence](../builds/itch-html5.md). Ten headless suites and
+three normal-speed rendered journeys pass; a local Chromium playthrough reaches
+victory and returns to the forest. Separate standards/specification reviews have
+no outstanding required findings. The existing Notion dashboard and seven
+subpages now reflect this approach while retaining history.
+
+The staged chapter, missing content/art decisions, independent playtests, and
+release work are not complete merely because this first slice passes. Ker's
+verse below is preserved planning content, not dialogue already integrated into
+the prototype opening.
 
 ## Supplied Ker opening
 

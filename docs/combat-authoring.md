@@ -60,6 +60,10 @@ disables processing for the entire arena subtree, freezing timers, projectiles,
 animations, and tweens together. Focus restoration does not resume automatically.
 Start/resume suppresses controls that were held at the transition until release.
 Neither firing nor the row-slide presentation blocks movement or pauses the clock.
+`FocusGuard` uses native Window/application events and Godot's JavaScriptBridge
+for Web blur/hidden-document events; browser listeners are removed on exit. This
+covers the Web runtime's missed initial native focus transition without requiring
+a custom export shell or an engine fork.
 
 ## Verification limits
 

@@ -3,6 +3,51 @@
 Requested target: browser-playable ZIP, not a Windows download. Building a package
 does not authorize uploading or publishing it to itch.io.
 
+## Realtime Scar slice
+
+The realtime build is separate from the preserved legacy `builds/demoV1.zip`.
+Current package: `builds/SHIFT-realtime-scar-1d37368-html5.zip`, **18,378,694 bytes**,
+SHA-256 `b71d9261fe812d443079c556cee8350237b4fdf1b8fbc4b14b1002daddf643ed`.
+Source: clean feature-branch commit
+`1d37368db91531cc68c68034f84fd6188a5ca6f5` (`feature/realtime-scar`).
+Runtime files are in `builds/realtime-html5/`; the adjacent
+`builds/SHIFT-realtime-scar-1d37368.build.json` records integrity and scope.
+Build artifacts stay local/ignored; no upload or publication was performed.
+The new ZIP and manifest were also copied, without overwriting existing files, to
+`T:\GODOT\PROJECTS\github-gameoff-2026\builds\`. Runtime implementation remains on
+`feature/realtime-scar`; the original `main` worktree/local input edit is preserved.
+
+- Godot 4.7.2 Compatibility/single-threaded Web export passes; all nine runtime
+  companions are at ZIP root and ZIP CRCs pass. Editor-generated `.import`
+  sidecars are excluded from the archive.
+- All **124 handoff files / 8,661,925 bytes** still match their stored SHA-256s.
+- Ten headless scene suites pass. Accelerated (`--fixed-fps 60`) world suites can
+  emit audio/ObjectDB cleanup warnings on exit; do not call those logs clean.
+- Three normal-speed rendered journeys passed: exploration/dialogue/touch/floor,
+  actual realtime handoff/coaching/pause/retry/return/replay, and production-default
+  victory → retry → defeat. The scripted native fight took about **35 seconds**;
+  that is not an independent human balance result.
+- Actual Chromium HTTP playback passed without cross-origin isolation headers:
+  village/forest traversal and Press E, centered dialogue/white controls, realtime
+  movement and held fire, travelling shots, row Shift, pause, and retry. The final
+  build passed initial canvas/window blur suspension, explicit Resume, a full
+  victory (Arthur 6 HP / Scar 0), and forest victory aftermath. No browser console
+  warnings/errors were reported for the final build.
+- The blur check initially failed despite the native notification test. Native
+  Window signals plus a lifecycle-managed JavaScriptBridge listener now cover
+  browser canvas/window blur and hidden-document events. The native test covers
+  the Window seam; the separate browser probe covers actual DOM blur. Returning
+  focus never resumes automatically.
+- Separate standards/specification reviews against `cd0f262` resolved invalid
+  encounter propagation/projectile validation, HP-label pixel sizing, a blocked
+  movement-release defect, and optional HUD tree coupling. Follow-up reviews,
+  including the Web focus change, report no outstanding required findings.
+
+Still open: hosted itch.io iframe, release-candidate retry/defeat and browser matrix,
+independent newcomer/balance/audio-quality testing, exit audio cleanup, final
+credits/redistribution permission, and authorized publication/submission. Neither
+the full Abandoned Village nor Raze/Ker/shop systems are delivered by this ZIP.
+
 ## Export
 
 Use Godot **4.7.2 stable** and matching `4.7.2.stable` web export templates.
@@ -32,10 +77,11 @@ Do not commit generated binaries or silently overwrite an earlier release ZIP.
   button also supports touch; full mobile exploration is not implemented.
 - Browsers can require a click/key gesture before music becomes audible.
 
-## Verification and limits
+## Legacy package verification and limits
 
 Delivered archive: `builds/SHIFT-demo-html5.zip` (18,383,780 bytes), built from
 clean pushed source commit `db645aa85bbed3eb53730e03ca1e286ea0c43adb`.
+The archive was subsequently observed locally as `builds/demoV1.zip`; preserve it.
 SHA-256: `90bd439094703f9a01c762e4d56fa2fdfc43c2d305f35ee879bcb1d24d7db912`.
 The sidecar `builds/SHIFT-demo-html5.build.json` records file/template hashes,
 source identity, checks performed, and exclusions. ZIP CRCs and required root

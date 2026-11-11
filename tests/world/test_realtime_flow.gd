@@ -56,7 +56,7 @@ func _run() -> void:
 	expect(not demo.get_demo_state().battle.suspended, "Escape resumes without consuming an action")
 	root.focus_exited.emit()
 	expect(demo.get_demo_state().battle.suspended,
-		"The engine window-focus signal pauses combat, including the Web canvas blur path")
+		"The native window-focus signal pauses combat; DOM blur is verified separately in the browser")
 	demo.get_node("UI/Battle").set_paused(false)
 	demo.get_node("UI/Battle/FocusGuard").notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
 	var backgrounded: Dictionary = demo.get_demo_state().battle
