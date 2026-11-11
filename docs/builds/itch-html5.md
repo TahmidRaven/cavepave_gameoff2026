@@ -5,6 +5,33 @@ does not authorize uploading or publishing it to itch.io.
 
 ## Current HTML5 package
 
+- **ZIP:** `builds/SHIFT-menu-resume-34755bc-html5.zip` — **18,474,906 bytes**.
+- **SHA-256:** `3a5933a7e308fecc8ddf22c7d5470cd32cf786499bb1b40cdcc766f6d8a89fd6`.
+- **Clean runtime source:** `34755bc1856ee194b7bfd4ba830d50e67025d110`, built from
+  a fresh Git archive using matching Godot 4.7.2 templates, Compatibility rendering
+  and threads disabled. Manifest: `builds/SHIFT-menu-resume-34755bc-html5.build.json`.
+- ZIP/manifest copied without overwriting to
+  `T:\GODOT\PROJECTS\github-gameoff-2026\builds\`. All four previous ZIPs remain
+  hash-identical, including the earlier `5b282a2` main-screen package.
+- Includes Esc → Resume/Credits/Quit during actual dialogue/exploration/combat,
+  same-instance progress/audio/mute restoration, held-input/focus safeguards and
+  no upper exploration banner. Nearby outlined prompts remain; main-menu title
+  and essential combat HP/mana are retained. Existing credits, approved Ker text,
+  controls, 600/800 HP, positions and assets are preserved.
+- Fresh-snapshot clean import, **all 18 suites**, single-threaded Web export,
+  actual exported-PCK native startup, ZIP CRC/root layout and both copy hashes
+  pass. Thirteen files include nine runtime companions at ZIP root plus credits
+  and engine/Kenney license notices. Original handoff/online asset hashes match.
+- Four normal-speed native journeys cover menu/credits/Resume/focus, main startup,
+  dialogue/world and battle flow. Separate reviews fixed duplicate focus-loss
+  stealing wrapper focus; rechecks have no findings. Accelerated MP3 teardown
+  warnings remain recorded per suite rather than being called clean logs.
+- No current browser gameplay/actual OS-focus matrix, hosted iframe, human
+  balance/audio or overall redistribution sign-off is claimed. Native PCK startup
+  does not test WebAssembly. No upload/publication.
+
+## Earlier main-screen package · 5b282a2
+
 - **ZIP:** `builds/SHIFT-main-screen-5b282a2-html5.zip` — **18,473,359 bytes**.
 - **SHA-256:** `d7c339fab6027caf45e516c9eee7883287492e9f8c7ddd17e4d0de51dd8a3268`.
 - **Clean runtime source:** `5b282a2da286c1188f57b1cfccdffbcfa917c087` on
