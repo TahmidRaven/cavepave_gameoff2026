@@ -119,6 +119,7 @@ func _on_dialogue_finished() -> void:
 	_arthur.set_physics_process(_mode == &"exploration")
 	if _mode == &"battle":
 		$UI/HUD.hide()
+		_music_button.hide()
 		_battle.show()
 		if not _tutorial_seen:
 			_battle.start_coached_battle()
@@ -129,6 +130,7 @@ func _on_dialogue_finished() -> void:
 func _on_battle_return(outcome: StringName) -> void:
 	_battle.hide()
 	$UI/HUD.show()
+	_music_button.show()
 	_open_dialogue([victory_line if outcome == &"victory" else return_line], &"exploration")
 
 func _process(_delta: float) -> void:

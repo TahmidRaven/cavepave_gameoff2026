@@ -25,6 +25,7 @@ func _run() -> void:
 	var state: Dictionary = demo.get_demo_state()
 	expect(state.battle.columns == 8 and state.battle.arthur_hp == 200 and state.tutorial.active,
 		"The actual Scar interaction starts the realtime arena with nonblocking coaching")
+	expect(not demo.get_node("UI/MusicButton").is_visible_in_tree(), "The exploration music button cannot overlap Scar's combat HP")
 	expect(state.battle.arthur == Vector2i(1, 2) and state.battle.projectiles.is_empty() and state.battle.deck.casts == 0,
 		"The held dialogue E key does not fire into the fresh encounter")
 	if failed:
@@ -74,6 +75,7 @@ func _run() -> void:
 	expect(demo.return_from_battle(), "Leave safely returns through aftermath dialogue")
 	finish_dialogue(demo)
 	expect(demo.get_demo_state().mode == &"exploration" and demo.get_demo_state().arthur_position == world_position, "Aftermath restores the same exploration position")
+	expect(demo.get_node("UI/MusicButton").is_visible_in_tree(), "Returning to exploration restores the music button")
 	expect(demo.interact(), "The encounter can be replayed")
 	finish_dialogue(demo)
 	expect(not demo.get_demo_state().tutorial.active, "Dismissed guidance is not forced on replay")
