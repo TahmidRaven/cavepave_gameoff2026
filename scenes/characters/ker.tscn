@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/actor_view.gd" id="view"]
+[ext_resource type="SpriteFrames" path="res://assets/character_animations/ker/ker_sprite_frames.tres" id="frames"]
+
+[node name="Ker" type="Node2D"]
+script = ExtResource("view")
+ground_anchor = Vector2(50, 96)
+ranged_anchor = Vector2(50, 96)
+native_facing_left = true
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(-50, -96)
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+centered = false

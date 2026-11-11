@@ -22,6 +22,7 @@ Run each scene suite with `godot --headless --path . --script res://<path>`:
 | `tests/combat/test_combat_authoring.gd` | Packed scene sprites/UI, actual configurable 6×3 encounter, stats, invalid spawn rejection |
 | `tests/combat/test_realtime_playthrough.gd` | Full production-default victory, retry, defeat via actual running battle |
 | `tests/world/test_demo_flow.gd` | Preserved dialogue/music/exploration, controls, immediate prompts, rendered touch/floor check |
+| `tests/world/test_ker_opening.gd` | Actual opening uses Ker and all supplied verse lines; exact source, eleven two-line pages, speaker, compact fit and exploration handoff |
 | `tests/world/test_realtime_flow.gd` | Actual village/forest → realtime fight, held E, physical fire/pause, nonblocking coaching, focus notification, retry/return/replay |
 
 These replace the turn-rule/preview/action-lock and rejected custom row-Shift

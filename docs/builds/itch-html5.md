@@ -10,6 +10,12 @@ and X weapon (Space shuffle / Esc pause). The recorded `9cb1a3e` ZIP below still
 uses its original arrows / Q/W / E controls. It was not rebuilt or overwritten by
 the control-only change; its export evidence remains tied to that source.
 
+**Later native dialogue correction:** current source now opens with the complete
+supplied Ker verse and a visible Ker actor, replacing yesterday's placeholder.
+Fourteen headless suites and three normal-speed rendered world journeys verify
+the exact source, eleven compact pages, touch/typewriter and encounter flow.
+The old ZIP still has its original opening; no Web re-export is claimed here.
+
 Runtime source: **`9cb1a3e75708988799d597ad3fd3510f3499cd95`**, on
 `feature/realtime-scar`, following the rejection of custom row Shift. Current
 contract: [reference combat](../plans/reference-combat.md). No legacy gameplay

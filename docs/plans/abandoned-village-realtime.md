@@ -240,9 +240,19 @@ no outstanding required findings. The existing Notion dashboard and seven
 subpages now reflect this approach while retaining history.
 
 The staged chapter, missing content/art decisions, independent playtests, and
-release work are not complete merely because this first slice passes. Ker's
-verse below is preserved planning content, not dialogue already integrated into
-the prototype opening.
+release work are not complete merely because this first slice passes.
+
+### Dialogue omission corrected
+
+The user correctly pointed out that today's dialogue had been left in planning
+while yesterday's opening stayed playable. Ker's entire supplied verse below is
+now the actual opening in `scenes/demo.tscn`, authored in
+`resources/dialogue/ker_opening.tres`, with Ker's supplied idle art placed in the
+village. The Resource preserves the exact text/whitespace; the dialogue box shows
+eleven two-line pages with stanza boundaries. This replaces the Arthur/Field notes
+opening, not merely documentation. E reveal/advance, touch Continue, compact m5x7
+layout and exploration gating remain. No Raze/shop dialogue wording or full chapter
+implementation is inferred from this correction.
 
 ## Supplied Ker opening
 

@@ -30,7 +30,7 @@ func _run() -> void:
 	expect(demo.get_demo_state().dialogue_text == revealed, "Only E advances keyboard dialogue, not Enter or Space")
 	demo.advance_dialogue()
 	demo.advance_dialogue()
-	expect(demo.get_demo_state().dialogue_text == "Walk to the right-hand trail and face your opponent . press E", "The reviewed trail notes are unchanged")
+	expect(demo.get_demo_state().dialogue_text == "Welcome to this passage\nIt's the first page", "The next page continues Ker's supplied verse, not yesterday's Field notes")
 	await capture("01-village-dialogue")
 	# A real GUI pointer/touch route exercises the authored Continue button too.
 	if DisplayServer.get_name() != "headless":
@@ -50,6 +50,17 @@ func _run() -> void:
 			Input.flush_buffered_events()
 		await process_frame
 	else:
+		demo.advance_dialogue()
+	# Normal-speed frames may already type the next page's first characters.
+	# Reveal it through the public dialogue action, then verify the actual verse.
+	var next_verse := "You dare, my dear friend?\nIt's nightmare and warfare"
+	if demo.get_demo_state().dialogue_text != next_verse:
+		demo.advance_dialogue()
+	expect(demo.get_demo_state().mode == &"dialogue" and demo.get_demo_state().dialogue_text == next_verse,
+		"Continue advances to the next verse page instead of closing the full conversation")
+	for step in range(64):
+		if demo.get_demo_state().mode != &"dialogue":
+			break
 		demo.advance_dialogue()
 	expect(demo.get_demo_state().mode == &"exploration" and control_hints(demo).is_empty(), "Finishing dialogue hides its controls without an input leak")
 	demo.set_music_muted(true)

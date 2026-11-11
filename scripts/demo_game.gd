@@ -29,6 +29,7 @@ var _tutorial_seen := false
 
 func _ready() -> void:
 	get_window().theme = preload("res://assets/ui/demo_theme.tres")
+	$Exploration/Village/Ker.face_left(true)
 	_music_button.pressed.connect(func(): set_music_muted(not _music_muted))
 	_play_music(title_music)
 	_dialogue.finished.connect(_on_dialogue_finished)
@@ -138,7 +139,7 @@ func _process(_delta: float) -> void:
 
 func _update_prompt() -> void:
 	if _mode == &"dialogue":
-		_prompt.text = "Read the field notes below."
+		_prompt.text = "Read the conversation below."
 	elif _mode != &"exploration":
 		_prompt.text = ""
 	elif _zone == &"village":

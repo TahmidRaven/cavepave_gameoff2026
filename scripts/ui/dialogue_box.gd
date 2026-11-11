@@ -24,7 +24,22 @@ func _ready() -> void:
 	set_process(false)
 
 func open(lines: Array[DialogueLine]) -> void:
-	_lines = lines.duplicate(true)
+	_lines.clear()
+	for line in lines:
+		if line.lines_per_page == 0:
+			_lines.append(line.duplicate())
+			continue
+		var page := PackedStringArray()
+		for verse_line in line.text.split("\n"):
+			if verse_line.is_empty():
+				_append_page(line, page)
+				page.clear()
+				continue
+			page.append(verse_line)
+			if page.size() == line.lines_per_page:
+				_append_page(line, page)
+				page.clear()
+		_append_page(line, page)
 	_index = 0
 	if _lines.is_empty():
 		finished.emit()
@@ -32,6 +47,13 @@ func open(lines: Array[DialogueLine]) -> void:
 	visible = true
 	set_process(true)
 	_show_line()
+
+func _append_page(source: DialogueLine, verses: PackedStringArray) -> void:
+	if verses.is_empty():
+		return
+	var page: DialogueLine = source.duplicate()
+	page.text = "\n".join(verses)
+	_lines.append(page)
 
 func advance() -> bool:
 	if not is_active():

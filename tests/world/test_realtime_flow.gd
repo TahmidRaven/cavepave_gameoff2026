@@ -11,7 +11,7 @@ func _run() -> void:
 	await process_frame
 	expect(demo.get_demo_state().mode == &"dialogue", "The prototype still opens with village dialogue")
 	demo.advance_dialogue()
-	expect(demo.get_demo_state().dialogue_text == "A quiet village. A restless forest. Something is guarding the path ahead.", "Arthur's reviewed opening is preserved")
+	expect(demo.get_demo_state().dialogue_text == "I'm Ker, I'm rare\nI care for the village", "Today's supplied Ker introduction replaces the old prototype opening")
 	finish_dialogue(demo)
 	await walk_right(demo, 1080.0)
 	expect(demo.interact() and demo.get_demo_state().zone == &"forest", "The village trail enters the forest")
@@ -87,7 +87,7 @@ func _run() -> void:
 	quit(1 if failed else 0)
 
 func finish_dialogue(demo) -> void:
-	for step in range(12):
+	for step in range(64):
 		if demo.get_demo_state().mode != &"dialogue":
 			break
 		demo.advance_dialogue()

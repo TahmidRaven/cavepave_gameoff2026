@@ -44,6 +44,13 @@ animation timing never gates legal input. Dialogue remains scene-authored, cente
 with white exploration hints and E/touch continuation. Only obsolete combat
 instructions/aftermath references were replaced.
 
+The subsequent dialogue correction also replaces the old opening with Ker's
+supplied verse. Edit `resources/dialogue/ker_opening.tres`: its complete multiline
+text stays intact and `lines_per_page = 2` enables presentation pagination, with
+blank lines ending a stanza/page. Ordinary DialogueLine resources default to zero
+(no pagination), so existing conversations are unchanged. Ker's idle view and
+village placement are authored in `scenes/characters/ker.tscn` and `demo.tscn`.
+
 ## Timing and reset
 
 Each physics tick accepts player input/casts, advances travelling projectiles,

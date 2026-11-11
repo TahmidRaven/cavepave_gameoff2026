@@ -4,6 +4,12 @@ Use **Godot 4.7.2 stable**. Open `project.godot` and press **F5**, or run
 `scenes/demo.tscn` with F6. Follow the village path right, press **E** to enter the
 forest, approach Scar, and press **E** again.
 
+The village now opens with **Ker on screen delivering the complete supplied
+verse**, not the former Arthur/Field notes placeholder. Press E to reveal/advance
+its eleven compact pages. `resources/dialogue/ker_opening.tres` retains the
+original wording, spacing and stanza breaks; presentation splits it into two-line
+pages without changing that source.
+
 ## Reference-based Arthur versus Scar
 
 The custom row-Shift design is **removed**, not retained as another mode. Combat
@@ -70,9 +76,9 @@ See [current contract](docs/plans/reference-combat.md),
 
 ## Scope and release
 
-This is the Scar combat replacement reached through the existing prototype, not
-the complete Abandoned Village. Later canon remains Ker introduction → village
-enemies/shops → mandatory Scar → Raze. Purchased produce offered before Raze combat
+This is Ker's supplied opening plus the Scar combat replacement, not the complete
+Abandoned Village. The village enemies/shops → mandatory Scar → Raze chapter route
+still needs implementation beyond the existing prototype approach. Purchased produce offered before Raze combat
 avoids both Raze and Ker fights; severely injuring Raze commits Ker without a
 forgiveness option. Shops, inventory, other encounters, Raze/Ker fights and save
 persistence are not implemented. The pink mantis remains an optional roaming elite.
