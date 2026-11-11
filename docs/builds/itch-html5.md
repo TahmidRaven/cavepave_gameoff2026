@@ -11,8 +11,8 @@ does not authorize uploading or publishing it to itch.io.
   a fresh Git archive using matching Godot 4.7.2 templates, Compatibility rendering
   and threads disabled. Manifest: `builds/SHIFT-menu-resume-34755bc-html5.build.json`.
 - ZIP/manifest copied without overwriting to
-  `T:\GODOT\PROJECTS\github-gameoff-2026\builds\`. All four previous ZIPs remain
-  hash-identical, including the earlier `5b282a2` main-screen package.
+  `T:\GODOT\PROJECTS\github-gameoff-2026\builds\`. Both current copies remain
+  hash-identical after the user-requested older-package cleanup below.
 - Includes Esc → Resume/Credits/Quit during actual dialogue/exploration/combat,
   same-instance progress/audio/mute restoration, held-input/focus safeguards and
   no upper exploration banner. Nearby outlined prompts remain; main-menu title
@@ -30,7 +30,25 @@ does not authorize uploading or publishing it to itch.io.
   balance/audio or overall redistribution sign-off is claimed. Native PCK startup
   does not test WebAssembly. No upload/publication.
 
-## Earlier main-screen package · 5b282a2
+## Package retention · updated 2026-11-11
+
+At the user's request, only `SHIFT-menu-resume-34755bc-html5.zip` and its build
+manifest are retained as packaged builds in this worktree's `builds/` folder and
+`T:\GODOT\PROJECTS\github-gameoff-2026\builds\`. Older ZIPs and their associated
+manifests were deleted wherever present: `demoV1`, `SHIFT-demo-html5`,
+`SHIFT-realtime-scar-1d37368`, `SHIFT-reference-scar-9cb1a3e` and
+`SHIFT-main-screen-5b282a2`.
+
+The latest ZIP and manifest were verified before and after cleanup; its SHA-256
+above is unchanged. Source assets, QA captures/logs and unpacked export folders
+were not removed. Build artifacts are Git-ignored; this repository tracks the
+documentation, not the local ZIPs. No upload or publication is implied.
+
+The sections below and the latest manifest's previous-archive hashes are
+historical build-time evidence, not a claim that the deleted packages still
+exist. Earlier archive paths are retained for traceability only.
+
+## Earlier main-screen package · 5b282a2 · deleted locally
 
 - **ZIP:** `builds/SHIFT-main-screen-5b282a2-html5.zip` — **18,473,359 bytes**.
 - **SHA-256:** `d7c339fab6027caf45e516c9eee7883287492e9f8c7ddd17e4d0de51dd8a3268`.
@@ -60,7 +78,7 @@ does not authorize uploading or publishing it to itch.io.
   and final overall redistribution approval remain release checks. Nothing was
   uploaded or published.
 
-## Earlier native milestones and preserved historical exports
+## Earlier native milestones and historical export records
 
 The following records predate the package above and retain their original scope.
 
@@ -120,7 +138,7 @@ The old ZIP still has its original opening; no Web re-export is claimed here.
 Runtime source: **`9cb1a3e75708988799d597ad3fd3510f3499cd95`**, on
 `feature/realtime-scar`, following the rejection of custom row Shift. Current
 contract: [reference combat](../plans/reference-combat.md). No legacy gameplay
-mode remains; the previous archives below are retained only as history.
+mode remains; the previous package records below are retained only as history.
 
 - Package: **`builds/SHIFT-reference-scar-9cb1a3e-html5.zip`**, **18,396,713 bytes**.
 - SHA-256: `cc208187d2dbd5421e82fb6b68a258cbf8eddd5f099d8a3143ede208479e7adc`.
