@@ -24,6 +24,16 @@ Review baseline: `b3562e3b20d111f9a8d4af880e7bafad0f5b45cc`.
 - [x] DEMO-19 Added contextual Press E prompts at the village/forest exits and Scar interaction. Rendered review caught a stale-frame prompt; synchronous zone/mode refresh fixed it. Immediate-update regression, eight suites, and three rendered checks pass. Standards: no findings; specification finding fixed and re-reviewed as resolved. Saved/pushed in `db645aa`; keyboard transitions also exercised in the HTML5 build.
 - [x] DEMO-20 Built `builds/SHIFT-demo-html5.zip` (18,383,780 bytes) from clean pushed commit `db645aa85bbed3eb53730e03ca1e286ea0c43adb`, excluding the user's local input serialization. Matching official Godot 4.7.2 templates, single-threaded Web preset, clean import/export, root layout/ZIP CRC/SHA-256 verified; manifest at `builds/SHIFT-demo-html5.build.json`. Chromium smoke verified launch without isolation headers/console errors, centered dialogue, keyboard traversal/Press E, forest floor, coached combat, confirmed Attack, and Safe Shift preview. Test tab closed before full browser victory; hosted itch.io iframe, final audio/balance, and asset rights are not signed off. Native game and temporary HTTP server are closed; no Godot instances remain. No itch.io upload/publication performed.
 
+## Abandoned Village realtime approach
+
+Planning: [Abandoned Village realtime combat plan](docs/plans/abandoned-village-realtime.md).
+Working migration baseline: `cd0f262aae011c27e291cc378341fe2070670094`.
+
+- [x] RT-01 Reference/code/assets inspected; Q1–Q16 and first-slice implementation approved on November 11, 2026. Realtime 8×4 grid, friendly-tile movement/fire, wrapping cooldown Shift, fixed warnings/projectiles, pause/focus, controls/aiming, starter values, Scar patterns, outcomes/reset, and real-scene acceptance seams recorded in the plan. Story routes and optional mantis agreed; chapter details remain staged.
+- [ ] RT-02 Replace turn-based combat with the approved first-slice contract using Godot-editable scenes/resources and approved test seams. Preserve the legacy build and user-owned input serialization. (in progress)
+- [ ] RT-03 Implement the agreed Abandoned Village content and Raze/Ker routes in staged milestones; preserve the supplied Ker verse. (blocked: realtime foundation and remaining chapter rules)
+- [ ] RT-04 Verify the new behavior, complete separate standards/specification reviews, and update the existing Notion pages to the new confirmed approach. (blocked: implementation)
+
 ## Deferred
 
 - [ ] Confirm final asset redistribution permissions and credits before release.
