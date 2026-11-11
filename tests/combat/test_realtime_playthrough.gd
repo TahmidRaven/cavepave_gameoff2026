@@ -18,6 +18,13 @@ func _run() -> void:
 	Input.action_press(&"combat_fire")
 	for frame in range(7200):
 		var state: Dictionary = battle.get_state()
+		# Desktop automation/capture can steal OS focus. This unattended driver
+		# explicitly chooses Resume; suspension itself is tested by the flow suite.
+		if state.suspended:
+			for action in [&"combat_fire", &"move_up", &"move_down", &"shift_left"]:
+				Input.action_release(action)
+			battle.set_paused(false)
+			Input.action_press(&"combat_fire")
 		if not state.outcome.is_empty():
 			break
 		Input.action_release(&"shift_left")
@@ -63,6 +70,8 @@ func _run() -> void:
 	expect(battle.retry_encounter(), "The victory menu can restart the fight")
 	await capture("05-retry")
 	for frame in range(7200):
+		if battle.get_state().suspended:
+			battle.set_paused(false)
 		if battle.get_state().outcome == &"defeat":
 			break
 		await physics_frame

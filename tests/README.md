@@ -43,6 +43,8 @@ godot --path . --script res://tests/world/test_realtime_flow.gd -- captures/flow
 
 The production-default test uses scripted controls and records simulated fight
 duration. It checks a reproducible winnable route, not human reaction difficulty.
+Its unattended driver explicitly chooses Resume if desktop automation steals OS
+focus; the separate encounter-flow suite tests actual suspension and input gating.
 Rendered captures support layout/visibility judgments, not final animation/audio
 quality. Native focus notification tests complement, not replace, actual exported
 browser focus/input checks. See [HTML5 checks](../docs/builds/itch-html5.md).
