@@ -1,0 +1,83 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/arena.gd" id="arena"]
+[ext_resource type="Script" path="res://scripts/combat/arena_board.gd" id="board"]
+[ext_resource type="Script" path="res://scripts/combat/combat_fighter.gd" id="fighter"]
+[ext_resource type="Resource" path="res://resources/combat/arena_layout.tres" id="layout"]
+[ext_resource type="Resource" path="res://resources/combat/arthur_stats.tres" id="arthur_stats"]
+[ext_resource type="Resource" path="res://resources/combat/scar_stats.tres" id="scar_stats"]
+[ext_resource type="PackedScene" path="res://scenes/characters/battle_arthur.tscn" id="arthur_view"]
+[ext_resource type="PackedScene" path="res://scenes/characters/scar.tscn" id="scar_view"]
+[ext_resource type="Theme" path="res://assets/ui/demo_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://scenes/combat/projectile.tscn" id="projectile"]
+[ext_resource type="Script" path="res://scripts/combat/attack_pattern.gd" id="pattern"]
+[ext_resource type="Resource" path="res://resources/combat/scar_lane.tres" id="lane"]
+[ext_resource type="Resource" path="res://resources/combat/scar_columns.tres" id="columns"]
+
+[node name="Arena" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("arena")
+layout = ExtResource("layout")
+projectile_scene = ExtResource("projectile")
+patterns = Array[ExtResource("pattern")]([ExtResource("lane"), ExtResource("columns")])
+
+[node name="Board" type="Control" parent="."]
+clip_contents = true
+layout_mode = 0
+offset_left = 96.0
+offset_top = 216.0
+offset_right = 1184.0
+offset_bottom = 672.0
+mouse_filter = 2
+script = ExtResource("board")
+layout = ExtResource("layout")
+
+[node name="Fighters" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Arthur" type="Node2D" parent="Fighters"]
+script = ExtResource("fighter")
+stats = ExtResource("arthur_stats")
+
+[node name="View" parent="Fighters/Arthur" instance=ExtResource("arthur_view")]
+
+[node name="Scar" type="Node2D" parent="Fighters"]
+script = ExtResource("fighter")
+stats = ExtResource("scar_stats")
+team = 1
+spawn_cell = Vector2i(6, 2)
+
+[node name="View" parent="Fighters/Scar" instance=ExtResource("scar_view")]
+
+[node name="MoveClock" type="Timer" parent="."]
+process_callback = 0
+one_shot = true
+
+[node name="FireClock" type="Timer" parent="."]
+process_callback = 0
+one_shot = true
+
+[node name="Projectiles" type="Node2D" parent="."]
+
+[node name="ShiftClock" type="Timer" parent="."]
+process_callback = 0
+one_shot = true
+
+[node name="WarningClock" type="Timer" parent="."]
+process_callback = 0
+one_shot = true
+
+[node name="RecoveryClock" type="Timer" parent="."]
+process_callback = 0
+one_shot = true
+
+[node name="BlastClock" type="Timer" parent="."]
+process_callback = 0
+one_shot = true

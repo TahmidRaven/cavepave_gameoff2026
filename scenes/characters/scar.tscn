@@ -5,9 +5,14 @@
 
 [node name="Scar" type="Node2D"]
 script = ExtResource("1")
-sprite_frames = ExtResource("2")
 ground_anchor = Vector2(80, 118)
 ranged_anchor = Vector2(80, 118)
 native_facing_left = true
 firing_clip = &"shoot"
 firing_frame = 2
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(-80, -118)
+sprite_frames = ExtResource("2")
+animation = &"idle"
+centered = false

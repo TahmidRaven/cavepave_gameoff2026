@@ -1,7 +1,27 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/combat/battle_scene.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/levels/fluttering_forest.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/combat/arena.tscn" id="arena"]
+[ext_resource type="Theme" path="res://assets/ui/demo_theme.tres" id="theme"]
+
+[sub_resource type="StyleBoxFlat" id="menu_style"]
+bg_color = Color(0.055, 0.065, 0.08, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.65, 0.38, 1)
+content_margin_left = 36.0
+content_margin_top = 24.0
+content_margin_right = 36.0
+content_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxFlat" id="hp_bg"]
+bg_color = Color(0.08, 0.08, 0.1, 1)
+
+[sub_resource type="StyleBoxFlat" id="hp_fill"]
+bg_color = Color(0.73, 0.3, 0.25, 1)
 
 [node name="Battle" type="Control"]
 layout_mode = 3
@@ -10,13 +30,182 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("theme")
 script = ExtResource("1")
 
 [node name="ForestBackdrop" parent="." instance=ExtResource("2")]
 
 [node name="Shade" type="ColorRect" parent="."]
-layout_mode = 0
-offset_right = 1280.0
-offset_bottom = 864.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 mouse_filter = 2
-color = Color(0.04, 0.035, 0.03, 0.88)
+color = Color(0.025, 0.035, 0.04, 0.84)
+
+[node name="Arena" parent="." instance=ExtResource("arena")]
+
+[node name="Header" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 96.0
+offset_top = 80.0
+offset_right = -96.0
+offset_bottom = 142.0
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="Header"]
+layout_mode = 2
+theme_override_constants/separation = 48
+mouse_filter = 2
+
+[node name="Arthur" type="VBoxContainer" parent="Header/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="ArthurHP" type="Label" parent="Header/Row/Arthur"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "ARTHUR  20 / 20"
+
+[node name="ArthurBar" type="ProgressBar" parent="Header/Row/Arthur"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("hp_bg")
+theme_override_styles/fill = SubResource("hp_fill")
+show_percentage = false
+
+[node name="ShiftStatus" type="Label" parent="Header/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.73, 0.4, 1)
+text = "Q / E  SHIFT READY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Scar" type="VBoxContainer" parent="Header/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="ScarHP" type="Label" parent="Header/Row/Scar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "SCAR  160 / 160"
+horizontal_alignment = 2
+
+[node name="ScarBar" type="ProgressBar" parent="Header/Row/Scar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("hp_bg")
+theme_override_styles/fill = SubResource("hp_fill")
+show_percentage = false
+
+[node name="Threat" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+offset_top = 160.0
+offset_bottom = 204.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.57, 0.49, 1)
+text = "LANE SHOT  /  CHANGE ROW"
+horizontal_alignment = 1
+
+[node name="Footer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 96.0
+offset_top = -144.0
+offset_right = -96.0
+offset_bottom = -20.0
+mouse_filter = 2
+
+[node name="Column" type="VBoxContainer" parent="Footer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Controls" type="Label" parent="Footer/Column"]
+layout_mode = 2
+text = "WASD / arrows  move     J / left click  fire     Q / E  Shift     Esc  pause"
+horizontal_alignment = 1
+
+[node name="Guide" type="HBoxContainer" parent="Footer/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="GuideText" type="Label" parent="Footer/Column/Guide"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Keep moving while you fire. Red tiles warn before Scar attacks."
+autowrap_mode = 2
+
+[node name="SkipGuide" type="Button" parent="Footer/Column/Guide"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 48)
+layout_mode = 2
+focus_mode = 0
+text = "Skip guide"
+
+[node name="Menu" type="CenterContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Menu"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("menu_style")
+
+[node name="Column" type="VBoxContainer" parent="Menu/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="MenuTitle" type="Label" parent="Menu/Panel/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="MenuDescription" type="Label" parent="Menu/Panel/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Combat is frozen. Release held controls before resuming."
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="Menu/Panel/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Resume"
+
+[node name="Retry" type="Button" parent="Menu/Panel/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Retry"
+
+[node name="Leave" type="Button" parent="Menu/Panel/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Return to forest"
+
+[node name="GuideClock" type="Timer" parent="."]
+one_shot = true

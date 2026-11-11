@@ -1,84 +1,48 @@
 # Godot tests
 
-Run with the Godot executable on PATH:
+Use **Godot 4.7.2 stable**. Import first:
 
 ```sh
-godot --headless --path . --script res://tests/characters/test_arthur_controller.gd
-godot --headless --path . --script res://tests/characters/test_animation_imports.gd
-godot --headless --path . --script res://tests/characters/test_demo_assets.gd
-godot --headless --path . --script res://tests/combat/test_battle_rules.gd
-godot --headless --path . --script res://tests/combat/test_battle_preview.gd
-godot --headless --path . --script res://tests/combat/test_action_feedback.gd
-godot --headless --path . --script res://tests/world/test_demo_flow.gd
-godot --headless --path . --script res://tests/world/test_tutorial_flow.gd
+godot --headless --editor --path . --import
 ```
 
-The in-engine test runs Main and verifies Arthur's complete input/state lifecycle,
-animation playback, movement speed and facing, top-down jumping and landing,
-double-jump prevention, world bounds, and separation from camera controls. It
-advances through engine physics frames, without wall-clock sleeps or mocks.
+Run each scene suite with `godot --headless --path . --script res://<path>`:
 
-The animation import test verifies Arthur, Haze, and Ker resources, source frame
-ranges and order, image dimensions/transparency, and looping modes.
+| Suite | Public behavior |
+| --- | --- |
+| `tests/characters/test_animation_imports.gd` | Arthur/Haze/Ker frames, order, transparency, loops |
+| `tests/characters/test_arthur_controller.gd` | Existing exploration input/movement/animation lifecycle |
+| `tests/characters/test_demo_assets.gd` | Original ranged/Scar frame counts, playback, firing cues |
+| `tests/combat/test_realtime_arena.gd` | Held movement/fire, travel and one-hit shots, Shift wrapping/ownership/cooldown, facing after wrap |
+| `tests/combat/test_realtime_encounter.gd` | Locked lane/column warnings, autonomous patterns, dodging, damage/protection, no Shift invulnerability |
+| `tests/combat/test_realtime_lifecycle.gd` | Outcomes/hazard cleanup, retry, input release gating, suspension, simultaneous knockout |
+| `tests/combat/test_combat_authoring.gd` | Packed scene sprites/UI, actual configurable 6×3 encounter, stats, invalid spawn rejection |
+| `tests/combat/test_realtime_playthrough.gd` | Full production-default victory, retry, defeat via actual running battle |
+| `tests/world/test_demo_flow.gd` | Preserved dialogue/music/exploration, controls, immediate prompts, rendered touch/floor check |
+| `tests/world/test_realtime_flow.gd` | Actual village/forest → realtime fight, held E, physical fire/pause, nonblocking coaching, focus notification, retry/return/replay |
 
-The demo asset suite checks Arthur ranged and Scar action resources, playback
-completion, and firing cues. The battle-command suite covers movement, Claim,
-row wrapping, ownership/occupancy, fixed warnings, both outcomes, invalid inputs,
-snapshot isolation, and full reset, including a worked winning route.
+These replace the old turn-rule/preview/action-lock/tutorial assertions; the
+obsolete turn engine is removed rather than tested as a parallel game mode.
+Tests operate through approved scenes/resources, input, snapshots/signals, and
+actual flow, not mocks, private helper calls, or waits on presentation completion.
 
-The command-preview suite checks non-mutating damage forecasts, safe movement,
-wrapping, invalid actions, and lethal shots that cancel retaliation. The action-
-feedback suite checks hidden Claim, exact Safe/damage text, selection versus
-confirmation, cancel, switching actions, repeated keys, and invalid confirmations.
-Its rendered run also selects Shift directions with real pointer events and
-checks both dangerous and safe previews against the confirmed outcome.
-It also checks the idle text budget, a single consequence label, just two Shift
-direction choices, selecting other rows on the board, stale-row confirmation
-clearing, and state isolation/cancellation during the looping slide preview.
-Rendered coaching captures show the stationary SHOT strips before and after the
-preview slides a complete row. These checks do not prove newcomer comprehension.
+For faster deterministic headless runs, add `--fixed-fps 60`. This advances real
+engine physics/timers without wall-clock waits; it is not a timing/audio playtest.
+The accelerated world suites can emit known audio cleanup/ObjectDB warnings at
+process exit; inspect logs even when the exit status is zero.
 
-The demo-flow suite runs the actual village/forest/dialogue/battle scenes with
-real physics, animation playback, and keyboard/mouse events. It covers mode
-gating, dialogue reveal/advance, supplied music/mute, Shift preview cancellation,
-defeat, retry, victory, replay, and return to the forest. It does not prove
-artistic quality, speaker output, balance, redistribution rights, or exports.
-Visible controls are checked inside the dialogue panel and absent during village/
-forest exploration and battle, including aftermath reopening/closing. Rendered
-ground-patch comparisons verify continuity beneath the dock in each zone and on
-village/forest re-entry, so a village-road band cannot remain in the forest.
-The visible dialogue body uses center paragraph alignment; victory return checks
-the exact "Shifting the battlefield" wording and captures the revealed line.
-Transition prompts explicitly say Press E at both area exits and Scar, and are
-absent between interaction points and once the conversation starts.
+## Rendered checks
 
-Keyboard dialogue uses E only; Enter/Space are checked not to advance it. The
-rendered run additionally sends real screen-touch events to reveal/advance/end
-dialogue through the Continue button, including protection against double advance.
-GUI touch checks require a real display backend and are skipped in headless mode;
-they do not establish packaged-phone compatibility or mobile exploration controls.
-
-The tutorial-flow suite exercises Arthur's original dialogue and coaching inside
-the actual encounter: movement, confirmed Attack, a single Shift, rejected off-
-lesson commands, retry, abandonment/re-entry, and input gating. Finishing/skipping
-coaching preserves real damage/rounds/positions, including a queued skip during
-animation. The coached route wins without Move + Shift combinations.
-It uses the same public encounter/command seams and real scenes as the demo suite.
-Pass the screenshot folder to this script or `test_action_feedback.gd` as well
-for coaching and consequence-confirmation captures.
-It also checks the exact user-reviewed D2/D4 Field notes and D4's explicit newline;
-rendered captures include both revised lines for clipping/readability review.
-
-After adding resources, run `godot --headless --editor --path . --import` first.
-Check its log for parser/resource errors even if Godot returns exit code zero.
-
-To exercise rendering and save review screenshots, omit `--headless` and pass an
-output folder (outside the repository) after `--`:
+Omit `--headless` and pass a capture directory after `--`:
 
 ```sh
-godot --path . --script res://tests/world/test_demo_flow.gd -- PATH_TO_SCREENSHOTS
+godot --path . --script res://tests/combat/test_realtime_playthrough.gd -- captures/combat
+godot --path . --script res://tests/world/test_demo_flow.gd -- captures/world
+godot --path . --script res://tests/world/test_realtime_flow.gd -- captures/flow
 ```
 
-The screenshot path is optional. Captures cover dialogue transparency, village,
-forest, battle, preview, shifted rounds, defeat, and victory. The current demo
-uses 1280 × 864: a 1280 × 720 playfield plus a compact 144-pixel ground/dialogue strip.
+The production-default test uses scripted controls and records simulated fight
+duration. It checks a reproducible winnable route, not human reaction difficulty.
+Rendered captures support layout/visibility judgments, not final animation/audio
+quality. Native focus notification tests complement, not replace, actual exported
+browser focus/input checks. See [HTML5 checks](../docs/builds/itch-html5.md).

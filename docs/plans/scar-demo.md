@@ -1,5 +1,9 @@
 # Arthur versus Scar demonstration
 
+> Historical turn-based contract. Superseded by the approved
+> [realtime Scar slice](abandoned-village-realtime.md) on November 11, 2026.
+> Retained as history; the turn engine is no longer a selectable game mode.
+
 ## Approval and review baseline
 
 The user approved this contract in chat on November 10, 2026. The code-review baseline is `b3562e3b20d111f9a8d4af880e7bafad0f5b45cc`.

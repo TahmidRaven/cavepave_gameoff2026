@@ -2,24 +2,22 @@ extends Node2D
 
 signal fired
 
-@export var sprite_frames: SpriteFrames
 @export var ground_anchor := Vector2(64.5, 94)
 @export var ranged_anchor := Vector2(76.5, 94)
 @export var native_facing_left := false
 @export var firing_clip: StringName = &""
 @export var firing_frame := -1
 
-var _sprite: AnimatedSprite2D
+@onready var _sprite: AnimatedSprite2D = $Sprite
+var sprite_frames: SpriteFrames:
+	get:
+		return $Sprite.sprite_frames
 var _facing_left := false
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_sprite = AnimatedSprite2D.new()
-	_sprite.name = "Sprite"
-	_sprite.centered = false
-	_sprite.sprite_frames = sprite_frames
 	_sprite.frame_changed.connect(_on_frame_changed)
-	add_child(_sprite)
+	_sprite.animation_finished.connect(func(): play_clip(&"idle"))
 	play_clip(&"idle")
 
 func play_clip(animation: StringName, speed := 1.0) -> void:

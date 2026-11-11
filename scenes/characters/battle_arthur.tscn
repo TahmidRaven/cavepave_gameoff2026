@@ -5,6 +5,11 @@
 
 [node name="ArthurView" type="Node2D"]
 script = ExtResource("1")
-sprite_frames = ExtResource("2")
 firing_clip = &"ranged"
 firing_frame = 7
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(-64.5, -94)
+sprite_frames = ExtResource("2")
+animation = &"idle"
+centered = false

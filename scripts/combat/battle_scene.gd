@@ -2,445 +2,136 @@ extends Control
 
 signal return_requested(outcome: StringName)
 signal tutorial_finished
-signal action_finished
 
-const Rules = preload("res://scripts/combat/battle_rules.gd")
-const BoardView = preload("res://scripts/combat/battle_board_view.gd")
-const DemoTheme = preload("res://scripts/ui/demo_theme.gd")
-const Tutorial = preload("res://scripts/combat/battle_tutorial.gd")
-const ACTIONS := [&"attack", &"shift", &"wait"]
+@export_multiline var coaching_text := "Keep moving while you fire. Red tiles warn before Scar attacks.\nQ / E Shift your row; warnings and flying shots stay fixed."
+@export_range(1.0, 60.0) var coaching_seconds := 12.0
 
-@export_range(0.25, 30.0) var presentation_speed := 1.0
+var _running := false
+var _coaching := false
+var _focus_lost := false
 
-var _rules = Rules.new()
-var _board: Control
-var _busy := false
-var _selection: StringName = &"normal"
-var _round_label: Label
-var _arthur_label: Label
-var _scar_label: Label
-var _arthur_bar: ProgressBar
-var _scar_bar: ProgressBar
-var _description: Label
-var _action_grid: GridContainer
-var _orders_panel: PanelContainer
-var _row_controls: VBoxContainer
-var _row_label: Label
-var _shift_target_row := -1
-var _confirm: Button
-var _cancel: Button
-var _buttons: Array[Button] = []
-var _tutorial: RefCounted
-var _feedback_panel: PanelContainer
-var _tutorial_button: Button
-var _confirmation_risk: Label
-var _title_label: Label
-var _action_buttons: Dictionary = {}
-var _shift_buttons: Array[Dictionary] = []
-var _tutorial_skip_requested := false
-var _pending_action: StringName = &""
-var _pending_arguments: Dictionary = {}
-var _action_preview: Dictionary = {}
+@onready var _arena = $Arena
+@onready var _menu: CenterContainer = $Menu
+@onready var _resume: Button = %Resume
+@onready var _guide: HBoxContainer = %Guide
 
 func _ready() -> void:
-	_build_ui()
-	_board.cell_selected.connect(_on_cell_selected)
+	_arena.finished.connect(_on_finished)
+	%Resume.pressed.connect(func(): set_paused(false))
+	%Retry.pressed.connect(retry_encounter)
+	%Leave.pressed.connect(request_return)
+	%SkipGuide.pressed.connect(skip_tutorial)
+	$GuideClock.timeout.connect(skip_tutorial)
+	%GuideText.text = coaching_text
+	_menu.hide()
+	_guide.hide()
+	if get_tree().current_scene == self:
+		start_coached_battle()
+
+func start_battle() -> void:
+	_running = true
+	_focus_lost = false
+	_menu.hide()
+	$GuideClock.paused = false
+	if _coaching:
+		$GuideClock.start(coaching_seconds)
+	_arena.start()
+	_update_hud()
+
+func start_coached_battle() -> void:
 	start_battle()
-
-func start_battle() -> bool:
-	if _busy:
-		return false
-	_tutorial = null
-	_tutorial_skip_requested = false
-	_tutorial_button.disabled = false
-	_feedback_panel.show()
-	_title_label.text = "SHIFT / ARTHUR vs SCAR"
-	_rules.reset()
-	_set_buttons_disabled(false)
-	_reset_selection()
-	_board.reset_presentation()
-	_board.highlight_cell(Vector2i(-1, -1))
-	_board.show_state(_rules.get_state())
-	_board.prepare_scar()
-	_update_ui(_rules.get_state())
-	_update_tutorial()
-	return true
-
-func start_coached_battle() -> bool:
-	if not start_battle():
-		return false
-	_tutorial = Tutorial.new()
-	_tutorial_button.text = "Skip guide"
-	_update_tutorial()
-	return true
-
-func get_tutorial_state() -> Dictionary:
-	return _tutorial.get_state() if _tutorial != null else {"active": false}
-
-func retry_encounter() -> bool:
-	return start_coached_battle() if _tutorial != null else start_battle()
-
-func skip_tutorial() -> bool:
-	if _tutorial == null or _tutorial_skip_requested:
-		return false
-	if _busy:
-		_tutorial_skip_requested = true
-		_tutorial_button.disabled = true
-		_tutorial_button.text = "Skipping guide..."
-		await action_finished
-	_finish_tutorial()
-	return true
-
-func _finish_tutorial() -> void:
-	if _tutorial == null:
-		return
-	_tutorial = null
-	_tutorial_skip_requested = false
-	_set_buttons_disabled(false)
-	_board.highlight_cell(Vector2i(-1, -1))
-	_update_tutorial()
-	_refresh_preview()
-	tutorial_finished.emit()
+	_coaching = true
+	_guide.show()
+	$GuideClock.start(coaching_seconds)
 
 func get_state() -> Dictionary:
-	return _rules.get_state()
+	return _arena.get_state()
 
-func get_available_actions() -> Array:
-	return ACTIONS.duplicate()
+func get_tutorial_state() -> Dictionary:
+	return {"active": _coaching}
 
-func get_action_preview() -> Dictionary:
-	return _action_preview.duplicate(true)
-
-func request_return() -> bool:
-	if _busy:
+func skip_tutorial() -> bool:
+	if not _coaching:
 		return false
-	_tutorial = null
-	_reset_selection()
-	_update_tutorial()
-	return_requested.emit(_rules.get_state().outcome)
+	_coaching = false
+	_guide.hide()
+	$GuideClock.stop()
+	tutorial_finished.emit()
 	return true
 
-func perform(action: StringName, arguments: Dictionary = {}) -> Dictionary:
-	if _busy:
-		return {"accepted": false, "reason": "Wait for the current action to finish."}
-	if action != &"move" and not ACTIONS.has(action):
-		return {"accepted": false, "reason": "That action is not available in this encounter.", "after": _rules.get_state()}
-	if _tutorial != null:
-		var reason: String = _tutorial.rejection_reason(action, arguments)
-		if not reason.is_empty():
-			_description.text = reason
-			return {"accepted": false, "reason": reason, "after": _rules.get_state()}
-	var result: Dictionary = _rules.command(action, arguments)
-	if not result.accepted:
-		_description.text = result.reason
-		return result
-	_busy = true
-	_set_buttons_disabled(true)
-	_reset_selection()
-	var display: Dictionary = result.before.duplicate(true)
-	for event in result.events:
-		match event.kind:
-			&"move":
-				await _board.animate_move(result.before, result.after, presentation_speed)
-			&"attack":
-				_description.text = "Arthur fires."
-				await _board.animate_attack(event.source, event.target, presentation_speed)
-				display.scar_hp = result.after.scar_hp
-			&"shift":
-				_description.text = "The row moves. The red strips stay."
-				display.arthur_cell = result.after.arthur_cell
-				display.scar_cell = result.after.scar_cell
-				display.ownership = result.after.ownership.duplicate(true)
-				display.tile_ids = result.after.tile_ids.duplicate(true)
-				await _board.animate_shift(result.before, display, event.row, event.direction, presentation_speed)
-			&"enemy_attack":
-				_description.text = "Scar fires down the red strips."
-				await _board.animate_enemy_attack(event.columns, event.damage, presentation_speed)
-				display.arthur_hp = result.after.arthur_hp
-		_update_stats(display)
-	_board.show_state(result.after)
-	_board.show_outcome(result.after.outcome)
-	if result.after.outcome == &"active":
-		_board.prepare_scar()
-	_busy = false
-	_set_buttons_disabled(false)
-	if _tutorial != null:
-		_tutorial.advance()
-		if _tutorial.get_state().step == &"complete":
-			_finish_tutorial()
-	_update_ui(result.after)
-	_update_tutorial()
-	action_finished.emit()
-	return result
+func retry_encounter() -> bool:
+	if not _running:
+		return false
+	start_battle()
+	return true
 
-func _update_tutorial() -> void:
-	_tutorial_button.visible = _tutorial != null
-	_orders_panel.visible = _rules.get_state().outcome == &"active" and (_tutorial == null or _tutorial.get_state().action != &"move")
-	for action in _action_buttons:
-		_action_buttons[action].visible = _tutorial == null or action == _tutorial.get_state().action
-	if _tutorial == null:
-		_update_instruction()
+func request_return() -> bool:
+	if not _running:
+		return false
+	var outcome: StringName = get_state().outcome
+	_running = false
+	_arena.stop()
+	_menu.hide()
+	_coaching = false
+	_guide.hide()
+	$GuideClock.stop()
+	return_requested.emit(outcome)
+	return true
+
+func set_paused(value: bool) -> void:
+	if not _running or not get_state().outcome.is_empty():
 		return
-	var lesson: Dictionary = _tutorial.get_state()
-	if _pending_action == &"":
-		_description.text = lesson.instruction
-	_board.highlight_cell(lesson.target)
-	_tutorial_button.text = "Skip guide"
-	for action in _action_buttons:
-		_action_buttons[action].disabled = action != lesson.action
-	for entry in _shift_buttons:
-		var reason: String = _tutorial.rejection_reason(&"shift", {"row": _shift_target_row, "direction": entry.direction})
-		entry.button.disabled = not reason.is_empty()
-
-func _build_ui() -> void:
-	_title_label = DemoTheme.label("SHIFT / ARTHUR vs SCAR", 48)
-	_title_label.position = Vector2(44, 32)
-	add_child(_title_label)
-	_round_label = DemoTheme.label("", 32, DemoTheme.MUTED)
-	_round_label.position = Vector2(46, 98)
-	add_child(_round_label)
-	_arthur_label = DemoTheme.label("", 32, DemoTheme.FRIEND)
-	_arthur_label.position = Vector2(46, 160)
-	add_child(_arthur_label)
-	_scar_label = DemoTheme.label("", 32, DemoTheme.DANGER)
-	_scar_label.position = Vector2(450, 160)
-	add_child(_scar_label)
-	var initial: Dictionary = _rules.get_state()
-	_arthur_bar = _health_bar(Vector2(46, 190), initial.arthur_max_hp, DemoTheme.FRIEND)
-	_scar_bar = _health_bar(Vector2(450, 190), initial.scar_max_hp, DemoTheme.DANGER)
-	_board = BoardView.new()
-	_board.position = Vector2(46, 232)
-	add_child(_board)
-	_orders_panel = PanelContainer.new()
-	_orders_panel.position = Vector2(762, 232)
-	_orders_panel.size = Vector2(470, 336)
-	_orders_panel.add_theme_stylebox_override("panel", DemoTheme.panel(Color(0.08, 0.065, 0.05, 0.94)))
-	add_child(_orders_panel)
-	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 8)
-	_orders_panel.add_child(column)
-	_action_grid = GridContainer.new()
-	_action_grid.columns = 1
-	_action_grid.add_theme_constant_override("h_separation", 10)
-	_action_grid.add_theme_constant_override("v_separation", 10)
-	column.add_child(_action_grid)
-	for index in range(ACTIONS.size()):
-		var action: StringName = ACTIONS[index]
-		var button := DemoTheme.button("%d  %s" % [index + 1, String(action).capitalize()])
-		button.custom_minimum_size = Vector2(204, 48)
-		if action == &"attack":
-			button.icon = preload("res://assets/ui/attack_icons/ranged.webp")
-			button.expand_icon = true
-			button.add_theme_constant_override("icon_max_width", 28)
-		button.pressed.connect(_choose_action.bind(action))
-		_action_grid.add_child(button)
-		_buttons.append(button)
-		_action_buttons[action] = button
-	_row_controls = VBoxContainer.new()
-	column.add_child(_row_controls)
-	_row_label = DemoTheme.label("Your row", 32, DemoTheme.GOLD)
-	_row_controls.add_child(_row_label)
-	var directions := HBoxContainer.new()
-	_row_controls.add_child(directions)
-	for direction in [-1, 1]:
-		var button := DemoTheme.button("<  Left" if direction < 0 else "Right  >")
-		button.custom_minimum_size = Vector2(212, 48)
-		button.pressed.connect(func(): _preview_shift(_shift_target_row, direction))
-		directions.add_child(button)
-		_buttons.append(button)
-		_shift_buttons.append({"button": button, "direction": direction})
-	_confirmation_risk = DemoTheme.label("", 32)
-	_confirmation_risk.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	column.add_child(_confirmation_risk)
-	_confirm = DemoTheme.button("Confirm action  /  Enter")
-	_confirm.pressed.connect(_confirm_action)
-	column.add_child(_confirm)
-	_buttons.append(_confirm)
-	_cancel = DemoTheme.button("Back to actions  /  Esc")
-	_cancel.pressed.connect(_reset_selection)
-	column.add_child(_cancel)
-	_buttons.append(_cancel)
-	var bottom := HBoxContainer.new()
-	bottom.position = Vector2(780, 610)
-	add_child(bottom)
-	var retry := DemoTheme.button("Retry")
-	retry.custom_minimum_size.x = 204
-	retry.pressed.connect(retry_encounter)
-	bottom.add_child(retry)
-	_buttons.append(retry)
-	var back := DemoTheme.button("Leave")
-	back.custom_minimum_size.x = 204
-	back.pressed.connect(request_return)
-	bottom.add_child(back)
-	_buttons.append(back)
-	_feedback_panel = PanelContainer.new()
-	_feedback_panel.position = Vector2(32, 730)
-	_feedback_panel.size = Vector2(1216, 124)
-	_feedback_panel.add_theme_stylebox_override("panel", DemoTheme.panel(Color(0.065, 0.055, 0.045, 0.72)))
-	add_child(_feedback_panel)
-	var guidance := HBoxContainer.new()
-	guidance.add_theme_constant_override("separation", 20)
-	_feedback_panel.add_child(guidance)
-	_description = DemoTheme.label("", 32)
-	_description.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_description.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	guidance.add_child(_description)
-	_tutorial_button = DemoTheme.button("Skip guide")
-	_tutorial_button.custom_minimum_size.x = 232
-	_tutorial_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_tutorial_button.pressed.connect(skip_tutorial)
-	guidance.add_child(_tutorial_button)
-
-func _health_bar(at: Vector2, maximum: int, color: Color) -> ProgressBar:
-	var bar := ProgressBar.new()
-	bar.position = at
-	bar.size = Vector2(264, 10)
-	bar.max_value = maximum
-	bar.show_percentage = false
-	bar.add_theme_stylebox_override("background", DemoTheme.panel(Color("30291f"), Color("30291f")))
-	bar.add_theme_stylebox_override("fill", DemoTheme.panel(color, color))
-	add_child(bar)
-	return bar
-
-func _update_stats(state: Dictionary) -> void:
-	_arthur_label.text = "ARTHUR   %d / %d" % [state.arthur_hp, state.arthur_max_hp]
-	_scar_label.text = "SCAR   %d / %d" % [state.scar_hp, state.scar_max_hp]
-	_arthur_bar.value = state.arthur_hp
-	_scar_bar.value = state.scar_hp
-
-func _update_ui(state: Dictionary) -> void:
-	_update_stats(state)
-	_round_label.text = "Round %d" % state.round
-	if state.outcome == &"victory":
-		_action_grid.hide()
-	elif state.outcome == &"defeat":
-		_action_grid.hide()
-	_update_instruction()
-	_refresh_preview()
-
-func _update_instruction() -> void:
-	var state: Dictionary = _rules.get_state()
-	if state.outcome != &"active":
-		_description.text = "You won. Leave or try again." if state.outcome == &"victory" else "Arthur is down. Retry when ready."
-	elif _pending_action == &"shift":
-		_description.text = "The row slides %s. The red strips stay put." % ("left" if _pending_arguments.direction < 0 else "right")
-	elif _pending_action != &"":
-		_description.text = "Confirm to %s, or go back." % String(_pending_action)
-	elif _selection == &"shift":
-		_description.text = "Shift slides a whole row. Choose left or right."
-	elif _tutorial != null:
-		_description.text = _tutorial.get_state().instruction
-	elif state.warning_pattern == &"barrage":
-		_description.text = "Scar shoots the red strips. Shift your row to get out."
+	_arena.set_suspended(value)
+	$GuideClock.paused = value
+	_menu.visible = value
+	%MenuTitle.text = "PAUSED"
+	%MenuDescription.text = "Combat is frozen. Release held controls before resuming."
+	_resume.show()
+	if value:
+		_resume.grab_focus()
 	else:
-		_description.text = "Scar shoots the red strip. Step out, then attack." if state.can_move else "Choose an action."
+		get_viewport().gui_release_focus()
 
-func _set_buttons_disabled(value: bool) -> void:
-	for button in _buttons:
-		button.disabled = value
+func _on_finished(outcome: StringName) -> void:
+	skip_tutorial()
+	%MenuTitle.text = "SCAR DISABLED" if outcome == &"victory" else "ARTHUR DOWN"
+	%MenuDescription.text = "The field is quiet. Retry or return to the forest."
+	_resume.hide()
+	_menu.show()
+	%Retry.grab_focus()
+	_update_hud()
 
-func _reset_selection() -> void:
-	_selection = &"normal"
-	_shift_target_row = -1
-	_pending_action = &""
-	_pending_arguments = {}
-	_action_preview = {}
-	_board.clear_preview()
-	_row_controls.hide()
-	_confirm.hide()
-	_confirmation_risk.hide()
-	_cancel.hide()
-	_action_grid.visible = _rules.get_state().outcome == &"active"
-	_update_instruction()
-	_refresh_preview()
+func _process(_delta: float) -> void:
+	if _running:
+		_update_hud()
 
-func _choose_action(action: StringName) -> void:
-	if _busy or _rules.get_state().outcome != &"active":
-		return
-	if _tutorial != null and action != _tutorial.get_state().action:
-		_description.text = _tutorial.get_state().instruction
-		return
-	_reset_selection()
-	if action == &"shift":
-		_selection = &"shift"
-		_action_grid.hide()
-		_row_controls.show()
-		_cancel.show()
-		_select_shift_row(_rules.get_state().arthur_cell.y)
-		_update_instruction()
+func _update_hud() -> void:
+	var state: Dictionary = get_state()
+	var player: CombatFighter = $Arena/Fighters/Arthur
+	var enemy: CombatFighter = $Arena/Fighters/Scar
+	%ArthurHP.text = "%s  %d / %d" % [player.stats.display_name.to_upper(), state.arthur_hp, player.stats.max_hp]
+	%ScarHP.text = "%s  %d / %d" % [enemy.stats.display_name.to_upper(), state.scar_hp, enemy.stats.max_hp]
+	%ArthurBar.max_value = player.stats.max_hp
+	%ArthurBar.value = state.arthur_hp
+	%ScarBar.max_value = enemy.stats.max_hp
+	%ScarBar.value = state.scar_hp
+	%ShiftStatus.text = "Q / E  SHIFT READY" if state.shift_remaining <= 0 else "SHIFT  %.1fs" % state.shift_remaining
+	if not state.warning.cells.is_empty():
+		%Threat.text = "LANE SHOT  /  CHANGE ROW" if state.warning.kind == &"lane" else "COLUMN BLAST  /  SHIFT OR STEP"
 	else:
-		_action_grid.hide()
-		_cancel.show()
-		_select_pending_action(action)
-
-func _preview_shift(row: int, direction: int) -> void:
-	if _busy:
-		return
-	if _tutorial != null and not _tutorial.rejection_reason(&"shift", {"row": row, "direction": direction}).is_empty():
-		return
-	_board.preview_shift(row, direction)
-	_select_pending_action(&"shift", {"row": row, "direction": direction})
-	_update_instruction()
-
-func _select_shift_row(row: int) -> void:
-	if _tutorial != null and row != _tutorial.get_state().arguments.get("row", -1):
-		return
-	_shift_target_row = row
-	_pending_action = &""
-	_pending_arguments = {}
-	_confirm.hide()
-	_board.clear_preview()
-	_board.highlight_row(row)
-	_row_label.text = "Your row" if row == _rules.get_state().arthur_cell.y else ("Top row" if row == 0 else "Middle row" if row == 1 else "Bottom row")
-	_update_tutorial()
-	_update_instruction()
-	_refresh_preview()
-
-func _select_pending_action(action: StringName, arguments: Dictionary = {}) -> void:
-	_pending_action = action
-	_pending_arguments = arguments.duplicate(true)
-	_confirm.text = "Confirm %s  /  Enter" % String(action).capitalize()
-	_confirm.show()
-	_confirmation_risk.show()
-	_refresh_preview()
-	_update_instruction()
-
-func _refresh_preview() -> void:
-	if _pending_action == &"":
-		_action_preview = {}
-		_confirmation_risk.hide()
-		return
-	var forecast: Dictionary = _rules.preview_command(_pending_action, _pending_arguments)
-	var text: String = forecast.reason if not forecast.accepted else ("Safe" if forecast.predicted_damage == 0 else "Arthur will take %d damage." % forecast.predicted_damage)
-	_action_preview = {"action": _pending_action, "arguments": _pending_arguments.duplicate(true), "accepted": forecast.accepted, "predicted_damage": forecast.predicted_damage, "label": text}
-	_confirmation_risk.text = text
-	_confirmation_risk.add_theme_color_override("font_color", DemoTheme.FRIEND if forecast.accepted and forecast.predicted_damage == 0 else DemoTheme.DANGER)
-	_confirm.disabled = not forecast.accepted
-
-func _confirm_action() -> void:
-	if _pending_action != &"" and _action_preview.get("accepted", false):
-		await perform(_pending_action, _pending_arguments.duplicate(true))
-
-func _on_cell_selected(cell: Vector2i) -> void:
-	if _selection == &"shift":
-		_select_shift_row(cell.y)
-	elif _selection == &"normal":
-		await perform(&"move", {"cell": cell})
+		%Threat.text = "KEEP FIRING  /  KEEP MOVING" if state.outcome.is_empty() else ""
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not is_visible_in_tree() or _busy or not event is InputEventKey or not event.pressed or event.echo:
+	if not _running or not is_visible_in_tree():
 		return
-	var key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
-	var directions := {KEY_A: Vector2i.LEFT, KEY_LEFT: Vector2i.LEFT, KEY_D: Vector2i.RIGHT, KEY_RIGHT: Vector2i.RIGHT, KEY_W: Vector2i.UP, KEY_UP: Vector2i.UP, KEY_S: Vector2i.DOWN, KEY_DOWN: Vector2i.DOWN}
-	if directions.has(key):
-		await perform(&"move", {"cell": _rules.get_state().arthur_cell + directions[key]})
-	elif key in [KEY_1, KEY_2, KEY_3]:
-		_choose_action(ACTIONS[key - KEY_1])
-	elif key == KEY_ENTER and _pending_action != &"":
-		_confirm_action()
-	elif key == KEY_ESCAPE:
-		_reset_selection()
-	else:
-		return
-	get_viewport().set_input_as_handled()
+	if event.is_action_pressed(&"combat_pause") and not event.is_echo():
+		if _focus_lost:
+			_focus_lost = false
+		set_paused(not get_state().suspended)
+		get_viewport().set_input_as_handled()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and _running:
+		_focus_lost = true
+		set_paused(true)
+	# Focus returning never resumes combat implicitly. The player chooses Resume.
