@@ -58,12 +58,12 @@ func _run() -> void:
 	expect(demo.get_demo_state().battle.suspended,
 		"The engine window-focus signal pauses combat, including the Web canvas blur path")
 	demo.get_node("UI/Battle").set_paused(false)
-	demo.get_node("UI/Battle").notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	demo.get_node("UI/Battle/FocusGuard").notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
 	var backgrounded: Dictionary = demo.get_demo_state().battle
 	await frames(60)
 	expect(backgrounded.suspended and demo.get_demo_state().battle == backgrounded,
 		"The engine's focus-loss notification freezes combat")
-	demo.get_node("UI/Battle").notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+	demo.get_node("UI/Battle/FocusGuard").notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
 	expect(demo.get_demo_state().battle.suspended, "Returning focus requires an explicit Resume")
 	send_key(KEY_ESCAPE, true)
 	send_key(KEY_ESCAPE, false)

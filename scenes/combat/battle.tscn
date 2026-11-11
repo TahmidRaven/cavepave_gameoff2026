@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/combat/battle_scene.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/levels/fluttering_forest.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/combat/arena.tscn" id="arena"]
 [ext_resource type="Theme" path="res://assets/ui/demo_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://scripts/combat/combat_focus_guard.gd" id="focus"]
 
 [sub_resource type="StyleBoxFlat" id="menu_style"]
 bg_color = Color(0.055, 0.065, 0.08, 0.97)
@@ -209,3 +210,6 @@ text = "Return to forest"
 
 [node name="GuideClock" type="Timer" parent="."]
 one_shot = true
+
+[node name="FocusGuard" type="Node" parent="."]
+script = ExtResource("focus")

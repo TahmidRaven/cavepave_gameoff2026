@@ -16,7 +16,7 @@ var _encounter_valid := false
 @onready var _guide: HBoxContainer = %Guide
 
 func _ready() -> void:
-	get_window().focus_exited.connect(_on_focus_lost)
+	$FocusGuard.focus_lost.connect(_on_focus_lost)
 	_arena.finished.connect(_on_finished)
 	%Resume.pressed.connect(func(): set_paused(false))
 	%Retry.pressed.connect(retry_encounter)
@@ -136,11 +136,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		set_paused(not get_state().suspended)
 		get_viewport().set_input_as_handled()
 
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
-		_on_focus_lost()
-	# Focus returning never resumes combat implicitly. The player chooses Resume.
-
 func _on_focus_lost() -> void:
+	# Focus returning never resumes combat implicitly. The player chooses Resume.
 	if _running:
 		set_paused(true)
