@@ -23,21 +23,22 @@ func _run() -> void:
 	await frames(2)
 	send_key(KEY_E, false)
 	var state: Dictionary = demo.get_demo_state()
-	expect(state.battle.columns == 8 and state.battle.arthur_hp == 20 and state.tutorial.active,
+	expect(state.battle.columns == 8 and state.battle.arthur_hp == 200 and state.tutorial.active,
 		"The actual Scar interaction starts the realtime arena with nonblocking coaching")
-	expect(state.battle.arthur == Vector2i(1, 2) and state.battle.shift_remaining == 0.0,
-		"The held dialogue E key does not also Shift the new encounter")
+	expect(state.battle.arthur == Vector2i(1, 2) and state.battle.projectiles.is_empty() and state.battle.deck.casts == 0,
+		"The held dialogue E key does not fire into the fresh encounter")
 	if failed:
 		demo.queue_free()
 		await process_frame
 		quit(1)
 		return
 	await capture("01-realtime-entry")
-	# Physical J and E exercise the real InputMap, including the dialogue E handoff.
-	send_key(KEY_J, true)
+	# Physical E exercises the actual weapon mapping after the dialogue handoff.
+	await frames(2)
+	send_key(KEY_E, true)
 	await frames(30)
-	send_key(KEY_J, false)
-	expect(demo.get_demo_state().battle.scar_hp < 160, "Physical fire works during coaching without waiting for a lesson")
+	send_key(KEY_E, false)
+	expect(demo.get_demo_state().battle.scar_hp < 2000, "Physical fire works during coaching without waiting for a lesson")
 	expect(demo.get_demo_state().arthur_position == world_position, "Exploration remains frozen during the realtime fight")
 	var progress: Dictionary = demo.get_demo_state().battle
 	expect(demo.skip_tutorial(), "Coaching is skippable while combat is running")
@@ -69,7 +70,7 @@ func _run() -> void:
 	send_key(KEY_ESCAPE, false)
 	await process_frame
 	expect(demo.retry_battle(), "Retry is available in the actual encounter")
-	expect(demo.get_demo_state().battle.arthur == Vector2i(1, 2) and demo.get_demo_state().battle.scar_hp == 160, "Retry restores the approved spawn and HP")
+	expect(demo.get_demo_state().battle.arthur == Vector2i(1, 2) and demo.get_demo_state().battle.scar_hp == 2000 and demo.get_demo_state().battle.deck.casts == 0, "Retry restores spawn, HP and the spell deck")
 	expect(demo.return_from_battle(), "Leave safely returns through aftermath dialogue")
 	finish_dialogue(demo)
 	expect(demo.get_demo_state().mode == &"exploration" and demo.get_demo_state().arthur_position == world_position, "Aftermath restores the same exploration position")

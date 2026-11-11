@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://scripts/combat/arena.gd" id="arena"]
 [ext_resource type="Script" path="res://scripts/combat/arena_board.gd" id="board"]
@@ -11,8 +11,15 @@
 [ext_resource type="Theme" path="res://assets/ui/demo_theme.tres" id="theme"]
 [ext_resource type="PackedScene" path="res://scenes/combat/projectile.tscn" id="projectile"]
 [ext_resource type="Script" path="res://scripts/combat/attack_pattern.gd" id="pattern"]
-[ext_resource type="Resource" path="res://resources/combat/scar_lane.tres" id="lane"]
-[ext_resource type="Resource" path="res://resources/combat/scar_columns.tres" id="columns"]
+[ext_resource type="Resource" path="res://resources/combat/scar_charge.tres" id="charge"]
+[ext_resource type="Resource" path="res://resources/combat/scar_rain.tres" id="rain"]
+[ext_resource type="Resource" path="res://resources/combat/scar_wave.tres" id="wave"]
+[ext_resource type="Resource" path="res://resources/combat/scar_vertical.tres" id="vertical"]
+[ext_resource type="Resource" path="res://resources/combat/scar_bombs.tres" id="bombs"]
+[ext_resource type="PackedScene" path="res://scenes/combat/bomb.tscn" id="bomb_scene"]
+[ext_resource type="Script" path="res://scripts/combat/enemy_sequence.gd" id="sequence"]
+[ext_resource type="Resource" path="res://resources/combat/arthur_loadout.tres" id="loadout"]
+[ext_resource type="Script" path="res://scripts/combat/spell_deck.gd" id="deck"]
 
 [node name="Arena" type="Control"]
 layout_mode = 3
@@ -26,21 +33,26 @@ theme = ExtResource("theme")
 script = ExtResource("arena")
 layout = ExtResource("layout")
 projectile_scene = ExtResource("projectile")
-patterns = Array[ExtResource("pattern")]([ExtResource("lane"), ExtResource("columns")])
+bomb_scene = ExtResource("bomb_scene")
+loadout = ExtResource("loadout")
+patterns = Array[ExtResource("pattern")]([ExtResource("charge"), ExtResource("rain"), ExtResource("wave"), ExtResource("vertical"), ExtResource("bombs")])
 
 [node name="Board" type="Control" parent="."]
 clip_contents = true
 layout_mode = 0
 offset_left = 96.0
-offset_top = 216.0
+offset_top = 208.0
 offset_right = 1184.0
-offset_bottom = 672.0
+offset_bottom = 608.0
 mouse_filter = 2
 script = ExtResource("board")
 layout = ExtResource("layout")
 
 [node name="Fighters" type="Node2D" parent="."]
 y_sort_enabled = true
+
+[node name="Deck" type="Node" parent="."]
+script = ExtResource("deck")
 
 [node name="Arthur" type="Node2D" parent="Fighters"]
 script = ExtResource("fighter")
@@ -66,15 +78,12 @@ one_shot = true
 
 [node name="Projectiles" type="Node2D" parent="."]
 
-[node name="ShiftClock" type="Timer" parent="."]
-process_callback = 0
-one_shot = true
+[node name="Bombs" type="Node2D" parent="."]
 
-[node name="WarningClock" type="Timer" parent="."]
-process_callback = 0
-one_shot = true
+[node name="EnemySequence" type="Node" parent="."]
+script = ExtResource("sequence")
 
-[node name="RecoveryClock" type="Timer" parent="."]
+[node name="Clock" type="Timer" parent="EnemySequence"]
 process_callback = 0
 one_shot = true
 

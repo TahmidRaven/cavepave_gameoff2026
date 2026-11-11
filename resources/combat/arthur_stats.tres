@@ -4,3 +4,9 @@
 
 [resource]
 script = ExtResource("1")
+max_hp = 200
+move_interval = 0.1
+fire_interval = 0.15
+shot_damage = 2
+projectile_speed = 16.0
+hit_protection = 0.35

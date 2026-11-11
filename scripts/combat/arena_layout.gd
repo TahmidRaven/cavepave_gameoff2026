@@ -10,17 +10,9 @@ extends Resource
 	set(value):
 		rows = value
 		emit_changed()
-@export_range(1, 31) var friendly_columns := 4:
-	set(value):
-		friendly_columns = value
-		emit_changed()
+@export var cracked_cells: Array[Vector2i] = []
+@export var broken_cells: Array[Vector2i] = []
+@export_range(0.1, 30.0) var repair_seconds := 4.0
 
 func contains(cell: Vector2i) -> bool:
 	return cell.x >= 0 and cell.x < columns and cell.y >= 0 and cell.y < rows
-
-func initial_territory() -> Array[int]:
-	var territory: Array[int] = []
-	for row in range(rows):
-		for column in range(columns):
-			territory.append(0 if column < friendly_columns else 1)
-	return territory

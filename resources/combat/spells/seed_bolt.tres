@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SpellCard" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/combat/spell_card.gd" id="card"]
+[resource]
+script = ExtResource("card")
+id = &"seed_bolt"
+display_name = "Seed Bolt"
+description = "Fire a 40-damage shot straight ahead."
+effect = 0
+mana_cost = 1
+amount = 40
+color = Color(0.65, 0.95, 0.5, 1)

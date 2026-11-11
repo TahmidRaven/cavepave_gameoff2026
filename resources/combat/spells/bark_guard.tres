@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SpellCard" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/combat/spell_card.gd" id="card"]
+[resource]
+script = ExtResource("card")
+id = &"bark_guard"
+display_name = "Bark Guard"
+description = "Gain 30 shield. Shuffle removes 40%."
+effect = 3
+mana_cost = 1
+amount = 30
+color = Color(0.45, 0.8, 1, 1)

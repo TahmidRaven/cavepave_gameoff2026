@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="AttackPattern" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/combat/attack_pattern.gd" id="pattern"]
+[resource]
+script = ExtResource("pattern")
+display_name = "Splinter rain"
+shape = 1
+step_seconds = 0.3
+cracks_tiles = true

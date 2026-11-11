@@ -3,7 +3,7 @@ extends Control
 signal return_requested(outcome: StringName)
 signal tutorial_finished
 
-@export_multiline var coaching_text := "Keep moving while you fire. Red tiles warn before Scar attacks.\nQ / E Shift your row; warnings and flying shots stay fixed."
+@export_multiline var coaching_text := "Q / W spend mana; empty decks reload. E fires freely.\nFace inward on either half. Avoid red and broken tiles."
 @export_range(1.0, 60.0) var coaching_seconds := 12.0
 
 var _running := false
@@ -123,11 +123,32 @@ func _update_hud() -> void:
 	%ArthurBar.value = state.arthur_hp
 	%ScarBar.max_value = state.scar_max_hp
 	%ScarBar.value = state.scar_hp
-	%ShiftStatus.text = "Q / E  SHIFT READY" if state.shift_remaining <= 0 else "SHIFT  %.1fs" % state.shift_remaining
-	if not state.warning.cells.is_empty():
-		%Threat.text = "LANE SHOT  /  CHANGE ROW" if state.warning.kind == &"lane" else "COLUMN BLAST  /  SHIFT OR STEP"
+	var deck: Dictionary = state.deck
+	var reload_text := "SHUFFLING %.1fs" % deck.shuffle_remaining if deck.shuffle_remaining > 0 else "DECK %d / %d" % [deck.remaining, deck.total]
+	%DeckStatus.text = "MANA %.1f / %d\nSHIELD %d   POWER +%d\n%s" % [deck.mana, deck.max_mana, state.shield, state.spell_power, reload_text]
+	_update_card(%LeftSpell, %LeftDescription, "Q", 0, deck)
+	_update_card(%RightSpell, %RightDescription, "W", 1, deck)
+	if state.chrono_remaining > 0:
+		%Threat.text = "SHUFFLE CHARM  /  WORLD FROZEN %.1fs" % state.chrono_remaining
+	elif not state.warning.cells.is_empty():
+		%Threat.text = {&"column_charge": "COLUMN CHARGE  /  MOVE ACROSS COLUMNS",
+			&"cross_rain": "SPLINTER RAIN  /  LEAVE THE MARKED TILES",
+			&"horizontal_wave": "HARVEST WAVES  /  FIND A CLEAR ROW",
+			&"vertical_swords": "FALLING STAKES  /  FIND A CLEAR COLUMN",
+			&"bombs": "SEED CHAIN  /  WATCH ALL FOUR DIRECTIONS"}.get(state.warning.kind, "DODGE THE MARKED TILES")
 	else:
-		%Threat.text = "KEEP FIRING  /  KEEP MOVING" if state.outcome.is_empty() else ""
+		%Threat.text = "KEEP CASTING  /  KEEP MOVING" if state.outcome.is_empty() else ""
+
+func _update_card(title: Label, description: Label, key: String, slot: int, deck: Dictionary) -> void:
+	if slot >= deck.hand.size() or deck.hand[slot].is_empty():
+		title.text = "%s  /  SHUFFLING" % key if deck.shuffle_remaining > 0 else "%s  /  EMPTY" % key
+		title.modulate = Color("8993aa")
+		description.text = "Weapon and movement stay available."
+		return
+	var card: Dictionary = deck.hand[slot]
+	title.text = "%s  /  %s   [%d MANA]" % [key, card.name.to_upper(), card.cost]
+	title.modulate = card.color if deck.mana >= card.cost else Color("ff8880")
+	description.text = card.description
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not _running or not is_visible_in_tree():

@@ -1,5 +1,10 @@
 # Abandoned Village realtime combat plan
 
+> **Gameplay superseded:** the user rejected the custom row-Shift combat.
+> [Reference replacement](reference-combat.md) is the current combat contract.
+> Q1–Q16 and their values below are historical, not implementation authority.
+> Biome/story canon and the verbatim Ker verse remain current.
+
 Replace the current deliberate-turn combat with a realtime grid-combat approach,
 then build the Abandoned Village around the supplied characters and branching
 Raze/Ker story. The user approved the first realtime Scar slice with "go ahead do

@@ -26,15 +26,27 @@ Review baseline: `b3562e3b20d111f9a8d4af880e7bafad0f5b45cc`.
 
 ## Abandoned Village realtime approach
 
+> RT-01/02/04 below record the rejected slice, not current combat acceptance.
+> Its gameplay was superseded by the user's latest reference-only direction.
+
 Planning: [Abandoned Village realtime combat plan](docs/plans/abandoned-village-realtime.md).
 Working migration baseline: `cd0f262aae011c27e291cc378341fe2070670094`.
 
 - [x] RT-01 Reference/code/assets inspected; Q1–Q16 and first-slice implementation approved on November 11, 2026. Realtime 8×4 grid, friendly-tile movement/fire, wrapping cooldown Shift, fixed warnings/projectiles, pause/focus, controls/aiming, starter values, Scar patterns, outcomes/reset, and real-scene acceptance seams recorded in the plan. Story routes and optional mantis agreed; chapter details remain staged.
 - [x] RT-02 Replaced the turn engine with the approved realtime Scar slice. Authored arena/actors/HUD/dialogue, stats/layout/attack Resources, timers/InputMap, concurrent movement/fire, wrapping cooldown Shift, fixed hazards, full hit-batch outcomes, pause/focus/reset, and nonrestrictive coaching are integrated. Ten headless suites pass; three normal-speed rendered journeys pass. Production-default scripted fight takes about 35 seconds. Separate standards/spec reviews resolved four concrete issues and the optional HUD coupling; browser checks additionally caught/fixed initial blur handling. Clean single-threaded HTML5 export, ZIP CRC/root layout, and actual Chromium traversal → combat/fire/Shift → pause → victory → forest aftermath pass. Legacy build/local input serialization remain untouched in the original worktree. Source through `1d37368`; see build notes for integrity and limits.
-- [ ] RT-03 Implement the agreed Abandoned Village content and Raze/Ker routes in staged milestones; preserve the supplied Ker verse. (blocked: product quantities/prices, currency acquisition, injury thresholds, retry/persistence consequences, and missing-art/identity decisions; the realtime foundation is complete)
+- [ ] RT-03 Implement the agreed Abandoned Village content and Raze/Ker routes in staged milestones; preserve the supplied Ker verse. (blocked: product quantities/prices, currency acquisition, injury thresholds, retry/persistence consequences, and missing-art/identity decisions)
 - [x] RT-04 Updated the existing short [Notion dashboard](https://app.notion.com/p/410fcc804130800db25af9f051202fb8) and all seven existing subpages to the realtime approach, preserving historical records/subpages and distinguishing implemented Scar, approved later canon, and release work. Separate standards/spec reviews have no outstanding required findings; native/export/browser evidence and authoring instructions are recorded. Verified runtime source is pushed on `feature/realtime-scar`; the new ZIP/manifest are also copied without overwriting into the original project's `builds/`. The original `demoV1.zip` still matches its legacy SHA-256. No upload/publication performed.
 
-## Deferred
+## Reference replacement
+
+Current contract: [Reference combat](docs/plans/reference-combat.md). Baseline `2768d90`.
+
+- [x] REF-01 Inspect actual video samples and sources; explicitly supersede old combat rules while preserving story/assets and the approved verification seams.
+- [x] REF-02 Removed row Shift/ownership controls, UI and tests. Whole-board inward-facing movement, two-slot deck, mana, shuffle, six-card accumulating burst/power kit and explicit shuffle charm use authored Resources. Real scene/input red→green checks cover hand compaction/empty slots, mana rejection, reload, power/burst and artifact timing.
+- [x] REF-03 Replaced Scar's pair with moving column charge, splitting cross rain, horizontal waves/push, vertical stakes and destructible cardinal bomb chains. Cracked/broken terrain repairs and resets. Headless outcomes/reset/focus and actual exploration handoff pass; the production-default scripted journey wins through repeated deck cycles and reaches defeat after retry.
+- [ ] REF-04 Complete native/rendered/Web checks and separate standards/spec reviews. Save/push verified source, preserve old exports and reconcile existing Notion pages.
+
+## Release follow-up
 
 - [ ] Confirm final asset redistribution permissions and credits before release.
 - [ ] Complete hosted itch.io iframe checks and independent newcomer/balance/audio-quality playtests. The new local HTML5 build has a complete browser victory/return check; native/rendered retry and both outcomes pass. Final release-candidate retry/defeat, browser/platform matrix, and publication remain separate checks. Some desktop exits and accelerated headless world suites still log audio/ObjectDB cleanup warnings; the three normal-speed rendered journeys were clean. Investigate cleanup before release.

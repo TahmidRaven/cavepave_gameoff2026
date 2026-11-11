@@ -24,7 +24,6 @@ func _run() -> void:
 	arena.layout = arena.layout.duplicate()
 	arena.layout.columns = 6
 	arena.layout.rows = 3
-	arena.layout.friendly_columns = 3
 	arena.get_node("Fighters/Arthur").spawn_cell = Vector2i(0, 1)
 	arena.get_node("Fighters/Scar").spawn_cell = Vector2i(4, 1)
 	arena.get_node("Fighters/Scar").stats = arena.get_node("Fighters/Scar").stats.duplicate()
@@ -33,8 +32,8 @@ func _run() -> void:
 	await process_frame
 	expect(arena.start(), "A supported Inspector-authored board/stat variation starts without code changes")
 	var state: Dictionary = arena.get_state()
-	expect(state.columns == 6 and state.rows == 3 and state.territory.size() == 18 and state.scar_hp == 12,
-		"Board dimensions, territory, spawn positions, and stats follow the authored configuration")
+	expect(state.columns == 6 and state.rows == 3 and state.deck.hand.size() == 2 and state.scar_hp == 12,
+		"Board dimensions, spell hand, spawn positions, and stats follow the authored configuration")
 	Input.action_press(&"combat_fire")
 	for frame in range(35):
 		await physics_frame
@@ -46,9 +45,16 @@ func _run() -> void:
 	arena.get_node("Fighters/Scar").spawn_cell = Vector2i(4, 1)
 	arena.projectile_scene = load("res://scenes/characters/scar.tscn")
 	expect(not arena.start(), "An unrelated packed scene cannot be accepted as a combat projectile")
+	arena.projectile_scene = load("res://scenes/combat/projectile.tscn")
+	var invalid = arena.patterns[0].duplicate()
+	invalid.shape = 999
+	arena.patterns.assign([invalid])
+	expect(not arena.start(), "An unknown authored attack shape is rejected with diagnostics, not a runtime indexing error")
 	arena.queue_free()
 	await process_frame
 	var battle = load("res://scenes/combat/battle.tscn").instantiate()
+	expect(battle.find_child("LeftSpell", true, false) != null and battle.find_child("RightSpell", true, false) != null,
+		"Both loaded spell cards are authored HUD controls, not script-generated UI")
 	for label in battle.find_children("*", "Label", true, false):
 		expect(label.get_theme_font_size("font_size") % 16 == 0, "All combat labels retain the documented m5x7 native-grid sizes")
 	battle.get_node("Arena/Fighters/Arthur").stats = null

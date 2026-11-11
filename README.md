@@ -4,81 +4,84 @@ Use **Godot 4.7.2 stable**. Open `project.godot` and press **F5**, or run
 `scenes/demo.tscn` with F6. Follow the village path right, press **E** to enter the
 forest, approach Scar, and press **E** again.
 
-## Realtime Arthur versus Scar
+## Reference-based Arthur versus Scar
 
-The Scar encounter replaces the old turn-based demo: movement, firing, enemy
-attacks, and projectiles run concurrently. There is no action confirmation, Wait,
-Claim, card deck, or selectable legacy combat engine.
+The custom row-Shift design is **removed**, not retained as another mode. Combat
+now follows the supplied [Saffron versus Serif clip](https://youtu.be/iEs6wmNmVs4):
+realtime grid dodging, two loaded spell cards, mana, a randomized deck and shuffle.
+Our characters, animation frames, music, m5x7 and exploration/dialogue remain.
 
 | Context | Controls |
 | --- | --- |
 | Exploration | WASD/arrows walk, Shift runs, Space hops, E interacts |
 | Dialogue | E reveals/advances; touch devices show Continue |
-| Combat movement | Hold WASD/arrows for orthogonal friendly-tile steps |
-| Fire | Hold J or left mouse; straight shots face the nearest enemy in Arthur's row |
-| Row Shift | Q left / E right; current row, shared cooldown |
-| Pause | Esc; focus loss also pauses, with explicit Resume |
+| Combat movement | Arrows; orthogonal steps anywhere on the neutral 8×4 board |
+| Spells | Q left slot / W right slot; pay the displayed mana cost |
+| Weapon | Hold E; free straight shots while moving or reloading |
+| Shuffle | Space; also automatic when the deck is exhausted |
+| Pause | Esc; window/browser focus loss pauses until explicit Resume |
 | Music | M or the music button |
-| Results | Retry or return to the forest; a fresh interaction replays Scar |
+| Results | Retry or return to the forest; interact again to replay Scar |
 
-The **8×4** arena starts as two **4×4** territories. Shift wraps tiles, ownership,
-and fighters together; warnings and flying shots stay fixed. Shift never pauses
-combat, grants protection, or replaces a shot. Scar alternates locked lane-shot
-and two-column-blast warnings. Coaching is brief, skippable, and never locks an
-action or freezes the enemy. Retry clears combat state and held transition inputs.
+This particular reference encounter allows **whole-board movement** and faces
+inward by board half (right on the left half, left on the right half). No homing,
+territory control, wrapping, Claim, Wait or row slide remains. Occupants and broken
+tiles block movement. Cracked tiles break when left and recover over time.
 
-Starting values: Arthur/Scar **20/160 HP**, **2 damage**, movement **0.15s**, fire
-**0.30s**, Shift **1.5s**, warning **0.8s**, recovery **1.2s**, projectile speed
-**10 cells/s**, post-hit protection **0.4s**. These are playtest defaults, not final
-balance. Simultaneous knockout is defeat; either outcome clears all hazards.
+The six-card kit contains **Echo Burst**, **Resolve**, **Bark Guard**, **Mend**,
+**Sky Spark** and **Seed Bolt**. Burst fires one shot per spell cast so far; Resolve
+adds battle-long damage to each spell hit. Casting the right slot moves the old
+left card right; new draws load left. Empty slots retain their hotkeys. Failed
+casts spend nothing. Shuffle discards the remaining hand, takes 2.5s initially
+(+0.15s to 3s), and removes 40% of shield. The explicit **shuffle charm** kit
+setting freezes world attacks, mana and reload time for one second, not movement
+or casting; this represents the reference build's artifact, not universal shuffle.
 
-The viewport remains **1280×864**: a 720px playfield plus the compact 144px
-area-ground/dialogue extension. Centered translucent dialogue, white exploration
-controls, contextual Press E prompts, supplied **m5x7**, original art/frames, and
-supplied music remain. The outdated turn-based combat notes were deliberately
-replaced with realtime instructions; the reviewed trail and victory text remain.
-No new audio or reference-game assets were added.
+Scar cycles through moving column charges, splitting cross rain, multi-row
+travelling waves/pushes, vertical stakes and destructible seed-bomb chains. Targets
+lock when announced. Coaching is brief/skippable and does not restrict combat.
+Retry resets HP, deck, mana, power, shield, terrain and all pending hazards. The
+complete current hit batch resolves before outcomes; simultaneous KO is defeat.
+
+First-pass tuning: Arthur/Scar **200/2000 HP**, movement **0.10s**, free weapon
+**2 damage / 0.15s**, mana **8 maximum / 1 per second**. All are editable Resources,
+not measured reference timings or independently validated balance. This is not an
+exact port of the video's seven upgraded spells, status catalog or final-boss story.
 
 ## Edit in Godot
 
-- `scenes/combat/battle.tscn`: HUD, coaching, pause/result menus, backdrop.
-- `scenes/combat/arena.tscn`: board rectangle, fighter nodes, spawn cells, timers,
-  pattern sequence, projectile scene, and Shift cooldown.
-- `resources/combat/`: board layout, fighter stats, and separate lane/column attack
-  Resources. Duplicate a resource to tune a separate encounter without altering
-  the shared defaults. Apply configuration changes between runs, not mid-fight.
-- `scenes/characters/battle_arthur.tscn` and `scar.tscn`: editable AnimatedSprite2D
-  nodes using the original SpriteFrames. Animation never gates gameplay input.
-- `scenes/ui/dialogue_box.tscn`: actual container/label/button layout.
-- `scenes/demo.tscn`: authored HUD, music player/button, spawn markers, and typed
-  DialogueLine resources for the prototype conversation.
+- `scenes/combat/battle.tscn`: actual card/HUD controls, coaching and result menus.
+- `scenes/combat/arena.tscn`: board rectangle, actor spawns, timers, projectile/bomb
+  scenes, loadout and ordered pattern Resources.
+- `resources/combat/`: layout/terrain, fighter stats, loadout and five patterns.
+- `resources/combat/spells/`: card costs, effects, amounts, descriptions and colors.
+- `scenes/characters/`: supplied AnimatedSprite2D frames and firing cues.
+- `scenes/demo.tscn`: prototype HUD, music, spawns and typed dialogue Resources.
 
-`scripts/combat/arena.gd` owns the running encounter and exposes `start()`,
-`stop()`, `set_suspended()`, copied `get_state()`, configuration diagnostics, and
-the outcome signal. Native physics timers drive cooldowns and enemy windup/recovery.
-Projectile collision uses swept **grid** coordinates instead of pixel colliders:
-this avoids tunneling and keeps atomic Shift/occupancy rules independent of sprite
-size or animation. Pixel locations derive from the authored board rectangle.
-The small row-slide animation is presentation only; combat continues through it.
+The arena exposes `start()`, `stop()`, `set_suspended()`, copied `get_state()`,
+configuration diagnostics and the outcome signal. Native timers drive player
+cooldowns and the enemy sequence; swept cardinal-grid projectile collision avoids
+tunnelling independently of sprite size. Scene/resources/input/state remain the
+supported test seams. Apply authoring changes between fights, not mid-encounter.
 
-See the [approved realtime plan](docs/plans/abandoned-village-realtime.md),
-[authoring guide](docs/combat-authoring.md), [tasks](TODO.md),
+See [current contract](docs/plans/reference-combat.md),
+[authoring](docs/combat-authoring.md), [tasks](TODO.md),
 [tests](tests/README.md), and [asset provenance](assets/README.md).
 
 ## Scope and release
 
-This is the approved **first Scar slice**, reached through the existing prototype,
-not the complete Abandoned Village chapter. The staged story is Ker introduction
-→ village enemies/shops → mandatory Scar → Raze. Products offered before Raze
-combat avoid both Raze and Ker fights; severely injuring Raze makes Ker unavoidable.
-Shops, inventory, currency, other enemies, Raze/Ker fights, and persistence are not
-implemented. The pink mantis is an optional roaming elite in the plan. Ker's poem
-is retained there verbatim; no Haze/Raze or Lumenfly/mosquito identity is assumed.
+This is the Scar combat replacement reached through the existing prototype, not
+the complete Abandoned Village. Later canon remains Ker introduction → village
+enemies/shops → mandatory Scar → Raze. Purchased produce offered before Raze combat
+avoids both Raze and Ker fights; severely injuring Raze commits Ker without a
+forgiveness option. Shops, inventory, other encounters, Raze/Ker fights and save
+persistence are not implemented. The pink mantis remains an optional roaming elite.
+Ker’s poem remains verbatim in the [chapter plan](docs/plans/abandoned-village-realtime.md).
+No Haze/Raze or Lumenfly/mosquito identity is assumed.
 
-The earlier coastal prototype remains in `scenes/main.tscn`. Legacy rules/history
-remain in [the old specification](docs/plans/scar-demo.md) and Git, not running code.
-Preserve the original `builds/demoV1.zip`; export this version to a different path.
-The **Web** preset is single-threaded Compatibility HTML5; see the
-[build notes](docs/builds/itch-html5.md). Full hosted itch.io testing, independent
-newcomer/balance/audio testing, credits, and redistribution rights remain release
-work. A native test or successful export does not establish those approvals.
+The earlier coastal prototype remains in `scenes/main.tscn`. Rejected mechanics
+remain only in historical plans, Git and preserved archives. Do not overwrite
+`builds/demoV1.zip` or previous exports. The Web preset remains single-threaded
+Compatibility HTML5. See [build notes](docs/builds/itch-html5.md). Hosted itch.io,
+independent human balance/audio testing and asset redistribution rights remain
+release work; a successful scripted playthrough/export does not establish them.

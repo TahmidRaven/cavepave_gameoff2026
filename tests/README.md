@@ -13,16 +13,20 @@ Run each scene suite with `godot --headless --path . --script res://<path>`:
 | `tests/characters/test_animation_imports.gd` | Arthur/Haze/Ker frames, order, transparency, loops |
 | `tests/characters/test_arthur_controller.gd` | Existing exploration input/movement/animation lifecycle |
 | `tests/characters/test_demo_assets.gd` | Original ranged/Scar frame counts, playback, firing cues |
-| `tests/combat/test_realtime_arena.gd` | Held movement/fire, travel and one-hit shots, Shift wrapping/ownership/cooldown, facing after wrap |
-| `tests/combat/test_realtime_encounter.gd` | Locked lane/column warnings, autonomous patterns, dodging, damage/protection, no Shift invulnerability |
+| `tests/combat/test_realtime_arena.gd` | Whole-board movement, no wrapping, inward half-facing, cracked/broken terrain and repair |
+| `tests/combat/test_spell_deck.gd` | Two slots, right-slot compaction, empty-slot keys, costs, regeneration, manual/automatic shuffle |
+| `tests/combat/test_spell_effects.gd` | Power/burst scaling, shield loss, explicit shuffle artifact timing, targeted strike, healing cap, reset |
+| `tests/combat/test_realtime_encounter.gd` | Locked charge/rain warnings, independently moving Scar, cardinal splits and terrain damage |
+| `tests/combat/test_spatial_attacks.gd` | Multi-row travelling waves/dodge, vertical shots, neutral bomb chain and cleanup |
 | `tests/combat/test_realtime_lifecycle.gd` | Outcomes/hazard cleanup, retry, input release gating, suspension, simultaneous knockout |
 | `tests/combat/test_combat_authoring.gd` | Packed scene sprites/UI, actual configurable 6×3 encounter, stats, invalid spawn rejection |
 | `tests/combat/test_realtime_playthrough.gd` | Full production-default victory, retry, defeat via actual running battle |
 | `tests/world/test_demo_flow.gd` | Preserved dialogue/music/exploration, controls, immediate prompts, rendered touch/floor check |
 | `tests/world/test_realtime_flow.gd` | Actual village/forest → realtime fight, held E, physical fire/pause, nonblocking coaching, focus notification, retry/return/replay |
 
-These replace the old turn-rule/preview/action-lock/tutorial assertions; the
-obsolete turn engine is removed rather than tested as a parallel game mode.
+These replace the turn-rule/preview/action-lock and rejected custom row-Shift
+assertions; neither obsolete engine remains as a parallel game mode. Current
+contract: [reference combat](../docs/plans/reference-combat.md).
 Tests operate through approved scenes/resources, input, snapshots/signals, and
 actual flow, not mocks, private helper calls, or waits on presentation completion.
 

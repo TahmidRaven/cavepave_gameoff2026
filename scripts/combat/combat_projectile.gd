@@ -5,23 +5,25 @@ extends Node2D
 @export var radius := 7.0
 
 var grid_position := Vector2.ZERO
-var direction := 1
+var direction := Vector2i.RIGHT
 var speed := 10.0
 var damage := 2
 var team := 0
 
-# Swept grid collision, not pixel overlap: a fast projectile cannot tunnel through
-# a fighter at low frame rates. Shift deliberately never transforms this path.
-func advance(delta: float, fighters: Array[CombatFighter]) -> CombatFighter:
-	var previous := grid_position.x
-	grid_position.x += direction * speed * delta
-	var nearest: CombatFighter
+# Swept cardinal-grid collision prevents tunnelling even on a slow frame.
+func advance(delta: float, fighters: Array[Node2D]) -> Node2D:
+	var previous := grid_position
+	var axis := Vector2(direction)
+	grid_position += axis * speed * delta
+	var nearest: Node2D
 	var distance := INF
 	for fighter in fighters:
-		if fighter.team == team or fighter.hp <= 0 or fighter.cell.y != int(grid_position.y):
+		if fighter.team == team or fighter.hp <= 0:
 			continue
-		var along := (fighter.cell.x - previous) * direction
-		if along >= -0.25 and along <= absf(grid_position.x - previous) + 0.25 and along < distance:
+		var offset := Vector2(fighter.cell) - previous
+		var perpendicular := absf(offset.cross(axis))
+		var along := offset.dot(axis)
+		if perpendicular < 0.25 and along >= -0.25 and along <= speed * delta + 0.25 and along < distance:
 			nearest = fighter
 			distance = along
 	return nearest
@@ -30,5 +32,6 @@ func snapshot() -> Dictionary:
 	return {"position": grid_position, "direction": direction, "team": team}
 
 func _draw() -> void:
-	draw_line(Vector2(-direction * radius * 2, 0), Vector2.ZERO, color.darkened(0.4), radius)
-	draw_circle(Vector2.ZERO, radius, color)
+	var axis := Vector2(direction)
+	draw_line(-axis * radius * 2, axis * radius, color, 5.0)
+	draw_circle(axis * radius, radius * 0.6, color)

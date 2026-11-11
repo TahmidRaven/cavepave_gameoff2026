@@ -26,11 +26,11 @@ text = "Scar's cannon is waking up. The marked tiles show where the next shot wi
 [sub_resource type="Resource" id="combat_notes"]
 script = ExtResource("line")
 speaker = "Field notes"
-text = "Keep moving while you fire. Q / E Shift your row.\nShift carries tiles & fighters, but never moves the attack warning."
+text = "Arrows move. Q / W cast spells; E fires your weapon.\nMana returns over time. Space shuffles your deck. Dodge Scar's warnings."
 
 [sub_resource type="Resource" id="victory"]
 script = ExtResource("line")
-text = "Scar is disabled. Shifting the battlefield changed the outcome."
+text = "Scar is disabled. The path to the field is clear."
 
 [sub_resource type="Resource" id="return"]
 script = ExtResource("line")

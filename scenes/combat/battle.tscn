@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/combat/battle_scene.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/levels/fluttering_forest.tscn" id="2"]
@@ -23,6 +23,18 @@ bg_color = Color(0.08, 0.08, 0.1, 1)
 
 [sub_resource type="StyleBoxFlat" id="hp_fill"]
 bg_color = Color(0.73, 0.3, 0.25, 1)
+
+[sub_resource type="StyleBoxFlat" id="card_style"]
+bg_color = Color(0.09, 0.11, 0.16, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45, 0.53, 0.72, 1)
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
 
 [node name="Battle" type="Control"]
 layout_mode = 3
@@ -52,9 +64,9 @@ layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_left = 96.0
-offset_top = 80.0
+offset_top = 24.0
 offset_right = -96.0
-offset_bottom = 142.0
+offset_bottom = 132.0
 mouse_filter = 2
 
 [node name="Row" type="HBoxContainer" parent="Header"]
@@ -71,7 +83,7 @@ mouse_filter = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "ARTHUR  20 / 20"
+text = "ARTHUR  200 / 200"
 
 [node name="ArthurBar" type="ProgressBar" parent="Header/Row/Arthur"]
 unique_name_in_owner = true
@@ -82,12 +94,12 @@ theme_override_styles/background = SubResource("hp_bg")
 theme_override_styles/fill = SubResource("hp_fill")
 show_percentage = false
 
-[node name="ShiftStatus" type="Label" parent="Header/Row"]
+[node name="DeckStatus" type="Label" parent="Header/Row"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.95, 0.73, 0.4, 1)
-text = "Q / E  SHIFT READY"
+text = "MANA 8 / 8\nSHIELD 0   POWER +0\nDECK 6 / 6"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -100,7 +112,7 @@ mouse_filter = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "SCAR  160 / 160"
+text = "SCAR  2000 / 2000"
 horizontal_alignment = 2
 
 [node name="ScarBar" type="ProgressBar" parent="Header/Row/Scar"]
@@ -116,11 +128,11 @@ show_percentage = false
 unique_name_in_owner = true
 layout_mode = 1
 anchor_right = 1.0
-offset_top = 160.0
-offset_bottom = 204.0
+offset_top = 152.0
+offset_bottom = 192.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.57, 0.49, 1)
-text = "LANE SHOT  /  CHANGE ROW"
+text = "COLUMN CHARGE  /  MOVE ACROSS COLUMNS"
 horizontal_alignment = 1
 
 [node name="Footer" type="MarginContainer" parent="."]
@@ -130,7 +142,7 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 96.0
-offset_top = -144.0
+offset_top = -240.0
 offset_right = -96.0
 offset_bottom = -20.0
 mouse_filter = 2
@@ -138,11 +150,60 @@ mouse_filter = 2
 [node name="Column" type="VBoxContainer" parent="Footer"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 8
+
+[node name="Hand" type="HBoxContainer" parent="Footer/Column"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="LeftCard" type="PanelContainer" parent="Footer/Column/Hand"]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("card_style")
+
+[node name="Column" type="VBoxContainer" parent="Footer/Column/Hand/LeftCard"]
+layout_mode = 2
+
+[node name="LeftSpell" type="Label" parent="Footer/Column/Hand/LeftCard/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Q  /  LEFT SPELL"
+
+[node name="LeftDescription" type="Label" parent="Footer/Column/Hand/LeftCard/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Next loaded spell"
+autowrap_mode = 2
+
+[node name="RightCard" type="PanelContainer" parent="Footer/Column/Hand"]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("card_style")
+
+[node name="Column" type="VBoxContainer" parent="Footer/Column/Hand/RightCard"]
+layout_mode = 2
+
+[node name="RightSpell" type="Label" parent="Footer/Column/Hand/RightCard/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "W  /  RIGHT SPELL"
+
+[node name="RightDescription" type="Label" parent="Footer/Column/Hand/RightCard/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Next loaded spell"
+autowrap_mode = 2
 
 [node name="Controls" type="Label" parent="Footer/Column"]
 layout_mode = 2
-text = "WASD / arrows  move     J / left click  fire     Q / E  Shift     Esc  pause"
+text = "Arrows  move     Q / W  cast     E  weapon     Space  shuffle     Esc  pause"
 horizontal_alignment = 1
 
 [node name="Guide" type="HBoxContainer" parent="Footer/Column"]
@@ -155,7 +216,7 @@ theme_override_constants/separation = 24
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Keep moving while you fire. Red tiles warn before Scar attacks."
+text = "Spend mana to cast; an empty deck reloads. Keep moving while you fire."
 autowrap_mode = 2
 
 [node name="SkipGuide" type="Button" parent="Footer/Column/Guide"]

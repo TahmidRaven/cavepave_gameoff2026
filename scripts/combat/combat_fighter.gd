@@ -2,7 +2,7 @@ class_name CombatFighter
 extends Node2D
 
 @export var stats: FighterStats
-@export_enum("Arthur territory", "Enemy territory") var team := 0
+@export_enum("Arthur", "Enemy") var team := 0
 @export var spawn_cell := Vector2i(1, 2)
 
 var cell := Vector2i.ZERO

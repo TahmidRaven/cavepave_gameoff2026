@@ -5,7 +5,7 @@ A grid-combat adventure beginning in the Abandoned Village.
 ## Language
 
 **Arthur**:
-The playable explorer who contests territory and changes the battlefield during combat.
+The playable explorer who moves on the combat grid and casts spells from a two-slot hand.
 
 **Scar**:
 Raze's scarecrow, guarding the way to his field and protecting the crops; the Abandoned Village miniboss.
@@ -32,27 +32,38 @@ An optional roaming elite in the Abandoned Village, distinct from Scar's mandato
 **Gnome shopkeepers**:
 The village merchants from whom Arthur can buy agricultural products.
 
-**Territory**:
-The tiles controlled by a combatant. Control is distinct from an actor occupying a tile.
+**Hand**:
+The two loaded spell slots. Q casts the left slot; W casts the right slot.
 
 **Occupancy**:
-The actor currently standing on a tile. An occupied tile cannot be claimed.
+The actor currently standing on a tile. Another actor cannot enter that tile.
 
-**Shift**:
-A manual ability that slides Arthur's current row one tile left or right with wrapping, carrying its tiles, ownership, and fighters. It does not move warnings or already-flying projectiles, pause combat, or grant invulnerability.
-_Avoid_: Epoch Shift, weapon transformation, sprint
+**Shuffle**:
+Discard the remaining hand and reload the deck after a delay; automatic when exhausted.
 
-**Shift cooldown**:
-The recovery period before another row Shift is available, shared by its left and right directions.
+**Mana**:
+Regenerating energy spent on successful spell casts, not on movement or the weapon.
+
+**Spell power**:
+Battle-long flat damage added to each spell hit, including each accumulating-burst shot.
+
+**Cracked tile**:
+A traversable tile that breaks when its occupant steps off it.
+
+**Broken tile**:
+A temporarily impassable tile; projectiles can cross it.
 
 **Warning**:
-The cells or lane an announced enemy attack threatens after its windup. Its target locks when announced and does not follow Arthur or travel with a shifted row.
+The cells an announced enemy attack threatens after its windup. Its target locks when announced and does not follow Arthur.
 _Also called_: telegraph
 
 **Projectile**:
-A shot that travels along its fired row and hits the first opposing fighter once. Row Shift does not carry an already-flying projectile.
+A shot that travels along its fired direction and hits the first eligible target once.
 
-## Legacy turn based combat terms
+## Superseded combat vocabulary (history only)
+
+**Shift**:
+The rejected manual wrapping row slide. Removed from current gameplay; SHIFT remains the project title.
 
 **Claim**:
 An action that converts an adjacent, unoccupied enemy tile into friendly territory.

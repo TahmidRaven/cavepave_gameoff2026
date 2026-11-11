@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpellLoadout" load_steps=9 format=3]
+[ext_resource type="Script" path="res://scripts/combat/spell_loadout.gd" id="loadout"]
+[ext_resource type="Script" path="res://scripts/combat/spell_card.gd" id="card"]
+[ext_resource type="Resource" path="res://resources/combat/spells/echo_burst.tres" id="burst"]
+[ext_resource type="Resource" path="res://resources/combat/spells/resolve.tres" id="power"]
+[ext_resource type="Resource" path="res://resources/combat/spells/bark_guard.tres" id="shield"]
+[ext_resource type="Resource" path="res://resources/combat/spells/mend.tres" id="heal"]
+[ext_resource type="Resource" path="res://resources/combat/spells/sky_spark.tres" id="strike"]
+[ext_resource type="Resource" path="res://resources/combat/spells/seed_bolt.tres" id="bolt"]
+[resource]
+script = ExtResource("loadout")
+cards = Array[ExtResource("card")]([ExtResource("burst"), ExtResource("power"), ExtResource("shield"), ExtResource("heal"), ExtResource("strike"), ExtResource("bolt")])
+shuffle_freeze_seconds = 1.0
