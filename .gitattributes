@@ -1,2 +1,5 @@
 # Normalize EOL for all files that Git considers text files.
 * text=auto eol=lf
+
+# Preserve the upstream license bytes recorded in the asset manifest.
+assets/external/combat_polish/kenney_cave/License.txt -text -diff
