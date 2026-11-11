@@ -69,7 +69,7 @@ mouse_filter = 2
 [node name="ArthurHP" type="Label" parent="Header/Row/Arthur"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
+theme_override_font_sizes/font_size = 32
 text = "ARTHUR  20 / 20"
 
 [node name="ArthurBar" type="ProgressBar" parent="Header/Row/Arthur"]
@@ -98,7 +98,7 @@ mouse_filter = 2
 [node name="ScarHP" type="Label" parent="Header/Row/Scar"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
+theme_override_font_sizes/font_size = 32
 text = "SCAR  160 / 160"
 horizontal_alignment = 2
 

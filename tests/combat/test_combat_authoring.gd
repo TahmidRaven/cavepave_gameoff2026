@@ -43,7 +43,21 @@ func _run() -> void:
 	arena.stop()
 	arena.get_node("Fighters/Scar").spawn_cell = Vector2i(99, 1)
 	expect(not arena.start(), "An invalid authored spawn is rejected rather than indexing outside the arena")
+	arena.get_node("Fighters/Scar").spawn_cell = Vector2i(4, 1)
+	arena.projectile_scene = load("res://scenes/characters/scar.tscn")
+	expect(not arena.start(), "An unrelated packed scene cannot be accepted as a combat projectile")
 	arena.queue_free()
+	await process_frame
+	var battle = load("res://scenes/combat/battle.tscn").instantiate()
+	for label in battle.find_children("*", "Label", true, false):
+		expect(label.get_theme_font_size("font_size") % 16 == 0, "All combat labels retain the documented m5x7 native-grid sizes")
+	battle.get_node("Arena/Fighters/Arthur").stats = null
+	root.add_child(battle)
+	await process_frame
+	expect(battle.start_battle() == false, "The battle screen propagates an invalid encounter rather than pretending to run")
+	expect(battle.get_node("Menu").visible and battle.get_node("Menu/Panel/Column/MenuDescription").text.contains("Arthur"),
+		"A rejected encounter shows actionable configuration diagnostics instead of a broken HUD")
+	battle.queue_free()
 	await process_frame
 	if not failed:
 		print("PASS: Editor-authored sprites/dialogue, configurable arena, stats, and validation.")

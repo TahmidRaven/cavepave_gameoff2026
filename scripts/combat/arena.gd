@@ -37,6 +37,8 @@ func _ready() -> void:
 
 func start() -> bool:
 	if not configuration_errors().is_empty():
+		_active = false
+		_clear_hazards()
 		return false
 	set_suspended(false)
 	_block_held_inputs()
@@ -75,8 +77,15 @@ func configuration_errors() -> PackedStringArray:
 		occupied.append(fighter.spawn_cell)
 		if fighter.stats == null or fighter.stats.max_hp < 1 or fighter.stats.move_interval <= 0 or fighter.stats.fire_interval <= 0 or fighter.stats.projectile_speed <= 0:
 			errors.append("%s needs valid stats and positive timing/speed." % fighter.name)
-	if projectile_scene == null or not projectile_scene.can_instantiate() or shift_cooldown <= 0:
-		errors.append("Assign a projectile scene and positive Shift cooldown.")
+	if projectile_scene == null or not projectile_scene.can_instantiate():
+		errors.append("Assign a CombatProjectile scene.")
+	else:
+		var candidate := projectile_scene.instantiate()
+		if not candidate is CombatProjectile:
+			errors.append("Projectile scene must have a CombatProjectile root.")
+		candidate.free()
+	if shift_cooldown <= 0:
+		errors.append("Use a positive Shift cooldown.")
 	for pattern in patterns:
 		if pattern == null or pattern.warning_seconds <= 0 or pattern.recovery_seconds <= 0 or pattern.projectile_speed <= 0 or pattern.column_count < 1:
 			errors.append("Attack patterns need positive warnings, recovery, speed, and width.")
@@ -99,11 +108,7 @@ func _block_held_inputs() -> void:
 			_blocked_actions.append(action)
 
 func _pressed(action: StringName) -> bool:
-	if _blocked_actions.has(action):
-		if not Input.is_action_pressed(action):
-			_blocked_actions.erase(action)
-		return false
-	return Input.is_action_pressed(action)
+	return not _blocked_actions.has(action) and Input.is_action_pressed(action)
 
 func get_state() -> Dictionary:
 	var projectiles: Array[Dictionary] = []
@@ -111,17 +116,27 @@ func get_state() -> Dictionary:
 		projectiles.append(projectile.snapshot())
 	return {"arthur": _player.cell, "scar": _enemy.cell,
 		"arthur_hp": _player.hp, "scar_hp": _enemy.hp,
-		"territory": _territory.duplicate(), "columns": layout.columns, "rows": layout.rows,
+		"arthur_name": _player.stats.display_name if _player.stats != null else "Arthur",
+		"scar_name": _enemy.stats.display_name if _enemy.stats != null else "Scar",
+		"arthur_max_hp": _player.stats.max_hp if _player.stats != null else 0,
+		"scar_max_hp": _enemy.stats.max_hp if _enemy.stats != null else 0,
+		"territory": _territory.duplicate(), "columns": layout.columns if layout != null else 0,
+		"rows": layout.rows if layout != null else 0,
 		"projectiles": projectiles, "facing": _player.facing,
 		"shift_remaining": _shift_clock.time_left,
 		"outcome": _outcome, "suspended": _suspended,
 		"warning": {"cells": _warning_cells.duplicate(),
-			"kind": patterns[_pattern_index].kind() if not patterns.is_empty() else &"",
+			"kind": patterns[_pattern_index].kind() if not _warning_cells.is_empty() else &"",
 			"remaining": _warning_clock.time_left}}
 
 func _physics_process(delta: float) -> void:
 	if not _active or _suspended:
 		return
+	# Observe every release before selecting a direction: priority/cooldown must
+	# never hide the release of another transition-blocked control.
+	for action in _blocked_actions.duplicate():
+		if not Input.is_action_pressed(action):
+			_blocked_actions.erase(action)
 	_protection_remaining = maxf(0.0, _protection_remaining - delta)
 	if _shift_clock.is_stopped():
 		if _pressed(&"shift_left") and Input.is_action_just_pressed(&"shift_left"):
@@ -172,7 +187,7 @@ func _clear_hazards() -> void:
 	_board.clear_shift()
 	for projectile in $Projectiles.get_children():
 		projectile.free()
-	_sync_view()
+	_board.queue_redraw()
 
 func _announce() -> void:
 	if not _active or patterns.is_empty():
@@ -232,7 +247,7 @@ func _launch(source: CombatFighter, origin: Vector2i, direction: int, damage: in
 func _sync_view() -> void:
 	_board.territory = _territory
 	_board.warning_cells = _warning_cells
-	_board.warning_progress = 1.0 - _warning_clock.time_left / patterns[_pattern_index].warning_seconds if not patterns.is_empty() else 0.0
+	_board.warning_progress = 1.0 - _warning_clock.time_left / patterns[_pattern_index].warning_seconds if not _warning_clock.is_stopped() else 0.0
 	_board.queue_redraw()
 	_player.position = _board.fighter_center(_player.cell)
 	_enemy.position = _board.fighter_center(_enemy.cell)

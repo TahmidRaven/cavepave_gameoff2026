@@ -9,6 +9,7 @@ signal tutorial_finished
 var _running := false
 var _coaching := false
 var _focus_lost := false
+var _encounter_valid := false
 
 @onready var _arena = $Arena
 @onready var _menu: CenterContainer = $Menu
@@ -28,18 +29,29 @@ func _ready() -> void:
 	if get_tree().current_scene == self:
 		start_coached_battle()
 
-func start_battle() -> void:
+func start_battle() -> bool:
 	_running = true
 	_focus_lost = false
 	_menu.hide()
 	$GuideClock.paused = false
 	if _coaching:
 		$GuideClock.start(coaching_seconds)
-	_arena.start()
+	_encounter_valid = _arena.start()
+	if not _encounter_valid:
+		%MenuTitle.text = "ENCOUNTER CONFIGURATION"
+		%MenuDescription.text = "\n".join(_arena.configuration_errors())
+		_resume.hide()
+		_menu.show()
+		_coaching = false
+		_guide.hide()
+		$GuideClock.stop()
+		return false
 	_update_hud()
+	return true
 
 func start_coached_battle() -> void:
-	start_battle()
+	if not start_battle():
+		return
 	_coaching = true
 	_guide.show()
 	$GuideClock.start(coaching_seconds)
@@ -62,8 +74,7 @@ func skip_tutorial() -> bool:
 func retry_encounter() -> bool:
 	if not _running:
 		return false
-	start_battle()
-	return true
+	return start_battle()
 
 func request_return() -> bool:
 	if not _running:
@@ -79,7 +90,7 @@ func request_return() -> bool:
 	return true
 
 func set_paused(value: bool) -> void:
-	if not _running or not get_state().outcome.is_empty():
+	if not _running or not _encounter_valid or not get_state().outcome.is_empty():
 		return
 	_arena.set_suspended(value)
 	$GuideClock.paused = value
@@ -102,18 +113,16 @@ func _on_finished(outcome: StringName) -> void:
 	_update_hud()
 
 func _process(_delta: float) -> void:
-	if _running:
+	if _running and _encounter_valid:
 		_update_hud()
 
 func _update_hud() -> void:
 	var state: Dictionary = get_state()
-	var player: CombatFighter = $Arena/Fighters/Arthur
-	var enemy: CombatFighter = $Arena/Fighters/Scar
-	%ArthurHP.text = "%s  %d / %d" % [player.stats.display_name.to_upper(), state.arthur_hp, player.stats.max_hp]
-	%ScarHP.text = "%s  %d / %d" % [enemy.stats.display_name.to_upper(), state.scar_hp, enemy.stats.max_hp]
-	%ArthurBar.max_value = player.stats.max_hp
+	%ArthurHP.text = "%s  %d / %d" % [state.arthur_name.to_upper(), state.arthur_hp, state.arthur_max_hp]
+	%ScarHP.text = "%s  %d / %d" % [state.scar_name.to_upper(), state.scar_hp, state.scar_max_hp]
+	%ArthurBar.max_value = state.arthur_max_hp
 	%ArthurBar.value = state.arthur_hp
-	%ScarBar.max_value = enemy.stats.max_hp
+	%ScarBar.max_value = state.scar_max_hp
 	%ScarBar.value = state.scar_hp
 	%ShiftStatus.text = "Q / E  SHIFT READY" if state.shift_remaining <= 0 else "SHIFT  %.1fs" % state.shift_remaining
 	if not state.warning.cells.is_empty():
