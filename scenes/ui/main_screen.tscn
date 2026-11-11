@@ -104,6 +104,14 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("button_style")
 text = "Play"
 
+[node name="ResumeButton" type="Button" parent="MenuUI/Screen/MainPanel/Column/Buttons"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(320, 64)
+layout_mode = 2
+theme_override_styles/normal = SubResource("button_style")
+text = "Resume"
+
 [node name="CreditsButton" type="Button" parent="MenuUI/Screen/MainPanel/Column/Buttons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(320, 64)

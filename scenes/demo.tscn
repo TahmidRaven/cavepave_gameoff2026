@@ -79,52 +79,18 @@ mouse_filter = 2
 clip_contents = true
 
 [node name="DialogueBox" parent="UI/DialogueDock" instance=ExtResource("dialogue")]
-context_hint = "WASD / arrows move | Shift run | Space hop | E interact"
+context_hint = "WASD / arrows move | Shift run | Space hop | E interact | Esc menu"
 
-[node name="HUD" type="Control" parent="UI"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="InteractionPrompt" type="Label" parent="UI"]
+unique_name_in_owner = true
+visible = false
+offset_right = 400.0
+offset_bottom = 32.0
 mouse_filter = 2
 theme = ExtResource("theme")
-
-[node name="Shade" type="ColorRect" parent="UI/HUD"]
-layout_mode = 1
-anchor_right = 1.0
-offset_bottom = 152.0
-mouse_filter = 2
-color = Color(0.04, 0.035, 0.03, 0.55)
-
-[node name="AreaTitle" type="Label" parent="UI/HUD"]
-unique_name_in_owner = true
-offset_left = 42.0
-offset_top = 28.0
-theme_override_font_sizes/font_size = 48
-text = "SHIFT / A FIELD TEST"
-
-[node name="Subtitle" type="Label" parent="UI/HUD"]
-offset_left = 44.0
-offset_top = 72.0
-theme_override_colors/font_color = Color(0.95, 0.7, 0.37, 1)
-text = "ARTHUR vs SCAR    /    REALTIME FIELD TEST"
-
-[node name="InteractionPrompt" type="Label" parent="UI/HUD"]
-unique_name_in_owner = true
-offset_left = 44.0
-offset_top = 112.0
+theme_override_colors/font_outline_color = Color(0.025, 0.02, 0.015, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
 
 [node name="Battle" parent="UI" instance=ExtResource("battle")]
 visible = false
-
-[node name="MusicButton" type="Button" parent="UI"]
-unique_name_in_owner = true
-offset_left = 1000.0
-offset_top = 28.0
-offset_right = 1232.0
-offset_bottom = 72.0
-focus_mode = 0
-theme = ExtResource("theme")
-text = "Music: on  /  M"

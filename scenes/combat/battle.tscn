@@ -191,7 +191,7 @@ text = "C  /  RIGHT SPELL"
 
 [node name="Controls" type="Label" parent="Footer/Column"]
 layout_mode = 2
-text = "WASD move | Q / C cast | Space fire | R shuffle | Esc pause"
+text = "WASD move | Q / C cast | Space fire | R shuffle | Esc menu"
 horizontal_alignment = 1
 
 [node name="Menu" type="CenterContainer" parent="."]

@@ -17,8 +17,9 @@ func _run() -> void:
 		"Dialogue layout is authored in its scene, not hidden in _ready")
 	dialogue.free()
 	var demo = load("res://scenes/demo.tscn").instantiate()
-	expect(not demo.get_node("UI/HUD").find_children("*", "Label", true, false).is_empty(),
-		"The exploration HUD is editable in the demo scene")
+	var prompt: Label = demo.find_child("InteractionPrompt", true, false)
+	expect(prompt != null and prompt.get_parent() == demo.get_node("UI") and demo.get_node_or_null("UI/HUD") == null,
+		"Only the authored contextual interaction prompt remains, not the old upper text panel")
 	demo.free()
 	var arena = load("res://scenes/combat/arena.tscn").instantiate()
 	arena.layout = arena.layout.duplicate()

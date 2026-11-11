@@ -10,6 +10,7 @@ var _music_muted := false
 func _ready() -> void:
 	get_window().theme = preload("res://assets/ui/demo_theme.tres")
 	%PlayButton.pressed.connect(play_game)
+	%ResumeButton.pressed.connect(resume_game)
 	%CreditsButton.pressed.connect(show_credits)
 	%BackButton.pressed.connect(close_credits)
 	%QuitButton.pressed.connect(_quit_game)
@@ -17,6 +18,7 @@ func _ready() -> void:
 	%CreditsBody.meta_clicked.connect(_open_credit_link)
 	%QuitButton.visible = not OS.has_feature("web")
 	%CreditsPanel.hide()
+	%ResumeButton.hide()
 	%MenuStatus.hide()
 	var track := _music.stream.duplicate() as AudioStreamMP3
 	track.loop = true
@@ -26,11 +28,38 @@ func _ready() -> void:
 	%PlayButton.grab_focus()
 
 func get_menu_state() -> Dictionary:
-	return {"view": &"game" if _game != null else (&"credits" if %CreditsPanel.visible else &"main"),
-		"muted": _music_muted, "music_playing": _music.playing}
+	var view: StringName = &"game"
+	if $MenuUI.visible:
+		view = &"credits" if %CreditsPanel.visible else &"main"
+	return {"view": view, "has_game": _game != null,
+		"muted": _game.get_demo_state().music.muted if _game != null else _music_muted,
+		"music_playing": _music.playing}
+
+func open_menu() -> bool:
+	if _game == null or $MenuUI.visible:
+		return false
+	set_music_muted(_game.get_demo_state().music.muted)
+	_game.set_menu_suspended(true)
+	%CreditsPanel.hide()
+	%MainPanel.show()
+	%PlayButton.hide()
+	%ResumeButton.show()
+	$MenuUI.visible = true
+	_music.play()
+	%ResumeButton.grab_focus()
+	return true
+
+func resume_game() -> bool:
+	if _game == null or not $MenuUI.visible or %CreditsPanel.visible:
+		return false
+	_music.stop()
+	_game.set_menu_suspended(false)
+	$MenuUI.visible = false
+	get_viewport().gui_release_focus()
+	return true
 
 func show_credits() -> bool:
-	if _game != null:
+	if not $MenuUI.visible:
 		return false
 	%MainPanel.hide()
 	%CreditsPanel.show()
@@ -39,7 +68,7 @@ func show_credits() -> bool:
 	return true
 
 func close_credits() -> bool:
-	if _game != null or not %CreditsPanel.visible:
+	if not $MenuUI.visible or not %CreditsPanel.visible:
 		return false
 	%CreditsPanel.hide()
 	%MainPanel.show()
@@ -54,9 +83,9 @@ func play_game() -> bool:
 		%MenuStatus.show()
 		return false
 	var candidate := game_scene.instantiate()
-	if not candidate.has_method("set_music_muted"):
+	if not candidate.has_method("set_music_muted") or not candidate.has_method("set_menu_suspended") or not candidate.has_method("get_demo_state"):
 		candidate.free()
-		%MenuStatus.text = "Game scene needs music controls."
+		%MenuStatus.text = "Game scene needs menu controls."
 		%MenuStatus.show()
 		return false
 	_game = candidate
@@ -71,6 +100,8 @@ func set_music_muted(muted: bool) -> void:
 	_music_muted = muted
 	_music.volume_db = -80.0 if muted else -12.0
 	%MusicButton.text = "Music: muted  /  M" if muted else "Music: on  /  M"
+	if _game != null:
+		_game.set_music_muted(muted)
 
 func _open_credit_link(meta: Variant) -> void:
 	var url := str(meta)
@@ -81,8 +112,22 @@ func _quit_game() -> void:
 	if not OS.has_feature("web"):
 		get_tree().quit()
 
+func _input(event: InputEvent) -> void:
+	if not event is InputEventKey or not event.pressed or event.echo:
+		return
+	var key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
+	if key != KEY_ESCAPE:
+		return
+	var handled := false
+	if %CreditsPanel.visible:
+		handled = close_credits()
+	elif _game != null:
+		handled = resume_game() if $MenuUI.visible else open_menu()
+	if handled:
+		get_viewport().set_input_as_handled()
+
 func _unhandled_input(event: InputEvent) -> void:
-	if _game != null or not event is InputEventKey or not event.pressed:
+	if not $MenuUI.visible or not event is InputEventKey or not event.pressed:
 		return
 	var key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
 	if %CreditsPanel.visible and %CreditsScroll.has_focus() and key in [KEY_PAGEDOWN, KEY_PAGEUP, KEY_HOME, KEY_END]:
@@ -102,8 +147,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if key == KEY_M:
 		set_music_muted(not _music_muted)
-		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed(&"ui_cancel") and close_credits():
 		get_viewport().set_input_as_handled()
 
 func _exit_tree() -> void:

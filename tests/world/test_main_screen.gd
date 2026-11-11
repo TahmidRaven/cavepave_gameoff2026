@@ -98,6 +98,9 @@ func _run() -> void:
 	await layout()
 	expect(not invalid.play_game() and invalid.get_menu_state().view == &"main" and invalid.find_child("MenuStatus", true, false).is_visible_in_tree(),
 		"Missing game configuration shows a diagnostic without hiding the menu")
+	invalid.game_scene = load("res://scenes/characters/scar.tscn")
+	expect(not invalid.play_game() and invalid.get_node("Game").get_child_count() == 0,
+		"A scene without the game state/music/suspension interface is rejected before starting")
 	invalid.queue_free()
 	await process_frame
 	if failed:

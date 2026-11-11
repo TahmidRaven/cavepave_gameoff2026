@@ -127,5 +127,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_focus_lost() -> void:
 	# Focus returning never resumes combat implicitly. The player chooses Resume.
-	if _running:
+	# A duplicate pause must not steal focus from the wrapper menu/credits.
+	if _running and not get_state().suspended:
 		set_paused(true)

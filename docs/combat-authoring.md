@@ -42,7 +42,19 @@ instances `scenes/demo.tscn` once, stops menu music and carries the mute choice
 through the game's public music setter. Credits/back do not load a hidden game or
 restart the track. The credits list is an editable RichTextLabel with source/license
 links; Esc returns and focus follows the visible page. Native Quit is hidden on Web.
+Escape during full-game play opens the same menu with Resume instead of Play.
+The shell calls the game's public `set_menu_suspended()` contract to freeze the
+entire subtree, its dialogue/typewriter and current track. Resume restores the
+same game instance/track, with release gating for held controls (including the
+shared Space jump/fire key); menu and game mute choices stay synchronized.
 Direct F6 on the demo/battle scenes still bypasses the menu for authoring.
+The full-game wrapper consumes Escape before the standalone battle pause handler;
+direct F6 retains that handler. Game-scene substitutions must provide
+`get_demo_state()`, `set_menu_suspended()` and `set_music_muted()`.
+The upper exploration HUD/shade/title/subtitle and duplicate music button are
+removed. `demo.tscn` instead authors a single outlined interaction Label; the
+controller shows it only near an exit/Scar, positions it above Arthur and clamps
+it to the playfield. M and the wrapper's menu music button remain available.
 
 Card labels, stats and pause/results are actual Controls in
 `battle.tscn`; scripts only bind state to them. m5x7 uses native-grid font sizes.

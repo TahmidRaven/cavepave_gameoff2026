@@ -9,6 +9,13 @@ and press **E** again. F6 on `scenes/demo.tscn` still runs the journey directly.
 The menu reuses the original title music; M/the music button mutes it and that
 choice carries into the game. See [credits](CREDITS.md) for the exact user-supplied
 five-person roster, imported asset creators, source links and license evidence.
+During the full game, **Esc opens the same menu** from dialogue, exploration or
+combat. **Resume** (or Esc again) continues the existing game; Credits/Back work
+while progress is frozen. Esc from Credits goes back to the menu first. Mute
+carries both ways and the menu/game tracks do not play over one another.
+The large upper exploration text panel is removed. Only nearby interaction
+prompts remain; music is controlled with M or the menu's music button. Combat's
+essential HP/mana display is unchanged.
 
 The village opens with **Ker on screen delivering the supplied verse**, with
 only “It's the first page” removed by the user's later request—not the former
@@ -39,8 +46,8 @@ Our characters, animation frames, music, m5x7 and exploration/dialogue remain.
 | Spells | Q left slot / C right slot; pay the displayed mana cost |
 | Weapon | Hold Space; free straight shots while moving or reloading |
 | Shuffle | R; also automatic when the deck is exhausted |
-| Pause | Esc; window/browser focus loss pauses until explicit Resume |
-| Music | M or the music button |
+| Menu / pause | Esc opens the menu and freezes play; Resume continues. Focus loss pauses combat until explicit Resume |
+| Music | M anywhere; the music button is in the menu |
 | Results | Retry or return to the forest; interact again to replay Scar |
 
 This particular reference encounter allows **whole-board movement** and faces

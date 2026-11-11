@@ -27,7 +27,7 @@ func _run() -> void:
 		"The actual Scar interaction starts the realtime arena with Arthur's requested HP")
 	expect(demo.get_node("UI/Battle").find_child("Guide", true, false) == null,
 		"Actual encounter entry has no extra coaching panel")
-	expect(not demo.get_node("UI/MusicButton").is_visible_in_tree(), "The exploration music button cannot overlap Scar's combat HP")
+	expect(demo.get_node_or_null("UI/HUD") == null and demo.get_node_or_null("UI/MusicButton") == null, "The removed upper exploration panel cannot overlap combat HP")
 	expect(state.battle.arthur == Vector2i(1, 2) and state.battle.projectiles.is_empty() and state.battle.deck.casts == 0,
 		"The held dialogue E key does not fire into the fresh encounter")
 	if failed:
@@ -75,7 +75,8 @@ func _run() -> void:
 	expect(demo.return_from_battle(), "Leave safely returns through aftermath dialogue")
 	finish_dialogue(demo)
 	expect(demo.get_demo_state().mode == &"exploration" and demo.get_demo_state().arthur_position == world_position, "Aftermath restores the same exploration position")
-	expect(demo.get_node("UI/MusicButton").is_visible_in_tree(), "Returning to exploration restores the music button")
+	var prompt: Label = demo.get_node("UI/InteractionPrompt")
+	expect(prompt.is_visible_in_tree() and Rect2(Vector2.ZERO, Vector2(1280, 720)).encloses(prompt.get_global_rect()), "Returning to exploration restores only the nearby interaction prompt inside the playfield")
 	expect(demo.interact(), "The encounter can be replayed")
 	finish_dialogue(demo)
 	expect(demo.get_demo_state().mode == &"battle" and demo.get_demo_state().battle.arthur_hp == 600, "Replay starts cleanly without restoring the removed guide")

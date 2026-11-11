@@ -12,6 +12,9 @@ func _run() -> void:
 	await process_frame
 	var initial: Dictionary = demo.get_demo_state()
 	expect(initial.mode == &"dialogue" and initial.zone == &"village", "The village introduction still starts in dialogue")
+	expect(demo.get_node_or_null("UI/HUD") == null and demo.get_node_or_null("UI/MusicButton") == null,
+		"The crowded upper exploration banner and duplicate music control are removed")
+	expect(not demo.get_node("UI/InteractionPrompt").is_visible_in_tree(), "Dialogue does not show redundant instructions above the conversation")
 	expect(initial.arthur_position == Vector2(160, 710) and demo.get_node("Exploration/Village/Ker").position == Vector2(340, 710) and demo.get_node("Exploration/Scar").position == Vector2(970, 702),
 		"Arthur, Ker and exploration Scar move down one 50px ground tile, without changing their horizontal placement")
 	for marker in demo.get_node("Spawns").get_children():
@@ -32,7 +35,7 @@ func _run() -> void:
 	var continuation: Label = dialogue.find_child("ContinueHint", true, false)
 	expect(context.get_parent().name == "Footer" and context.get_global_rect().position.y >= body.get_global_rect().end.y,
 		"Dialogue controls sit in a bottom footer below the conversation")
-	expect(context.text.count("|") == 3, "Pipes separate all four exploration-control groups")
+	expect(context.text.count("|") == 4, "Pipes separate all five exploration/menu-control groups")
 	expect(is_equal_approx(body.get_global_rect().get_center().x, panel.get_global_rect().get_center().x),
 		"Dialogue text is centered across the whole panel, not offset by a side action column")
 	expect(is_equal_approx(speaker.get_global_rect().position.x, context.get_global_rect().position.x) and is_equal_approx(context.get_global_rect().get_center().y, continuation.get_global_rect().get_center().y),
@@ -91,14 +94,17 @@ func _run() -> void:
 	demo.set_music_muted(false)
 	await walk_right(demo, 1080.0)
 	expect(prompts(demo) == ["Press E to enter the forest."], "The village exit has a contextual Press E prompt")
+	expect(Rect2(Vector2.ZERO, Vector2(1280, 720)).encloses(demo.get_node("UI/InteractionPrompt").get_global_rect()), "The nearby prompt stays on screen at the right-side exit")
 	expect(demo.interact(), "The trail enters the forest")
 	expect(demo.get_demo_state().arthur_position.y == 710, "The forest entry preserves the lowered exploration placement")
 	expect(prompts(demo) == ["Press E to return to the village."], "Zone changes refresh prompts synchronously")
+	expect(Rect2(Vector2.ZERO, Vector2(1280, 720)).encloses(demo.get_node("UI/InteractionPrompt").get_global_rect()), "The nearby prompt stays on screen at the left-side exit")
 	expect(demo.interact() and demo.get_demo_state().zone == &"village", "The forest entrance still returns to the village")
 	expect(demo.get_demo_state().arthur_position.y == 710, "Returning to the village does not reset the old vertical position")
 	expect(demo.interact(), "The village can enter the forest again")
 	await walk_right(demo, 500.0)
 	expect(prompts(demo).is_empty(), "Prompts disappear between interaction points")
+	expect(not demo.get_node("UI/InteractionPrompt").is_visible_in_tree(), "No generic upper-panel text replaces the removed banner between interactions")
 	await walk_right(demo, 860.0)
 	expect(demo.get_demo_state().arthur_position.y == 710, "Actual movement cannot clamp Arthur back to the old ground line")
 	expect(prompts(demo) == ["Press E to talk to Scar."], "Scar retains his contextual interaction prompt")

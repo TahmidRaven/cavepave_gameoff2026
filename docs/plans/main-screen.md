@@ -74,3 +74,47 @@ displayed pages; do not hide it with a presentation-only filter.
   explicit five-person roster overrides historical audit roles; older evidence
   remains labelled historical, with planned chapter content and release work kept
   separate. No new Discord audit or publication is claimed.
+
+## Follow-up: Escape opens the in-game menu
+
+User correction: the menu must not be startup-only. In the complete game, Escape
+opens the main menu from dialogue, exploration and combat. Show Resume instead of
+Play once a game exists; retain Credits/Back and desktop Quit. Escape backs out of
+Credits first, then resumes an existing game. Freeze the entire game/typewriter,
+movement, timers/hazards/deck and its audio while the menu is open; play only the
+original title track there. Resume the same instance/progress and prior in-game
+track, carry mute both ways, and require release of transition-held controls.
+Space used for keyboard Resume must not leak into an exploration jump or weapon.
+Standalone authoring scenes retain their own local battle pause. Preserve the
+existing ZIP and build a separately named updated package after verification.
+
+Further user simplification: remove the large upper exploration HUD/shade, area
+title, prototype subtitle, generic instructions and duplicate music button. Keep
+only outlined, screen-clamped nearby "Press E" prompts above the explorer; hide
+them in dialogue/combat. M remains available and the menu provides its music
+button. Keep the main-menu title and essential combat HP/mana/cards/warnings.
+
+### Follow-up verification
+
+- All **18 headless suites pass**, including the new actual full-game
+  dialogue/exploration/combat menu journey. Tests prove frozen typewriter/state,
+  same-instance Resume, credits/back, two-way mute/audio handoff, hidden paused
+  visuals, keyboard Resume without a Space jump and release-gated move/fire.
+- The upper exploration banner/shade/duplicate music button are actually removed,
+  not retained behind a visibility flag. Nearby prompts remain authored native
+  labels, follow Arthur's jump and clamp to the playfield at both exits. Current
+  controls, 600/800 HP, exact credits, approved verse and actor positions remain.
+- A ghost jump from the Resume key failed regression coverage, then passed after
+  checking its input edge in physics time and avoiding same-frame unblocking.
+  Separate reviews found a duplicate battle-focus-loss callback stealing visible
+  menu/credits focus. Both focus cases went red, then green after duplicate pause
+  handling stopped re-grabbing the covered local Resume button. Both review
+  rechecks have no remaining findings.
+- Normal-speed rendered menu/resume, main/credits/entry, village/forest/dialogue
+  and real encounter-flow checks pass. Clean import and single-threaded Web export
+  pass. Captures/logs are local under `builds/qa/menu-resume/final/`.
+- Accelerated audio teardown warnings remain non-clean evidence: verbose samples
+  identified MP3 streams/playbacks, with counts varying up to nine in the new
+  multi-pause journey. Do not call them a human audio sign-off or silently fix
+  unrelated engine cleanup. Browser/actual OS focus/platform tests remain release
+  checks; emitted native focus signals cover the regression seam, not that matrix.
