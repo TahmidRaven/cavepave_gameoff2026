@@ -3,7 +3,39 @@
 Requested target: browser-playable ZIP, not a Windows download. Building a package
 does not authorize uploading or publishing it to itch.io.
 
-## Current reference-based replacement
+## Current HTML5 package
+
+- **ZIP:** `builds/SHIFT-main-screen-5b282a2-html5.zip` — **18,473,359 bytes**.
+- **SHA-256:** `d7c339fab6027caf45e516c9eee7883287492e9f8c7ddd17e4d0de51dd8a3268`.
+- **Clean runtime source:** `5b282a2da286c1188f57b1cfccdffbcfa917c087` on
+  `feature/realtime-scar`, exported from a fresh Git archive snapshot with matching
+  Godot 4.7.2 templates, Compatibility renderer and threads disabled.
+- **Manifest:** `builds/SHIFT-main-screen-5b282a2-html5.build.json`, with template,
+  preset, archive and per-file hashes plus the exact source/test/verification scope.
+- ZIP and manifest are also copied, without overwriting, to
+  `T:\GODOT\PROJECTS\github-gameoff-2026\builds\`.
+- Includes main screen/confirmed five-person credits, online asset/font credits,
+  current Ker dialogue (without "It's the first page"), bottom pipe-separated
+  controls, lowered village/forest actors, CC0 terrain/VFX, Space fire/R shuffle
+  and Arthur/Scar 600/800 HP. Battle positions remain unchanged.
+- All **17 suites pass from the fresh snapshot**. Clean import/export pass with no
+  warnings/errors; native startup of the actual exported PCK passes. Known
+  accelerated world/main-screen ObjectDB cleanup warnings are recorded in the
+  manifest; passing suites are not a claim of universally clean exit logs.
+- **13 files**, including nine runtime companions at ZIP root plus `CREDITS.md`,
+  Godot license/engine-generated notices and the original Kenney CC0 license.
+  ZIP CRC/root-layout checks pass and both copied ZIP hashes match. All 124 handoff
+  files, 20 selected online originals/derivatives and three earlier ZIPs rehash
+  unchanged.
+- **No browser gameplay verification was performed for this package.** Native
+  PCK startup does not exercise WebAssembly or browser behavior. Hosted iframe,
+  platform/focus matrix, full current-browser playthrough, human balance/audio
+  and final overall redistribution approval remain release checks. Nothing was
+  uploaded or published.
+
+## Earlier native milestones and preserved historical exports
+
+The following records predate the package above and retain their original scope.
 
 **Latest native main-screen/credits revision:** startup now uses Play/Credits and
 desktop Quit (hidden on Web). Credits use the user's exact five-person ordered
