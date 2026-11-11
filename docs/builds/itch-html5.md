@@ -5,6 +5,17 @@ does not authorize uploading or publishing it to itch.io.
 
 ## Current reference-based replacement
 
+**Latest native main-screen/credits revision:** startup now uses Play/Credits and
+desktop Quit (hidden on Web). Credits use the user's exact five-person ordered
+roster/roles, actual online tile/VFX/font source/license links and Godot MIT; see
+[`CREDITS.md`](../../CREDITS.md). Play retains the current game, original music/mute
+and Ker opening minus only the user-removed "It's the first page" line. All
+seventeen suites and four normal-speed rendered menu/world/flow checks pass.
+Clean import and single-threaded Compatibility export at `builds/qa/main-screen/web/`
+pass without warnings/errors. No current Web interaction/link-launch sign-off or
+new ZIP/publication is claimed; prior archives remain unchanged. See
+[main-screen evidence](../plans/main-screen.md).
+
 **Latest native layout/placement revision:** dialogue controls move to a bottom
 footer, dialogue and fight control groups use pipes, and village/forest actors
 and entry/return positions are one 50px ground tile lower. Battle positions are

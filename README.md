@@ -1,13 +1,20 @@
 # github_gameooff2026
 
-Use **Godot 4.7.2 stable**. Open `project.godot` and press **F5**, or run
-`scenes/demo.tscn` with F6. Follow the village path right, press **E** to enter the
-forest, approach Scar, and press **E** again.
+Use **Godot 4.7.2 stable**. Open `project.godot` and press **F5** for the main
+screen. **Play** begins Ker's opening; **Credits** shows the team and online
+sources (Esc/Back returns); **Quit** exits desktop builds and is hidden on Web.
+Follow the village path right, press **E** to enter the forest, approach Scar,
+and press **E** again. F6 on `scenes/demo.tscn` still runs the journey directly.
 
-The village now opens with **Ker on screen delivering the complete supplied
-verse**, not the former Arthur/Field notes placeholder. Press E to reveal/advance
+The menu reuses the original title music; M/the music button mutes it and that
+choice carries into the game. See [credits](CREDITS.md) for the exact user-supplied
+five-person roster, imported asset creators, source links and license evidence.
+
+The village opens with **Ker on screen delivering the supplied verse**, with
+only “It's the first page” removed by the user's later request—not the former
+Arthur/Field notes placeholder. Press E to reveal/advance
 its eleven compact pages. `resources/dialogue/ker_opening.tres` retains the
-original wording, spacing and stanza breaks; presentation splits it into two-line
+remaining wording, spacing and stanza breaks; presentation splits it into two-line
 pages without changing that source.
 
 Dialogue controls now sit in a bottom footer with `|` separators, below the
@@ -76,6 +83,8 @@ run took 23.48s. Random hands vary the route; human testing remains open.
 
 ## Edit in Godot
 
+- `scenes/ui/main_screen.tscn`: native Play/Credits/Quit controls, scrollable
+  credits/source links, original title music and the actual game PackedScene.
 - `scenes/combat/battle.tscn`: compact card/HUD controls and pause/result menus.
 - `scenes/combat/arena.tscn`: board rectangle, actor spawns, timers, projectile/bomb
   scenes, loadout and ordered pattern Resources.

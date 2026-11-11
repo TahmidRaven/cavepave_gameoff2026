@@ -51,7 +51,7 @@ func _run() -> void:
 	expect(demo.get_demo_state().dialogue_text == revealed, "Only E advances keyboard dialogue, not Enter or Space")
 	demo.advance_dialogue()
 	demo.advance_dialogue()
-	expect(demo.get_demo_state().dialogue_text == "Welcome to this passage\nIt's the first page", "The next page continues Ker's supplied verse, not yesterday's Field notes")
+	expect(demo.get_demo_state().dialogue_text == "Welcome to this passage", "The next page continues Ker's verse without the user-rejected first-page line")
 	await capture("01-village-dialogue")
 	# A real GUI pointer/touch route exercises the authored Continue button too.
 	if DisplayServer.get_name() != "headless":

@@ -1,10 +1,9 @@
 extends SceneTree
 
-# Supplied wording, spelling, whitespace and verse breaks from today's handoff.
-const SUPPLIED_KER := """I'm Ker, I'm rare
+# Supplied verse with only the user's later "It's the first page" removal.
+const APPROVED_KER := """I'm Ker, I'm rare
 I care for the village
 Welcome to this passage
-It's the first page
 
 You dare, my dear friend?
 It's nightmare and warfare
@@ -40,8 +39,8 @@ func _run() -> void:
 	var demo = load("res://scenes/demo.tscn").instantiate()
 	root.add_child(demo)
 	await process_frame
-	expect(demo.opening_lines.size() == 1 and demo.opening_lines[0].speaker == "Ker" and demo.opening_lines[0].text == SUPPLIED_KER,
-		"The production opening contains Ker's complete supplied verse, not yesterday's Arthur/Field notes placeholders")
+	expect(demo.opening_lines.size() == 1 and demo.opening_lines[0].speaker == "Ker" and demo.opening_lines[0].text == APPROVED_KER,
+		"The production opening uses Ker's supplied verse with exactly the user's requested line removed")
 	var ker = demo.get_node_or_null("Exploration/Village/Ker")
 	expect(ker != null and ker.is_visible_in_tree(), "Ker actually appears in the village where he introduces himself")
 	var pages: Array[String] = []
@@ -60,14 +59,15 @@ func _run() -> void:
 		await capture("ker-%02d" % pages.size())
 		demo.advance_dialogue()
 	expect(pages.size() == 11 and pages[0] == "I'm Ker, I'm rare\nI care for the village",
-		"The complete opening is paginated into readable two-line pages")
+		"The approved opening is paginated into eleven readable pages of up to two lines")
 	var displayed := "\n".join(pages)
+	expect(not displayed.contains("It's the first page"), "The removed line never appears in actual dialogue pages")
 	var authored_lines := PackedStringArray()
-	for verse_line in SUPPLIED_KER.split("\n"):
+	for verse_line in APPROVED_KER.split("\n"):
 		if not verse_line.is_empty():
 			authored_lines.append(verse_line)
 	expect(displayed == "\n".join(authored_lines), "All supplied nonblank lines display once, in order, without a wording rewrite")
-	expect(demo.opening_lines[0].text == SUPPLIED_KER, "Pagination does not mutate the original authored verse Resource")
+	expect(demo.opening_lines[0].text == APPROVED_KER, "Pagination does not mutate the approved authored verse Resource")
 	expect(demo.get_demo_state().mode == &"exploration", "Finishing Ker's complete introduction restores exploration")
 	expect(demo.get_node("UI/DialogueDock/DialogueBox").get_current_text().is_empty(), "No stale prototype line remains after the introduction")
 	demo.queue_free()

@@ -1,0 +1,205 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_screen.gd" id="screen"]
+[ext_resource type="Theme" path="res://assets/ui/demo_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://scenes/levels/village_approach.tscn" id="village"]
+[ext_resource type="PackedScene" path="res://scenes/demo.tscn" id="game"]
+[ext_resource type="AudioStream" path="res://assets/audio/titlescreen.mp3" id="music"]
+
+[sub_resource type="StyleBoxFlat" id="credits_style"]
+bg_color = Color(0.045, 0.04, 0.035, 0.97)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.7, 0.37, 0.8)
+content_margin_left = 32.0
+content_margin_top = 24.0
+content_margin_right = 32.0
+content_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxFlat" id="button_style"]
+bg_color = Color(0.075, 0.065, 0.05, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.7, 0.37, 0.7)
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+
+[node name="MainScreen" type="Node"]
+script = ExtResource("screen")
+game_scene = ExtResource("game")
+
+[node name="Game" type="Node2D" parent="."]
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("music")
+volume_db = -12.0
+
+[node name="MenuUI" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Screen" type="Control" parent="MenuUI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+
+[node name="VillageBackdrop" parent="MenuUI/Screen" instance=ExtResource("village")]
+
+[node name="Shade" type="ColorRect" parent="MenuUI/Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.025, 0.02, 0.015, 0.7)
+
+[node name="MainPanel" type="CenterContainer" parent="MenuUI/Screen"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Column" type="VBoxContainer" parent="MenuUI/Screen/MainPanel"]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="MenuUI/Screen/MainPanel/Column"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.7, 0.37, 1)
+theme_override_font_sizes/font_size = 128
+text = "SHIFT"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="MenuUI/Screen/MainPanel/Column"]
+layout_mode = 2
+text = "ABANDONED VILLAGE"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="MenuUI/Screen/MainPanel/Column"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Buttons" type="VBoxContainer" parent="MenuUI/Screen/MainPanel/Column"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 12
+
+[node name="PlayButton" type="Button" parent="MenuUI/Screen/MainPanel/Column/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 64)
+layout_mode = 2
+theme_override_styles/normal = SubResource("button_style")
+text = "Play"
+
+[node name="CreditsButton" type="Button" parent="MenuUI/Screen/MainPanel/Column/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 64)
+layout_mode = 2
+theme_override_styles/normal = SubResource("button_style")
+text = "Credits"
+
+[node name="QuitButton" type="Button" parent="MenuUI/Screen/MainPanel/Column/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 64)
+layout_mode = 2
+theme_override_styles/normal = SubResource("button_style")
+text = "Quit"
+
+[node name="MenuStatus" type="Label" parent="MenuUI/Screen/MainPanel/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.5, 0.4, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+
+[node name="Footer" type="Label" parent="MenuUI/Screen"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -40.0
+offset_right = 160.0
+offset_bottom = -16.0
+theme_override_font_sizes/font_size = 16
+text = "GAME OFF 2026"
+horizontal_alignment = 1
+
+[node name="CreditsPanel" type="PanelContainer" parent="MenuUI/Screen"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 96.0
+offset_top = 96.0
+offset_right = -96.0
+offset_bottom = -40.0
+theme_override_styles/panel = SubResource("credits_style")
+
+[node name="Column" type="VBoxContainer" parent="MenuUI/Screen/CreditsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Heading" type="Label" parent="MenuUI/Screen/CreditsPanel/Column"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.7, 0.37, 1)
+theme_override_font_sizes/font_size = 48
+text = "CREDITS"
+horizontal_alignment = 1
+
+[node name="CreditsScroll" type="ScrollContainer" parent="MenuUI/Screen/CreditsPanel/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+focus_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="CreditsBody" type="RichTextLabel" parent="MenuUI/Screen/CreditsPanel/Column/CreditsScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+bbcode_enabled = true
+text = "[center][color=#f2b35e]DEVELOPMENT TEAM[/color]\nSteaksubs - Artist\nZiya7 - Game Design\nmergan - Music\njklmonth - QA & Programmer\nTahmidRaven - Programmer\n\n[color=#f2b35e]ONLINE ASSETS & FONT[/color]\n[url=https://opengameart.org/content/roguelike-caves-dungeons-pack]Roguelike Caves & Dungeons[/url]\nKenney Vleugels / Kenney - CC0 1.0\n\n[url=https://opengameart.org/content/spark-effect]Spark effect[/url]\nkurohina - CC0 1.0\n\n[url=https://opengameart.org/content/pixel-explosion]Pixel Explosion[/url]\nCptDrunkBear - CC0 1.0\n\n[url=https://managore.itch.io/m5x7]m5x7[/url]\nDaniel Linssen (managore) - CC0 1.0\n\n[color=#f2b35e]ENGINE[/color]\n[url=https://godotengine.org/license]Godot Engine - MIT license[/url]\n\n[font_size=16]Asset titles link to their original sources.\n[url=https://creativecommons.org/publicdomain/zero/1.0/]CC0 1.0 Universal[/url][/font_size][/center]"
+fit_content = true
+scroll_active = false
+selection_enabled = true
+
+[node name="BackButton" type="Button" parent="MenuUI/Screen/CreditsPanel/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/normal = SubResource("button_style")
+text = "Back"
+
+[node name="Hint" type="Label" parent="MenuUI/Screen/CreditsPanel/Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Scroll for sources | Esc back"
+horizontal_alignment = 1
+
+[node name="MusicButton" type="Button" parent="MenuUI/Screen"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1000.0
+offset_top = 28.0
+offset_right = 1232.0
+offset_bottom = 72.0
+text = "Music: on  /  M"

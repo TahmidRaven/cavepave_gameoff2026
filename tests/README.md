@@ -10,6 +10,7 @@ Run each scene suite with `godot --headless --path . --script res://<path>`:
 
 | Suite | Public behavior |
 | --- | --- |
+| `tests/world/test_main_screen.gd` | Project startup, native main/credits/back controls, exact five-person ordered roster/roles, imported source/license links, scroll/focus/music/mute, keyboard Play into actual Ker, duplicate guard/config diagnostics and native Quit |
 | `tests/characters/test_animation_imports.gd` | Arthur/Haze/Ker frames, order, transparency, loops |
 | `tests/characters/test_arthur_controller.gd` | Existing exploration input/movement/animation lifecycle |
 | `tests/characters/test_demo_assets.gd` | Original ranged/Scar frame counts, playback, firing cues |
@@ -24,7 +25,7 @@ Run each scene suite with `godot --headless --path . --script res://<path>`:
 | `tests/combat/test_boss_balance.gd` | Authored 800-HP Scar / 600-HP Arthur and 60s ideal free-weapon budget |
 | `tests/combat/test_realtime_playthrough.gd` | Full production-default victory, retry, defeat via actual running battle |
 | `tests/world/test_demo_flow.gd` | Preserved dialogue/music/exploration, bottom pipe-separated controls, full-width center/shared edges/baselines, immediate prompts and rendered touch/floor fit |
-| `tests/world/test_ker_opening.gd` | Actual opening uses Ker and all supplied verse lines; exact source, eleven two-line pages, speaker, compact fit and exploration handoff |
+| `tests/world/test_ker_opening.gd` | Actual opening uses Ker and the supplied verse minus only the user-removed first-page line; exact approved source, eleven pages, speaker, compact fit and exploration handoff |
 | `tests/world/test_realtime_flow.gd` | Actual village/forest → compact realtime fight, held E, physical Space/pause, focus, 600-HP retry/return/replay |
 
 These replace the turn-rule/preview/action-lock and rejected custom row-Shift

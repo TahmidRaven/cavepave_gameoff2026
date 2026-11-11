@@ -37,6 +37,13 @@ content is not. This is a two-fighter encounter, not a general campaign editor.
 
 ## Presentation and preserved infrastructure
 
+`scenes/ui/main_screen.tscn` is now the startup shell. Its authored Play button
+instances `scenes/demo.tscn` once, stops menu music and carries the mute choice
+through the game's public music setter. Credits/back do not load a hidden game or
+restart the track. The credits list is an editable RichTextLabel with source/license
+links; Esc returns and focus follows the visible page. Native Quit is hidden on Web.
+Direct F6 on the demo/battle scenes still bypasses the menu for authoring.
+
 Card labels, stats and pause/results are actual Controls in
 `battle.tscn`; scripts only bind state to them. m5x7 uses native-grid font sizes.
 Cards show key/name/cost; spell descriptions are hover tooltips. The coaching
@@ -55,7 +62,8 @@ instructions/aftermath references were replaced.
 
 The subsequent dialogue correction also replaces the old opening with Ker's
 supplied verse. Edit `resources/dialogue/ker_opening.tres`: its complete multiline
-text stays intact and `lines_per_page = 2` enables presentation pagination, with
+text retains the supplied wording except the user's later removal of "It's the
+first page". `lines_per_page = 2` enables presentation pagination, with
 blank lines ending a stanza/page. Ordinary DialogueLine resources default to zero
 (no pagination), so existing conversations are unchanged. Ker's idle view and
 village placement are authored in `scenes/characters/ker.tscn` and `demo.tscn`.

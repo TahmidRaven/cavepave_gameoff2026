@@ -3,6 +3,8 @@
 `november_handoff_manifest.json` records every source file from the approved
 `10thNov_jamAssets` delivery, its project destination, size, and SHA-256 hash.
 Source images, transparency, duplicate frames, and audio are copied unchanged.
+The native Credits screen and [`CREDITS.md`](../CREDITS.md) identify the exact
+user-supplied team roster plus online runtime asset/font creators and sources.
 
 - `character_animations/`: gameplay frame deliveries, including Arthur ranged
   and Scar's explicitly named idle/prep/shoot/walk folders.
