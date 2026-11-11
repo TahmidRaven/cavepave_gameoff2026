@@ -32,6 +32,27 @@ progress; **Credits** shows the team and asset sources.
 - `scenes/combat/battle.tscn` — combat and HUD
 - `resources/combat/` — editable stats, spells and attack patterns
 
+## Tuning in Godot
+
+Open `scenes/combat/arena.tscn` and edit its Resources in the Inspector.
+
+| What to tune | Where |
+| --- | --- |
+| HP, movement speed, weapon damage and fire timing | `resources/combat/arthur_stats.tres` / `scar_stats.tres` |
+| Mana, deck, shuffle time and shield loss | `resources/combat/arthur_loadout.tres` |
+| Spell costs, effects, damage/healing and projectile speed | `resources/combat/spells/` |
+| Scar's attack damage, warning time, cadence and recovery | `resources/combat/scar_*.tres` |
+| Board size, cracked/broken tiles and repair time | `resources/combat/arena_layout.tres` |
+| Fighter spawn cells and attack order | `scenes/combat/arena.tscn` |
+| Terrain textures and combat effects | `resources/combat/presentation/` / `scenes/combat/effects/` |
+| Ker's opening text and pagination | `resources/dialogue/ker_opening.tres` |
+
+Use **Make Unique** when a shared Resource should change for only one instance.
+Restart the fight after tuning; press **F6** on `battle.tscn` to test combat directly.
+See the [authoring guide](docs/combat-authoring.md) for details.
+
+## Status
+
 This is a playable prototype, not the complete chapter. Shops, inventory,
 Raze/Ker battles and save-to-disk persistence are not implemented.
 
