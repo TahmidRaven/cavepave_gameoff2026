@@ -53,23 +53,23 @@ jump={
 
 combat_fire={
 "deadzone": 0.2,
-"events": [Object(InputEventKey,"physical_keycode":69)]
+"events": [Object(InputEventKey,"physical_keycode":88)]
 }
 combat_left={
 "deadzone": 0.2,
-"events": [Object(InputEventKey,"physical_keycode":4194319)]
+"events": [Object(InputEventKey,"physical_keycode":65), Object(InputEventKey,"physical_keycode":4194319)]
 }
 combat_right={
 "deadzone": 0.2,
-"events": [Object(InputEventKey,"physical_keycode":4194321)]
+"events": [Object(InputEventKey,"physical_keycode":68), Object(InputEventKey,"physical_keycode":4194321)]
 }
 combat_up={
 "deadzone": 0.2,
-"events": [Object(InputEventKey,"physical_keycode":4194320)]
+"events": [Object(InputEventKey,"physical_keycode":87), Object(InputEventKey,"physical_keycode":4194320)]
 }
 combat_down={
 "deadzone": 0.2,
-"events": [Object(InputEventKey,"physical_keycode":4194322)]
+"events": [Object(InputEventKey,"physical_keycode":83), Object(InputEventKey,"physical_keycode":4194322)]
 }
 cast_left={
 "deadzone": 0.2,
@@ -77,7 +77,7 @@ cast_left={
 }
 cast_right={
 "deadzone": 0.2,
-"events": [Object(InputEventKey,"physical_keycode":87)]
+"events": [Object(InputEventKey,"physical_keycode":67)]
 }
 combat_shuffle={
 "deadzone": 0.2,

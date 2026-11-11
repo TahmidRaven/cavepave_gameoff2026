@@ -5,6 +5,11 @@ does not authorize uploading or publishing it to itch.io.
 
 ## Current reference-based replacement
 
+**Later native control revision:** current source uses WASD/arrows, Q/C spells,
+and X weapon (Space shuffle / Esc pause). The recorded `9cb1a3e` ZIP below still
+uses its original arrows / Q/W / E controls. It was not rebuilt or overwritten by
+the control-only change; its export evidence remains tied to that source.
+
 Runtime source: **`9cb1a3e75708988799d597ad3fd3510f3499cd95`**, on
 `feature/realtime-scar`, following the rejection of custom row Shift. Current
 contract: [reference combat](../plans/reference-combat.md). No legacy gameplay

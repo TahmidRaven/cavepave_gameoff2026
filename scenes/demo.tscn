@@ -26,7 +26,7 @@ text = "Scar's cannon is waking up. The marked tiles show where the next shot wi
 [sub_resource type="Resource" id="combat_notes"]
 script = ExtResource("line")
 speaker = "Field notes"
-text = "Arrows move. Q / W cast spells; E fires your weapon.\nMana returns over time. Space shuffles your deck. Dodge Scar's warnings."
+text = "WASD moves. Q / C cast spells; hold X to fire your weapon.\nDodge red tiles. Mana returns over time; an empty deck reloads automatically."
 
 [sub_resource type="Resource" id="victory"]
 script = ExtResource("line")

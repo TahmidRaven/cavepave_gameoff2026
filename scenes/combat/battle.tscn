@@ -192,7 +192,7 @@ layout_mode = 2
 [node name="RightSpell" type="Label" parent="Footer/Column/Hand/RightCard/Column"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "W  /  RIGHT SPELL"
+text = "C  /  RIGHT SPELL"
 
 [node name="RightDescription" type="Label" parent="Footer/Column/Hand/RightCard/Column"]
 unique_name_in_owner = true
@@ -203,7 +203,7 @@ autowrap_mode = 2
 
 [node name="Controls" type="Label" parent="Footer/Column"]
 layout_mode = 2
-text = "Arrows  move     Q / W  cast     E  weapon     Space  shuffle     Esc  pause"
+text = "WASD / arrows  move     Q / C  cast     X  weapon     Space  shuffle     Esc  pause"
 horizontal_alignment = 1
 
 [node name="Guide" type="HBoxContainer" parent="Footer/Column"]
@@ -216,7 +216,7 @@ theme_override_constants/separation = 24
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Spend mana to cast; an empty deck reloads. Keep moving while you fire."
+text = "WASD moves. Q / C cast spells. Hold X to fire freely."
 autowrap_mode = 2
 
 [node name="SkipGuide" type="Button" parent="Footer/Column/Guide"]

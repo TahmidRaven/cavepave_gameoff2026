@@ -15,9 +15,9 @@ Our characters, animation frames, music, m5x7 and exploration/dialogue remain.
 | --- | --- |
 | Exploration | WASD/arrows walk, Shift runs, Space hops, E interacts |
 | Dialogue | E reveals/advances; touch devices show Continue |
-| Combat movement | Arrows; orthogonal steps anywhere on the neutral 8×4 board |
-| Spells | Q left slot / W right slot; pay the displayed mana cost |
-| Weapon | Hold E; free straight shots while moving or reloading |
+| Combat movement | WASD or arrows; orthogonal steps anywhere on the neutral 8×4 board |
+| Spells | Q left slot / C right slot; pay the displayed mana cost |
+| Weapon | Hold X; free straight shots while moving or reloading |
 | Shuffle | Space; also automatic when the deck is exhausted |
 | Pause | Esc; window/browser focus loss pauses until explicit Resume |
 | Music | M or the music button |

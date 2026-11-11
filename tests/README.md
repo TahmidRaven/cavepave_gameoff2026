@@ -13,7 +13,7 @@ Run each scene suite with `godot --headless --path . --script res://<path>`:
 | `tests/characters/test_animation_imports.gd` | Arthur/Haze/Ker frames, order, transparency, loops |
 | `tests/characters/test_arthur_controller.gd` | Existing exploration input/movement/animation lifecycle |
 | `tests/characters/test_demo_assets.gd` | Original ranged/Scar frame counts, playback, firing cues |
-| `tests/combat/test_realtime_arena.gd` | Whole-board movement, no wrapping, inward half-facing, cracked/broken terrain and repair |
+| `tests/combat/test_realtime_arena.gd` | Whole-board movement, physical WASD without accidental casts, Q/C spell keys, no wrapping, inward half-facing, cracked/broken terrain and repair |
 | `tests/combat/test_spell_deck.gd` | Two slots, right-slot compaction, empty-slot keys, costs, regeneration, manual/automatic shuffle |
 | `tests/combat/test_spell_effects.gd` | Power/burst scaling, shield loss, explicit shuffle artifact timing, targeted strike, healing cap, reset |
 | `tests/combat/test_realtime_encounter.gd` | Locked charge/rain warnings, independently moving Scar, cardinal splits and terrain damage |

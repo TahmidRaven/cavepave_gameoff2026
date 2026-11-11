@@ -27,6 +27,21 @@ func _run() -> void:
 	Input.action_release(&"combat_left")
 	expect(arena.get_state().arthur == Vector2i(0, 0) and arena.get_state().facing == 1,
 		"Crossing back to the left half restores right-facing spells")
+	arena.get_node("Fighters/Arthur").spawn_cell = Vector2i(1, 1)
+	arena.start()
+	await tap_key(KEY_W)
+	expect(arena.get_state().arthur == Vector2i(1, 0) and arena.get_state().deck.casts == 0,
+		"Physical W moves upward without casting the right spell")
+	await tap_key(KEY_D)
+	expect(arena.get_state().arthur == Vector2i(2, 0), "Physical D moves right")
+	await tap_key(KEY_S)
+	expect(arena.get_state().arthur == Vector2i(2, 1), "Physical S moves down")
+	await tap_key(KEY_A)
+	expect(arena.get_state().arthur == Vector2i(1, 1), "Physical A moves left")
+	await tap_key(KEY_Q)
+	await tap_key(KEY_C)
+	expect(arena.get_state().deck.casts == 2 and arena.get_state().arthur == Vector2i(1, 1),
+		"Physical Q and C cast the two loaded spells without moving Arthur")
 	arena.queue_free()
 	await process_frame
 	arena = load("res://scenes/combat/arena.tscn").instantiate()
@@ -68,6 +83,19 @@ func _run() -> void:
 func frames(count: int) -> void:
 	for frame in range(count):
 		await physics_frame
+
+func tap_key(key: Key) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = key
+	event.pressed = true
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+	await frames(3)
+	event = InputEventKey.new()
+	event.physical_keycode = key
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+	await frames(8)
 
 func expect(condition: bool, message: String) -> void:
 	if not condition:

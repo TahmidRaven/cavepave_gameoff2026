@@ -39,8 +39,9 @@ says exponential, but the creator's stated formula is quadratic.
 - Match this **Serif** encounter's whole-board access, not ordinary Eden's split
   territories. Face right on the left half and left on the right half; weapons
   and spells follow that direction, never auto-aim at an enemy.
-- Arrows move; Q/W cast the two loaded slots; hold E for the free weapon;
-  Space shuffles; Esc pauses. Exploration WASD/E remains separate.
+- WASD/arrows move; Q/C cast the two loaded slots; hold X for the free weapon;
+  Space shuffles; Esc pauses. This user-requested control revision supersedes the
+  initial reference-key mapping (arrows, Q/W, E). Exploration WASD/E is unchanged.
 - Two-slot hand, randomized draw pile, mana costs and regeneration. Successful
   casts replace the left slot with the next draw; using the right slot moves the
   previous left card right. Failed casts spend nothing. Empty decks automatically

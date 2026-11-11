@@ -34,11 +34,11 @@ func _run() -> void:
 		quit(1)
 		return
 	await capture("01-realtime-entry")
-	# Physical E exercises the actual weapon mapping after the dialogue handoff.
+	# Physical X exercises the weapon mapping independently of dialogue E.
 	await frames(2)
-	send_key(KEY_E, true)
+	send_key(KEY_X, true)
 	await frames(30)
-	send_key(KEY_E, false)
+	send_key(KEY_X, false)
 	expect(demo.get_demo_state().battle.scar_hp < 2000, "Physical fire works during coaching without waiting for a lesson")
 	expect(demo.get_demo_state().arthur_position == world_position, "Exploration remains frozen during the realtime fight")
 	var progress: Dictionary = demo.get_demo_state().battle

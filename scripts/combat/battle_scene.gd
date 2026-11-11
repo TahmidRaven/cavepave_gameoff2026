@@ -3,7 +3,7 @@ extends Control
 signal return_requested(outcome: StringName)
 signal tutorial_finished
 
-@export_multiline var coaching_text := "Q / W spend mana; empty decks reload. E fires freely.\nFace inward on either half. Avoid red and broken tiles."
+@export_multiline var coaching_text := "WASD moves. Q / C cast spells. Hold X to fire freely.\nAvoid red and broken tiles. Empty decks reload automatically."
 @export_range(1.0, 60.0) var coaching_seconds := 12.0
 
 var _running := false
@@ -127,7 +127,7 @@ func _update_hud() -> void:
 	var reload_text := "SHUFFLING %.1fs" % deck.shuffle_remaining if deck.shuffle_remaining > 0 else "DECK %d / %d" % [deck.remaining, deck.total]
 	%DeckStatus.text = "MANA %.1f / %d\nSHIELD %d   POWER +%d\n%s" % [deck.mana, deck.max_mana, state.shield, state.spell_power, reload_text]
 	_update_card(%LeftSpell, %LeftDescription, "Q", 0, deck)
-	_update_card(%RightSpell, %RightDescription, "W", 1, deck)
+	_update_card(%RightSpell, %RightDescription, "C", 1, deck)
 	if state.chrono_remaining > 0:
 		%Threat.text = "SHUFFLE CHARM  /  WORLD FROZEN %.1fs" % state.chrono_remaining
 	elif not state.warning.cells.is_empty():
