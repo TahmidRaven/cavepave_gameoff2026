@@ -142,6 +142,7 @@ func _set_zone(zone: StringName, position_in_zone: Vector2) -> void:
 	_arthur.velocity = Vector2.ZERO
 	movement_bounds = _room.movement_bounds
 	_arthur.movement_bounds = movement_bounds
+	_arthur.clamp_to_movement_bounds()
 	_camera.limit_left = int(_room.camera_bounds.position.x)
 	_camera.limit_top = int(_room.camera_bounds.position.y)
 	_camera.limit_right = int(_room.camera_bounds.end.x)

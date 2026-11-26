@@ -38,6 +38,7 @@ Run each scene suite with `godot --headless --path . --script res://<path>`:
 | `tests/world/test_cavepave_world.gd` | Actual-movement five-room round trip, shoreline collision, displacement-only footsteps, Haze/Thrantis biome encounters and pause/return/music, offscreen room isolation, updated Arthur clips and all 300 imported hashes |
 | `tests/world/test_foliage_shaders.gd` | Independent canopy/leaf shader clocks, menu/room/battle pause and resume, shadows and cave isolation; rendered mode additionally verifies moving canopy pixels, exactly stationary trunks and preserved fade alpha |
 | `tests/world/test_dialogue_occlusion.gd` | Both outdoor leaf counts increased to 46; opaque dialogue backing covers the full dock and hides with dialogue; rendered mode compares actual dock pixels with the foreground tree visible versus hidden |
+| `tests/world/test_village_house_bounds.gd` | Eleven house-front/side/gap/map-edge approaches, automatic recovery from hidden positions, walking away, run/hop boundaries and valid village spawns; rendered mode verifies Arthur contributes visible pixels |
 
 These replace the turn-rule/preview/action-lock and rejected custom row-Shift
 assertions; neither obsolete engine remains as a parallel game mode. Current
@@ -58,6 +59,7 @@ Omit `--headless` and pass a capture directory after `--`:
 godot --path . --script res://tests/combat/test_realtime_playthrough.gd -- captures/combat
 godot --path . --script res://tests/world/test_demo_flow.gd -- captures/world
 godot --path . --script res://tests/world/test_realtime_flow.gd -- captures/flow
+godot --path . --fixed-fps 60 --script res://tests/world/test_village_house_bounds.gd -- captures/houses
 ```
 
 The production-default test uses scripted controls and records simulated fight

@@ -87,12 +87,12 @@ def main() -> None:
     run("web-export", ["--headless", "--export-release", "Web", str(web / "index.html")], strict=True)
     # Exercise the actual exported resources/bytecode, not a second source launch.
     packed_checks = []
-    for name in ("test_main_screen", "test_dialogue_occlusion", "test_foliage_shaders"):
+    for name in ("test_main_screen", "test_dialogue_occlusion", "test_foliage_shaders", "test_village_house_bounds"):
         script = stage / "tests/world" / (name + ".gd")
         packed_checks.append(run("packed-" + name, ["--main-pack", str(web / "index.pck"),
             "--audio-driver", "Dummy", "--fixed-fps", "60", "--script", script.as_posix(),
             "--", str(log_dir / "captures" / name)], timeout=90))
-    print("Exported-PCK rendered checks: 3/3 passed", flush=True)
+    print(f"Exported-PCK rendered checks: {len(packed_checks)}/{len(packed_checks)} passed", flush=True)
     for source, name in [(ROOT / "CREDITS.md", "CREDITS.md"),
                          (ROOT / "assets/external/combat_polish/kenney_cave/License.txt", "KENNEY_LICENSE.txt")]:
         shutil.copy2(source, web / name)

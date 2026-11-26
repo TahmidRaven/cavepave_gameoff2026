@@ -19,7 +19,7 @@ func _run() -> void:
 		"Arthur, Ker and exploration Scar move down one 50px ground tile, without changing their horizontal placement")
 	for marker in demo.get_node("Spawns").get_children():
 		expect(marker.position.y == 710, "Every exploration entry/return spawn uses the lowered ground line")
-	expect(demo.movement_bounds == Rect2(70, 180, 1660, 740), "Native village supports two-dimensional exploration across the full authored room")
+	expect(demo.movement_bounds == Rect2(70, 430, 1660, 490), "Village exploration stays on visible ground in front of the opaque house backdrop")
 	expect(demo.get_node("UI/Battle/Arena/Fighters/Arthur").spawn_cell == Vector2i(1, 2) and demo.get_node("UI/Battle/Arena/Fighters/Scar").spawn_cell == Vector2i(6, 2),
 		"The requested visual placement change does not move either battle-grid spawn")
 	expect(initial.music.track.ends_with("firstbiome.ogg") and initial.music.playing, "The new supplied village music plays")

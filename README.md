@@ -73,7 +73,8 @@ This is a playable prototype, not the complete chapter. Shops, inventory,
 Raze/Ker battles and save-to-disk persistence are not implemented.
 
 The local HTML5 preview is
-`builds/CavePave-playable-demo-2026-11-26-html5.zip` (not uploaded or published).
+`builds/CavePave-playable-demo-2026-11-26-html5-v2.zip` (not uploaded or published).
+This version fixes Arthur disappearing and getting trapped behind the village houses.
 See [build notes](docs/builds/itch-html5.md) for details and verification limits.
 
 [Credits](CREDITS.md) · [Tasks](TODO.md) · [Tests](tests/README.md) ·

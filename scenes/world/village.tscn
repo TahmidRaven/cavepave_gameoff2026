@@ -46,11 +46,15 @@ size = Vector2(28, 22)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_swkub"]
 size = Vector2(28, 22)
 
+[sub_resource type="RectangleShape2D" id="TownBoundaryShape"]
+size = Vector2(1800, 420)
+
 [node name="Village" type="Node2D" unique_id=2028087766]
 y_sort_enabled = true
 texture_filter = 1
 script = ExtResource("1_f4xul")
 display_name = "Autumn Village"
+movement_bounds = Rect2(70, 430, 1660, 490)
 music = ExtResource("2_wix6n")
 ambience = ExtResource("3_wgypd")
 exits = Array[ExtResource("4_c7uv7")]([SubResource("Resource_5s6n4")])
@@ -95,6 +99,12 @@ position = Vector2(1160, 365)
 
 [node name="Collision" type="CollisionShape2D" parent="EastHouse" unique_id=1694594288]
 shape = SubResource("RectangleShape2D_rxb31")
+
+[node name="TownBoundary" type="StaticBody2D" parent="."]
+position = Vector2(900, 200)
+
+[node name="Collision" type="CollisionShape2D" parent="TownBoundary"]
+shape = SubResource("TownBoundaryShape")
 
 [node name="Well" type="Node2D" parent="." unique_id=450083659]
 position = Vector2(850, 620)

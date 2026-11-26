@@ -29,6 +29,10 @@ resume retain the existing combat contract.
   Y-sorted; designated foreground canopies fade when Arthur stands behind them.
 - Deep-water shoreline tiles have native TileSet collision polygons. Boat hull,
   trees, houses, well and stalagmites have separate editable footprints.
+- The opaque northern village town-wall/house backdrop is inaccessible scenery.
+  `TownBoundary` closes all side routes; village movement stays within
+  `Rect2(70, 430, 1660, 490)` on the visible street. Arrival and physics-step bounds
+  clamping return invalid hidden positions to safe ground, so Arthur can walk away.
 - Hidden rooms disable their TileMap and prop collisions and stop processing.
 - Camera follow applies to the large rooms; compact chambers use a fixed fit.
 - `resources/cavepave/materials/`: canopy wind and falling-leaf ShaderMaterials.
@@ -85,12 +89,18 @@ and jump suppression, rather than menu WASD events. Arena shot/cast/hit signals
 trigger the supplied SFX. Menu/pause freezes active audio along with gameplay;
 M mutes music and ambience without disabling combat effects.
 
-All 22 headless suites pass. The world suite walks the complete outward and
+All 23 headless suites pass. The world suite walks the complete outward and
 return route using actual input, verifies water collision and stopped footsteps,
 enters shore/cavern/depths encounters, and rehashes every imported file. Rendered
 native captures are in `builds/cavepave-captures/`. Accelerated headless teardown
 still reports known ObjectDB/resource-in-use warnings; passing suites are not a
 claim of universally clean logs or a human audio/balance playtest.
+
+The house-boundary suite checks eleven northern approach routes, automatic
+recovery from old hidden positions, walking away, run/hop boundaries and village
+spawns. Four rendered suites also pass against the actual exported PCK: main
+screen, dialogue occlusion, foliage shaders and house visibility/recovery.
+House captures: `builds/CavePave-playable-demo-2026-11-26-html5-v2-qa/captures/test_village_house_bounds/`.
 
 The foliage suite also runs on the actual Compatibility GPU renderer: canopy
 pixels change over time, trunk/root pixels are byte-identical, and faded trees
@@ -100,6 +110,6 @@ retain their intended alpha. Capture an eight-second native wind preview with:
 godot --path . --fixed-fps 60 --script res://tools/record_foliage_preview.gd -- builds/foliage-preview-frames
 ```
 
-The local Web build is `builds/CavePave-playable-demo-2026-11-26-html5.zip`.
+The local Web build is `builds/CavePave-playable-demo-2026-11-26-html5-v2.zip`.
 The recorded wind preview is `builds/CavePave-leaf-shaders.mp4` (also available as GIF).
 See [HTML5 build notes](builds/itch-html5.md) for hashes and browser smoke-check scope.

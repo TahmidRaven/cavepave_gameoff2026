@@ -226,7 +226,10 @@ func build() -> void:
 	make_tileset("cave", "tiles_and_props/current_tile_sets/beach_set", 16, [13, 14, 15])
 	var reference: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ART + "reference_maps.json"))
 	var village := room("village", "Autumn Village", reference.village.lists["grid list"], 18, 10, "village")
+	# The opaque town-wall illustration is scenery, not walkable ground behind houses.
+	village.movement_bounds = Rect2(70, 430, 1660, 490)
 	prop(village, "TownWall", "tiles_and_props/props/forest_assets/town_wall.png", Vector2(900, 410))
+	blocker(village, village, "TownBoundary", Vector2(900, 200), Vector2(1800, 420))
 	blocker(village, village, "WestHouse", Vector2(600, 365), Vector2(180, 70))
 	blocker(village, village, "EastHouse", Vector2(1160, 365), Vector2(180, 70))
 	prop(village, "Well", "tiles_and_props/props/forest_assets/well.png", Vector2(850, 620), 1.5, true)

@@ -5,6 +5,37 @@ does not authorize uploading or publishing it to itch.io.
 
 ## Current Cave Pave playable demo
 
+- **ZIP:** `builds/CavePave-playable-demo-2026-11-26-html5-v2.zip` — **29,645,532 bytes**.
+- **SHA-256:** `cf6f80ada5230a6241a148d3cebcc7a4f423029a596be14a28bad26f45c89a81`.
+- **Manifest:** `builds/CavePave-playable-demo-2026-11-26-html5-v2.build.json`
+  records exact runtime hashes, isolated snapshot, base commit, test commands/results
+  and exported-file hashes. Built from `d6f8c9f` plus the house-boundary fix,
+  captured before committing. The build process did not commit, push or publish.
+- Fixes Arthur disappearing and getting trapped behind the village houses:
+  `TownBoundary` blocks the opaque northern setpiece, and village movement starts
+  at Y=430. Bounds clamping recovers invalid hidden positions onto visible ground.
+  Restart the old running game or load this new package to apply the fix.
+- Preserves original artist assets, approved Ker dialogue, existing combat,
+  five-room traversal, **46 leaves per outdoor room** and opaque dialogue backing.
+- Fresh isolated Godot 4.7.2 import and single-threaded Compatibility Web export
+  complete without warnings/errors, with no import metadata changes.
+  **23/23 headless regression suites pass.** Four additional rendered suites pass
+  against the **actual exported PCK**: main menu/credits/Ker startup,
+  dialogue/tree occlusion, foliage GPU motion/pause/alpha and house boundaries.
+  The house suite covers eleven approach routes, hidden-position recovery,
+  walking away, run/hop boundaries, valid spawns and visible rendered pixels.
+- ZIP CRC/root layout pass; credits, Godot MIT and original Kenney notices remain
+  included. The catalogue, tests and authoring tools are not shipped in the game.
+- Logs/captures: `builds/CavePave-playable-demo-2026-11-26-html5-v2-qa/`.
+  Known accelerated native ObjectDB/resource teardown warnings remain recorded.
+  Native exported-PCK checks are not a full WebAssembly/hosted-iframe playthrough;
+  human audio/balance and final redistribution approval remain separate checks.
+- Rebuild without overwriting an existing package:
+  `python tools/build_playable_demo.py --name CavePave-playable-demo-2026-11-26-html5-v3`.
+  Previous ZIPs/manifests remain unchanged. Nothing has been uploaded to itch.io.
+
+## Previous Cave Pave playable demo · before house fix
+
 - **ZIP:** `builds/CavePave-playable-demo-2026-11-26-html5.zip` — **29,645,429 bytes**.
 - **SHA-256:** `8a458d1e840c7827cf2ed7156eb4a29a5ece0de60a94137f5fe80e29339984b6`.
 - **Manifest:** `builds/CavePave-playable-demo-2026-11-26-html5.build.json` records
