@@ -4,3 +4,6 @@
 
 # Local game exports and itch.io upload archives
 /builds/
+
+# Local Python tooling caches
+__pycache__/

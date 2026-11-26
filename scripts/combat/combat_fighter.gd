@@ -8,6 +8,15 @@ extends Node2D
 var cell := Vector2i.ZERO
 var hp := 0
 var facing := 1
+var _cast_pose_remaining := 0.0
+var shielded := false:
+	set(value):
+		shielded = value
+		queue_redraw()
+var rooted := false:
+	set(value):
+		rooted = value
+		queue_redraw()
 
 @onready var _view = $View
 
@@ -16,6 +25,9 @@ func reset() -> void:
 	hp = stats.max_hp
 	modulate = Color.WHITE
 	facing = 1 if team == 0 else -1
+	_cast_pose_remaining = 0.0
+	shielded = false
+	rooted = false
 	_view.play_clip(&"idle")
 	_view.face_left(facing < 0)
 
@@ -24,7 +36,21 @@ func face(direction: int) -> void:
 	_view.face_left(facing < 0)
 
 func shoot(interval: float) -> void:
-	_play_timed(_view.firing_clip, interval)
+	if _cast_pose_remaining <= 0:
+		_play_timed(_view.firing_clip, interval)
+
+func cast_spell(effect: SpellCard.Effect) -> void:
+	if effect in [SpellCard.Effect.BOLT, SpellCard.Effect.BURST]:
+		shoot(stats.fire_interval)
+	elif effect == SpellCard.Effect.SLASH:
+		_cast_pose_remaining = 0.32
+		_play_timed(&"attack", 0.32)
+	else:
+		_cast_pose_remaining = 0.45
+		_play_timed(&"attack", 0.45)
+
+func _physics_process(delta: float) -> void:
+	_cast_pose_remaining = maxf(0.0, _cast_pose_remaining - delta)
 
 func prepare(seconds: float) -> void:
 	_play_timed(&"prep", seconds)
@@ -40,3 +66,13 @@ func take_hit(damage: int) -> void:
 	modulate = Color("ff8880")
 	var tween := create_tween()
 	tween.tween_property(self, "modulate", Color.WHITE, 0.15)
+
+func _draw() -> void:
+	if shielded:
+		draw_arc(Vector2(0, -40), 46, -PI * 0.65, PI * 0.65, 24, Color("80ddff"), 4)
+		draw_arc(Vector2(0, -40), 52, -PI * 0.45, PI * 0.45, 20, Color(0.5, 0.85, 1, 0.35), 2)
+	if rooted:
+		draw_arc(Vector2(0, -10), 28, 0, TAU, 20, Color("a3ef83"), 3)
+		for x in [-20, 0, 20]:
+			draw_polyline(PackedVector2Array([Vector2(x - 6, 2), Vector2(x + 5, -15),
+				Vector2(x - 3, -30)]), Color("a3ef83"), 4)

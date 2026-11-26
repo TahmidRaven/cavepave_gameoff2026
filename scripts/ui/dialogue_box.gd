@@ -13,8 +13,16 @@ var _revealed := 0.0
 @onready var _hint: Label = %ContinueHint
 @onready var _continue: Button = %ContinueButton
 var _touch_controls := false
+var _portrait: TextureRect
 
 func _ready() -> void:
+	_portrait = TextureRect.new()
+	_portrait.position = Vector2(62, 24)
+	_portrait.size = Vector2(76, 76)
+	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_portrait)
 	%ContextHint.text = context_hint
 	%ContextHint.visible = not context_hint.is_empty()
 	_continue.pressed.connect(advance)
@@ -80,6 +88,9 @@ func get_current_text() -> String:
 func _show_line() -> void:
 	var line := _lines[_index]
 	_speaker.text = line.speaker
+	var portraits := {"Ker": "ker_sprites/ker_normal.png", "Haze": "haze_sprites/haze_normal.png", "Thrantis": "thrantis_normal.png"}
+	_portrait.texture = load("res://assets/cavepave/talking_sprites/" + portraits[line.speaker]) if portraits.has(line.speaker) else null
+	_portrait.visible = _portrait.texture != null
 	_text.text = line.text
 	_text.visible_characters = 0
 	_revealed = 0.0

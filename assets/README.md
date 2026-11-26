@@ -1,5 +1,14 @@
 # November demo assets
 
+## November 26 Cave Pave handoff
+
+`cavepave/manifest.json` records 300 imported files from `V:/Assetst`, including
+safely unpacked nested animation ZIPs, unchanged art/one-shot SFX, Vorbis music
+derivatives, and extracted HTML map data. Original deliveries are untouched.
+See [world authoring](../docs/cavepave-world.md) for runtime use and regeneration.
+
+## Earlier November handoff
+
 `november_handoff_manifest.json` records every source file from the approved
 `10thNov_jamAssets` delivery, its project destination, size, and SHA-256 hash.
 Source images, transparency, duplicate frames, and audio are copied unchanged.

@@ -24,8 +24,8 @@ func _run() -> void:
 	expect(play.has_focus(), "Keyboard focus begins on Play")
 	var music: AudioStreamPlayer = screen.get_node("Music")
 	var original_stream := music.stream
-	expect(music.playing and music.stream is AudioStreamMP3 and music.stream.loop,
-		"The main screen loops the original supplied title music")
+	expect(music.playing and music.stream is AudioStreamOggVorbis and music.stream.loop,
+		"The main screen loops the November 26 title-music derivative")
 	await capture("01-main-screen")
 	await click(credits)
 	expect(screen.get_menu_state().view == &"credits" and back.has_focus(), "Pointer input opens Credits and focuses Back")

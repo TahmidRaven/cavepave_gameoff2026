@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="AttackPattern" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/combat/attack_pattern.gd" id="pattern"]
+[resource]
+script = ExtResource("pattern")
+display_name = "Reaping arc"
+shape = 6
+warning_seconds = 0.8
+recovery_seconds = 0.85
+damage = 45

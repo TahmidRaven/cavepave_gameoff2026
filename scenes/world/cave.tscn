@@ -1,0 +1,149 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/environments/exploration_room.gd" id="1_0u5wu"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/music/cave.ogg" id="2_b4ou3"]
+[ext_resource type="Script" path="res://scripts/environments/world_exit.gd" id="3_j1bsl"]
+[ext_resource type="TileSet" path="res://resources/cavepave/tiles/cave.tres" id="4_n0eid"]
+[ext_resource type="Script" path="res://scripts/environments/ambient_particles.gd" id="5_am733"]
+[ext_resource type="SpriteFrames" path="res://resources/cavepave/frames/boat.tres" id="6_4bd02"]
+[ext_resource type="SpriteFrames" path="res://resources/cavepave/frames/haze.tres" id="7_iamdv"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/props/beach_assets/cave_thing.png" id="8_y7j0p"]
+[ext_resource type="Script" path="res://scripts/environments/portal_marker.gd" id="9_nq55h"]
+[ext_resource type="FontFile" path="res://assets/fonts/m5x7.ttf" id="10_xidqi"]
+
+[sub_resource type="Resource" id="Resource_4dwr4"]
+script = ExtResource("3_j1bsl")
+label = "Forest"
+position = Vector2(680, 820)
+destination = &"forest"
+arrival = Vector2(1510, 430)
+
+[sub_resource type="Resource" id="Resource_grpd2"]
+script = ExtResource("3_j1bsl")
+label = "Cavern"
+position = Vector2(1500, 650)
+destination = &"cavern"
+arrival = Vector2(340, 640)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x3fpj"]
+size = Vector2(290, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_47g3v"]
+size = Vector2(28, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lxikh"]
+size = Vector2(28, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rk7mb"]
+size = Vector2(28, 22)
+
+[node name="Cave" type="Node2D" unique_id=1420757654]
+y_sort_enabled = true
+texture_filter = 1
+script = ExtResource("1_0u5wu")
+display_name = "Lantern Quay"
+biome = &"shore"
+music = ExtResource("2_b4ou3")
+exits = Array[ExtResource("3_j1bsl")]([SubResource("Resource_4dwr4"), SubResource("Resource_grpd2")])
+encounter_id = &"haze"
+encounter_position = Vector2(1170, 650)
+
+[node name="Backdrop" type="Polygon2D" parent="." unique_id=763988887]
+z_index = -20
+color = Color(0.09019608, 0.050980393, 0.08235294, 1)
+polygon = PackedVector2Array(-2048, -2048, 4096, -2048, 4096, 4096, -2048, 4096)
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=371020487]
+z_index = -10
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAAAAAADwAAAAAAAAABAAAADwAAAAAAAAACAAAADgAAAAAAAAADAAAADQAAAAAAAAAEAAAACwAAAAAAAAAFAAAACgAAAAAAAAAGAAAACgAAAAAAAAAHAAAACgAAAAAAAAAIAAAACgAAAAAAAAAJAAAACgAAAAAAAAAKAAAACgAAAAAAAAALAAAACgAAAAAAAAAMAAAABgAAAAAAAAANAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAARAAAAAAAAAAAAAAAAAAEADwAAAAAAAAABAAEADwAAAAAAAAACAAEADgAAAAAAAAADAAEADQAAAAAAAAAEAAEACwAAAAAAAAAFAAEACgAAAAAAAAAGAAEACgAAAAAAAAAHAAEACgAAAAAAAAAIAAEACgAAAAAAAAAJAAEACgAAAAAAAAAKAAEACgAAAAAAAAALAAEACgAAAAAAAAAMAAEACgAAAAAAAAANAAEABgAAAAAAAAAOAAEAAAAAAAAAAAAPAAEAAAAAAAAAAAAQAAEAAAAAAAAAAAARAAEAAAAAAAAAAAAAAAIADwAAAAAAAAABAAIADwAAAAAAAAACAAIADgAAAAAAAAADAAIADQAAAAAAAAAEAAIACwAAAAAAAAAFAAIACgAAAAAAAAAGAAIACgAAAAAAAAAHAAIACgAAAAAAAAAIAAIACgAAAAAAAAAJAAIACgAAAAAAAAAKAAIACgAAAAAAAAALAAIACgAAAAAAAAAMAAIACgAAAAAAAAANAAIACgAAAAAAAAAOAAIAAwAAAAAAAAAPAAIAAAAAAAAAAAAQAAIAAAAAAAAAAAARAAIAAAAAAAAAAAAAAAMADwAAAAAAAAABAAMADwAAAAAAAAACAAMADgAAAAAAAAADAAMADQAAAAAAAAAEAAMACwAAAAAAAAAFAAMACgAAAAAAAAAGAAMACgAAAAAAAAAHAAMACgAAAAAAAAAIAAMACgAAAAAAAAAJAAMACgAAAAAAAAAKAAMACgAAAAAAAAALAAMACgAAAAAAAAAMAAMACgAAAAAAAAANAAMACgAAAAAAAAAOAAMABgAAAAAAAAAPAAMAAAAAAAAAAAAQAAMAAAAAAAAAAAARAAMAAAAAAAAAAAAAAAQADwAAAAAAAAABAAQADwAAAAAAAAACAAQADgAAAAAAAAADAAQADQAAAAAAAAAEAAQACwAAAAAAAAAFAAQACgAAAAAAAAAGAAQACgAAAAAAAAAHAAQACgAAAAAAAAAIAAQACgAAAAAAAAAJAAQACgAAAAAAAAAKAAQACgAAAAAAAAALAAQACgAAAAAAAAAMAAQACgAAAAAAAAANAAQACgAAAAAAAAAOAAQACgAAAAAAAAAPAAQAAwAAAAAAAAAQAAQAAAAAAAAAAAARAAQAAAAAAAAAAAAAAAUADwAAAAAAAAABAAUADwAAAAAAAAACAAUADgAAAAAAAAADAAUADQAAAAAAAAAEAAUACwAAAAAAAAAFAAUACgAAAAAAAAAGAAUACgAAAAAAAAAHAAUACgAAAAAAAAAIAAUACgAAAAAAAAAJAAUACgAAAAAAAAAKAAUACgAAAAAAAAALAAUACgAAAAAAAAAMAAUACgAAAAAAAAANAAUACgAAAAAAAAAOAAUACgAAAAAAAAAPAAUAAwAAAAAAAAAQAAUAAAAAAAAAAAARAAUAAQAAAAAAAAAAAAYADwAAAAAAAAABAAYADwAAAAAAAAACAAYADgAAAAAAAAADAAYADQAAAAAAAAAEAAYACwAAAAAAAAAFAAYACgAAAAAAAAAGAAYACgAAAAAAAAAHAAYACgAAAAAAAAAIAAYACgAAAAAAAAAJAAYACgAAAAAAAAAKAAYACgAAAAAAAAALAAYACgAAAAAAAAAMAAYACgAAAAAAAAANAAYACAAAAAAAAAAOAAYABQAAAAAAAAAPAAYAAQAAAAAAAAAQAAYAAQAAAAAAAAARAAYAAQAAAAAAAAAAAAcADwAAAAAAAAABAAcADwAAAAAAAAACAAcADgAAAAAAAAADAAcADQAAAAAAAAAEAAcACwAAAAAAAAAFAAcACgAAAAAAAAAGAAcACgAAAAAAAAAHAAcACgAAAAAAAAAIAAcACgAAAAAAAAAJAAcACgAAAAAAAAAKAAcACgAAAAAAAAALAAcACAAAAAAAAAAMAAcABQAAAAAAAAANAAcAAAAAAAAAAAAOAAcAAQAAAAAAAAAPAAcAAQAAAAAAAAAQAAcAAQAAAAAAAAARAAcAAQAAAAAAAAAAAAgADwAAAAAAAAABAAgADwAAAAAAAAACAAgADgAAAAAAAAADAAgADQAAAAAAAAAEAAgACwAAAAAAAAAFAAgACgAAAAAAAAAGAAgACgAAAAAAAAAHAAgACgAAAAAAAAAIAAgACgAAAAAAAAAJAAgACgAAAAAAAAAKAAgACgAAAAAAAAALAAgAAwAAAAAAAAAMAAgAAAAAAAAAAAANAAgAAQAAAAAAAAAOAAgAAQAAAAAAAAAPAAgAAQAAAAAAAAAQAAgAAQAAAAAAAAARAAgAAQAAAAAAAAAAAAkADwAAAAAAAAABAAkADwAAAAAAAAACAAkADgAAAAAAAAADAAkADQAAAAAAAAAEAAkACwAAAAAAAAAFAAkACgAAAAAAAAAGAAkACgAAAAAAAAAHAAkACgAAAAAAAAAIAAkACgAAAAAAAAAJAAkACAAAAAAAAAAKAAkABQAAAAAAAAALAAkAAQAAAAAAAAAMAAkAAQAAAAAAAAANAAkAAQAAAAAAAAAOAAkAAQAAAAAAAAAPAAkAAQAAAAAAAAAQAAkAAQAAAAAAAAARAAkAAQAAAAAAAAA=")
+tile_set = ExtResource("4_n0eid")
+
+[node name="CaveMotes" type="Node2D" parent="." unique_id=1915809813]
+z_index = 20
+script = ExtResource("5_am733")
+amount = 44
+velocity = Vector2(5, -12)
+tint = Color(1, 0.8, 0.45, 0.4)
+
+[node name="LanternBoat" type="Node2D" parent="." unique_id=1626882218]
+position = Vector2(430, 620)
+scale = Vector2(1.1, 1.1)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="LanternBoat" unique_id=1868784099]
+position = Vector2(-250, -179)
+sprite_frames = ExtResource("6_4bd02")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+
+[node name="Hull" type="StaticBody2D" parent="LanternBoat" unique_id=1221299051]
+position = Vector2(0, -30)
+
+[node name="Collision" type="CollisionShape2D" parent="LanternBoat/Hull" unique_id=1539380798]
+shape = SubResource("RectangleShape2D_x3fpj")
+
+[node name="Haze" type="Node2D" parent="." unique_id=1653448831]
+position = Vector2(1170, 650)
+scale = Vector2(1.5, 1.5)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Haze" unique_id=1630256913]
+position = Vector2(-50, -96)
+sprite_frames = ExtResource("7_iamdv")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+
+[node name="Stalagmite0" type="Node2D" parent="." unique_id=1996125182]
+position = Vector2(1300, 420)
+
+[node name="Sprite" type="Sprite2D" parent="Stalagmite0" unique_id=1914462039]
+position = Vector2(-108, -200)
+texture = ExtResource("8_y7j0p")
+centered = false
+
+[node name="Footprint" type="StaticBody2D" parent="Stalagmite0" unique_id=795931799]
+position = Vector2(0, -10)
+
+[node name="Collision" type="CollisionShape2D" parent="Stalagmite0/Footprint" unique_id=791473456]
+shape = SubResource("RectangleShape2D_47g3v")
+
+[node name="Stalagmite1" type="Node2D" parent="." unique_id=1264019009]
+position = Vector2(1460, 520)
+
+[node name="Sprite" type="Sprite2D" parent="Stalagmite1" unique_id=1025388035]
+position = Vector2(-108, -200)
+texture = ExtResource("8_y7j0p")
+centered = false
+
+[node name="Footprint" type="StaticBody2D" parent="Stalagmite1" unique_id=1894842731]
+position = Vector2(0, -10)
+
+[node name="Collision" type="CollisionShape2D" parent="Stalagmite1/Footprint" unique_id=1497358415]
+shape = SubResource("RectangleShape2D_lxikh")
+
+[node name="Stalagmite2" type="Node2D" parent="." unique_id=211403429]
+position = Vector2(1620, 620)
+
+[node name="Sprite" type="Sprite2D" parent="Stalagmite2" unique_id=737120953]
+position = Vector2(-108, -200)
+texture = ExtResource("8_y7j0p")
+centered = false
+
+[node name="Footprint" type="StaticBody2D" parent="Stalagmite2" unique_id=590052003]
+position = Vector2(0, -10)
+
+[node name="Collision" type="CollisionShape2D" parent="Stalagmite2/Footprint" unique_id=595391347]
+shape = SubResource("RectangleShape2D_rk7mb")
+
+[node name="ForestGate" type="Node2D" parent="." unique_id=775382028]
+position = Vector2(680, 820)
+script = ExtResource("9_nq55h")
+caption = "Forest"
+font = ExtResource("10_xidqi")
+
+[node name="CavernGate" type="Node2D" parent="." unique_id=379590094]
+position = Vector2(1500, 650)
+script = ExtResource("9_nq55h")
+caption = "Cavern"
+font = ExtResource("10_xidqi")

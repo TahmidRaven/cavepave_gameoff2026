@@ -1,0 +1,121 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_0.png" id="1_ogj56"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_1.png" id="2_wrrhk"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_10.png" id="3_g3epp"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_11.png" id="4_yexqi"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_12.png" id="5_b7yr2"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_13.png" id="6_34i2p"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_14.png" id="7_vaa6j"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_15.png" id="8_stiqe"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_2.png" id="9_dkhn4"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_3.png" id="10_u6rin"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_4.png" id="11_m1m6x"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_5.png" id="12_skkf1"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_6.png" id="13_cgw3s"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_7.png" id="14_hqqh6"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_8.png" id="15_m33qs"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_9.png" id="16_3uon2"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wcicy"]
+texture = ExtResource("1_ogj56")
+texture_region_size = Vector2i(50, 50)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ubfdr"]
+texture = ExtResource("2_wrrhk")
+texture_region_size = Vector2i(50, 50)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j65bn"]
+texture = ExtResource("3_g3epp")
+texture_region_size = Vector2i(50, 50)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_d1di1"]
+texture = ExtResource("4_yexqi")
+texture_region_size = Vector2i(50, 50)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_natq4"]
+texture = ExtResource("5_b7yr2")
+texture_region_size = Vector2i(50, 50)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0kx52"]
+texture = ExtResource("6_34i2p")
+texture_region_size = Vector2i(50, 50)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25, -25, 25, -25, 25, 25, -25, 25)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_la6xk"]
+texture = ExtResource("7_vaa6j")
+texture_region_size = Vector2i(50, 50)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25, -25, 25, -25, 25, 25, -25, 25)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hvx75"]
+texture = ExtResource("8_stiqe")
+texture_region_size = Vector2i(50, 50)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25, -25, 25, -25, 25, 25, -25, 25)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_725fn"]
+texture = ExtResource("9_dkhn4")
+texture_region_size = Vector2i(50, 50)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4sfk0"]
+texture = ExtResource("10_u6rin")
+texture_region_size = Vector2i(50, 50)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_acbj6"]
+texture = ExtResource("11_m1m6x")
+texture_region_size = Vector2i(50, 50)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1smnx"]
+texture = ExtResource("12_skkf1")
+texture_region_size = Vector2i(50, 50)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5l1ld"]
+texture = ExtResource("13_cgw3s")
+texture_region_size = Vector2i(50, 50)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5sv63"]
+texture = ExtResource("14_hqqh6")
+texture_region_size = Vector2i(50, 50)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qi4f6"]
+texture = ExtResource("15_m33qs")
+texture_region_size = Vector2i(50, 50)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p2lml"]
+texture = ExtResource("16_3uon2")
+texture_region_size = Vector2i(50, 50)
+0:0/0 = 0
+
+[resource]
+tile_size = Vector2i(50, 50)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_wcicy")
+sources/1 = SubResource("TileSetAtlasSource_ubfdr")
+sources/2 = SubResource("TileSetAtlasSource_725fn")
+sources/3 = SubResource("TileSetAtlasSource_4sfk0")
+sources/4 = SubResource("TileSetAtlasSource_acbj6")
+sources/5 = SubResource("TileSetAtlasSource_1smnx")
+sources/6 = SubResource("TileSetAtlasSource_5l1ld")
+sources/7 = SubResource("TileSetAtlasSource_5sv63")
+sources/8 = SubResource("TileSetAtlasSource_qi4f6")
+sources/9 = SubResource("TileSetAtlasSource_p2lml")
+sources/10 = SubResource("TileSetAtlasSource_j65bn")
+sources/11 = SubResource("TileSetAtlasSource_d1di1")
+sources/12 = SubResource("TileSetAtlasSource_natq4")
+sources/13 = SubResource("TileSetAtlasSource_0kx52")
+sources/14 = SubResource("TileSetAtlasSource_la6xk")
+sources/15 = SubResource("TileSetAtlasSource_hvx75")

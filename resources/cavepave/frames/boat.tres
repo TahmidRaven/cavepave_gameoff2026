@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/props/beach_assets/boat/pixil_frame_0.png" id="1_4e4jo"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/props/beach_assets/boat/pixil_frame_1.png" id="2_jh7ht"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/props/beach_assets/boat/pixil_frame_2.png" id="3_p26ed"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/props/beach_assets/boat/pixil_frame_3.png" id="4_qdpkd"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_4e4jo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_jh7ht")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_p26ed")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_qdpkd")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}]

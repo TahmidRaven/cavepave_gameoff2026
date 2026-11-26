@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpellCard" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/combat/spell_card.gd" id="card"]
+[resource]
+script = ExtResource("card")
+id = &"gale_cleave"
+display_name = "Gale Cleave"
+description = "Slash a 2-tile-deep, 3-row arc ahead for 90 damage. Move to the front to reach Scar."
+effect = 6
+mana_cost = 1
+amount = 90
+forward_tiles = 2
+area_radius = 1
+color = Color(0.55, 0.95, 1, 1)

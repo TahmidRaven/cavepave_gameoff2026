@@ -1,0 +1,62 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_0.png" id="1_8qgui"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_1.png" id="2_vy7t7"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_2.png" id="3_yw1uv"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_3.png" id="4_b758j"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_4.png" id="5_6nihk"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_5.png" id="6_es7ss"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_6.png" id="7_fn7k6"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_7.png" id="8_ikp6d"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_8.png" id="9_30578"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_9.png" id="10_xxycy"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_10.png" id="11_ivymn"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_11.png" id="12_6i3ev"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_12.png" id="13_mgkwn"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8qgui")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_vy7t7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_yw1uv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_b758j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_6nihk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_es7ss")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_fn7k6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ikp6d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_30578")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_xxycy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_ivymn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_6i3ev")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_mgkwn")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 7.0
+}]

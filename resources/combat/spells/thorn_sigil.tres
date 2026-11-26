@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SpellCard" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/combat/spell_card.gd" id="card"]
+[resource]
+script = ExtResource("card")
+id = &"thorn_sigil"
+display_name = "Thorn Sigil"
+description = "Plant a trap 4 tiles ahead. Arms in 0.35s, lasts 5s. Scar triggers it once for 65 damage and a 1.2s root."
+effect = 8
+mana_cost = 1
+amount = 65
+forward_tiles = 4
+windup_seconds = 0.35
+duration_seconds = 5.0
+root_seconds = 1.2
+color = Color(0.6, 1, 0.5, 1)

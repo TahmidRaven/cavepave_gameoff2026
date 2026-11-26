@@ -7,6 +7,8 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var arena = load("res://scenes/combat/arena.tscn").instantiate()
+	# A predictable ranged fixture isolates input handoff and simultaneous hits.
+	arena.patterns.assign([load("res://resources/combat/scar_charge.tres")])
 	# Resource/scene authoring is a public seam: a fast, fragile encounter exercises
 	# outcomes without private damage hooks or waiting through production balance.
 	var arthur = arena.get_node("Fighters/Arthur")
@@ -27,7 +29,11 @@ func _run() -> void:
 	expect(arena.get_state() == won, "No combat damage or cooldown continues after an outcome")
 	arena.start()
 	await frames(45)
-	expect(arena.get_state().scar_hp == 2 and arena.get_state().projectiles.is_empty(),
+	var player_shots := 0
+	for shot: Dictionary in arena.get_state().projectiles:
+		if shot.team == 0:
+			player_shots += 1
+	expect(arena.get_state().scar_hp == 2 and player_shots == 0,
 		"Retry clears held fire until release instead of firing into the fresh encounter")
 	Input.action_release(&"combat_fire")
 	await frames(2)

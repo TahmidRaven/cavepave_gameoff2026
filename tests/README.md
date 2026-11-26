@@ -1,5 +1,11 @@
 # Godot tests
 
+The local animation catalogue has separate Python checks after regeneration:
+`python -m unittest discover -s tests/tools -p test_animation_catalog.py`.
+These cover source-byte preservation, complete clip coverage, attribution, frame
+bounds, static/reference classification and the self-contained offline HTML file.
+See [`tools/animation_catalog/README.md`](../tools/animation_catalog/README.md).
+
 Use **Godot 4.7.2 stable**. Import first:
 
 ```sh
@@ -15,19 +21,23 @@ Run each scene suite with `godot --headless --path . --script res://<path>`:
 | `tests/characters/test_animation_imports.gd` | Arthur/Haze/Ker frames, order, transparency, loops |
 | `tests/characters/test_arthur_controller.gd` | Existing exploration input/movement/animation lifecycle |
 | `tests/characters/test_demo_assets.gd` | Original ranged/Scar frame counts, playback, firing cues |
-| `tests/combat/test_realtime_arena.gd` | Whole-board movement, physical WASD/Q/C, Space fire without shuffle, R shuffle without fire, retired X, inward half-facing and terrain |
+| `tests/combat/test_realtime_arena.gd` | Split-territory boundaries, immediate direction interruption/held fallback, physical WASD/Q/C, Space fire, R shuffle, retired X, forward facing and terrain |
 | `tests/combat/test_spell_deck.gd` | Two slots, right-slot compaction, empty-slot keys, costs, regeneration, manual/automatic shuffle |
 | `tests/combat/test_spell_effects.gd` | Power/burst scaling, shield loss, explicit shuffle artifact timing, targeted strike, healing cap, reset |
-| `tests/combat/test_realtime_encounter.gd` | Locked charge/rain warnings, independently moving Scar, cardinal splits and terrain damage |
+| `tests/combat/test_realtime_encounter.gd` | Locked melee sweep/rain warnings, independent territorial Scar patrol, live shuffle pressure, cardinal splits and terrain damage |
+| `tests/combat/test_spatial_spells.gd` | Slash range/row misses and melee clip, locked delayed cross blast and enemy dodge, persistent one-hit trap/root/expiry, pause/freeze, retry/stop cleanup |
 | `tests/combat/test_spatial_attacks.gd` | Multi-row travelling waves/dodge, vertical shots, neutral bomb chain and cleanup |
 | `tests/combat/test_realtime_lifecycle.gd` | Outcomes/hazard cleanup, retry, input release gating, suspension, simultaneous knockout |
-| `tests/combat/test_combat_authoring.gd` | Packed scene sprites/UI, actual configurable 6×3 encounter, stats, invalid spawn rejection |
+| `tests/combat/test_combat_authoring.gd` | Packed scene sprites/UI, configurable 6×3 encounter, stats, territory/odd-board validation, mana/reload meters and tooltips |
 | `tests/combat/test_combat_presentation.gd` | Distinct editable pixel tiles, actual impact/cast/break VFX, pause/charm, animation cleanup, shared cap and invalid configuration |
 | `tests/combat/test_boss_balance.gd` | Authored 800-HP Scar / 600-HP Arthur and 60s ideal free-weapon budget |
 | `tests/combat/test_realtime_playthrough.gd` | Full production-default victory, retry, defeat via actual running battle |
 | `tests/world/test_demo_flow.gd` | Preserved dialogue/music/exploration, bottom pipe-separated controls, full-width center/shared edges/baselines, immediate prompts and rendered touch/floor fit |
 | `tests/world/test_ker_opening.gd` | Actual opening uses Ker and the supplied verse minus only the user-removed first-page line; exact approved source, eleven pages, speaker, compact fit and exploration handoff |
 | `tests/world/test_realtime_flow.gd` | Actual village/forest → compact realtime fight, held E, physical Space/pause, focus, 600-HP retry/return/replay |
+| `tests/world/test_cavepave_world.gd` | Actual-movement five-room round trip, shoreline collision, displacement-only footsteps, Haze/Thrantis biome encounters and pause/return/music, offscreen room isolation, updated Arthur clips and all 300 imported hashes |
+| `tests/world/test_foliage_shaders.gd` | Independent canopy/leaf shader clocks, menu/room/battle pause and resume, shadows and cave isolation; rendered mode additionally verifies moving canopy pixels, exactly stationary trunks and preserved fade alpha |
+| `tests/world/test_dialogue_occlusion.gd` | Both outdoor leaf counts increased to 46; opaque dialogue backing covers the full dock and hides with dialogue; rendered mode compares actual dock pixels with the foreground tree visible versus hidden |
 
 These replace the turn-rule/preview/action-lock and rejected custom row-Shift
 assertions; neither obsolete engine remains as a parallel game mode. Current
@@ -58,14 +68,37 @@ Rendered captures support layout/visibility judgments, not final animation/audio
 quality. Native focus notification tests complement, not replace, actual exported
 browser focus/input checks. See [HTML5 checks](../docs/builds/itch-html5.md).
 
-Pass `-- --weapon-only` to the production playthrough for a no-spell/no-shuffle
-route (a capture directory may precede the flag). Current 600/800-HP headless
-measurements: full kit **20.27s / 20.67s, 24 casts, four shuffles, 600 HP**; weapon-only
-**74.08s, zero casts/shuffles, 480 HP**. Both outcomes and full retry pass. Production
-hands are randomized, not a deterministic timing guarantee or human balance test.
-Current rendered full-kit run: **23.48s, 26 casts, four shuffles, 600 HP**.
+Pass `-- --weapon-only` for a no-spell/no-shuffle route, or `-- --spells-only` for
+zero basic weapon shots. A capture directory may precede either flag. The default
+driver deliberately positions for each spell, only tapping the weapon during reload.
+The spell-only assertion verifies the actual weapon-shot counter is zero, and the
+full-kit journey checks actual use of slash, blast and trap cards.
+Attack-variety headless measurements: mixed kit **22.63s, 24 casts, four shuffles,
+600 HP**; spells only **20.23s, 24 casts, four shuffles, 600 HP**; weapon only
+**107.32s, zero casts/shuffles, 420 HP**. Hands are randomized; these are observed
+scripted runs, not a deterministic timing guarantee or human balance test.
+Final headless recheck: mixed kit **17.07s, 20 casts/three shuffles, eight weapon
+shots**; spells only **20.83s, 24 casts/four shuffles, zero weapon shots**.
+Normal-speed rendered spells-only route: **16.72s, 21 casts/three shuffles,
+600 HP, zero weapon shots**, with full retry and defeat. Close-up rendered
+slash/mark/sigil/root checks also pass. The cosmetic cap preserves both pending
+blasts; root does not cancel enemy attacks.
+The older neutral-board and first split-board recordings are historical, not
+current attack-variety verification.
 The authoring suite also verifies real viewport pointer targeting for both native
 spell tooltips; rendered tooltip capture is available through its capture argument.
+
+Record 30 seconds of the actual production fight with deliberate spell-only
+controls (not a human playtest):
+
+```sh
+godot --path . --script res://tools/record_combat_preview.gd --write-movie builds/combat-preview.avi --fixed-fps 60 --quit-after 1808 --disable-vsync
+```
+
+Movie mode records simulation time at 60 FPS, even if encoding runs slower than
+real time. Trim/transcode the output to MP4/GIF with FFmpeg; do not alter combat
+stats for the recording. The separate spatial-spell suite accepts a capture
+directory for close-up slash, windup, armed trap and rooted Scar screenshots.
 
 Historical 200/800-HP measurements, before the latest control/health/HUD revision:
 headless full kit 17.23–18.77s, 21–23 casts, three shuffles, 200 HP remaining;

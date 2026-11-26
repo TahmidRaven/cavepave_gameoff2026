@@ -1,0 +1,22 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/npc_1_sprite/pixil_frame_0.png" id="1_k3ly7"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/npc_1_sprite/pixil_frame_1.png" id="2_8hfme"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/npc_1_sprite/pixil_frame_2.png" id="3_qxmjy"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_k3ly7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_8hfme")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_qxmjy")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}]

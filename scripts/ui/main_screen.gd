@@ -20,7 +20,7 @@ func _ready() -> void:
 	%CreditsPanel.hide()
 	%ResumeButton.hide()
 	%MenuStatus.hide()
-	var track := _music.stream.duplicate() as AudioStreamMP3
+	var track := _music.stream.duplicate() as AudioStream
 	track.loop = true
 	_music.stream = track
 	set_music_muted(false)
@@ -99,7 +99,8 @@ func play_game() -> bool:
 func set_music_muted(muted: bool) -> void:
 	_music_muted = muted
 	_music.volume_db = -80.0 if muted else -12.0
-	%MusicButton.text = "Music: muted  /  M" if muted else "Music: on  /  M"
+	%MusicButton.tooltip_text = "Music: muted  /  M" if muted else "Music: on  /  M"
+	%MusicButton.modulate = Color(0.65, 0.65, 0.65) if muted else Color.WHITE
 	if _game != null:
 		_game.set_music_muted(muted)
 

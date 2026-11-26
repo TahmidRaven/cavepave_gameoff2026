@@ -1,0 +1,97 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/environments/exploration_room.gd" id="1_24ksy"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/music/cave.ogg" id="2_0mua8"]
+[ext_resource type="Script" path="res://scripts/environments/world_exit.gd" id="3_m7dgj"]
+[ext_resource type="TileSet" path="res://resources/cavepave/tiles/cave.tres" id="4_u7egt"]
+[ext_resource type="Script" path="res://scripts/environments/ambient_particles.gd" id="5_gcd2b"]
+[ext_resource type="SpriteFrames" path="res://resources/cavepave/frames/puddle.tres" id="6_wpnfi"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/props/beach_assets/cave_thing_3.png" id="7_jfs4b"]
+[ext_resource type="Script" path="res://scripts/environments/portal_marker.gd" id="8_lmgdp"]
+[ext_resource type="FontFile" path="res://assets/fonts/m5x7.ttf" id="9_gcexr"]
+[ext_resource type="SpriteFrames" path="res://resources/cavepave/frames/thrantis.tres" id="10_rae3t"]
+
+[sub_resource type="Resource" id="Resource_7rta7"]
+script = ExtResource("3_m7dgj")
+label = "Cavern"
+position = Vector2(250, 680)
+radius = 100.0
+destination = &"cavern"
+arrival = Vector2(950, 690)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w5muj"]
+size = Vector2(28, 22)
+
+[node name="Depths" type="Node2D" unique_id=1301214368]
+y_sort_enabled = true
+texture_filter = 1
+script = ExtResource("1_24ksy")
+display_name = "Sunken Chamber"
+biome = &"cave"
+movement_bounds = Rect2(160, 180, 960, 660)
+camera_bounds = Rect2(0, 0, 1280, 1000)
+music = ExtResource("2_0mua8")
+exits = Array[ExtResource("3_m7dgj")]([SubResource("Resource_7rta7")])
+encounter_id = &"thrantis"
+encounter_position = Vector2(850, 430)
+
+[node name="Backdrop" type="Polygon2D" parent="." unique_id=1665037294]
+z_index = -20
+color = Color(0.09019608, 0.050980393, 0.08235294, 1)
+polygon = PackedVector2Array(-2048, -2048, 4096, -2048, 4096, 4096, -2048, 4096)
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1273480571]
+z_index = -10
+position = Vector2(140, 30)
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAAABAAAAAQAAAAAAAAACAAAAAQAAAAAAAAADAAAAAQAAAAAAAAAEAAAAAQAAAAAAAAAFAAAAAQAAAAAAAAAGAAAAAgAAAAAAAAAHAAAACgAAAAAAAAAIAAAAAwAAAAAAAAAJAAAAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEABAAAAAAAAAADAAEABAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAQAAAAAAAAAGAAEAAAAAAAAAAAAHAAEABQAAAAAAAAAIAAEAAQAAAAAAAAAJAAEAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAgAAAAAAAAACAAIACgAAAAAAAAADAAIACgAAAAAAAAAEAAIAAwAAAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAHAAIAAQAAAAAAAAAIAAIAAAAAAAAAAAAJAAIAAQAAAAAAAAAAAAMAAQAAAAAAAAABAAMAAgAAAAAAAAACAAMACgAAAAAAAAADAAMACAAAAAAAAAAEAAMAAQAAAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMABAAAAAAAAAAIAAMAAAAAAAAAAAAJAAMAAQAAAAAAAAAAAAQAAQAAAAAAAAABAAQAAgAAAAAAAAACAAQACgAAAAAAAAADAAQAAwAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAgAAAAAAAAAHAAQACgAAAAAAAAAIAAQAAwAAAAAAAAAJAAQAAQAAAAAAAAAAAAUAAQAAAAAAAAABAAUAAAAAAAAAAAACAAUABQAAAAAAAAADAAUABAAAAAAAAAAEAAUABAAAAAAAAAAFAAUABAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUABQAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAQAAAAAAAAAAAAYAAQAAAAAAAAABAAYAAAAAAAAAAAACAAYAAgAAAAAAAAADAAYACgAAAAAAAAAEAAYACgAAAAAAAAAFAAYACgAAAAAAAAAGAAYAAwAAAAAAAAAHAAYAAAAAAAAAAAAIAAYAAAAAAAAAAAAJAAYAAQAAAAAAAAAAAAcAAQAAAAAAAAABAAcAAQAAAAAAAAACAAcAAQAAAAAAAAADAAcABQAAAAAAAAAEAAcABQAAAAAAAAAFAAcABQAAAAAAAAAGAAcAAQAAAAAAAAAHAAcAAQAAAAAAAAAIAAcAAQAAAAAAAAAJAAcAAQAAAAAAAAA=")
+tile_set = ExtResource("4_u7egt")
+
+[node name="CaveMotes" type="Node2D" parent="." unique_id=1518409271]
+z_index = 20
+script = ExtResource("5_gcd2b")
+amount = 44
+velocity = Vector2(5, -12)
+tint = Color(1, 0.8, 0.45, 0.4)
+
+[node name="Puddle" type="Node2D" parent="." unique_id=522808858]
+position = Vector2(780, 430)
+scale = Vector2(1.2, 1.2)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Puddle" unique_id=75879554]
+position = Vector2(-50, -50)
+sprite_frames = ExtResource("6_wpnfi")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+
+[node name="Pillar" type="Node2D" parent="." unique_id=528824865]
+position = Vector2(1000, 420)
+scale = Vector2(0.8, 0.8)
+
+[node name="Sprite" type="Sprite2D" parent="Pillar" unique_id=1850411634]
+position = Vector2(-91, -218)
+texture = ExtResource("7_jfs4b")
+centered = false
+
+[node name="Footprint" type="StaticBody2D" parent="Pillar" unique_id=446662664]
+position = Vector2(0, -10)
+
+[node name="Collision" type="CollisionShape2D" parent="Pillar/Footprint" unique_id=1790695224]
+shape = SubResource("RectangleShape2D_w5muj")
+
+[node name="CavernGate" type="Node2D" parent="." unique_id=1765281993]
+position = Vector2(250, 680)
+script = ExtResource("8_lmgdp")
+caption = "Cavern"
+font = ExtResource("9_gcexr")
+
+[node name="Thrantis" type="Node2D" parent="." unique_id=1572616028]
+position = Vector2(850, 360)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Thrantis" unique_id=1929479001]
+position = Vector2(-115, -158)
+sprite_frames = ExtResource("10_rae3t")
+animation = &"idle"
+autoplay = "idle"
+centered = false

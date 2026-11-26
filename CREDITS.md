@@ -1,4 +1,4 @@
-# SHIFT credits
+# Cave Pave credits
 
 ## Development team
 
@@ -12,6 +12,11 @@ Names, roles and order explicitly supplied by the user:
 
 These display names and roles supersede the older audit roster for this credit
 screen. Final asset redistribution approval remains a separate release check.
+
+The November 26 `CavePave Assets`, music and SFX handoff is imported separately
+under `assets/cavepave/`. Its manifest records source and derivative hashes.
+PNG and one-shot WAV bytes are preserved; long music/ambience tracks use documented
+Vorbis derivatives. The original handoff and earlier deliveries are unchanged.
 
 ## Online assets and font
 

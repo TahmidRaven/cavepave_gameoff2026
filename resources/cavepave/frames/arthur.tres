@@ -1,0 +1,202 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_melee/pixil_frame_4.png" id="1_0130a"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_melee/pixil_frame_5.png" id="2_5yvpv"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_melee/pixil_frame_6.png" id="3_420hr"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_melee/pixil_frame_7.png" id="4_828vx"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_melee/pixil_frame_8.png" id="5_a8682"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_melee/pixil_frame_9.png" id="6_rof2q"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_melee/pixil_frame_10.png" id="7_eq7nc"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_melee/pixil_frame_11.png" id="8_ga1bl"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_melee/pixil_frame_12.png" id="9_cg6dg"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_melee/pixil_frame_13.png" id="10_y0060"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_melee/pixil_frame_14.png" id="11_brji2"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_melee/pixil_frame_15.png" id="12_ruwge"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_hurt/pixil_frame_16.png" id="13_55yv7"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_idle/pixil_frame_0.png" id="14_kg2hx"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_idle/pixil_frame_1.png" id="15_fprl6"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_idle/pixil_frame_2.png" id="16_2l83a"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_idle/pixil_frame_3.png" id="17_2gis0"]
+[ext_resource type="Texture2D" path="res://assets/character_animations/arthur/frames/pixil-frame-16.png" id="18_yo72n"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_ranged/pixil_frame_0.png" id="19_8jjcd"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_ranged/pixil_frame_1.png" id="20_pprt7"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_ranged/pixil_frame_2.png" id="21_clmel"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_ranged/pixil_frame_3.png" id="22_iau4l"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_ranged/pixil_frame_4.png" id="23_0sslp"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_ranged/pixil_frame_5.png" id="24_xw5wl"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_ranged/pixil_frame_6.png" id="25_jdue8"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_ranged/pixil_frame_7.png" id="26_3ybmf"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_ranged/pixil_frame_8.png" id="27_twgmd"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_ranged/pixil_frame_9.png" id="28_iryjp"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_ranged/pixil_frame_10.png" id="29_obrvf"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_ranged/pixil_frame_11.png" id="30_t3cjn"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_walk/pixil_frame_17.png" id="31_k5uhk"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_walk/pixil_frame_18.png" id="32_6ab4d"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_walk/pixil_frame_19.png" id="33_sshyf"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_walk/pixil_frame_20.png" id="34_n5wc0"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_walk/pixil_frame_21.png" id="35_s2rsl"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_walk/pixil_frame_22.png" id="36_e1pnf"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_0130a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_5yvpv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_420hr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_828vx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_a8682")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_rof2q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_eq7nc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ga1bl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_cg6dg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_y0060")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_brji2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_ruwge")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_55yv7")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_kg2hx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_fprl6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_2l83a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_2gis0")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_yo72n")
+}],
+"loop": 0,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_8jjcd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_pprt7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_clmel")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_iau4l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_0sslp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_xw5wl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_jdue8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_3ybmf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_twgmd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_iryjp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_obrvf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_t3cjn")
+}],
+"loop": 0,
+"name": &"ranged",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("31_k5uhk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_6ab4d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_sshyf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_n5wc0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_s2rsl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_e1pnf")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("31_k5uhk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_6ab4d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_sshyf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_n5wc0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_s2rsl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_e1pnf")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]

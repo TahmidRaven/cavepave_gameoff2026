@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BattleBiome" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/cavern.tscn" id="1_lmt0r"]
+[ext_resource type="Texture2D" path="res://resources/combat/presentation/cracked_floor.tres" id="2_7ox75"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_1.png" id="3_ksi4p"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/music/raze.ogg" id="4_gol7k"]
+[ext_resource type="Script" path="res://scripts/combat/battle_biome.gd" id="5_fuq2b"]
+
+[resource]
+script = ExtResource("5_fuq2b")
+id = &"cave"
+display_name = "Ember Cavern"
+backdrop = ExtResource("1_lmt0r")
+intact_tile = ExtResource("3_ksi4p")
+cracked_tile = ExtResource("2_7ox75")
+tint = Color(0.65, 0.65, 0.65, 1)
+music = ExtResource("4_gol7k")

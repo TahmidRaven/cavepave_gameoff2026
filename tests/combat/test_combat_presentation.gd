@@ -12,6 +12,8 @@ func _run() -> void:
 	arena.layout.cracked_cells.assign([Vector2i(1, 2)])
 	arena.layout.broken_cells.assign([Vector2i(4, 1)])
 	arena.loadout = arena.loadout.duplicate()
+	# Exercise the optional authored artifact explicitly; production no longer has it.
+	arena.loadout.shuffle_freeze_seconds = 1.0
 	arena.loadout.cards.assign([load("res://resources/combat/spells/resolve.tres"),
 		load("res://resources/combat/spells/bark_guard.tres"), load("res://resources/combat/spells/mend.tres")])
 	root.add_child(arena)

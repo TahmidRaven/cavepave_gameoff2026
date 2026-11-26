@@ -6,3 +6,4 @@
 script = ExtResource("1")
 display_name = "Scar"
 max_hp = 800
+move_interval = 0.65

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SpellCard" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/combat/spell_card.gd" id="card"]
+[resource]
+script = ExtResource("card")
+id = &"starfall"
+display_name = "Starfall"
+description = "Mark a cross 4 tiles ahead. After 0.65s, blast it for 75 damage. The mark stays where cast."
+effect = 7
+mana_cost = 2
+amount = 75
+forward_tiles = 4
+area_radius = 1
+windup_seconds = 0.65
+color = Color(1, 0.8, 0.3, 1)

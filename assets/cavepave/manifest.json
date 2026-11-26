@@ -1,0 +1,2406 @@
+{
+  "delivery": "CavePave Assets / 2026-11-26",
+  "files": [
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_backwards/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze backwards.zip!pixil-frame-0.png",
+      "bytes": 4494,
+      "sha256": "7d0cc70671df4690c270021d20a1b650fa3b6203934f3579f3ccdf480f9d2990",
+      "source_sha256": "7d0cc70671df4690c270021d20a1b650fa3b6203934f3579f3ccdf480f9d2990",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_backwards/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze backwards.zip!pixil-frame-1.png",
+      "bytes": 4583,
+      "sha256": "80f2db7287ab19fe38cf1f4752bb9c3a99a134dcc6bcb5cd8739a25c08725560",
+      "source_sha256": "80f2db7287ab19fe38cf1f4752bb9c3a99a134dcc6bcb5cd8739a25c08725560",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_backwards/pixil_frame_2.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze backwards.zip!pixil-frame-2.png",
+      "bytes": 4589,
+      "sha256": "2da33db110a81e2b90a7313c8d8750e0fa89eb8a22fe5ffc7af08eef8fdaadbb",
+      "source_sha256": "2da33db110a81e2b90a7313c8d8750e0fa89eb8a22fe5ffc7af08eef8fdaadbb",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_backwards/pixil_frame_3.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze backwards.zip!pixil-frame-3.png",
+      "bytes": 4702,
+      "sha256": "5bda40b16dea47de5633920447df8fb7b71ac916498c866034e6cf0009b8a222",
+      "source_sha256": "5bda40b16dea47de5633920447df8fb7b71ac916498c866034e6cf0009b8a222",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_backwards/pixil_frame_4.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze backwards.zip!pixil-frame-4.png",
+      "bytes": 4755,
+      "sha256": "3401079574bbe982a90acf18cef00614bb961266a61f87e004b5e1baea975c35",
+      "source_sha256": "3401079574bbe982a90acf18cef00614bb961266a61f87e004b5e1baea975c35",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_flurry/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze flurry.zip!pixil-frame-0.png",
+      "bytes": 4494,
+      "sha256": "7d0cc70671df4690c270021d20a1b650fa3b6203934f3579f3ccdf480f9d2990",
+      "source_sha256": "7d0cc70671df4690c270021d20a1b650fa3b6203934f3579f3ccdf480f9d2990",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_flurry/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze flurry.zip!pixil-frame-1.png",
+      "bytes": 4602,
+      "sha256": "8ba62800346c5fb03f5dd9bd912d6629923b2414180af6391fd129d220bff374",
+      "source_sha256": "8ba62800346c5fb03f5dd9bd912d6629923b2414180af6391fd129d220bff374",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_flurry/pixil_frame_2.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze flurry.zip!pixil-frame-2.png",
+      "bytes": 4514,
+      "sha256": "0fa211ae6afa2ace489e5210b4981b26e4d9bfa26ab0d789f860e8eabaa53c55",
+      "source_sha256": "0fa211ae6afa2ace489e5210b4981b26e4d9bfa26ab0d789f860e8eabaa53c55",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_flurry/pixil_frame_3.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze flurry.zip!pixil-frame-3.png",
+      "bytes": 4562,
+      "sha256": "5ea86e51f6f6b5d81ab9000292f5aa66e05b5e4e92a6435c4a774cae4ff54c7a",
+      "source_sha256": "5ea86e51f6f6b5d81ab9000292f5aa66e05b5e4e92a6435c4a774cae4ff54c7a",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_flurry/pixil_frame_4.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze flurry.zip!pixil-frame-4.png",
+      "bytes": 4318,
+      "sha256": "7621526cf0486783da1f87f3ecd5773e0764b422374fe74cfc869e98b12b223b",
+      "source_sha256": "7621526cf0486783da1f87f3ecd5773e0764b422374fe74cfc869e98b12b223b",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_forward/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze forward.zip!pixil-frame-0.png",
+      "bytes": 4494,
+      "sha256": "7d0cc70671df4690c270021d20a1b650fa3b6203934f3579f3ccdf480f9d2990",
+      "source_sha256": "7d0cc70671df4690c270021d20a1b650fa3b6203934f3579f3ccdf480f9d2990",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_forward/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze forward.zip!pixil-frame-1.png",
+      "bytes": 4448,
+      "sha256": "6b2bd9a31c563dfdaa0dd882ba426645b0b4da9e9a5ce280de3a1e3235392530",
+      "source_sha256": "6b2bd9a31c563dfdaa0dd882ba426645b0b4da9e9a5ce280de3a1e3235392530",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_forward/pixil_frame_2.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze forward.zip!pixil-frame-2.png",
+      "bytes": 4267,
+      "sha256": "176fb6b7b21636f3e4921d28a836f102539c5306b6bfbfd20df5c6f635a700a2",
+      "source_sha256": "176fb6b7b21636f3e4921d28a836f102539c5306b6bfbfd20df5c6f635a700a2",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_forward/pixil_frame_3.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze forward.zip!pixil-frame-3.png",
+      "bytes": 4202,
+      "sha256": "0b4219f28ff0e008c5832d2d826e359b4050e93614fbc7f45196530f73033634",
+      "source_sha256": "0b4219f28ff0e008c5832d2d826e359b4050e93614fbc7f45196530f73033634",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_forward/pixil_frame_4.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze forward.zip!pixil-frame-4.png",
+      "bytes": 4215,
+      "sha256": "69b2bc677e151485e5eafd4f1fc4ed9d6ac3335a2a0e0d5ca06c965166549d3b",
+      "source_sha256": "69b2bc677e151485e5eafd4f1fc4ed9d6ac3335a2a0e0d5ca06c965166549d3b",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_idle_and_prep/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze idle and prep.zip!pixil-frame-0.png",
+      "bytes": 4448,
+      "sha256": "0ba4a955278f92c9e0074d3ab7cfb3e1d9b7f2402d9c2a4c196b8599ce2b268d",
+      "source_sha256": "0ba4a955278f92c9e0074d3ab7cfb3e1d9b7f2402d9c2a4c196b8599ce2b268d",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_idle_and_prep/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze idle and prep.zip!pixil-frame-1.png",
+      "bytes": 4397,
+      "sha256": "021f7deef63c5eb3e60fd7019b0ea0b33296117dc010a805337756963b8a7827",
+      "source_sha256": "021f7deef63c5eb3e60fd7019b0ea0b33296117dc010a805337756963b8a7827",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_idle_and_prep/pixil_frame_2.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze idle and prep.zip!pixil-frame-2.png",
+      "bytes": 4468,
+      "sha256": "6a7a9b52aa5f6229d406aac814a2a2b395890eb24ff5f1b492e0b0c2eb828c34",
+      "source_sha256": "6a7a9b52aa5f6229d406aac814a2a2b395890eb24ff5f1b492e0b0c2eb828c34",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_idle_and_prep/pixil_frame_3.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze idle and prep.zip!pixil-frame-3.png",
+      "bytes": 4532,
+      "sha256": "70fb02789daca7b8dec7ab95fefd11858c5ad091dcd0af1f2f06f7c2ff14cb29",
+      "source_sha256": "70fb02789daca7b8dec7ab95fefd11858c5ad091dcd0af1f2f06f7c2ff14cb29",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_idle_and_prep/pixil_frame_4.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze idle and prep.zip!pixil-frame-4.png",
+      "bytes": 3826,
+      "sha256": "f020cb2bdb018a3a3aad98208817ccfc0e2de9e0fb816e33d30dffd5b3606919",
+      "source_sha256": "f020cb2bdb018a3a3aad98208817ccfc0e2de9e0fb816e33d30dffd5b3606919",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_idle_and_prep/pixil_frame_5.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze idle and prep.zip!pixil-frame-5.png",
+      "bytes": 3896,
+      "sha256": "6608257464c94b9b6185f3205939d29fae26539daa78d702b843ce61b8d5749d",
+      "source_sha256": "6608257464c94b9b6185f3205939d29fae26539daa78d702b843ce61b8d5749d",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_idle_and_prep/pixil_frame_6.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze idle and prep.zip!pixil-frame-6.png",
+      "bytes": 4301,
+      "sha256": "2c8669211ac3e87da15041c67a200ed9d36e78556f5e0222f16abdfb981b600a",
+      "source_sha256": "2c8669211ac3e87da15041c67a200ed9d36e78556f5e0222f16abdfb981b600a",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_idle_and_prep/pixil_frame_7.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze idle and prep.zip!pixil-frame-7.png",
+      "bytes": 4899,
+      "sha256": "b978e6f2c639c972ad5e0d932af51f8d0a698973c7b2ec0b854eb296bfc76fdf",
+      "source_sha256": "b978e6f2c639c972ad5e0d932af51f8d0a698973c7b2ec0b854eb296bfc76fdf",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_idle_and_prep/pixil_frame_8.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze idle and prep.zip!pixil-frame-8.png",
+      "bytes": 4920,
+      "sha256": "3c9b0f55d8ce9543810101ff39bcdf367adbbe416429be1b827762a261728f04",
+      "source_sha256": "3c9b0f55d8ce9543810101ff39bcdf367adbbe416429be1b827762a261728f04",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_idle_and_prep/pixil_frame_9.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze idle and prep.zip!pixil-frame-9.png",
+      "bytes": 4862,
+      "sha256": "d133882aec7d8593db1f216319c95158c17e3dfad2d5825d8f0703ab1ef164c7",
+      "source_sha256": "d133882aec7d8593db1f216319c95158c17e3dfad2d5825d8f0703ab1ef164c7",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_idle_and_prep/pixil_frame_10.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze idle and prep.zip!pixil-frame-10.png",
+      "bytes": 4601,
+      "sha256": "c933398c4032f06b8a28e2769ba77aa9240cf171b87ed8cc5c2caf9fbd7b168d",
+      "source_sha256": "c933398c4032f06b8a28e2769ba77aa9240cf171b87ed8cc5c2caf9fbd7b168d",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_slash/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze slash.zip!pixil-frame-0.png",
+      "bytes": 5253,
+      "sha256": "b28f10f6a58f4200de196b697a06294197a07ec948a3da9184fa918362d82510",
+      "source_sha256": "b28f10f6a58f4200de196b697a06294197a07ec948a3da9184fa918362d82510",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_slash/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze slash.zip!pixil-frame-1.png",
+      "bytes": 5143,
+      "sha256": "f197c4f6a2dccd2455b26d75fde3be28cb0bb6fe202d69636dcca8c3398f137a",
+      "source_sha256": "f197c4f6a2dccd2455b26d75fde3be28cb0bb6fe202d69636dcca8c3398f137a",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_slash/pixil_frame_2.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze slash.zip!pixil-frame-2.png",
+      "bytes": 5530,
+      "sha256": "802a2eea2d80e5b95a2ea78a452546f7b769a382195d68b364cfed627c058946",
+      "source_sha256": "802a2eea2d80e5b95a2ea78a452546f7b769a382195d68b364cfed627c058946",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_slash/pixil_frame_3.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze slash.zip!pixil-frame-3.png",
+      "bytes": 4693,
+      "sha256": "b45c8b2851d9057efdfd8b068b59f62d809972b3676d758b887760578a793ad1",
+      "source_sha256": "b45c8b2851d9057efdfd8b068b59f62d809972b3676d758b887760578a793ad1",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_slash/pixil_frame_4.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze slash.zip!pixil-frame-4.png",
+      "bytes": 5322,
+      "sha256": "4dab751ac2ef6ea3b833ddc585afd48662cf6b6814d434bd0e2544129456692e",
+      "source_sha256": "4dab751ac2ef6ea3b833ddc585afd48662cf6b6814d434bd0e2544129456692e",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_tired/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze tired.zip!pixil-frame-0.png",
+      "bytes": 4494,
+      "sha256": "7d0cc70671df4690c270021d20a1b650fa3b6203934f3579f3ccdf480f9d2990",
+      "source_sha256": "7d0cc70671df4690c270021d20a1b650fa3b6203934f3579f3ccdf480f9d2990",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_tired/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze tired.zip!pixil-frame-1.png",
+      "bytes": 4490,
+      "sha256": "c9d535b4c0b76f4c5f826f445458bc12d3e4c329fd707b63fccf51a513dd8688",
+      "source_sha256": "c9d535b4c0b76f4c5f826f445458bc12d3e4c329fd707b63fccf51a513dd8688",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/haze_combat_sprites/haze_tired/pixil_frame_2.png",
+      "source": "CavePave Assets/Animations/Haze combat sprites/haze tired.zip!pixil-frame-2.png",
+      "bytes": 4646,
+      "sha256": "a2770626a271e38735c51f53d5234dc9b32747515346eb8b59debfa36097fb7d",
+      "source_sha256": "a2770626a271e38735c51f53d5234dc9b32747515346eb8b59debfa36097fb7d",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/ker_idle/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/ker idle.zip!pixil-frame-0.png",
+      "bytes": 3591,
+      "sha256": "f984b19ce426fe015c65747044871c2c66181831629b378910cafaca89cde77c",
+      "source_sha256": "f984b19ce426fe015c65747044871c2c66181831629b378910cafaca89cde77c",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/ker_idle/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/ker idle.zip!pixil-frame-1.png",
+      "bytes": 3653,
+      "sha256": "949898bf7df0a94ae029256d6c602c1f087df5c4d3f45e89c4af65d642c8272b",
+      "source_sha256": "949898bf7df0a94ae029256d6c602c1f087df5c4d3f45e89c4af65d642c8272b",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/ker_idle/pixil_frame_2.png",
+      "source": "CavePave Assets/Animations/ker idle.zip!pixil-frame-2.png",
+      "bytes": 3719,
+      "sha256": "b4e93930c2a6945e74c05e49ec14b5c11b7d385505b015cfc316d0463ab77396",
+      "source_sha256": "b4e93930c2a6945e74c05e49ec14b5c11b7d385505b015cfc316d0463ab77396",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/ker_idle/pixil_frame_3.png",
+      "source": "CavePave Assets/Animations/ker idle.zip!pixil-frame-3.png",
+      "bytes": 3653,
+      "sha256": "949898bf7df0a94ae029256d6c602c1f087df5c4d3f45e89c4af65d642c8272b",
+      "source_sha256": "949898bf7df0a94ae029256d6c602c1f087df5c4d3f45e89c4af65d642c8272b",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/lumen_fly_sprites/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/lumen fly sprites.zip!pixil-frame-0.png",
+      "bytes": 2556,
+      "sha256": "1fb3cbdcab6bf98cecea3be384cfe5492f6183058c6427b13063926ce0ae982c",
+      "source_sha256": "1fb3cbdcab6bf98cecea3be384cfe5492f6183058c6427b13063926ce0ae982c",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/lumen_fly_sprites/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/lumen fly sprites.zip!pixil-frame-1.png",
+      "bytes": 2331,
+      "sha256": "d986ef31efcfe89f21f33c845b21391187e26c9208ee2ee16236db68baa65901",
+      "source_sha256": "d986ef31efcfe89f21f33c845b21391187e26c9208ee2ee16236db68baa65901",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/lumen_fly_sprites/pixil_frame_2.png",
+      "source": "CavePave Assets/Animations/lumen fly sprites.zip!pixil-frame-2.png",
+      "bytes": 2301,
+      "sha256": "faccade42ce739cb3185a32530242881f80c6c280cacd9b9df1db900b749d894",
+      "source_sha256": "faccade42ce739cb3185a32530242881f80c6c280cacd9b9df1db900b749d894",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/lumen_fly_sprites/pixil_frame_3.png",
+      "source": "CavePave Assets/Animations/lumen fly sprites.zip!pixil-frame-3.png",
+      "bytes": 2237,
+      "sha256": "90ff7a90eabbdd5da90da4661e68a184c752f5d568899ba2986155b981328237",
+      "source_sha256": "90ff7a90eabbdd5da90da4661e68a184c752f5d568899ba2986155b981328237",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/lumen_fly_sprites/pixil_frame_4.png",
+      "source": "CavePave Assets/Animations/lumen fly sprites.zip!pixil-frame-4.png",
+      "bytes": 2484,
+      "sha256": "f9ca479b3bcc42c445dd5fe190da41d77f8bc23c599b59ed965e9f51438f56be",
+      "source_sha256": "f9ca479b3bcc42c445dd5fe190da41d77f8bc23c599b59ed965e9f51438f56be",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/lumen_fly_sprites/pixil_frame_5.png",
+      "source": "CavePave Assets/Animations/lumen fly sprites.zip!pixil-frame-5.png",
+      "bytes": 2741,
+      "sha256": "87681f19798e47b0941e93c6c7de218c6d44d17c112750ebcc0466d8b8ad0bed",
+      "source_sha256": "87681f19798e47b0941e93c6c7de218c6d44d17c112750ebcc0466d8b8ad0bed",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/npc_1_sprite/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/npc 1 sprite/pixil-frame-0.png",
+      "bytes": 3049,
+      "sha256": "ee4f5b76b4f04e3bc8c42bb87f9759626504e1752db4107dd8a5fc529c14ef38",
+      "source_sha256": "ee4f5b76b4f04e3bc8c42bb87f9759626504e1752db4107dd8a5fc529c14ef38",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/npc_1_sprite/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/npc 1 sprite/pixil-frame-1.png",
+      "bytes": 3116,
+      "sha256": "f02b3940a45a319c6fdc67193ff14d29b501e34b728a6b403cbdffcb7eacf897",
+      "source_sha256": "f02b3940a45a319c6fdc67193ff14d29b501e34b728a6b403cbdffcb7eacf897",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/npc_1_sprite/pixil_frame_2.png",
+      "source": "CavePave Assets/Animations/npc 1 sprite/pixil-frame-2.png",
+      "bytes": 3385,
+      "sha256": "855079362c7d9d19b45feb6a68f406b353fc935c30423bc6aebe43e510db6cc2",
+      "source_sha256": "855079362c7d9d19b45feb6a68f406b353fc935c30423bc6aebe43e510db6cc2",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/npc_2/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/npc 2.zip!pixil-frame-0.png",
+      "bytes": 5439,
+      "sha256": "222b73b40c64befb34f05484807a17577f799f97c85799f16394659e677d5179",
+      "source_sha256": "222b73b40c64befb34f05484807a17577f799f97c85799f16394659e677d5179",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/npc_2/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/npc 2.zip!pixil-frame-1.png",
+      "bytes": 5519,
+      "sha256": "c6f0726e5ab5fbaa6db6758080cf4428afb99ce900994c4627a905bd1d5ce722",
+      "source_sha256": "c6f0726e5ab5fbaa6db6758080cf4428afb99ce900994c4627a905bd1d5ce722",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/npc_2/pixil_frame_2.png",
+      "source": "CavePave Assets/Animations/npc 2.zip!pixil-frame-2.png",
+      "bytes": 5954,
+      "sha256": "3cffc832ed1590695a142a735a85571a81928fe991904024ff4ed55f7822b15a",
+      "source_sha256": "3cffc832ed1590695a142a735a85571a81928fe991904024ff4ed55f7822b15a",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/ratsman_sprite_folder/ratsman/ratsman_attack/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/ratsman sprite folder.zip!ratsman/ratsman attack.zip!pixil-frame-0.png",
+      "bytes": 2711,
+      "sha256": "dba9bc74c13992ee23a0f5b95ecd826481d7c98d4f994f349916df165a74ca15",
+      "source_sha256": "dba9bc74c13992ee23a0f5b95ecd826481d7c98d4f994f349916df165a74ca15",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/ratsman_sprite_folder/ratsman/ratsman_attack/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/ratsman sprite folder.zip!ratsman/ratsman attack.zip!pixil-frame-1.png",
+      "bytes": 2625,
+      "sha256": "e02244a1f6ef39458dd5fee499186bd6da67724dcad5d36c38d140c49120d218",
+      "source_sha256": "e02244a1f6ef39458dd5fee499186bd6da67724dcad5d36c38d140c49120d218",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/ratsman_sprite_folder/ratsman/ratsman_attack/pixil_frame_2.png",
+      "source": "CavePave Assets/Animations/ratsman sprite folder.zip!ratsman/ratsman attack.zip!pixil-frame-2.png",
+      "bytes": 2717,
+      "sha256": "5d043ae54f268b254662701ea635a4da4f1511654e738ea5e0e21a8453d01f7c",
+      "source_sha256": "5d043ae54f268b254662701ea635a4da4f1511654e738ea5e0e21a8453d01f7c",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/ratsman_sprite_folder/ratsman/ratsman_attack/pixil_frame_3.png",
+      "source": "CavePave Assets/Animations/ratsman sprite folder.zip!ratsman/ratsman attack.zip!pixil-frame-3.png",
+      "bytes": 2947,
+      "sha256": "18ce5c15def83fa638338864b6b94035029a9a1c94387e5b39c9a64839da0206",
+      "source_sha256": "18ce5c15def83fa638338864b6b94035029a9a1c94387e5b39c9a64839da0206",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/ratsman_sprite_folder/ratsman/ratsman_attack/pixil_frame_4.png",
+      "source": "CavePave Assets/Animations/ratsman sprite folder.zip!ratsman/ratsman attack.zip!pixil-frame-4.png",
+      "bytes": 2817,
+      "sha256": "4dc2f2ebfebbf00f8b2c82b5ecf9862683f0a119df0863779db495f7b5f472d9",
+      "source_sha256": "4dc2f2ebfebbf00f8b2c82b5ecf9862683f0a119df0863779db495f7b5f472d9",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/ratsman_sprite_folder/ratsman/ratsman_hurt_or_death/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/ratsman sprite folder.zip!ratsman/ratsman hurt or death.zip!pixil-frame-0.png",
+      "bytes": 3136,
+      "sha256": "89af73607fd00a84718133a1adcd709fc0a43b56aae6f62bb8b1a6493cf28572",
+      "source_sha256": "89af73607fd00a84718133a1adcd709fc0a43b56aae6f62bb8b1a6493cf28572",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/ratsman_sprite_folder/ratsman/ratsman_hurt_or_death/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/ratsman sprite folder.zip!ratsman/ratsman hurt or death.zip!pixil-frame-1.png",
+      "bytes": 588,
+      "sha256": "5513d6489d183cf280bd978241dd842650fb26d0098da19d6ab0d02526097e5d",
+      "source_sha256": "5513d6489d183cf280bd978241dd842650fb26d0098da19d6ab0d02526097e5d",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/ratsman_sprite_folder/ratsman/ratsman_idle_sent_already/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/ratsman sprite folder.zip!ratsman/Ratsman idle (sent already)/pixil-frame-0.png",
+      "bytes": 2569,
+      "sha256": "2a32867a200f068a27038629d938d85ff7e2bf1eaf53d20786b8ab6a7e22c3ba",
+      "source_sha256": "2a32867a200f068a27038629d938d85ff7e2bf1eaf53d20786b8ab6a7e22c3ba",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/ratsman_sprite_folder/ratsman/ratsman_idle_sent_already/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/ratsman sprite folder.zip!ratsman/Ratsman idle (sent already)/pixil-frame-1.png",
+      "bytes": 2633,
+      "sha256": "6c5e469728532cd251618b6e1298ed8cfc922aaa81752c9add49ac452eee6155",
+      "source_sha256": "6c5e469728532cd251618b6e1298ed8cfc922aaa81752c9add49ac452eee6155",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/ratsman_sprite_folder/ratsman/ratsman_idle_sent_already/pixil_frame_2.png",
+      "source": "CavePave Assets/Animations/ratsman sprite folder.zip!ratsman/Ratsman idle (sent already)/pixil-frame-2.png",
+      "bytes": 2629,
+      "sha256": "13bf8dd9b4d995cdca37bc9f6c008ec72b172b90b352500a8d451af779f7c64f",
+      "source_sha256": "13bf8dd9b4d995cdca37bc9f6c008ec72b172b90b352500a8d451af779f7c64f",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/ratsman_sprite_folder/ratsman/ratsman_idle_sent_already/pixil_frame_3.png",
+      "source": "CavePave Assets/Animations/ratsman sprite folder.zip!ratsman/Ratsman idle (sent already)/pixil-frame-3.png",
+      "bytes": 2620,
+      "sha256": "9892d2e82c48fc4fd01e2cff17fbffed73d26c13f24d2332af2f2ef861f66e74",
+      "source_sha256": "9892d2e82c48fc4fd01e2cff17fbffed73d26c13f24d2332af2f2ef861f66e74",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/ratsman_sprite_folder/ratsman/ratsman_walk/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/ratsman sprite folder.zip!ratsman/ratsman walk.zip!pixil-frame-0.png",
+      "bytes": 2674,
+      "sha256": "a017e8a0bee270999ba2c13f3463ff136982560497dfa565b50274e9529b1229",
+      "source_sha256": "a017e8a0bee270999ba2c13f3463ff136982560497dfa565b50274e9529b1229",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/ratsman_sprite_folder/ratsman/ratsman_walk/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/ratsman sprite folder.zip!ratsman/ratsman walk.zip!pixil-frame-1.png",
+      "bytes": 2663,
+      "sha256": "539ef4709f3f898bc7d268a943ce2b24eec09a7fcb9d9a33702036831c94acc7",
+      "source_sha256": "539ef4709f3f898bc7d268a943ce2b24eec09a7fcb9d9a33702036831c94acc7",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/ratsman_sprite_folder/ratsman/ratsman_walk/pixil_frame_2.png",
+      "source": "CavePave Assets/Animations/ratsman sprite folder.zip!ratsman/ratsman walk.zip!pixil-frame-2.png",
+      "bytes": 2915,
+      "sha256": "e5940a1bcea0e672a43d004eec284cde3f078b3f531448601142a9bb434e8f26",
+      "source_sha256": "e5940a1bcea0e672a43d004eec284cde3f078b3f531448601142a9bb434e8f26",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/ratsman_sprite_folder/ratsman/ratsman_walk/pixil_frame_3.png",
+      "source": "CavePave Assets/Animations/ratsman sprite folder.zip!ratsman/ratsman walk.zip!pixil-frame-3.png",
+      "bytes": 2568,
+      "sha256": "1da707edbb4ab92991f95a8cfcae15b96c0a518727d932acfafff24a36f50302",
+      "source_sha256": "1da707edbb4ab92991f95a8cfcae15b96c0a518727d932acfafff24a36f50302",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/ratsman_sprite_folder/ratsman/ratsman_walk/pixil_frame_4.png",
+      "source": "CavePave Assets/Animations/ratsman sprite folder.zip!ratsman/ratsman walk.zip!pixil-frame-4.png",
+      "bytes": 2824,
+      "sha256": "cc307aee5633701e8bf63f98894c36c92c9de4087b40f4ed2346ad065f700eb7",
+      "source_sha256": "cc307aee5633701e8bf63f98894c36c92c9de4087b40f4ed2346ad065f700eb7",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/ratsman_sprite_folder/ratsman/ratsman_walk/pixil_frame_5.png",
+      "source": "CavePave Assets/Animations/ratsman sprite folder.zip!ratsman/ratsman walk.zip!pixil-frame-5.png",
+      "bytes": 2752,
+      "sha256": "0b26190163b2e0eb0d9963a2e1f65192e7a8601a41b66e9010752adfad796719",
+      "source_sha256": "0b26190163b2e0eb0d9963a2e1f65192e7a8601a41b66e9010752adfad796719",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_attack/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis attack.zip!pixil-frame-0.png",
+      "bytes": 7025,
+      "sha256": "c6d6f44eb47f52d35c014ca50875b27e16da1d8c27dc0b3f0a2fbd39e62eec30",
+      "source_sha256": "c6d6f44eb47f52d35c014ca50875b27e16da1d8c27dc0b3f0a2fbd39e62eec30",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_attack/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis attack.zip!pixil-frame-1.png",
+      "bytes": 8240,
+      "sha256": "d03eb23f3d13ca3c5695c3493b48cc894bcdad66ec3132773f46f4e11802368b",
+      "source_sha256": "d03eb23f3d13ca3c5695c3493b48cc894bcdad66ec3132773f46f4e11802368b",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_attack/pixil_frame_2.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis attack.zip!pixil-frame-2.png",
+      "bytes": 8798,
+      "sha256": "bdca00e9ec71eceaf7ed33c706373f3e11e1c87489424cc12c3fdb765879ff75",
+      "source_sha256": "bdca00e9ec71eceaf7ed33c706373f3e11e1c87489424cc12c3fdb765879ff75",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_attack/pixil_frame_3.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis attack.zip!pixil-frame-3.png",
+      "bytes": 8063,
+      "sha256": "263d9e2d5c2318f59d617287210f7f12d2dcb87b1d73ee1435e0ac2aeddfef54",
+      "source_sha256": "263d9e2d5c2318f59d617287210f7f12d2dcb87b1d73ee1435e0ac2aeddfef54",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_attack/pixil_frame_4.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis attack.zip!pixil-frame-4.png",
+      "bytes": 8141,
+      "sha256": "b6ce02e34266762ac2aaa6e4d575cd34ebf5164b41439752e5349e01a54a6bc6",
+      "source_sha256": "b6ce02e34266762ac2aaa6e4d575cd34ebf5164b41439752e5349e01a54a6bc6",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_attack/pixil_frame_5.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis attack.zip!pixil-frame-5.png",
+      "bytes": 8640,
+      "sha256": "5149fd685f4b7bb17d98502d29cf57eb339e21cd5a997036651945d79dcabe3b",
+      "source_sha256": "5149fd685f4b7bb17d98502d29cf57eb339e21cd5a997036651945d79dcabe3b",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_hurt_death/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis hurt-death.zip!pixil-frame-0.png",
+      "bytes": 8269,
+      "sha256": "96a2603f2e26fcc2482ac88a86f386fc43ca8c50ac9808f82485336dcada7d31",
+      "source_sha256": "96a2603f2e26fcc2482ac88a86f386fc43ca8c50ac9808f82485336dcada7d31",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_hurt_death/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis hurt-death.zip!pixil-frame-1.png",
+      "bytes": 1632,
+      "sha256": "d48eb2dbdad2f2efa19506f2d705f837bf8ac2b258195e36d0f6823fb49afe80",
+      "source_sha256": "d48eb2dbdad2f2efa19506f2d705f837bf8ac2b258195e36d0f6823fb49afe80",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_idle/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis idle.zip!pixil-frame-0.png",
+      "bytes": 7922,
+      "sha256": "4a5d685dd486572013d5a55351e4747c53bf4cf7b06eb7994736f54adf3c4bc9",
+      "source_sha256": "4a5d685dd486572013d5a55351e4747c53bf4cf7b06eb7994736f54adf3c4bc9",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_idle/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis idle.zip!pixil-frame-1.png",
+      "bytes": 8367,
+      "sha256": "80219d1e28df48a9efb96b2b0304d689a28abcb029c4e2bf77cd89ca2b9e08d1",
+      "source_sha256": "80219d1e28df48a9efb96b2b0304d689a28abcb029c4e2bf77cd89ca2b9e08d1",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_idle/pixil_frame_2.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis idle.zip!pixil-frame-2.png",
+      "bytes": 7619,
+      "sha256": "986430f9f0d16d52bc76632208570f928e2f0fc5a455abd0afc1ebdd87e1a27b",
+      "source_sha256": "986430f9f0d16d52bc76632208570f928e2f0fc5a455abd0afc1ebdd87e1a27b",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_idle/pixil_frame_3.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis idle.zip!pixil-frame-3.png",
+      "bytes": 8102,
+      "sha256": "c3cf8788bb48553d075dd3b398d571b4c1b178466bec5a77819dc229f60731b5",
+      "source_sha256": "c3cf8788bb48553d075dd3b398d571b4c1b178466bec5a77819dc229f60731b5",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_jump/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis jump.zip!pixil-frame-0.png",
+      "bytes": 7025,
+      "sha256": "c6d6f44eb47f52d35c014ca50875b27e16da1d8c27dc0b3f0a2fbd39e62eec30",
+      "source_sha256": "c6d6f44eb47f52d35c014ca50875b27e16da1d8c27dc0b3f0a2fbd39e62eec30",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_jump/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis jump.zip!pixil-frame-1.png",
+      "bytes": 7598,
+      "sha256": "f99a7990cb8cf4a29db1859cf6afbab3162511e008c131ac3fc794043d6a284a",
+      "source_sha256": "f99a7990cb8cf4a29db1859cf6afbab3162511e008c131ac3fc794043d6a284a",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_jump/pixil_frame_2.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis jump.zip!pixil-frame-2.png",
+      "bytes": 7785,
+      "sha256": "91ac5eed78f9c76017027b455aa9bd43efcdf823c888b79003576a3c1bb57b50",
+      "source_sha256": "91ac5eed78f9c76017027b455aa9bd43efcdf823c888b79003576a3c1bb57b50",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_jump/pixil_frame_3.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis jump.zip!pixil-frame-3.png",
+      "bytes": 8339,
+      "sha256": "87559b2e33cb5d72a883f944a179f1aca1bea27de0443b726d1b3a028db8095c",
+      "source_sha256": "87559b2e33cb5d72a883f944a179f1aca1bea27de0443b726d1b3a028db8095c",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_jump/pixil_frame_4.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis jump.zip!pixil-frame-4.png",
+      "bytes": 8494,
+      "sha256": "19ec7e4c167193122bac3e6462ae66aaff6f83af3e58cda433709322009fa342",
+      "source_sha256": "19ec7e4c167193122bac3e6462ae66aaff6f83af3e58cda433709322009fa342",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_jump/pixil_frame_5.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis jump.zip!pixil-frame-5.png",
+      "bytes": 7997,
+      "sha256": "1086e2e6ec5c26521879f07ec2601c634d8878da73be3500cadf18939a64d18e",
+      "source_sha256": "1086e2e6ec5c26521879f07ec2601c634d8878da73be3500cadf18939a64d18e",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_rage/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis rage.zip!pixil-frame-0.png",
+      "bytes": 7108,
+      "sha256": "c00e66b1a40253d1f5c023564b5f16b6bbcd919c4d3df06398443ea14e41027b",
+      "source_sha256": "c00e66b1a40253d1f5c023564b5f16b6bbcd919c4d3df06398443ea14e41027b",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_rage/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis rage.zip!pixil-frame-1.png",
+      "bytes": 8301,
+      "sha256": "43d7f4d8d693b856a5271f9801d82579e1477f9915b8b86f9685f480ebbc2482",
+      "source_sha256": "43d7f4d8d693b856a5271f9801d82579e1477f9915b8b86f9685f480ebbc2482",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_rage/pixil_frame_2.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis rage.zip!pixil-frame-2.png",
+      "bytes": 8881,
+      "sha256": "2b5c21f5bff978f16f379986d10f9faedd5f975a2ce604546a72f0f95db80f7e",
+      "source_sha256": "2b5c21f5bff978f16f379986d10f9faedd5f975a2ce604546a72f0f95db80f7e",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_rage/pixil_frame_3.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis rage.zip!pixil-frame-3.png",
+      "bytes": 8065,
+      "sha256": "16ff2f52564135b028986e4ff389b29b739fee969f26069f99a07392ca54147e",
+      "source_sha256": "16ff2f52564135b028986e4ff389b29b739fee969f26069f99a07392ca54147e",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_rage/pixil_frame_4.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis rage.zip!pixil-frame-4.png",
+      "bytes": 8118,
+      "sha256": "7a22fe50fd4383513e788236c17228a633ead4e19d8b17a5b038d69f54ebda6f",
+      "source_sha256": "7a22fe50fd4383513e788236c17228a633ead4e19d8b17a5b038d69f54ebda6f",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_rage/pixil_frame_5.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis rage.zip!pixil-frame-5.png",
+      "bytes": 8712,
+      "sha256": "2c647ee29591e45cfc766c0a8442461e50fc4a979b1d99b7b888f2bd5945415a",
+      "source_sha256": "2c647ee29591e45cfc766c0a8442461e50fc4a979b1d99b7b888f2bd5945415a",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_second_attack/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis second attack.zip!pixil-frame-0.png",
+      "bytes": 7092,
+      "sha256": "6ebd30774a0bf11d5c9bb9264b7d47108f1e9021064baab321eb95b67bbe10da",
+      "source_sha256": "6ebd30774a0bf11d5c9bb9264b7d47108f1e9021064baab321eb95b67bbe10da",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_second_attack/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis second attack.zip!pixil-frame-1.png",
+      "bytes": 8220,
+      "sha256": "8da16eac5b2264dc0dafc4f5cc9a77946dd02df4c53fe918065ada4ca9ed16ed",
+      "source_sha256": "8da16eac5b2264dc0dafc4f5cc9a77946dd02df4c53fe918065ada4ca9ed16ed",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_second_attack/pixil_frame_2.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis second attack.zip!pixil-frame-2.png",
+      "bytes": 9717,
+      "sha256": "6b7d00eb2eaf5423ef6437874f90a6a2ec518f7cd4fca1c3d4d30e219bc5d118",
+      "source_sha256": "6b7d00eb2eaf5423ef6437874f90a6a2ec518f7cd4fca1c3d4d30e219bc5d118",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_second_attack/pixil_frame_3.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis second attack.zip!pixil-frame-3.png",
+      "bytes": 9648,
+      "sha256": "18a41e539f26cabb45d02b2901c099217e5d5b20d752e693ccfc53f1e5b77b47",
+      "source_sha256": "18a41e539f26cabb45d02b2901c099217e5d5b20d752e693ccfc53f1e5b77b47",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_second_attack/pixil_frame_4.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis second attack.zip!pixil-frame-4.png",
+      "bytes": 7603,
+      "sha256": "97ad1b533bcac00d2a84da93eb13833fa44cdcee754f96cd658d58bf22972605",
+      "source_sha256": "97ad1b533bcac00d2a84da93eb13833fa44cdcee754f96cd658d58bf22972605",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_second_attack/pixil_frame_5.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis second attack.zip!pixil-frame-5.png",
+      "bytes": 7661,
+      "sha256": "cc986c4c46c1daccad387e1217773d3655a6ee7079faa58bba04667c05c5d3de",
+      "source_sha256": "cc986c4c46c1daccad387e1217773d3655a6ee7079faa58bba04667c05c5d3de",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_attack/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis attack.zip!pixil-frame-0.png",
+      "bytes": 7025,
+      "sha256": "c6d6f44eb47f52d35c014ca50875b27e16da1d8c27dc0b3f0a2fbd39e62eec30",
+      "source_sha256": "c6d6f44eb47f52d35c014ca50875b27e16da1d8c27dc0b3f0a2fbd39e62eec30",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_attack/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis attack.zip!pixil-frame-1.png",
+      "bytes": 8240,
+      "sha256": "d03eb23f3d13ca3c5695c3493b48cc894bcdad66ec3132773f46f4e11802368b",
+      "source_sha256": "d03eb23f3d13ca3c5695c3493b48cc894bcdad66ec3132773f46f4e11802368b",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_attack/pixil_frame_2.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis attack.zip!pixil-frame-2.png",
+      "bytes": 8798,
+      "sha256": "bdca00e9ec71eceaf7ed33c706373f3e11e1c87489424cc12c3fdb765879ff75",
+      "source_sha256": "bdca00e9ec71eceaf7ed33c706373f3e11e1c87489424cc12c3fdb765879ff75",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_attack/pixil_frame_3.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis attack.zip!pixil-frame-3.png",
+      "bytes": 8063,
+      "sha256": "263d9e2d5c2318f59d617287210f7f12d2dcb87b1d73ee1435e0ac2aeddfef54",
+      "source_sha256": "263d9e2d5c2318f59d617287210f7f12d2dcb87b1d73ee1435e0ac2aeddfef54",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_attack/pixil_frame_4.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis attack.zip!pixil-frame-4.png",
+      "bytes": 8141,
+      "sha256": "b6ce02e34266762ac2aaa6e4d575cd34ebf5164b41439752e5349e01a54a6bc6",
+      "source_sha256": "b6ce02e34266762ac2aaa6e4d575cd34ebf5164b41439752e5349e01a54a6bc6",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_attack/pixil_frame_5.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis attack.zip!pixil-frame-5.png",
+      "bytes": 8640,
+      "sha256": "5149fd685f4b7bb17d98502d29cf57eb339e21cd5a997036651945d79dcabe3b",
+      "source_sha256": "5149fd685f4b7bb17d98502d29cf57eb339e21cd5a997036651945d79dcabe3b",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_hurt_death/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis hurt-death.zip!pixil-frame-0.png",
+      "bytes": 8269,
+      "sha256": "96a2603f2e26fcc2482ac88a86f386fc43ca8c50ac9808f82485336dcada7d31",
+      "source_sha256": "96a2603f2e26fcc2482ac88a86f386fc43ca8c50ac9808f82485336dcada7d31",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_hurt_death/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis hurt-death.zip!pixil-frame-1.png",
+      "bytes": 1632,
+      "sha256": "d48eb2dbdad2f2efa19506f2d705f837bf8ac2b258195e36d0f6823fb49afe80",
+      "source_sha256": "d48eb2dbdad2f2efa19506f2d705f837bf8ac2b258195e36d0f6823fb49afe80",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_jump/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis jump.zip!pixil-frame-0.png",
+      "bytes": 7025,
+      "sha256": "c6d6f44eb47f52d35c014ca50875b27e16da1d8c27dc0b3f0a2fbd39e62eec30",
+      "source_sha256": "c6d6f44eb47f52d35c014ca50875b27e16da1d8c27dc0b3f0a2fbd39e62eec30",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_jump/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis jump.zip!pixil-frame-1.png",
+      "bytes": 7598,
+      "sha256": "f99a7990cb8cf4a29db1859cf6afbab3162511e008c131ac3fc794043d6a284a",
+      "source_sha256": "f99a7990cb8cf4a29db1859cf6afbab3162511e008c131ac3fc794043d6a284a",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_jump/pixil_frame_2.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis jump.zip!pixil-frame-2.png",
+      "bytes": 7785,
+      "sha256": "91ac5eed78f9c76017027b455aa9bd43efcdf823c888b79003576a3c1bb57b50",
+      "source_sha256": "91ac5eed78f9c76017027b455aa9bd43efcdf823c888b79003576a3c1bb57b50",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_jump/pixil_frame_3.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis jump.zip!pixil-frame-3.png",
+      "bytes": 8339,
+      "sha256": "87559b2e33cb5d72a883f944a179f1aca1bea27de0443b726d1b3a028db8095c",
+      "source_sha256": "87559b2e33cb5d72a883f944a179f1aca1bea27de0443b726d1b3a028db8095c",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_jump/pixil_frame_4.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis jump.zip!pixil-frame-4.png",
+      "bytes": 8494,
+      "sha256": "19ec7e4c167193122bac3e6462ae66aaff6f83af3e58cda433709322009fa342",
+      "source_sha256": "19ec7e4c167193122bac3e6462ae66aaff6f83af3e58cda433709322009fa342",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_jump/pixil_frame_5.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis jump.zip!pixil-frame-5.png",
+      "bytes": 7997,
+      "sha256": "1086e2e6ec5c26521879f07ec2601c634d8878da73be3500cadf18939a64d18e",
+      "source_sha256": "1086e2e6ec5c26521879f07ec2601c634d8878da73be3500cadf18939a64d18e",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_rage/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis rage.zip!pixil-frame-0.png",
+      "bytes": 7108,
+      "sha256": "c00e66b1a40253d1f5c023564b5f16b6bbcd919c4d3df06398443ea14e41027b",
+      "source_sha256": "c00e66b1a40253d1f5c023564b5f16b6bbcd919c4d3df06398443ea14e41027b",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_rage/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis rage.zip!pixil-frame-1.png",
+      "bytes": 8301,
+      "sha256": "43d7f4d8d693b856a5271f9801d82579e1477f9915b8b86f9685f480ebbc2482",
+      "source_sha256": "43d7f4d8d693b856a5271f9801d82579e1477f9915b8b86f9685f480ebbc2482",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_rage/pixil_frame_2.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis rage.zip!pixil-frame-2.png",
+      "bytes": 8881,
+      "sha256": "2b5c21f5bff978f16f379986d10f9faedd5f975a2ce604546a72f0f95db80f7e",
+      "source_sha256": "2b5c21f5bff978f16f379986d10f9faedd5f975a2ce604546a72f0f95db80f7e",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_rage/pixil_frame_3.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis rage.zip!pixil-frame-3.png",
+      "bytes": 8065,
+      "sha256": "16ff2f52564135b028986e4ff389b29b739fee969f26069f99a07392ca54147e",
+      "source_sha256": "16ff2f52564135b028986e4ff389b29b739fee969f26069f99a07392ca54147e",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_rage/pixil_frame_4.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis rage.zip!pixil-frame-4.png",
+      "bytes": 8118,
+      "sha256": "7a22fe50fd4383513e788236c17228a633ead4e19d8b17a5b038d69f54ebda6f",
+      "source_sha256": "7a22fe50fd4383513e788236c17228a633ead4e19d8b17a5b038d69f54ebda6f",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_rage/pixil_frame_5.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis rage.zip!pixil-frame-5.png",
+      "bytes": 8712,
+      "sha256": "2c647ee29591e45cfc766c0a8442461e50fc4a979b1d99b7b888f2bd5945415a",
+      "source_sha256": "2c647ee29591e45cfc766c0a8442461e50fc4a979b1d99b7b888f2bd5945415a",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_second_attack/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis second attack.zip!pixil-frame-0.png",
+      "bytes": 7092,
+      "sha256": "6ebd30774a0bf11d5c9bb9264b7d47108f1e9021064baab321eb95b67bbe10da",
+      "source_sha256": "6ebd30774a0bf11d5c9bb9264b7d47108f1e9021064baab321eb95b67bbe10da",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_second_attack/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis second attack.zip!pixil-frame-1.png",
+      "bytes": 8220,
+      "sha256": "8da16eac5b2264dc0dafc4f5cc9a77946dd02df4c53fe918065ada4ca9ed16ed",
+      "source_sha256": "8da16eac5b2264dc0dafc4f5cc9a77946dd02df4c53fe918065ada4ca9ed16ed",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_second_attack/pixil_frame_2.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis second attack.zip!pixil-frame-2.png",
+      "bytes": 9717,
+      "sha256": "6b7d00eb2eaf5423ef6437874f90a6a2ec518f7cd4fca1c3d4d30e219bc5d118",
+      "source_sha256": "6b7d00eb2eaf5423ef6437874f90a6a2ec518f7cd4fca1c3d4d30e219bc5d118",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_second_attack/pixil_frame_3.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis second attack.zip!pixil-frame-3.png",
+      "bytes": 9648,
+      "sha256": "18a41e539f26cabb45d02b2901c099217e5d5b20d752e693ccfc53f1e5b77b47",
+      "source_sha256": "18a41e539f26cabb45d02b2901c099217e5d5b20d752e693ccfc53f1e5b77b47",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_second_attack/pixil_frame_4.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis second attack.zip!pixil-frame-4.png",
+      "bytes": 7603,
+      "sha256": "97ad1b533bcac00d2a84da93eb13833fa44cdcee754f96cd658d58bf22972605",
+      "source_sha256": "97ad1b533bcac00d2a84da93eb13833fa44cdcee754f96cd658d58bf22972605",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_sprites/thrantis_second_attack/pixil_frame_5.png",
+      "source": "CavePave Assets/Animations/thrantis game sprites.zip!thrantis sprites/thrantis sprites/thrantis second attack.zip!pixil-frame-5.png",
+      "bytes": 7661,
+      "sha256": "cc986c4c46c1daccad387e1217773d3655a6ee7079faa58bba04667c05c5d3de",
+      "source_sha256": "cc986c4c46c1daccad387e1217773d3655a6ee7079faa58bba04667c05c5d3de",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_hurt/pixil_frame_16.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur hurt/pixil-frame-16.png",
+      "bytes": 3955,
+      "sha256": "8e9736d941c78214a0e398ff7c5e52f32f55b7de3a6d9615be74dfcdc7dea7aa",
+      "source_sha256": "8e9736d941c78214a0e398ff7c5e52f32f55b7de3a6d9615be74dfcdc7dea7aa",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_idle/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur idle/pixil-frame-0.png",
+      "bytes": 3802,
+      "sha256": "f980f60c1c5eebc7ea1567618d1ef86fe00d094b1a72d38506f2cb430d15cf2a",
+      "source_sha256": "f980f60c1c5eebc7ea1567618d1ef86fe00d094b1a72d38506f2cb430d15cf2a",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_idle/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur idle/pixil-frame-1.png",
+      "bytes": 3795,
+      "sha256": "77d6d2f25e8528151060e6794e88f3e778f915d7b65f5caeb684ca509b3b7e60",
+      "source_sha256": "77d6d2f25e8528151060e6794e88f3e778f915d7b65f5caeb684ca509b3b7e60",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_idle/pixil_frame_2.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur idle/pixil-frame-2.png",
+      "bytes": 3837,
+      "sha256": "bb100b03731e5e11ccff1fa730500d321f6d1cc5c0930f80ac114489af2d1966",
+      "source_sha256": "bb100b03731e5e11ccff1fa730500d321f6d1cc5c0930f80ac114489af2d1966",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_idle/pixil_frame_3.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur idle/pixil-frame-3.png",
+      "bytes": 3795,
+      "sha256": "77d6d2f25e8528151060e6794e88f3e778f915d7b65f5caeb684ca509b3b7e60",
+      "source_sha256": "77d6d2f25e8528151060e6794e88f3e778f915d7b65f5caeb684ca509b3b7e60",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_melee/pixil_frame_10.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur melee/pixil-frame-10.png",
+      "bytes": 4186,
+      "sha256": "04bb47e41c09441a0beff2fbe6275e29a9975f5670aa24f5763e355566e1801c",
+      "source_sha256": "04bb47e41c09441a0beff2fbe6275e29a9975f5670aa24f5763e355566e1801c",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_melee/pixil_frame_11.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur melee/pixil-frame-11.png",
+      "bytes": 4323,
+      "sha256": "5bf4909a7ceca1c4152b68f39e2c9c164b22a6fc7574bb0760c9f6ef9cc226d2",
+      "source_sha256": "5bf4909a7ceca1c4152b68f39e2c9c164b22a6fc7574bb0760c9f6ef9cc226d2",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_melee/pixil_frame_12.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur melee/pixil-frame-12.png",
+      "bytes": 4167,
+      "sha256": "e5293a029ef4d0786e9697b30622be7539152e97ea622dec5380c3c87ed77627",
+      "source_sha256": "e5293a029ef4d0786e9697b30622be7539152e97ea622dec5380c3c87ed77627",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_melee/pixil_frame_13.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur melee/pixil-frame-13.png",
+      "bytes": 4225,
+      "sha256": "a9cc8078c2ac530a4ffea528f0cb6cc3af701c490725bf132c57a9473a3f0dc1",
+      "source_sha256": "a9cc8078c2ac530a4ffea528f0cb6cc3af701c490725bf132c57a9473a3f0dc1",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_melee/pixil_frame_14.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur melee/pixil-frame-14.png",
+      "bytes": 4950,
+      "sha256": "0b6e086450ae58799bff5a8e64ab893e865e6de7d1f42f38dfda8c8451e86ddb",
+      "source_sha256": "0b6e086450ae58799bff5a8e64ab893e865e6de7d1f42f38dfda8c8451e86ddb",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_melee/pixil_frame_15.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur melee/pixil-frame-15.png",
+      "bytes": 4922,
+      "sha256": "fbafb953b1e5aff522ac63b53c5fcab50dee1b2bfc231785390cce78c69a8100",
+      "source_sha256": "fbafb953b1e5aff522ac63b53c5fcab50dee1b2bfc231785390cce78c69a8100",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_melee/pixil_frame_4.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur melee/pixil-frame-4.png",
+      "bytes": 3802,
+      "sha256": "f980f60c1c5eebc7ea1567618d1ef86fe00d094b1a72d38506f2cb430d15cf2a",
+      "source_sha256": "f980f60c1c5eebc7ea1567618d1ef86fe00d094b1a72d38506f2cb430d15cf2a",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_melee/pixil_frame_5.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur melee/pixil-frame-5.png",
+      "bytes": 3874,
+      "sha256": "b44fde8cb304bdb8c45f4db3f84cf5dc6d8e6cb34011e1203c18a32ca1c95275",
+      "source_sha256": "b44fde8cb304bdb8c45f4db3f84cf5dc6d8e6cb34011e1203c18a32ca1c95275",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_melee/pixil_frame_6.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur melee/pixil-frame-6.png",
+      "bytes": 3634,
+      "sha256": "ff00f9d8e9ecca10adb3d1875812daddc3aef4d6bcc8ce38dc465f2c1dc0a09e",
+      "source_sha256": "ff00f9d8e9ecca10adb3d1875812daddc3aef4d6bcc8ce38dc465f2c1dc0a09e",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_melee/pixil_frame_7.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur melee/pixil-frame-7.png",
+      "bytes": 3608,
+      "sha256": "0ba2ae25f7db6a23c189c2b3b4cf358d385d827b5bc923ec27a2b1997a900d2b",
+      "source_sha256": "0ba2ae25f7db6a23c189c2b3b4cf358d385d827b5bc923ec27a2b1997a900d2b",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_melee/pixil_frame_8.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur melee/pixil-frame-8.png",
+      "bytes": 3882,
+      "sha256": "785da8fbab1550c1295ea4e4bd98dee36f3fd4ee12317672eb42325cc5b43621",
+      "source_sha256": "785da8fbab1550c1295ea4e4bd98dee36f3fd4ee12317672eb42325cc5b43621",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_melee/pixil_frame_9.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur melee/pixil-frame-9.png",
+      "bytes": 4247,
+      "sha256": "97ff9281d550f1e23ff9d346e17d2bc291f90b95fb9a79be66eb7778018e5c89",
+      "source_sha256": "97ff9281d550f1e23ff9d346e17d2bc291f90b95fb9a79be66eb7778018e5c89",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_ranged/pixil_frame_0.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur ranged/pixil-frame-0.png",
+      "bytes": 3843,
+      "sha256": "93c829e0d1a100c14122a64717d02118328eb23d2bc5116d0fbd27681d3f1578",
+      "source_sha256": "93c829e0d1a100c14122a64717d02118328eb23d2bc5116d0fbd27681d3f1578",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_ranged/pixil_frame_1.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur ranged/pixil-frame-1.png",
+      "bytes": 3662,
+      "sha256": "67c6813c7593c06a9febdd1c3286c91be4f5e3747f6558b3427ea60fd7614dfb",
+      "source_sha256": "67c6813c7593c06a9febdd1c3286c91be4f5e3747f6558b3427ea60fd7614dfb",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_ranged/pixil_frame_10.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur ranged/pixil-frame-10.png",
+      "bytes": 4031,
+      "sha256": "80e22c5ddce2f56164c32f4b18e5e96a5543865939e75de1801f48f40f8356a1",
+      "source_sha256": "80e22c5ddce2f56164c32f4b18e5e96a5543865939e75de1801f48f40f8356a1",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_ranged/pixil_frame_11.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur ranged/pixil-frame-11.png",
+      "bytes": 3671,
+      "sha256": "bf38114c134569fb6cc15decde89315b99b566190f4d165d06b1621e82ebe18f",
+      "source_sha256": "bf38114c134569fb6cc15decde89315b99b566190f4d165d06b1621e82ebe18f",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_ranged/pixil_frame_2.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur ranged/pixil-frame-2.png",
+      "bytes": 3737,
+      "sha256": "54efbffa04e77a9da95b8ba8e6ec5e9a0c12aa0f919ef1a194655d9bd9c53502",
+      "source_sha256": "54efbffa04e77a9da95b8ba8e6ec5e9a0c12aa0f919ef1a194655d9bd9c53502",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_ranged/pixil_frame_3.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur ranged/pixil-frame-3.png",
+      "bytes": 4007,
+      "sha256": "80a4261535c6b5e3a9356b2641055339bb2b14f84bc402153a97cdc276bb70a4",
+      "source_sha256": "80a4261535c6b5e3a9356b2641055339bb2b14f84bc402153a97cdc276bb70a4",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_ranged/pixil_frame_4.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur ranged/pixil-frame-4.png",
+      "bytes": 4224,
+      "sha256": "79c68532940fe2ab5cc7d241d2c862568c59a7e872bb01ac63d9770723f0a768",
+      "source_sha256": "79c68532940fe2ab5cc7d241d2c862568c59a7e872bb01ac63d9770723f0a768",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_ranged/pixil_frame_5.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur ranged/pixil-frame-5.png",
+      "bytes": 4112,
+      "sha256": "83a6682474f032acbc8a9418e3da04767da1f37336aee114a2a6332fdc0938a3",
+      "source_sha256": "83a6682474f032acbc8a9418e3da04767da1f37336aee114a2a6332fdc0938a3",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_ranged/pixil_frame_6.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur ranged/pixil-frame-6.png",
+      "bytes": 4139,
+      "sha256": "c4b846f51d087bc82f5982115bb2c2759bce9141ff77feae13e0d3fe8669030b",
+      "source_sha256": "c4b846f51d087bc82f5982115bb2c2759bce9141ff77feae13e0d3fe8669030b",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_ranged/pixil_frame_7.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur ranged/pixil-frame-7.png",
+      "bytes": 4164,
+      "sha256": "c3de073230830f68eb859cca6e187d0102e2852e9464b6aeca43740d80382c24",
+      "source_sha256": "c3de073230830f68eb859cca6e187d0102e2852e9464b6aeca43740d80382c24",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_ranged/pixil_frame_8.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur ranged/pixil-frame-8.png",
+      "bytes": 4484,
+      "sha256": "385f33302c8ac7dd5cee2c1ba75ebfca398527b082eb1481ec3c855c5ad1cc7a",
+      "source_sha256": "385f33302c8ac7dd5cee2c1ba75ebfca398527b082eb1481ec3c855c5ad1cc7a",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_ranged/pixil_frame_9.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur ranged/pixil-frame-9.png",
+      "bytes": 4599,
+      "sha256": "5c70f78e5999fe4afb5d70b4f46498a62cc2335074421b2d604e17bcf4e8c75f",
+      "source_sha256": "5c70f78e5999fe4afb5d70b4f46498a62cc2335074421b2d604e17bcf4e8c75f",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_walk/pixil_frame_17.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur walk/pixil-frame-17.png",
+      "bytes": 3941,
+      "sha256": "14250481c5d78e7e24f00ba5ed295d2e491ec1f9ca8d53aa4aeb6831eaaf3362",
+      "source_sha256": "14250481c5d78e7e24f00ba5ed295d2e491ec1f9ca8d53aa4aeb6831eaaf3362",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_walk/pixil_frame_18.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur walk/pixil-frame-18.png",
+      "bytes": 4010,
+      "sha256": "456b246c7bc2223e6db2fa52466c3b42eecf8dc92d1ffd8c60ac867627a283be",
+      "source_sha256": "456b246c7bc2223e6db2fa52466c3b42eecf8dc92d1ffd8c60ac867627a283be",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_walk/pixil_frame_19.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur walk/pixil-frame-19.png",
+      "bytes": 4676,
+      "sha256": "82e1971798b34ba5094bcc3ec98633244c9642e870b0aaf956fb1b84231a649a",
+      "source_sha256": "82e1971798b34ba5094bcc3ec98633244c9642e870b0aaf956fb1b84231a649a",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_walk/pixil_frame_20.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur walk/pixil-frame-20.png",
+      "bytes": 4011,
+      "sha256": "880bcc5e5f2b39928b9efe0e9e2570fc0379ac98f40de631128eac549d5f24e3",
+      "source_sha256": "880bcc5e5f2b39928b9efe0e9e2570fc0379ac98f40de631128eac549d5f24e3",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_walk/pixil_frame_21.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur walk/pixil-frame-21.png",
+      "bytes": 4054,
+      "sha256": "a914e87240c15c2ced09ed325c30512a1c4b45493fe4f5466f56970c6c95ffc1",
+      "source_sha256": "a914e87240c15c2ced09ed325c30512a1c4b45493fe4f5466f56970c6c95ffc1",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/animations/updated_arthur_animations/arthur_walk/pixil_frame_22.png",
+      "source": "CavePave Assets/Animations/updated arthur animations/arthur walk/pixil-frame-22.png",
+      "bytes": 4170,
+      "sha256": "3c530717caad85e2031b6739018b26f100ea9d88e6ea5b50ff433eeb81c3bd9d",
+      "source_sha256": "3c530717caad85e2031b6739018b26f100ea9d88e6ea5b50ff433eeb81c3bd9d",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/combat_cards/arthur_combat_card/pixil_frame_0.png",
+      "source": "CavePave Assets/Combat Cards/arthur combat card.zip!pixil-frame-0.png",
+      "bytes": 11329,
+      "sha256": "082962869108a8420cfaf8133c276b234dcebad8525f2c0089139644285199dc",
+      "source_sha256": "082962869108a8420cfaf8133c276b234dcebad8525f2c0089139644285199dc",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/combat_cards/arthur_combat_card/pixil_frame_1.png",
+      "source": "CavePave Assets/Combat Cards/arthur combat card.zip!pixil-frame-1.png",
+      "bytes": 19006,
+      "sha256": "1922a5ef5c328d1db1083312ff15f5a87d9cdcb795328d5d3d73b481f610d49d",
+      "source_sha256": "1922a5ef5c328d1db1083312ff15f5a87d9cdcb795328d5d3d73b481f610d49d",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/combat_cards/arthur_combat_card/pixil_frame_2.png",
+      "source": "CavePave Assets/Combat Cards/arthur combat card.zip!pixil-frame-2.png",
+      "bytes": 20282,
+      "sha256": "399c27a7f4057c9c3656a9354a50f4682249e7b04e12e01bf719ff12dffbb93b",
+      "source_sha256": "399c27a7f4057c9c3656a9354a50f4682249e7b04e12e01bf719ff12dffbb93b",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/combat_cards/arthur_combat_card/pixil_frame_3.png",
+      "source": "CavePave Assets/Combat Cards/arthur combat card.zip!pixil-frame-3.png",
+      "bytes": 20357,
+      "sha256": "233b35cff15456781f912d177d95e5c40ff6b81c4fcf39ddb804b58bf7cf6193",
+      "source_sha256": "233b35cff15456781f912d177d95e5c40ff6b81c4fcf39ddb804b58bf7cf6193",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/combat_cards/arthur_combat_card/pixil_frame_4.png",
+      "source": "CavePave Assets/Combat Cards/arthur combat card.zip!pixil-frame-4.png",
+      "bytes": 20495,
+      "sha256": "7b37f1a287d2c834a946ba4c2ee50d13a6618940d67be4cac99e4804aaaa8ff2",
+      "source_sha256": "7b37f1a287d2c834a946ba4c2ee50d13a6618940d67be4cac99e4804aaaa8ff2",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/combat_cards/arthur_combat_card/pixil_frame_5.png",
+      "source": "CavePave Assets/Combat Cards/arthur combat card.zip!pixil-frame-5.png",
+      "bytes": 20276,
+      "sha256": "c50259ebae0d0850a93789ca1bebeb3ba3bad5176d30635e36b73cbc5debd55f",
+      "source_sha256": "c50259ebae0d0850a93789ca1bebeb3ba3bad5176d30635e36b73cbc5debd55f",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/combat_cards/arthur_combat_card/pixil_frame_6.png",
+      "source": "CavePave Assets/Combat Cards/arthur combat card.zip!pixil-frame-6.png",
+      "bytes": 20282,
+      "sha256": "399c27a7f4057c9c3656a9354a50f4682249e7b04e12e01bf719ff12dffbb93b",
+      "source_sha256": "399c27a7f4057c9c3656a9354a50f4682249e7b04e12e01bf719ff12dffbb93b",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/combat_cards/haze_combat_card/pixil_frame_0.png",
+      "source": "CavePave Assets/Combat Cards/haze combat card.zip!pixil-frame-0.png",
+      "bytes": 27433,
+      "sha256": "8f71c304643c63037ebd70249f820ebf8bd0e63073ecfffcca61c503933f0810",
+      "source_sha256": "8f71c304643c63037ebd70249f820ebf8bd0e63073ecfffcca61c503933f0810",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/combat_cards/haze_combat_card/pixil_frame_1.png",
+      "source": "CavePave Assets/Combat Cards/haze combat card.zip!pixil-frame-1.png",
+      "bytes": 31757,
+      "sha256": "ba718b63b051b42f2ab6071be8a2d47871e9af02183642b54be4be312f892bb3",
+      "source_sha256": "ba718b63b051b42f2ab6071be8a2d47871e9af02183642b54be4be312f892bb3",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/combat_cards/haze_combat_card/pixil_frame_2.png",
+      "source": "CavePave Assets/Combat Cards/haze combat card.zip!pixil-frame-2.png",
+      "bytes": 31983,
+      "sha256": "3c88d245b98e62f4ce3eb9306b7d43d324a580f577440ec234712975a0e9c535",
+      "source_sha256": "3c88d245b98e62f4ce3eb9306b7d43d324a580f577440ec234712975a0e9c535",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/combat_cards/haze_combat_card/pixil_frame_3.png",
+      "source": "CavePave Assets/Combat Cards/haze combat card.zip!pixil-frame-3.png",
+      "bytes": 32098,
+      "sha256": "03986397630ec702c1d1f86e9dc1fc0293bbce9d365decdd16ec5271be347fe9",
+      "source_sha256": "03986397630ec702c1d1f86e9dc1fc0293bbce9d365decdd16ec5271be347fe9",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/combat_cards/haze_combat_card/pixil_frame_4.png",
+      "source": "CavePave Assets/Combat Cards/haze combat card.zip!pixil-frame-4.png",
+      "bytes": 33293,
+      "sha256": "49772992f8ef127a4fc3ad8f7125562aa9d05b4ae57409e2ccd55c6f62c50202",
+      "source_sha256": "49772992f8ef127a4fc3ad8f7125562aa9d05b4ae57409e2ccd55c6f62c50202",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/combat_cards/haze_combat_card/pixil_frame_5.png",
+      "source": "CavePave Assets/Combat Cards/haze combat card.zip!pixil-frame-5.png",
+      "bytes": 33748,
+      "sha256": "ceaba664a6480ffb4893219661bf0449751bc480f350d514fd4b060a190382b1",
+      "source_sha256": "ceaba664a6480ffb4893219661bf0449751bc480f350d514fd4b060a190382b1",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/combat_cards/haze_combat_card/pixil_frame_6.png",
+      "source": "CavePave Assets/Combat Cards/haze combat card.zip!pixil-frame-6.png",
+      "bytes": 33613,
+      "sha256": "e46232eeb1505ca7dc8f8c6750e6a61c8c156ff52ef5a7bc6277b03b555934ab",
+      "source_sha256": "e46232eeb1505ca7dc8f8c6750e6a61c8c156ff52ef5a7bc6277b03b555934ab",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/combat_cards/thrantis_combat_card/pixil_frame_0.png",
+      "source": "CavePave Assets/Combat Cards/thrantis combat card.zip!pixil-frame-0.png",
+      "bytes": 19738,
+      "sha256": "203a1d24f2d9633feea2c99e74b11ceb0e20d8966626165032d5de6d7c39be7c",
+      "source_sha256": "203a1d24f2d9633feea2c99e74b11ceb0e20d8966626165032d5de6d7c39be7c",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/combat_cards/thrantis_combat_card/pixil_frame_1.png",
+      "source": "CavePave Assets/Combat Cards/thrantis combat card.zip!pixil-frame-1.png",
+      "bytes": 26416,
+      "sha256": "29ff205bac740527dc3c6641d0543272310a78abe61738d0076c64e4b4bf5fbf",
+      "source_sha256": "29ff205bac740527dc3c6641d0543272310a78abe61738d0076c64e4b4bf5fbf",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/combat_cards/thrantis_combat_card/pixil_frame_2.png",
+      "source": "CavePave Assets/Combat Cards/thrantis combat card.zip!pixil-frame-2.png",
+      "bytes": 33306,
+      "sha256": "6935af3bfd0c6f55f3173568aa1998bbb84ae036aa0b5ab3c7649f03b297310b",
+      "source_sha256": "6935af3bfd0c6f55f3173568aa1998bbb84ae036aa0b5ab3c7649f03b297310b",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/combat_cards/thrantis_combat_card/pixil_frame_3.png",
+      "source": "CavePave Assets/Combat Cards/thrantis combat card.zip!pixil-frame-3.png",
+      "bytes": 33187,
+      "sha256": "938fa826c98d1d65cd46251a79a1c0d67ed046ab8c2e3f0712fc4497c16660bd",
+      "source_sha256": "938fa826c98d1d65cd46251a79a1c0d67ed046ab8c2e3f0712fc4497c16660bd",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/combat_cards/thrantis_combat_card/pixil_frame_4.png",
+      "source": "CavePave Assets/Combat Cards/thrantis combat card.zip!pixil-frame-4.png",
+      "bytes": 28237,
+      "sha256": "dca8a992115cc1f1958dda420d084a46fb7bebd02401262737c6a44a4ca8e1cb",
+      "source_sha256": "dca8a992115cc1f1958dda420d084a46fb7bebd02401262737c6a44a4ca8e1cb",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/combat_cards/thrantis_combat_card/pixil_frame_5.png",
+      "source": "CavePave Assets/Combat Cards/thrantis combat card.zip!pixil-frame-5.png",
+      "bytes": 29010,
+      "sha256": "3f33d781920f6805bb07ce3d6b87710bca8a6e63ea5d2cb7135b59d49e5568d2",
+      "source_sha256": "3f33d781920f6805bb07ce3d6b87710bca8a6e63ea5d2cb7135b59d49e5568d2",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/combat_cards/thrantis_combat_card/pixil_frame_6.png",
+      "source": "CavePave Assets/Combat Cards/thrantis combat card.zip!pixil-frame-6.png",
+      "bytes": 29423,
+      "sha256": "c54ac9c4f854957327e62959aac139c8842e38ab5479108827ed8b7b7dce7ffe",
+      "source_sha256": "c54ac9c4f854957327e62959aac139c8842e38ab5479108827ed8b7b7dce7ffe",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/combat_cards/thrantis_combat_card/pixil_frame_7.png",
+      "source": "CavePave Assets/Combat Cards/thrantis combat card.zip!pixil-frame-7.png",
+      "bytes": 29359,
+      "sha256": "7a15d3e1adeeb0a7544933523c58f889546810566b32dc0219292240bafc8b5a",
+      "source_sha256": "7a15d3e1adeeb0a7544933523c58f889546810566b32dc0219292240bafc8b5a",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/combat_cards/thrantis_combat_card/pixil_frame_8.png",
+      "source": "CavePave Assets/Combat Cards/thrantis combat card.zip!pixil-frame-8.png",
+      "bytes": 31330,
+      "sha256": "2c0f30076266782edab390225ad79be7ca68da92845d55e04c9d3f343f9c1872",
+      "source_sha256": "2c0f30076266782edab390225ad79be7ca68da92845d55e04c9d3f343f9c1872",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/combat_cards/thrantis_combat_card/pixil_frame_9.png",
+      "source": "CavePave Assets/Combat Cards/thrantis combat card.zip!pixil-frame-9.png",
+      "bytes": 29707,
+      "sha256": "7da81997365cd19188500350c161c285dba48094e6be36228a75995a296966f5",
+      "source_sha256": "7da81997365cd19188500350c161c285dba48094e6be36228a75995a296966f5",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/talking_sprites/arthur_talking_sprite.png",
+      "source": "CavePave Assets/Talking Sprites/arthur talking sprite.png",
+      "bytes": 16124,
+      "sha256": "0f4dd09cddc69b53fb3dd1794d3527bf5126fad1e7a4828c513acb212164ffb1",
+      "source_sha256": "0f4dd09cddc69b53fb3dd1794d3527bf5126fad1e7a4828c513acb212164ffb1",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/talking_sprites/haze_sprites/haze_angry.png",
+      "source": "CavePave Assets/Talking Sprites/haze sprites/Haze_Angry.png",
+      "bytes": 13698,
+      "sha256": "eab1c2ac59a61828d743dd79db7052f1b1f54c6a2e6806c515eda8495d53edeb",
+      "source_sha256": "eab1c2ac59a61828d743dd79db7052f1b1f54c6a2e6806c515eda8495d53edeb",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/talking_sprites/haze_sprites/haze_normal.png",
+      "source": "CavePave Assets/Talking Sprites/haze sprites/Haze_Normal.png",
+      "bytes": 15988,
+      "sha256": "1c8190b302aa612e3e0abf480cfb789f60371c185abb18352b846622c7f3bc0f",
+      "source_sha256": "1c8190b302aa612e3e0abf480cfb789f60371c185abb18352b846622c7f3bc0f",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/talking_sprites/haze_sprites/haze_tired.png",
+      "source": "CavePave Assets/Talking Sprites/haze sprites/Haze_Tired.png",
+      "bytes": 13539,
+      "sha256": "d4718bb951a244051f3bc6acfafa6c4bcfd940fa37cab967f1fb7a0ef1e9f1e1",
+      "source_sha256": "d4718bb951a244051f3bc6acfafa6c4bcfd940fa37cab967f1fb7a0ef1e9f1e1",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/talking_sprites/ker_sprites/ker_normal.png",
+      "source": "CavePave Assets/Talking Sprites/Ker Sprites/Ker_Normal.png",
+      "bytes": 22081,
+      "sha256": "b4b2048eb0afbe991418536a7a5102c8a1b29481d9c8922933b9bb042d93e4b2",
+      "source_sha256": "b4b2048eb0afbe991418536a7a5102c8a1b29481d9c8922933b9bb042d93e4b2",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/talking_sprites/ker_sprites/ker_scold.png",
+      "source": "CavePave Assets/Talking Sprites/Ker Sprites/Ker_Scold.png",
+      "bytes": 15799,
+      "sha256": "d229e0bffed44be307b20420041f3e10b1dc043b38b9817e91c56aea53aba3c9",
+      "source_sha256": "d229e0bffed44be307b20420041f3e10b1dc043b38b9817e91c56aea53aba3c9",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/talking_sprites/ker_sprites/ker_surprised.png",
+      "source": "CavePave Assets/Talking Sprites/Ker Sprites/Ker_Surprised.png",
+      "bytes": 15809,
+      "sha256": "eafc034c41b5cb86f1a558a438102f50a4996ecb140546bad8acb0b9e03b1389",
+      "source_sha256": "eafc034c41b5cb86f1a558a438102f50a4996ecb140546bad8acb0b9e03b1389",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/talking_sprites/npc_1.png",
+      "source": "CavePave Assets/Talking Sprites/npc 1.png",
+      "bytes": 10317,
+      "sha256": "1af388780913479c1f81af11a7f280bc16a506eb326b57cf15c20bfd283c1e45",
+      "source_sha256": "1af388780913479c1f81af11a7f280bc16a506eb326b57cf15c20bfd283c1e45",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/talking_sprites/npc_2.png",
+      "source": "CavePave Assets/Talking Sprites/npc 2.png",
+      "bytes": 22462,
+      "sha256": "d716f4965892d787f7afd8f30057909daca5d11db1bbef1596f4aede0bed0f3e",
+      "source_sha256": "d716f4965892d787f7afd8f30057909daca5d11db1bbef1596f4aede0bed0f3e",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/talking_sprites/ratsman.png",
+      "source": "CavePave Assets/Talking Sprites/ratsman.png",
+      "bytes": 9106,
+      "sha256": "3ffa3ff9079e27f95ea958793bc01869fcd5efd9e8ee35075f55980e577de95f",
+      "source_sha256": "3ffa3ff9079e27f95ea958793bc01869fcd5efd9e8ee35075f55980e577de95f",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/talking_sprites/thrantis_angry.png",
+      "source": "CavePave Assets/Talking Sprites/Thrantis_Angry.png",
+      "bytes": 24027,
+      "sha256": "e2d1bbcf15c5f0326a4d3026c447e480da4b91bd4356ecba14d6479cae5285e1",
+      "source_sha256": "e2d1bbcf15c5f0326a4d3026c447e480da4b91bd4356ecba14d6479cae5285e1",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/talking_sprites/thrantis_flattered.png",
+      "source": "CavePave Assets/Talking Sprites/Thrantis_Flattered.png",
+      "bytes": 20495,
+      "sha256": "d086173df7f3bca9eb210549ecaf0f0d08cd8afce04824e9fbae26cd11488341",
+      "source_sha256": "d086173df7f3bca9eb210549ecaf0f0d08cd8afce04824e9fbae26cd11488341",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/talking_sprites/thrantis_normal.png",
+      "source": "CavePave Assets/Talking Sprites/Thrantis_Normal.png",
+      "bytes": 23858,
+      "sha256": "e834d7d6c32f0edb2d48b51da678f59a821721a1d50f31089312539385b1754d",
+      "source_sha256": "e834d7d6c32f0edb2d48b51da678f59a821721a1d50f31089312539385b1754d",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/talking_sprites/wabbles.png",
+      "source": "CavePave Assets/Talking Sprites/Wabbles.png",
+      "bytes": 16700,
+      "sha256": "bb58e4ca94cb02878044d0e302b0ec8162fadee951345bce13df0e4f710ab588",
+      "source_sha256": "bb58e4ca94cb02878044d0e302b0ec8162fadee951345bce13df0e4f710ab588",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_0.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/cave puddles/cave puddles.zip!pixil-frame-0.png",
+      "bytes": 3758,
+      "sha256": "723506379768e7cf1a410fc1ee051f86a0c0d4c388f63aae4df1b89cbf5e7e69",
+      "source_sha256": "723506379768e7cf1a410fc1ee051f86a0c0d4c388f63aae4df1b89cbf5e7e69",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_1.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/cave puddles/cave puddles.zip!pixil-frame-1.png",
+      "bytes": 4207,
+      "sha256": "1af457f2c89a241a0598baf09242b9b93ff89484a425c2ffaa5ffea65f90db1b",
+      "source_sha256": "1af457f2c89a241a0598baf09242b9b93ff89484a425c2ffaa5ffea65f90db1b",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_2.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/cave puddles/cave puddles.zip!pixil-frame-2.png",
+      "bytes": 4220,
+      "sha256": "d7b6d94956279b0971b36cef7751b16fc0829764fe09ad27b82a9743aa1cc6c8",
+      "source_sha256": "d7b6d94956279b0971b36cef7751b16fc0829764fe09ad27b82a9743aa1cc6c8",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_3.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/cave puddles/cave puddles.zip!pixil-frame-3.png",
+      "bytes": 4110,
+      "sha256": "41b8b0aa980a464cc83eb6df506bbf6c0991c026cb3aa8b4f9bde516342d6c0a",
+      "source_sha256": "41b8b0aa980a464cc83eb6df506bbf6c0991c026cb3aa8b4f9bde516342d6c0a",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_4.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/cave puddles/cave puddles.zip!pixil-frame-4.png",
+      "bytes": 4073,
+      "sha256": "d2dfe9c7cda4deb313ccd5f044ba9126318e440da876e6b83f338902bb4d39bc",
+      "source_sha256": "d2dfe9c7cda4deb313ccd5f044ba9126318e440da876e6b83f338902bb4d39bc",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_5.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/cave puddles/cave puddles.zip!pixil-frame-5.png",
+      "bytes": 4134,
+      "sha256": "8b9f4caf57c83b24dad78d8bd43f03ce4aa04ab3122c4f7a61adc7f6e26ec8b4",
+      "source_sha256": "8b9f4caf57c83b24dad78d8bd43f03ce4aa04ab3122c4f7a61adc7f6e26ec8b4",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_6.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/cave puddles/cave puddles.zip!pixil-frame-6.png",
+      "bytes": 4155,
+      "sha256": "a98ca798d4cd5856123a92d108685942eaf8efc91e3155cf4f92bf0f1e6c53b6",
+      "source_sha256": "a98ca798d4cd5856123a92d108685942eaf8efc91e3155cf4f92bf0f1e6c53b6",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_7.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/cave puddles/cave puddles.zip!pixil-frame-7.png",
+      "bytes": 4123,
+      "sha256": "850ae02ec08bb8e30e751a8e65c18618888fa816dfd8d674cb28458f01da05cd",
+      "source_sha256": "850ae02ec08bb8e30e751a8e65c18618888fa816dfd8d674cb28458f01da05cd",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_8.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/cave puddles/cave puddles.zip!pixil-frame-8.png",
+      "bytes": 4103,
+      "sha256": "5d0d494ecfdb47946e6bf573b4e313e04f590d36e7a6010e3fb4c6ec90381e64",
+      "source_sha256": "5d0d494ecfdb47946e6bf573b4e313e04f590d36e7a6010e3fb4c6ec90381e64",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_9.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/cave puddles/cave puddles.zip!pixil-frame-9.png",
+      "bytes": 4218,
+      "sha256": "9316a2cb730aa0e4c3353d1e215ae7437fc9a0a5136c036ce661fa9e068140fe",
+      "source_sha256": "9316a2cb730aa0e4c3353d1e215ae7437fc9a0a5136c036ce661fa9e068140fe",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_10.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/cave puddles/cave puddles.zip!pixil-frame-10.png",
+      "bytes": 4124,
+      "sha256": "985e3b49d08b30492e0fad418238a4c66f8f80223ec867b37fe379171712a0e0",
+      "source_sha256": "985e3b49d08b30492e0fad418238a4c66f8f80223ec867b37fe379171712a0e0",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_11.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/cave puddles/cave puddles.zip!pixil-frame-11.png",
+      "bytes": 4204,
+      "sha256": "2b511bbb05a1ef1cf2320626e111150dd36362a199bb085a9dad49bbbcb0c56b",
+      "source_sha256": "2b511bbb05a1ef1cf2320626e111150dd36362a199bb085a9dad49bbbcb0c56b",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/cave_puddles/cave_puddles/pixil_frame_12.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/cave puddles/cave puddles.zip!pixil-frame-12.png",
+      "bytes": 4263,
+      "sha256": "0ef1767340721fedc317fdd729840923580e16766f5d7b45d7d3c28c69d90576",
+      "source_sha256": "0ef1767340721fedc317fdd729840923580e16766f5d7b45d7d3c28c69d90576",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pit_sprites/bottomless_pit_1.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/pit sprites/bottomless pit 1.png",
+      "bytes": 8121,
+      "sha256": "650199604d123e35158d53f708116732bdb35325020d40daea01044af2fe4b2c",
+      "source_sha256": "650199604d123e35158d53f708116732bdb35325020d40daea01044af2fe4b2c",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pit_sprites/bottomless_pit_2.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/pit sprites/bottomless pit 2.png",
+      "bytes": 8105,
+      "sha256": "1b7a50e6b382dc67d9494c168b2214f290c36dc7b74c93e43eb7dcda445b745c",
+      "source_sha256": "1b7a50e6b382dc67d9494c168b2214f290c36dc7b74c93e43eb7dcda445b745c",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pit_sprites/bottomless_pit_corner_1.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/pit sprites/bottomless pit corner 1.png",
+      "bytes": 13351,
+      "sha256": "7e2961a5335baafd9e41970480d772773d64e8ceac4a05118d3a336186d6971e",
+      "source_sha256": "7e2961a5335baafd9e41970480d772773d64e8ceac4a05118d3a336186d6971e",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pit_sprites/bottomless_pit_corner_2.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/pit sprites/bottomless pit corner 2.png",
+      "bytes": 15671,
+      "sha256": "cd925409b5cb1ed1a6e113ce6d52bd11706c13b8c0dd3349d9eb53ddf6910532",
+      "source_sha256": "cd925409b5cb1ed1a6e113ce6d52bd11706c13b8c0dd3349d9eb53ddf6910532",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_0.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/pixil-frame-0.png",
+      "bytes": 3888,
+      "sha256": "eb2be3cc5af94763c61f829904a894e96bd90e791fec23f4c47e7311962666e3",
+      "source_sha256": "eb2be3cc5af94763c61f829904a894e96bd90e791fec23f4c47e7311962666e3",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_1.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/pixil-frame-1.png",
+      "bytes": 3918,
+      "sha256": "46e413c1977c60c34f7f5a080d82e26793c51d4582b1fea603b647e4ab0e16e3",
+      "source_sha256": "46e413c1977c60c34f7f5a080d82e26793c51d4582b1fea603b647e4ab0e16e3",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_10.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/pixil-frame-10.png",
+      "bytes": 6074,
+      "sha256": "3adb47ecfdc5421e80502065a1bb98bb1486c56b029c40e85b9317d6c5dba578",
+      "source_sha256": "3adb47ecfdc5421e80502065a1bb98bb1486c56b029c40e85b9317d6c5dba578",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_11.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/pixil-frame-11.png",
+      "bytes": 5982,
+      "sha256": "e68b558f2b8453d7478f14612f8b91928775f33fb08d9d24ce730f44583498e0",
+      "source_sha256": "e68b558f2b8453d7478f14612f8b91928775f33fb08d9d24ce730f44583498e0",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_12.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/pixil-frame-12.png",
+      "bytes": 5987,
+      "sha256": "6de57f2102f8310c83863659431de70188caea725b61fcf6c3e8f6d120676ff1",
+      "source_sha256": "6de57f2102f8310c83863659431de70188caea725b61fcf6c3e8f6d120676ff1",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_13.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/pixil-frame-13.png",
+      "bytes": 5178,
+      "sha256": "fd3001402e875117fa65f72edf369718a5bc9cd04f862cb7b8599781230c1842",
+      "source_sha256": "fd3001402e875117fa65f72edf369718a5bc9cd04f862cb7b8599781230c1842",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_14.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/pixil-frame-14.png",
+      "bytes": 5310,
+      "sha256": "5f00a2185905928a967711a96acc698c95f6b6ea95ed9bf2a1daad6045c73d0f",
+      "source_sha256": "5f00a2185905928a967711a96acc698c95f6b6ea95ed9bf2a1daad6045c73d0f",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_15.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/pixil-frame-15.png",
+      "bytes": 4889,
+      "sha256": "40c2362870280c7b63107121b53bd4b5f32ea503a517414310ac24f8b569826b",
+      "source_sha256": "40c2362870280c7b63107121b53bd4b5f32ea503a517414310ac24f8b569826b",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_2.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/pixil-frame-2.png",
+      "bytes": 4536,
+      "sha256": "8638397a7addd965733a725c38230a33fc83c26e98b3381f50818b5f7ed255b4",
+      "source_sha256": "8638397a7addd965733a725c38230a33fc83c26e98b3381f50818b5f7ed255b4",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_3.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/pixil-frame-3.png",
+      "bytes": 4507,
+      "sha256": "90c4749d5febeeb9cf2a354d8d8fb24043d453c1a273231edcb7338a04c3e662",
+      "source_sha256": "90c4749d5febeeb9cf2a354d8d8fb24043d453c1a273231edcb7338a04c3e662",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_4.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/pixil-frame-4.png",
+      "bytes": 4506,
+      "sha256": "fbc66707e3ea74c09928b9dde89f4be3611c5e963ea84dfe3da505bdf105296f",
+      "source_sha256": "fbc66707e3ea74c09928b9dde89f4be3611c5e963ea84dfe3da505bdf105296f",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_5.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/pixil-frame-5.png",
+      "bytes": 4613,
+      "sha256": "0b208a3ef8a28a1222971e6c8bced939a4acd48a710e679a8a3c1c262bd34f87",
+      "source_sha256": "0b208a3ef8a28a1222971e6c8bced939a4acd48a710e679a8a3c1c262bd34f87",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_6.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/pixil-frame-6.png",
+      "bytes": 4875,
+      "sha256": "edee4010dfcdc852173f08bf89701562b2b0fb562871f89aec0524a1f4c94620",
+      "source_sha256": "edee4010dfcdc852173f08bf89701562b2b0fb562871f89aec0524a1f4c94620",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_7.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/pixil-frame-7.png",
+      "bytes": 4806,
+      "sha256": "f03b4582c0e44acae05903df90cf904c27effaca75f1e70e88cc4759bf001cd7",
+      "source_sha256": "f03b4582c0e44acae05903df90cf904c27effaca75f1e70e88cc4759bf001cd7",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_8.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/pixil-frame-8.png",
+      "bytes": 4934,
+      "sha256": "eb26d4389ab678a022e91015235a40615ed42960ea95564d909a70f82523babb",
+      "source_sha256": "eb26d4389ab678a022e91015235a40615ed42960ea95564d909a70f82523babb",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_9.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/beach set/pixil-frame-9.png",
+      "bytes": 5084,
+      "sha256": "11314cca162cd85593846c25b3c1ece826dcf0f385f565cadd677631434bac5c",
+      "source_sha256": "11314cca162cd85593846c25b3c1ece826dcf0f385f565cadd677631434bac5c",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/village_set/pixil_frame_0.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/village set/pixil-frame-0.png",
+      "bytes": 4217,
+      "sha256": "4df34e04045a2d28788b1c6b48ab346582041bda1c51462b2c6dc054a873b76f",
+      "source_sha256": "4df34e04045a2d28788b1c6b48ab346582041bda1c51462b2c6dc054a873b76f",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/village_set/pixil_frame_1.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/village set/pixil-frame-1.png",
+      "bytes": 6806,
+      "sha256": "1e1265b8fd738d403f3d01998c9d259a7f8fd0263d5fd06b4f0766082f683e9b",
+      "source_sha256": "1e1265b8fd738d403f3d01998c9d259a7f8fd0263d5fd06b4f0766082f683e9b",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/village_set/pixil_frame_2.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/village set/pixil-frame-2.png",
+      "bytes": 6732,
+      "sha256": "47e8992fb16d72c50b776e6480521ed6e38467af022358a799d2d3b6dbe8586f",
+      "source_sha256": "47e8992fb16d72c50b776e6480521ed6e38467af022358a799d2d3b6dbe8586f",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/village_set/pixil_frame_3.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/village set/pixil-frame-3.png",
+      "bytes": 6739,
+      "sha256": "76cabb29c5e807a3c8d675d2609b429572b87b19f71fe1c8a99d06b4ba62243a",
+      "source_sha256": "76cabb29c5e807a3c8d675d2609b429572b87b19f71fe1c8a99d06b4ba62243a",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/village_set/pixil_frame_4.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/village set/pixil-frame-4.png",
+      "bytes": 6717,
+      "sha256": "370d57c7140bb479103e8b8eadd264e05c899c81fbc62e3b6d8970f8a7bf0fa1",
+      "source_sha256": "370d57c7140bb479103e8b8eadd264e05c899c81fbc62e3b6d8970f8a7bf0fa1",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/village_set/pixil_frame_5.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/village set/pixil-frame-5.png",
+      "bytes": 6773,
+      "sha256": "031a2766b01079a2192104b3907c77338458c18b8b855a513605ac75c315f6ab",
+      "source_sha256": "031a2766b01079a2192104b3907c77338458c18b8b855a513605ac75c315f6ab",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/village_set/pixil_frame_6.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/village set/pixil-frame-6.png",
+      "bytes": 6679,
+      "sha256": "742d33cccf2d28c4a46618d18a035ceb2949c6fd5f3ec2287d100f3c9d37ae4d",
+      "source_sha256": "742d33cccf2d28c4a46618d18a035ceb2949c6fd5f3ec2287d100f3c9d37ae4d",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/village_set/pixil_frame_7.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/village set/pixil-frame-7.png",
+      "bytes": 6686,
+      "sha256": "d2adb3b5e304fefaba116994ce4ca365aa3ec29ced83f930330ec80c77fc223e",
+      "source_sha256": "d2adb3b5e304fefaba116994ce4ca365aa3ec29ced83f930330ec80c77fc223e",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/village_set/pixil_frame_8.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/village set/pixil-frame-8.png",
+      "bytes": 6819,
+      "sha256": "cb73557dbe22cd36d684e7c3c39b4e8080484cee332171958a1a550be2ec41f5",
+      "source_sha256": "cb73557dbe22cd36d684e7c3c39b4e8080484cee332171958a1a550be2ec41f5",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/village_set/pixil_frame_9.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/village set/pixil-frame-9.png",
+      "bytes": 6816,
+      "sha256": "ce38d6a8bd66e0ebd1744ea29c46bba499251b9e725fa07c6e0841504a383d83",
+      "source_sha256": "ce38d6a8bd66e0ebd1744ea29c46bba499251b9e725fa07c6e0841504a383d83",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/current_tile_sets/village_set/wheat_maze.png",
+      "source": "CavePave Assets/Tiles and Props/current tile sets/village set/wheat_maze.png",
+      "bytes": 6502,
+      "sha256": "ee1e68b04afa48a03a26313035f1357a392d652a0b0d97c3a606644a2af8354e",
+      "source_sha256": "ee1e68b04afa48a03a26313035f1357a392d652a0b0d97c3a606644a2af8354e",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/leaf_effects/leaf_one_shadow.png",
+      "source": "CavePave Assets/Tiles and Props/leaf effects/leaf one shadow.png",
+      "bytes": 570,
+      "sha256": "d0a14ee5717c28f0d82f5c753c6d92fd560befa14da5c6263d962ce82ecd3071",
+      "source_sha256": "d0a14ee5717c28f0d82f5c753c6d92fd560befa14da5c6263d962ce82ecd3071",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/leaf_effects/leaf_one.png",
+      "source": "CavePave Assets/Tiles and Props/leaf effects/leaf one.png",
+      "bytes": 668,
+      "sha256": "f2ff9ce3dc63f6ccd8c33f4080a6dbb7b3ecb08f918768e83c2591bd9149c197",
+      "source_sha256": "f2ff9ce3dc63f6ccd8c33f4080a6dbb7b3ecb08f918768e83c2591bd9149c197",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/leaf_effects/leaf_two_shadow.png",
+      "source": "CavePave Assets/Tiles and Props/leaf effects/leaf two shadow.png",
+      "bytes": 584,
+      "sha256": "9bb9869eb38ec8c94ff27ed49132d58d8b0a5ea7ddd1174cb8e9703ee2f437d1",
+      "source_sha256": "9bb9869eb38ec8c94ff27ed49132d58d8b0a5ea7ddd1174cb8e9703ee2f437d1",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/leaf_effects/leaf_two.png",
+      "source": "CavePave Assets/Tiles and Props/leaf effects/leaf two.png",
+      "bytes": 711,
+      "sha256": "f8d85fb13e3dc4ef99ab2cd9c442c92e3a914bd38569681e9568ef21b894e8ec",
+      "source_sha256": "f8d85fb13e3dc4ef99ab2cd9c442c92e3a914bd38569681e9568ef21b894e8ec",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/beach_assets/boat/pixil_frame_0.png",
+      "source": "CavePave Assets/Tiles and Props/props/beach assets/boat.zip!pixil-frame-0.png",
+      "bytes": 21076,
+      "sha256": "680d61e9058815a6514f7f280bf388b884ef22de2957c2738f8568d4b9a5840b",
+      "source_sha256": "680d61e9058815a6514f7f280bf388b884ef22de2957c2738f8568d4b9a5840b",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/beach_assets/boat/pixil_frame_1.png",
+      "source": "CavePave Assets/Tiles and Props/props/beach assets/boat.zip!pixil-frame-1.png",
+      "bytes": 21869,
+      "sha256": "f4d68d634d5d112c715e34d0a32fdab2942ea1afeec6ff6fc1d6805175e7d563",
+      "source_sha256": "f4d68d634d5d112c715e34d0a32fdab2942ea1afeec6ff6fc1d6805175e7d563",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/beach_assets/boat/pixil_frame_2.png",
+      "source": "CavePave Assets/Tiles and Props/props/beach assets/boat.zip!pixil-frame-2.png",
+      "bytes": 21508,
+      "sha256": "a97938d171e1068bebfc1280017f5a592b2e38a54c7c1326ad79289ce5f3f84a",
+      "source_sha256": "a97938d171e1068bebfc1280017f5a592b2e38a54c7c1326ad79289ce5f3f84a",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/beach_assets/boat/pixil_frame_3.png",
+      "source": "CavePave Assets/Tiles and Props/props/beach assets/boat.zip!pixil-frame-3.png",
+      "bytes": 23045,
+      "sha256": "fc084cee760425c2efe34b702f43a3374ec5809e99657e28ed76178f65f8f254",
+      "source_sha256": "fc084cee760425c2efe34b702f43a3374ec5809e99657e28ed76178f65f8f254",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/beach_assets/cave_thing_2.png",
+      "source": "CavePave Assets/Tiles and Props/props/beach assets/cave thing 2.png",
+      "bytes": 9539,
+      "sha256": "37ba8be837726acd36fc2969c90475333375ac0eea14fceef41ece9fc03db53d",
+      "source_sha256": "37ba8be837726acd36fc2969c90475333375ac0eea14fceef41ece9fc03db53d",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/beach_assets/cave_thing_3.png",
+      "source": "CavePave Assets/Tiles and Props/props/beach assets/cave thing 3.png",
+      "bytes": 9881,
+      "sha256": "9f9ac33a06144da8c7522e9e51620b800fb0a72b961b91f0b3a4251bc3ef525b",
+      "source_sha256": "9f9ac33a06144da8c7522e9e51620b800fb0a72b961b91f0b3a4251bc3ef525b",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/beach_assets/cave_thing_4.png",
+      "source": "CavePave Assets/Tiles and Props/props/beach assets/cave thing 4.png",
+      "bytes": 14723,
+      "sha256": "aa0203cbe9710c8e6d059e40d05b7def0ee727e38c0b63e7f98f1e5913cd57a3",
+      "source_sha256": "aa0203cbe9710c8e6d059e40d05b7def0ee727e38c0b63e7f98f1e5913cd57a3",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/beach_assets/cave_thing.png",
+      "source": "CavePave Assets/Tiles and Props/props/beach assets/cave thing.png",
+      "bytes": 12279,
+      "sha256": "e5a66f21402d1c0f01d944a5f8e1470456f1a0417003fa3d9518e8f331b843fb",
+      "source_sha256": "e5a66f21402d1c0f01d944a5f8e1470456f1a0417003fa3d9518e8f331b843fb",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/forest_assets/giant_orchid/pixil_layer_0.png",
+      "source": "CavePave Assets/Tiles and Props/props/forest assets/giant orchid.zip!pixil-layer-0.png",
+      "bytes": 9144,
+      "sha256": "dd67be98a86f2c0228e9559f4d5bcab8a183008b3f48e06c5c921faa0a983974",
+      "source_sha256": "dd67be98a86f2c0228e9559f4d5bcab8a183008b3f48e06c5c921faa0a983974",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/forest_assets/giant_orchid/pixil_layer_1.png",
+      "source": "CavePave Assets/Tiles and Props/props/forest assets/giant orchid.zip!pixil-layer-1.png",
+      "bytes": 14722,
+      "sha256": "e7cf72bcbf352b3257523646d0235469657327e9f9757357a00ed87270118b1d",
+      "source_sha256": "e7cf72bcbf352b3257523646d0235469657327e9f9757357a00ed87270118b1d",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/forest_assets/giant_orchid/pixil_layer_2.png",
+      "source": "CavePave Assets/Tiles and Props/props/forest assets/giant orchid.zip!pixil-layer-2.png",
+      "bytes": 13730,
+      "sha256": "fcba82a2afb843dc8315ddec0648af760c7f642fc9ff4e29e3dc0ac1ecc940af",
+      "source_sha256": "fcba82a2afb843dc8315ddec0648af760c7f642fc9ff4e29e3dc0ac1ecc940af",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/forest_assets/giant_orchid/pixil_layer_3.png",
+      "source": "CavePave Assets/Tiles and Props/props/forest assets/giant orchid.zip!pixil-layer-3.png",
+      "bytes": 8821,
+      "sha256": "9a2f6abe86d8e3b825613b6c3a01ab0693ce7b62b77141e24407300698651e51",
+      "source_sha256": "9a2f6abe86d8e3b825613b6c3a01ab0693ce7b62b77141e24407300698651e51",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/forest_assets/giant_orchid/pixil_layer_4.png",
+      "source": "CavePave Assets/Tiles and Props/props/forest assets/giant orchid.zip!pixil-layer-4.png",
+      "bytes": 5263,
+      "sha256": "8b7b562663ff059e23dcab15797a146a58a2ec4291ae64582edb6628f5083caf",
+      "source_sha256": "8b7b562663ff059e23dcab15797a146a58a2ec4291ae64582edb6628f5083caf",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/forest_assets/giant_orchid/pixil_layer_5.png",
+      "source": "CavePave Assets/Tiles and Props/props/forest assets/giant orchid.zip!pixil-layer-5.png",
+      "bytes": 32815,
+      "sha256": "54f5542d56445825101a45a2753dd75c41b0c95153a1a9129c4495179dc929ac",
+      "source_sha256": "54f5542d56445825101a45a2753dd75c41b0c95153a1a9129c4495179dc929ac",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/forest_assets/giant_orchid/pixil_layer_6.png",
+      "source": "CavePave Assets/Tiles and Props/props/forest assets/giant orchid.zip!pixil-layer-6.png",
+      "bytes": 91666,
+      "sha256": "fc69782a1eda648c936791c73d6aaeecafd5daf8324d497bbafef6770c242e36",
+      "source_sha256": "fc69782a1eda648c936791c73d6aaeecafd5daf8324d497bbafef6770c242e36",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/forest_assets/giant_orchid/pixil_layer_7.png",
+      "source": "CavePave Assets/Tiles and Props/props/forest assets/giant orchid.zip!pixil-layer-7.png",
+      "bytes": 101542,
+      "sha256": "9d7a8024e0ceaba0a67b3d6967eaa3ffc4d8c2be72a66c3149dafd6569c124b7",
+      "source_sha256": "9d7a8024e0ceaba0a67b3d6967eaa3ffc4d8c2be72a66c3149dafd6569c124b7",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/forest_assets/giant_orchid/pixil_layer_8.png",
+      "source": "CavePave Assets/Tiles and Props/props/forest assets/giant orchid.zip!pixil-layer-8.png",
+      "bytes": 8700,
+      "sha256": "411f2d486c6692da8138f46401952e5eb59ad2a6e509495a02dc45da605bd894",
+      "source_sha256": "411f2d486c6692da8138f46401952e5eb59ad2a6e509495a02dc45da605bd894",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/forest_assets/giant_orchid/pixil_layer_9.png",
+      "source": "CavePave Assets/Tiles and Props/props/forest assets/giant orchid.zip!pixil-layer-9.png",
+      "bytes": 5024,
+      "sha256": "d3a339936a2fab9ecdb278fe70eb363ce84bbd12cfd034cc2514f73d2320c236",
+      "source_sha256": "d3a339936a2fab9ecdb278fe70eb363ce84bbd12cfd034cc2514f73d2320c236",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/forest_assets/giant_orchid/pixil_layer_10.png",
+      "source": "CavePave Assets/Tiles and Props/props/forest assets/giant orchid.zip!pixil-layer-10.png",
+      "bytes": 6731,
+      "sha256": "709469e9e57be3fc57d79d0767a86a5d1e04e39945b6268c5a4971215620d072",
+      "source_sha256": "709469e9e57be3fc57d79d0767a86a5d1e04e39945b6268c5a4971215620d072",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/forest_assets/giant_orchid/pixil_layer_11.png",
+      "source": "CavePave Assets/Tiles and Props/props/forest assets/giant orchid.zip!pixil-layer-11.png",
+      "bytes": 15464,
+      "sha256": "a0946e39054da5fe88f787a5b4472b835a088c9729adc0150c6f5a8b38315b2e",
+      "source_sha256": "a0946e39054da5fe88f787a5b4472b835a088c9729adc0150c6f5a8b38315b2e",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/forest_assets/giant_orchid/pixil_layer_12.png",
+      "source": "CavePave Assets/Tiles and Props/props/forest assets/giant orchid.zip!pixil-layer-12.png",
+      "bytes": 90954,
+      "sha256": "81965dbce125da49a4b0c4f50ffafd2890bbe74341d0c2bc62c93ddf145db491",
+      "source_sha256": "81965dbce125da49a4b0c4f50ffafd2890bbe74341d0c2bc62c93ddf145db491",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/forest_assets/house_1.png",
+      "source": "CavePave Assets/Tiles and Props/props/forest assets/House_1.png",
+      "bytes": 22716,
+      "sha256": "fcbb6e2f9e30dc557bff3cd8c9435ce578a2e0986465068334033d5defc0c679",
+      "source_sha256": "fcbb6e2f9e30dc557bff3cd8c9435ce578a2e0986465068334033d5defc0c679",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/forest_assets/house_2.png",
+      "source": "CavePave Assets/Tiles and Props/props/forest assets/House_2.png",
+      "bytes": 12870,
+      "sha256": "d9b9f5019ee11d7b76c1d440160a3e1fcc162d6fdbbe8fd3f6cbbd0242e9d4bf",
+      "source_sha256": "d9b9f5019ee11d7b76c1d440160a3e1fcc162d6fdbbe8fd3f6cbbd0242e9d4bf",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/forest_assets/town_wall.png",
+      "source": "CavePave Assets/Tiles and Props/props/forest assets/town wall.png",
+      "bytes": 348198,
+      "sha256": "5157227676dd2180af54b191d6eb7c067cd318fbfeb9007fda17e0ff63e02d97",
+      "source_sha256": "5157227676dd2180af54b191d6eb7c067cd318fbfeb9007fda17e0ff63e02d97",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/forest_assets/tree_1.png",
+      "source": "CavePave Assets/Tiles and Props/props/forest assets/Tree_1.png",
+      "bytes": 57669,
+      "sha256": "80da4bf8909c840144b0d08f1412fb6d512c6f0bbe507a1830bfc27f4024156f",
+      "source_sha256": "80da4bf8909c840144b0d08f1412fb6d512c6f0bbe507a1830bfc27f4024156f",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/forest_assets/tree_2.png",
+      "source": "CavePave Assets/Tiles and Props/props/forest assets/Tree_2.png",
+      "bytes": 52034,
+      "sha256": "c399bd69538adbcdb6431e059b7276347edc0c44f1314e1b2050386c966bad10",
+      "source_sha256": "c399bd69538adbcdb6431e059b7276347edc0c44f1314e1b2050386c966bad10",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/tiles_and_props/props/forest_assets/well.png",
+      "source": "CavePave Assets/Tiles and Props/props/forest assets/Well.png",
+      "bytes": 11638,
+      "sha256": "49f14e617a443cb9c415fc892ca76f24c0f1083bdbcbf03f1a7f800c4b4086e0",
+      "source_sha256": "49f14e617a443cb9c415fc892ca76f24c0f1083bdbcbf03f1a7f800c4b4086e0",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/title_screen/title_screen_backdrop/pixil_layer_0.png",
+      "source": "CavePave Assets/Title Screen/Title Screen Backdrop/pixil-layer-0.png",
+      "bytes": 18799,
+      "sha256": "e46596f21b722b36dbb1c6135368130e4a94ebb9944140b81fcb8fa8a7282142",
+      "source_sha256": "e46596f21b722b36dbb1c6135368130e4a94ebb9944140b81fcb8fa8a7282142",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/title_screen/title_screen_backdrop/pixil_layer_1.png",
+      "source": "CavePave Assets/Title Screen/Title Screen Backdrop/pixil-layer-1.png",
+      "bytes": 15187,
+      "sha256": "f254f6ac557e22cd14055375042c7588e07b4cc7a59f9f4fdfee8e3998ed2f78",
+      "source_sha256": "f254f6ac557e22cd14055375042c7588e07b4cc7a59f9f4fdfee8e3998ed2f78",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/title_screen/title_screen_backdrop/pixil_layer_10.png",
+      "source": "CavePave Assets/Title Screen/Title Screen Backdrop/pixil-layer-10.png",
+      "bytes": 19996,
+      "sha256": "48cb40349f047ee069f6b6d970087d70698c88ebdf040eef529ba89a648e4149",
+      "source_sha256": "48cb40349f047ee069f6b6d970087d70698c88ebdf040eef529ba89a648e4149",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/title_screen/title_screen_backdrop/pixil_layer_12.png",
+      "source": "CavePave Assets/Title Screen/Title Screen Backdrop/pixil-layer-12.png",
+      "bytes": 213118,
+      "sha256": "6a8fe9165db864e79fdadfe7a949e194f1db267dc941fd8cccbf289d8e586e0a",
+      "source_sha256": "6a8fe9165db864e79fdadfe7a949e194f1db267dc941fd8cccbf289d8e586e0a",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/title_screen/title_screen_backdrop/pixil_layer_13.png",
+      "source": "CavePave Assets/Title Screen/Title Screen Backdrop/pixil-layer-13.png",
+      "bytes": 9686,
+      "sha256": "e352993bd2ff568246a8d21d5befea60d8a383d6c7549a6b8625dd8025ffc60f",
+      "source_sha256": "e352993bd2ff568246a8d21d5befea60d8a383d6c7549a6b8625dd8025ffc60f",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/title_screen/title_screen_backdrop/pixil_layer_2.png",
+      "source": "CavePave Assets/Title Screen/Title Screen Backdrop/pixil-layer-2.png",
+      "bytes": 12863,
+      "sha256": "1e6a4bb2684eadbe1c6b68bf74bdc4301fc144c627dce8ae9663dde6d7c2a7af",
+      "source_sha256": "1e6a4bb2684eadbe1c6b68bf74bdc4301fc144c627dce8ae9663dde6d7c2a7af",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/title_screen/title_screen_backdrop/pixil_layer_3.png",
+      "source": "CavePave Assets/Title Screen/Title Screen Backdrop/pixil-layer-3.png",
+      "bytes": 120329,
+      "sha256": "c2d31519a23dc8dd2464f15b62a3b103f6b26006485d35a2b2dab10616e5fc09",
+      "source_sha256": "c2d31519a23dc8dd2464f15b62a3b103f6b26006485d35a2b2dab10616e5fc09",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/title_screen/title_screen_backdrop/pixil_layer_4.png",
+      "source": "CavePave Assets/Title Screen/Title Screen Backdrop/pixil-layer-4.png",
+      "bytes": 117110,
+      "sha256": "da696c3032e4bd4959c1420f3e49f8d65dc6a4e57a646221b92976ca6c9d15b8",
+      "source_sha256": "da696c3032e4bd4959c1420f3e49f8d65dc6a4e57a646221b92976ca6c9d15b8",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/title_screen/title_screen_backdrop/pixil_layer_5.png",
+      "source": "CavePave Assets/Title Screen/Title Screen Backdrop/pixil-layer-5.png",
+      "bytes": 11412,
+      "sha256": "8a33a328d7d19a594b3ea2e9f68d84a2ec2004db5dd5221dc0ae8ed21e9084a0",
+      "source_sha256": "8a33a328d7d19a594b3ea2e9f68d84a2ec2004db5dd5221dc0ae8ed21e9084a0",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/title_screen/title_screen_backdrop/pixil_layer_6.png",
+      "source": "CavePave Assets/Title Screen/Title Screen Backdrop/pixil-layer-6.png",
+      "bytes": 5999,
+      "sha256": "71640bfc9ad77a1d045eb9e6be7c1aef1358f9e45309018bfdb12d784eae0e51",
+      "source_sha256": "71640bfc9ad77a1d045eb9e6be7c1aef1358f9e45309018bfdb12d784eae0e51",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/title_screen/title_screen_backdrop/pixil_layer_7.png",
+      "source": "CavePave Assets/Title Screen/Title Screen Backdrop/pixil-layer-7.png",
+      "bytes": 8431,
+      "sha256": "840276a9086eeab8663a52899f9d5d5c77a42ed9757908057374e854a3a568f3",
+      "source_sha256": "840276a9086eeab8663a52899f9d5d5c77a42ed9757908057374e854a3a568f3",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/title_screen/title_screen_backdrop/pixil_layer_8.png",
+      "source": "CavePave Assets/Title Screen/Title Screen Backdrop/pixil-layer-8.png",
+      "bytes": 11512,
+      "sha256": "171d93b09b51e5b964c02c508b209edcedac25d027e334934af4725d03b6e266",
+      "source_sha256": "171d93b09b51e5b964c02c508b209edcedac25d027e334934af4725d03b6e266",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/title_screen/title_screen_backdrop/pixil_layer_9.png",
+      "source": "CavePave Assets/Title Screen/Title Screen Backdrop/pixil-layer-9.png",
+      "bytes": 31588,
+      "sha256": "8c5108819c8235d1e77e64681840fb1e24eef1847cd85c2f4a71a90f79ab7b5d",
+      "source_sha256": "8c5108819c8235d1e77e64681840fb1e24eef1847cd85c2f4a71a90f79ab7b5d",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/title_screen/title_screen_menu/pixil_layer_0.png",
+      "source": "CavePave Assets/Title Screen/Title Screen Menu/pixil-layer-0.png",
+      "bytes": 21183,
+      "sha256": "c650749aff751aeb0953bd6391af117b803bc3f1969ea12a7d5e9a2726bc2fd0",
+      "source_sha256": "c650749aff751aeb0953bd6391af117b803bc3f1969ea12a7d5e9a2726bc2fd0",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/title_screen/title_screen_menu/pixil_layer_1.png",
+      "source": "CavePave Assets/Title Screen/Title Screen Menu/pixil-layer-1.png",
+      "bytes": 9009,
+      "sha256": "6859d087b1bdca0813870888c0efae4c651bdd419f3e337d648f987ebe266ab6",
+      "source_sha256": "6859d087b1bdca0813870888c0efae4c651bdd419f3e337d648f987ebe266ab6",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/title_screen/title_screen_menu/pixil_layer_2.png",
+      "source": "CavePave Assets/Title Screen/Title Screen Menu/pixil-layer-2.png",
+      "bytes": 9405,
+      "sha256": "fa80f88c1ec11161ad71ea6fde3f28cf6347617fc9745a435466f0a5134fe652",
+      "source_sha256": "fa80f88c1ec11161ad71ea6fde3f28cf6347617fc9745a435466f0a5134fe652",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/music/cave.ogg",
+      "source": "music/cave.wav",
+      "bytes": 2090798,
+      "sha256": "ad7d5395bba1e52e425691c849444820cb05d3defde939b66bcb9eed1015959b",
+      "source_sha256": "97cbf30b75c9079e148d4d1708d631091d7759b8ca829e818bb84cf5e2c141c2",
+      "modification": "Vorbis quality-5 derivative; original remains in the supplied delivery"
+    },
+    {
+      "asset": "assets/cavepave/music/firstbiome.ogg",
+      "source": "music/firstbiome.wav",
+      "bytes": 1405814,
+      "sha256": "9f1ca0723f7b319cc816b4e713855cbc9b7cbb50711cd6fb08c41b387ed1fbf0",
+      "source_sha256": "64d7b13a08269b4a6d2038a913e1c2ba16fb4812e08a0a8c9cd7d88028440080",
+      "modification": "Vorbis quality-5 derivative; original remains in the supplied delivery"
+    },
+    {
+      "asset": "assets/cavepave/music/mainmenu.ogg",
+      "source": "music/mainmenu.wav",
+      "bytes": 1867991,
+      "sha256": "3a48b3dd073bc1f749cf4af2761efeb3a5fcece9922b09110f31c74c18455f70",
+      "source_sha256": "d043db7e266adc1b0c9c113943e6fac9acd422d6ffe655b8ff5a58aefb289748",
+      "modification": "Vorbis quality-5 derivative; original remains in the supplied delivery"
+    },
+    {
+      "asset": "assets/cavepave/music/raze.ogg",
+      "source": "music/raze.wav",
+      "bytes": 1047816,
+      "sha256": "91a49b9d26b696ed40197cb0610e12f4b1f0c94841d383c8e771ea4ab5ccd651",
+      "source_sha256": "961ca16e384b0bee3179519cefc1a4440bfc328af64122ffe280015e19f7eb00",
+      "modification": "Vorbis quality-5 derivative; original remains in the supplied delivery"
+    },
+    {
+      "asset": "assets/cavepave/music/shopmusic.ogg",
+      "source": "music/shopmusic.wav",
+      "bytes": 429616,
+      "sha256": "750e42b582d461a6bf028b27fb7cd516de262be538a8120a0733f74f2fa9e473",
+      "source_sha256": "7da9b70ff43f878dae40926321e57f5460f9b1349c8b7a8c466f60be5a7dd050",
+      "modification": "Vorbis quality-5 derivative; original remains in the supplied delivery"
+    },
+    {
+      "asset": "assets/cavepave/music/titlescreen.ogg",
+      "source": "music/titlescreen.wav",
+      "bytes": 1841552,
+      "sha256": "28c00867f94a4c5a394dbb3964b1176272f02b2e5a5a45759c94f6b797d57b2c",
+      "source_sha256": "96c0bd7fc4c4550f75c060ac4197f15b0e31129db504b33206c450b3257a401d",
+      "modification": "Vorbis quality-5 derivative; original remains in the supplied delivery"
+    },
+    {
+      "asset": "assets/cavepave/sfx/ambient_biome1.ogg",
+      "source": "sfx/ambient_biome1.wav",
+      "bytes": 277965,
+      "sha256": "13f22f799be68cdcd9bb4fa297040c29caad1e358c063ca889194e190a65aac1",
+      "source_sha256": "6f989f7e1775f6e808e17a22671bb411274bc09a6850475f6e6c5dff6ead58f0",
+      "modification": "Vorbis quality-5 derivative; original remains in the supplied delivery"
+    },
+    {
+      "asset": "assets/cavepave/sfx/button1.wav",
+      "source": "sfx/button1.wav",
+      "bytes": 33158,
+      "sha256": "40c19bb200c1d9f39f2f62d125e547e647025aff574d88a2758449ecaf30e0b1",
+      "source_sha256": "40c19bb200c1d9f39f2f62d125e547e647025aff574d88a2758449ecaf30e0b1",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/sfx/button2.wav",
+      "source": "sfx/button2.wav",
+      "bytes": 33158,
+      "sha256": "725606aac788f201ebadb280ba9e0282efb0a5453ea25deb433099e826764126",
+      "source_sha256": "725606aac788f201ebadb280ba9e0282efb0a5453ea25deb433099e826764126",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/sfx/damagesound.wav",
+      "source": "sfx/damagesound.wav",
+      "bytes": 132380,
+      "sha256": "305cbe43f6ef021424102562ff658f6a16cbcbb145e801fce07c3c334d5af16e",
+      "source_sha256": "305cbe43f6ef021424102562ff658f6a16cbcbb145e801fce07c3c334d5af16e",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/sfx/footstep_oneshot.wav",
+      "source": "sfx/footstep oneshot.wav",
+      "bytes": 33158,
+      "sha256": "c99525dbd3d0e9cc1dabaf5a7ce9b04c1438b1bcf73f7ec9599dc792b6d98ca6",
+      "source_sha256": "c99525dbd3d0e9cc1dabaf5a7ce9b04c1438b1bcf73f7ec9599dc792b6d98ca6",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/sfx/gunshot.wav",
+      "source": "sfx/gunshot.wav",
+      "bytes": 53960,
+      "sha256": "d5ef5b8b06097be58fb1ed394d84cfc544852ea725454ec10f9b3ae462ae9ddc",
+      "source_sha256": "d5ef5b8b06097be58fb1ed394d84cfc544852ea725454ec10f9b3ae462ae9ddc",
+      "modification": "Unmodified source bytes"
+    },
+    {
+      "asset": "assets/cavepave/reference_maps.json",
+      "source": "village.html / cave.html / combatrooms.html",
+      "bytes": 4166,
+      "sha256": "7c19a404fdbb45fd5c55dd4802056cc1665e750ff7dd532c850c93b24abd41fa",
+      "source_sha256": "7c19a404fdbb45fd5c55dd4802056cc1665e750ff7dd532c850c93b24abd41fa",
+      "modification": "Extracted authored map data only; no packaged JS"
+    }
+  ],
+  "license": "Team-supplied art/audio; confirm public redistribution permissions before release."
+}

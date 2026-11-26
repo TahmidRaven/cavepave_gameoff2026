@@ -44,6 +44,12 @@ func _run() -> void:
 	arena.get_node("Fighters/Scar").spawn_cell = Vector2i(99, 1)
 	expect(not arena.start(), "An invalid authored spawn is rejected rather than indexing outside the arena")
 	arena.get_node("Fighters/Scar").spawn_cell = Vector2i(4, 1)
+	arena.get_node("Fighters/Arthur").spawn_cell = Vector2i(3, 1)
+	expect(not arena.start(), "A fighter cannot spawn across the territory boundary")
+	arena.get_node("Fighters/Arthur").spawn_cell = Vector2i(0, 1)
+	arena.layout.columns = 7
+	expect(not arena.start(), "Unequal odd-column split territories are rejected")
+	arena.layout.columns = 6
 	arena.projectile_scene = load("res://scenes/characters/scar.tscn")
 	expect(not arena.start(), "An unrelated packed scene cannot be accepted as a combat projectile")
 	arena.projectile_scene = load("res://scenes/combat/projectile.tscn")
@@ -72,7 +78,11 @@ func _run() -> void:
 	var status: Label = battle.get_node("Header/Row/DeckStatus")
 	expect(status.text.begins_with("MANA") and not status.text.contains("\n"),
 		"Fresh combat omits zero-value shield/power and the redundant deck counter")
-	expect(battle.get_node("Threat").text == "COLUMN CHARGE", "Attack text is only a short warning name")
+	var mana: ProgressBar = battle.find_child("ManaBar", true, false)
+	var reload_bar: ProgressBar = battle.find_child("ReloadBar", true, false)
+	expect(mana != null and mana.value == battle.get_state().deck.mana and not reload_bar.visible,
+		"The authored mana meter reflects the current pool without a permanent reload meter")
+	expect(battle.get_node("Threat").text == "REAPING ARC", "Attack text is only a short warning name")
 	var spell: Label = battle.find_child("LeftSpell", true, false)
 	expect(not spell.tooltip_text.is_empty() and not spell.text.contains("MANA"),
 		"Spell details remain available on hover instead of permanent descriptive text")
@@ -87,6 +97,13 @@ func _run() -> void:
 	for frame in range(45):
 		await physics_frame
 	await capture("spell-tooltip")
+	Input.action_press(&"combat_shuffle")
+	for frame in range(3):
+		await physics_frame
+	Input.action_release(&"combat_shuffle")
+	await process_frame
+	expect(reload_bar.visible and reload_bar.value > 0 and reload_bar.value < 1,
+		"Manual shuffle displays actual reload progress while combat keeps running")
 	battle.get_node("Arena/Fighters/Arthur").stats = null
 	expect(battle.start_battle() == false, "The battle screen propagates an invalid encounter rather than pretending to run")
 	expect(battle.get_node("Menu").visible and battle.get_node("Menu/Panel/Column/MenuDescription").text.contains("Arthur"),

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%23181b20'/%3E%3Ctext x='24' y='32' text-anchor='middle' fill='%23e7ba72' font-family='sans-serif' font-size='24'%3ECP%3C/text%3E%3C/svg%3E">
+  <title>Cave Pave · Animation library</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Cave Pave animation library"><span class="brand-mark">CP</span><span>CAVE PAVE<small>ANIMATION DESK</small></span></a>
+    <span class="local-label">LOCAL REVIEW · NO UPLOADS</span>
+    <button id="exportReview" class="button secondary">Export my choices</button>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Catalogue filters">
+      <p class="eyebrow">COLLECTIONS</p>
+      <nav id="groups" aria-label="Characters and effect groups"></nav>
+      <div class="sidebar-note"><strong>Review, don’t remove.</strong><p>“Use” and “Skip” save your preferences in this browser. They never change or delete game assets.</p><span id="reviewCount">No choices saved yet</span></div>
+    </aside>
+    <main>
+      <section class="intro" aria-labelledby="pageTitle">
+        <div><h1 id="pageTitle">Animation library</h1><p class="intro-copy">Preview the art. Compare the code. Choose your clips.</p></div>
+        <div class="inventory"><strong id="totalEntries">…</strong><span>catalogue entries</span><small id="coverage">Indexing source files</small></div>
+      </section>
+      <section class="legend" aria-label="Origin guide">
+        <span><i class="swatch artist"></i><strong>Artist frames</strong></span>
+        <span><i class="swatch code"></i><strong>Code effects</strong></span>
+        <span><i class="swatch hybrid"></i><strong>Artist + code</strong></span>
+        <span><i class="swatch third-party"></i><strong>Third-party CC0</strong></span>
+      </section>
+      <div class="notice"><strong>Technical guide, not a license.</strong> Public redistribution needs separate approval. Unknown origins are labelled.</div>
+      <section class="toolbar" aria-label="Search and playback controls">
+        <label class="search"><span>Search clips</span><input id="search" type="search" placeholder="Search Arthur, slash, idle, shader…" autocomplete="off"></label>
+        <label>Origin<select id="origin"><option value="all">All origins</option><option value="artist">Artist</option><option value="code">Code effects</option><option value="hybrid">Artist + code</option><option value="third-party">Third-party CC0</option><option value="unverified">Unverified origin</option></select></label>
+        <label>My choice<select id="decision"><option value="all">All choices</option><option value="undecided">Not reviewed</option><option value="use">Use</option><option value="skip">Skip</option></select></label>
+        <button id="togglePlay" class="button" aria-pressed="true">Pause previews</button>
+        <label>Speed<select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+        <label>Backdrop<select id="background"><option value="checker">Checker</option><option value="dark">Dark</option><option value="light">Light</option></select></label>
+      </section>
+      <div class="results-bar"><div id="statuses" class="status-tabs" role="group" aria-label="Game usage filter"><button class="active" data-status="all">All</button><button data-status="in-use">In game</button><button data-status="available">Available</button><button data-status="legacy">Legacy</button><button data-status="reference">References</button></div><span id="resultCount" aria-live="polite">Loading catalogue…</span></div>
+      <p class="preview-note">Gallery clips repeat for inspection. Open a clip for game timing and source notes. Static art never autoplays.</p>
+      <div id="error" class="empty-state" hidden></div>
+      <section id="gallery" class="gallery" aria-label="Animation previews"></section>
+      <div id="empty" class="empty-state" hidden>No clips match these filters. Try another collection or clear the search.</div>
+      <footer id="footer">Read-only local catalogue. Original art is never modified.</footer>
+    </main>
+  </div>
+  <dialog id="details" aria-labelledby="detailTitle">
+    <div class="dialog-header"><div><p id="detailGroup" class="eyebrow"></p><h2 id="detailTitle"></h2></div><button id="closeDetails" class="icon-button" aria-label="Close clip details">✕</button></div>
+    <div class="detail-layout">
+      <div class="detail-player"><div id="detailStage" class="stage checker"><canvas id="detailCanvas" aria-label="Selected animation preview"></canvas></div><div class="player-controls"><button id="detailPlay" class="button">Pause</button><button id="previousFrame" class="button secondary" aria-label="Previous frame">Previous</button><button id="nextFrame" class="button secondary" aria-label="Next frame">Next</button><span id="frameLabel"></span></div><input id="scrub" type="range" min="0" max="0" value="0" aria-label="Select frame"><label class="loop-label"><input id="loopPreview" type="checkbox" checked> Loop preview only — does not change the game</label><div id="frameStrip" class="frame-strip" aria-label="Source frame thumbnails"></div></div>
+      <div class="detail-info"><div id="detailBadges" class="badges"></div><h3 id="recommendation"></h3><p id="detailNote"></p><dl id="facts"></dl><div id="aliases" class="duplicate-note" hidden></div><h3>Source and implementation</h3><div id="sourcePaths" class="source-paths"></div><details id="deliveryDetails"><summary>Original delivery paths</summary><div id="deliveryPaths"></div></details><h3>Your selection</h3><div id="detailChoices" class="choices"></div><label class="notes-label">Personal notes<textarea id="notes" rows="3" placeholder="Where would you use this? What needs changing?"></textarea></label><small class="save-note">Saved in this browser only. Export your choices to keep or share the review.</small></div>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

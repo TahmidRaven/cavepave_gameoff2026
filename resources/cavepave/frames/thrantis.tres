@@ -1,0 +1,84 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_attack/pixil_frame_0.png" id="1_lr1lp"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_attack/pixil_frame_1.png" id="2_wdich"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_attack/pixil_frame_2.png" id="3_q3jh3"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_attack/pixil_frame_3.png" id="4_iu2ns"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_attack/pixil_frame_4.png" id="5_dec1l"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_attack/pixil_frame_5.png" id="6_xi4w8"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_idle/pixil_frame_0.png" id="7_m7y0a"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_idle/pixil_frame_1.png" id="8_g5cox"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_idle/pixil_frame_2.png" id="9_mrbjt"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_idle/pixil_frame_3.png" id="10_wsqnd"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_rage/pixil_frame_0.png" id="11_1g03j"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_rage/pixil_frame_1.png" id="12_7dg44"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_rage/pixil_frame_2.png" id="13_be1bs"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_rage/pixil_frame_3.png" id="14_5dtes"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_rage/pixil_frame_4.png" id="15_f4diu"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/thrantis_game_sprites/thrantis_sprites/thrantis_rage/pixil_frame_5.png" id="16_odc4f"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_lr1lp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_wdich")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_q3jh3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_iu2ns")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_dec1l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_xi4w8")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_m7y0a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_g5cox")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_mrbjt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_wsqnd")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_1g03j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_7dg44")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_be1bs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_5dtes")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_f4diu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_odc4f")
+}],
+"loop": 0,
+"name": &"prep",
+"speed": 9.0
+}]

@@ -9,6 +9,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var weapon_only := OS.get_cmdline_user_args().has("--weapon-only")
+	var spells_only := OS.get_cmdline_user_args().has("--spells-only")
 	var battle = load("res://scenes/combat/battle.tscn").instantiate()
 	root.add_child(battle)
 	await process_frame
@@ -31,7 +32,10 @@ func _run() -> void:
 		if not kind.is_empty() and not seen.has(kind):
 			seen[kind] = true
 			await capture("02-" + kind)
-		Input.action_press(&"combat_fire")
+		Input.action_release(&"combat_fire")
+		# The default preview demonstrates deliberate spells, not a held gun.
+		if weapon_only or (not spells_only and state.deck.shuffle_remaining > 0 and state.arthur.y == state.scar.y and frame % 45 < 2):
+			Input.action_press(&"combat_fire")
 		for action in DIRECTIONS:
 			Input.action_release(action)
 		var best: StringName = &""
@@ -49,7 +53,7 @@ func _run() -> void:
 			Input.action_release(&"cast_right")
 		if not weapon_only and frame % 12 == 0:
 			for slot in range(state.deck.hand.size()):
-				if not state.deck.hand[slot].is_empty() and state.deck.hand[slot].cost <= state.deck.mana:
+				if not state.deck.hand[slot].is_empty() and state.deck.hand[slot].cost <= state.deck.mana and wants_cast(state.deck.hand[slot], state):
 					Input.action_press(&"cast_left" if slot == 0 else &"cast_right")
 					break
 		await physics_frame
@@ -61,8 +65,12 @@ func _run() -> void:
 		expect(result.deck.casts == 0 and result.deck.shuffles == 0, "The weapon-focused journey wins without casting or shuffling")
 	else:
 		expect(result.deck.casts >= 12 and result.deck.shuffles >= 2, "The complete journey exercises repeated deck cycles, not just weapon damage")
+		for id in [&"gale_cleave", &"starfall", &"thorn_sigil"]:
+			expect(result.deck.cast_counts.get(id, 0) > 0, "The production journey actually uses " + id)
+		if spells_only:
+			expect(result.weapon_shots == 0, "The spell-only journey wins without a single free weapon shot")
 	expect(seen.size() == 5, "All five replacement spatial sequences occur in the production fight")
-	print("Automated Scar fight (%s): %.2fs; HP %d; spells %d; shuffles %d" % ["weapon only" if weapon_only else "full kit", elapsed, result.arthur_hp, result.deck.casts, result.deck.shuffles])
+	print("Automated Scar fight (%s): %.2fs; HP %d; spells %d; shuffles %d; weapon shots %d" % ["weapon only" if weapon_only else ("spells only" if spells_only else "mixed kit"), elapsed, result.arthur_hp, result.deck.casts, result.deck.shuffles, result.weapon_shots])
 	await capture("03-victory")
 	expect(battle.retry_encounter(), "The result menu restarts the entire encounter")
 	expect(battle.get_state().deck.casts == 0 and battle.get_state().spell_power == 0 and battle.get_state().shield == 0,
@@ -85,10 +93,17 @@ func _run() -> void:
 func cell_score(cell: Vector2i, state: Dictionary) -> float:
 	if cell.x < 0 or cell.x >= state.columns or cell.y < 0 or cell.y >= state.rows or cell == state.scar or state.broken.has(cell):
 		return 100000.0
+	if state.split_territories and cell.x >= state.columns / 2:
+		return 100000.0
 	for bomb: Dictionary in state.bombs:
 		if bomb.cell == cell:
 			return 100000.0
-	var goal_x := 2 if state.scar.x >= state.columns / 2.0 else 5
+	var goal_x := clampi(state.scar.x - 4, 0, state.columns / 2 - 1)
+	for card: Dictionary in state.deck.hand:
+		if card.get("effect", -1) == SpellCard.Effect.SLASH:
+			goal_x = state.columns / 2 - 1
+	if OS.get_cmdline_user_args().has("--weapon-only"):
+		goal_x = 1
 	var score := absf(cell.x - goal_x) + absf(cell.y - state.scar.y) * 2.0
 	if state.warning.cells.has(cell):
 		score += 80.0 if state.warning.remaining < 0.4 else 10.0
@@ -100,6 +115,19 @@ func cell_score(cell: Vector2i, state: Dictionary) -> float:
 		if absf(offset.cross(axis)) < 0.4 and offset.dot(axis) >= -0.3 and offset.dot(axis) < 3.0:
 			score += 100.0
 	return score
+
+func wants_cast(card: Dictionary, state: Dictionary) -> bool:
+	var offset: Vector2i = state.scar - state.arthur
+	match card.effect:
+		SpellCard.Effect.SLASH:
+			return offset.x > 0 and offset.x <= card.forward_tiles and absi(offset.y) <= card.area_radius
+		SpellCard.Effect.BLAST:
+			return absi(offset.x - card.forward_tiles) + absi(offset.y) <= card.area_radius
+		SpellCard.Effect.TRAP:
+			return absi(offset.x - card.forward_tiles) + absi(offset.y) <= 1
+		SpellCard.Effect.BOLT, SpellCard.Effect.BURST:
+			return offset.y == 0
+	return true
 
 func release_inputs() -> void:
 	for action in DIRECTIONS:

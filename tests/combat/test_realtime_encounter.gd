@@ -7,19 +7,40 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var arena = load("res://scenes/combat/arena.tscn").instantiate()
+	arena.get_node("Fighters/Arthur").spawn_cell = Vector2i(3, 2)
 	root.add_child(arena)
 	await process_frame
 	arena.start()
 	var initial: Dictionary = arena.get_state()
-	expect(initial.warning.kind == &"column_charge", "Scar opens with a full-column moving charge, not yesterday's lane shot")
+	expect(initial.warning.kind == &"scythe_sweep", "Scar opens with a telegraphed scythe arc, not another volley")
+	expect(initial.split_territories and initial.warning.cells.size() == 6, "The opening sweep threatens the front two columns across three rows")
 	var cells: Array = initial.warning.cells
 	Input.action_press(&"combat_up")
 	await frames(20)
 	Input.action_release(&"combat_up")
 	expect(arena.get_state().warning.cells == cells, "The announced spatial attack does not follow the player")
 	await frames(95)
-	expect(arena.get_state().scar.x != initial.scar.x, "Scar moves independently while carrying a damaging column across the board")
-	expect(arena.get_state().arthur_hp < initial.arthur_hp, "Standing in the charge path takes damage, even on a different row")
+	expect(arena.get_state().scar != initial.scar, "Scar patrols independently while the locked attack sequence runs")
+	arena.start()
+	await frames(100)
+	expect(arena.get_state().arthur_hp < initial.arthur_hp, "Staying at the front takes damage from the warned melee sweep")
+	arena.start()
+	Input.action_press(&"combat_shuffle")
+	await frames(2)
+	Input.action_release(&"combat_shuffle")
+	var shuffling: Dictionary = arena.get_state()
+	await frames(52)
+	var during: Dictionary = arena.get_state()
+	expect(during.chrono_remaining == 0 and during.deck.shuffle_remaining < shuffling.deck.shuffle_remaining,
+		"The standard loadout reloads in real time without a free time-stop artifact")
+	expect(during.scar != shuffling.scar and not during.fields.is_empty() and during.projectiles.is_empty(),
+		"Scar moves and slashes during shuffle without disguising the attack as bullets")
+	for frame in range(400):
+		var state: Dictionary = arena.get_state()
+		expect(state.scar.x >= 4, "Scar's independent patrol stays in enemy territory")
+		for cell: Vector2i in state.warning.cells:
+			expect(cell.x < 4, "All authored production warnings stay on Arthur's battlefield")
+		await physics_frame
 	arena.queue_free()
 	await process_frame
 	arena = load("res://scenes/combat/arena.tscn").instantiate()
@@ -50,13 +71,16 @@ func _run() -> void:
 	root.add_child(arena)
 	await process_frame
 	arena.start()
-	await frames(45)
+	await frames(30)
 	expect(arena.get_state().scar == Vector2i(6, 2) and not arena.get_state().broken.has(Vector2i(6, 2)),
-		"Announcing/resolving the charge's starting column does not break Scar's tile before he leaves")
+		"An announced volley does not move Scar or break his tile before the patrol interval")
+	await frames(15)
+	expect(arena.get_state().scar == Vector2i(6, 1) and arena.get_state().broken.has(Vector2i(6, 2)),
+		"Independent enemy steps obey the same cracked-tile rules as Arthur")
 	arena.queue_free()
 	await process_frame
 	if not failed:
-		print("PASS: Locked spatial warnings and independently moving column charge.")
+		print("PASS: Locked scythe attacks, independent territorial patrol and live shuffle pressure.")
 	quit(1 if failed else 0)
 
 func frames(count: int) -> void:

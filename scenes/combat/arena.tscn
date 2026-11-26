@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://scripts/combat/arena.gd" id="arena"]
 [ext_resource type="Script" path="res://scripts/combat/arena_board.gd" id="board"]
@@ -11,10 +11,8 @@
 [ext_resource type="Theme" path="res://assets/ui/demo_theme.tres" id="theme"]
 [ext_resource type="PackedScene" path="res://scenes/combat/projectile.tscn" id="projectile"]
 [ext_resource type="Script" path="res://scripts/combat/attack_pattern.gd" id="pattern"]
-[ext_resource type="Resource" path="res://resources/combat/scar_charge.tres" id="charge"]
 [ext_resource type="Resource" path="res://resources/combat/scar_rain.tres" id="rain"]
 [ext_resource type="Resource" path="res://resources/combat/scar_wave.tres" id="wave"]
-[ext_resource type="Resource" path="res://resources/combat/scar_vertical.tres" id="vertical"]
 [ext_resource type="Resource" path="res://resources/combat/scar_bombs.tres" id="bombs"]
 [ext_resource type="PackedScene" path="res://scenes/combat/bomb.tscn" id="bomb_scene"]
 [ext_resource type="Script" path="res://scripts/combat/enemy_sequence.gd" id="sequence"]
@@ -24,6 +22,14 @@
 [ext_resource type="Texture2D" path="res://resources/combat/presentation/cracked_floor.tres" id="cracked_floor"]
 [ext_resource type="Texture2D" path="res://assets/external/combat_polish/derived/broken_floor.png" id="broken_floor"]
 [ext_resource type="PackedScene" path="res://scenes/combat/effects/effects.tscn" id="effects"]
+[ext_resource type="Script" path="res://scripts/combat/combat_fields.gd" id="fields"]
+[ext_resource type="Script" path="res://scripts/combat/spatial_effects.gd" id="spatial"]
+[ext_resource type="Resource" path="res://resources/combat/scar_sweep.tres" id="sweep"]
+[ext_resource type="Resource" path="res://resources/combat/scar_eruption.tres" id="eruption"]
+[ext_resource type="Script" path="res://scripts/audio/battle_audio.gd" id="audio"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/sfx/gunshot.wav" id="gun"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/sfx/damagesound.wav" id="damage"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/sfx/button2.wav" id="cast"]
 
 [node name="Arena" type="Control"]
 layout_mode = 3
@@ -39,7 +45,7 @@ layout = ExtResource("layout")
 projectile_scene = ExtResource("projectile")
 bomb_scene = ExtResource("bomb_scene")
 loadout = ExtResource("loadout")
-patterns = Array[ExtResource("pattern")]([ExtResource("charge"), ExtResource("rain"), ExtResource("wave"), ExtResource("vertical"), ExtResource("bombs")])
+patterns = Array[ExtResource("pattern")]([ExtResource("sweep"), ExtResource("rain"), ExtResource("eruption"), ExtResource("wave"), ExtResource("bombs")])
 
 [node name="Board" type="Control" parent="."]
 texture_filter = 1
@@ -55,6 +61,7 @@ layout = ExtResource("layout")
 intact_texture = ExtResource("intact_floor")
 cracked_texture = ExtResource("cracked_floor")
 broken_texture = ExtResource("broken_floor")
+texture_tint = Color(0.3, 0.32, 0.34, 1)
 
 [node name="Fighters" type="Node2D" parent="."]
 y_sort_enabled = true
@@ -88,6 +95,12 @@ one_shot = true
 
 [node name="Bombs" type="Node2D" parent="."]
 
+[node name="Fields" type="Node" parent="."]
+script = ExtResource("fields")
+
+[node name="SpatialEffects" type="Node2D" parent="."]
+script = ExtResource("spatial")
+
 [node name="EnemySequence" type="Node" parent="."]
 script = ExtResource("sequence")
 
@@ -100,3 +113,18 @@ process_callback = 0
 one_shot = true
 
 [node name="Effects" parent="." instance=ExtResource("effects")]
+
+[node name="Audio" type="Node" parent="."]
+script = ExtResource("audio")
+
+[node name="Weapon" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("gun")
+volume_db = -18.0
+
+[node name="Damage" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("damage")
+volume_db = -12.0
+
+[node name="Cast" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("cast")
+volume_db = -14.0

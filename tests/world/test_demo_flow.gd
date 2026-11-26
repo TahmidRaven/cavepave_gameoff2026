@@ -19,10 +19,10 @@ func _run() -> void:
 		"Arthur, Ker and exploration Scar move down one 50px ground tile, without changing their horizontal placement")
 	for marker in demo.get_node("Spawns").get_children():
 		expect(marker.position.y == 710, "Every exploration entry/return spawn uses the lowered ground line")
-	expect(demo.movement_bounds == Rect2(70, 685, 1140, 55), "Exploration movement bounds follow the 50px shift without narrowing the walking area")
+	expect(demo.movement_bounds == Rect2(70, 180, 1660, 740), "Native village supports two-dimensional exploration across the full authored room")
 	expect(demo.get_node("UI/Battle/Arena/Fighters/Arthur").spawn_cell == Vector2i(1, 2) and demo.get_node("UI/Battle/Arena/Fighters/Scar").spawn_cell == Vector2i(6, 2),
 		"The requested visual placement change does not move either battle-grid spawn")
-	expect(initial.music.track.ends_with("titlescreen.mp3") and initial.music.playing, "The supplied title music plays")
+	expect(initial.music.track.ends_with("firstbiome.ogg") and initial.music.playing, "The new supplied village music plays")
 	expect(control_hints(demo).size() == 1, "Exploration controls appear once, inside dialogue")
 	for hint in control_hints(demo):
 		expect(hint.get_theme_color("font_color") == Color.WHITE, "The reviewed exploration controls remain white")
@@ -93,11 +93,11 @@ func _run() -> void:
 	expect(demo.get_demo_state().music.muted, "Supplied music can be muted")
 	demo.set_music_muted(false)
 	await walk_right(demo, 1080.0)
-	expect(prompts(demo) == ["Press E to enter the forest."], "The village exit has a contextual Press E prompt")
+	expect(prompts(demo) == ["Press E · Forest"], "The village exit has a contextual Press E prompt")
 	expect(Rect2(Vector2.ZERO, Vector2(1280, 720)).encloses(demo.get_node("UI/InteractionPrompt").get_global_rect()), "The nearby prompt stays on screen at the right-side exit")
 	expect(demo.interact(), "The trail enters the forest")
 	expect(demo.get_demo_state().arthur_position.y == 710, "The forest entry preserves the lowered exploration placement")
-	expect(prompts(demo) == ["Press E to return to the village."], "Zone changes refresh prompts synchronously")
+	expect(prompts(demo) == ["Press E · Village"], "Zone changes refresh prompts synchronously")
 	expect(Rect2(Vector2.ZERO, Vector2(1280, 720)).encloses(demo.get_node("UI/InteractionPrompt").get_global_rect()), "The nearby prompt stays on screen at the left-side exit")
 	expect(demo.interact() and demo.get_demo_state().zone == &"village", "The forest entrance still returns to the village")
 	expect(demo.get_demo_state().arthur_position.y == 710, "Returning to the village does not reset the old vertical position")
@@ -112,10 +112,8 @@ func _run() -> void:
 	expect(prompts(demo).is_empty() and control_hints(demo).size() == 1, "Scar dialogue hides the world prompt and shows conversation controls")
 	demo.advance_dialogue()
 	await capture("02-forest-dialogue")
-	if DisplayServer.get_name() != "headless":
-		await RenderingServer.frame_post_draw
-		var image := root.get_texture().get_image()
-		expect(image.get_region(Rect2i(4, 610, 16, 32)).get_data() == image.get_region(Rect2i(4, 760, 16, 32)).get_data(), "The forest floor continues beneath dialogue without a village road band")
+	expect(demo.get_node("Exploration/Forest/Ground") is TileMapLayer,
+		"The forest uses editable native tiles instead of the previous corridor floor band")
 	demo.queue_free()
 	await process_frame
 	await create_timer(0.1, true, false, true).timeout

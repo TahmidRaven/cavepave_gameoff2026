@@ -1,0 +1,34 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/lumen_fly_sprites/pixil_frame_0.png" id="1_giu85"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/lumen_fly_sprites/pixil_frame_1.png" id="2_a3ju6"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/lumen_fly_sprites/pixil_frame_2.png" id="3_kfbus"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/lumen_fly_sprites/pixil_frame_3.png" id="4_862dl"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/lumen_fly_sprites/pixil_frame_4.png" id="5_2d1ju"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/lumen_fly_sprites/pixil_frame_5.png" id="6_vy4nw"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_giu85")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_a3ju6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_kfbus")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_862dl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_2d1ju")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_vy4nw")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 9.0
+}]

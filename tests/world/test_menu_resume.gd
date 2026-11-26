@@ -95,7 +95,11 @@ func _run() -> void:
 	press_key(KEY_SPACE, true)
 	await frames(30)
 	press_key(KEY_SPACE, false)
-	expect(game.get_demo_state().battle.scar_hp < resumed.battle.scar_hp and game.get_demo_state().battle.deck.shuffles == 0,
+	var fired := false
+	for shot: Dictionary in game.get_demo_state().battle.projectiles:
+		if shot.team == 0:
+			fired = true
+	expect(fired and game.get_demo_state().battle.deck.shuffles == 0,
 		"Fresh Space fires normally after release, without a shuffle or encounter reset")
 	await capture("03-resumed-combat")
 	screen.queue_free()

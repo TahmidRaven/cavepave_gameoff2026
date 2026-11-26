@@ -9,6 +9,7 @@ func _run() -> void:
 	var arena = load("res://scenes/combat/arena.tscn").instantiate()
 	var wave = arena.patterns[0].duplicate()
 	wave.shape = 2
+	wave.warning_seconds = 0.7
 	arena.patterns.assign([wave])
 	root.add_child(arena)
 	await process_frame
@@ -38,10 +39,12 @@ func _run() -> void:
 		expect(arena.get_state().warning.kind == &"vertical_swords", "Vertical attacks warn whole columns before launch")
 		await frames(45)
 		shots = arena.get_state().projectiles
-		expect(shots.size() == 4, "Alternating columns receive projectiles from the top and bottom")
+		expect(shots.size() == 2, "Alternating allied columns receive projectiles from the top and bottom")
 		for shot: Dictionary in shots:
 			expect(shot.direction.x == 0 and absi(shot.direction.y) == 1, "Vertical shots travel on their authored cardinal axis")
 		arena.get_node("Fighters/Arthur").spawn_cell = Vector2i(1, 0)
+		arena.loadout = arena.loadout.duplicate()
+		arena.loadout.shuffle_freeze_seconds = 1.0
 		arena.start()
 		await frames(45)
 		Input.action_press(&"combat_shuffle")
@@ -64,7 +67,7 @@ func _run() -> void:
 		await process_frame
 		arena.start()
 		await frames(45)
-		expect(arena.get_state().bombs.size() == 6, "Scar plants neutral destructible bombs on both outside rows")
+		expect(arena.get_state().bombs.size() == 4, "Scar plants neutral destructible bombs on the two outside allied rows")
 		Input.action_press(&"combat_up")
 		await frames(15)
 		Input.action_release(&"combat_up")

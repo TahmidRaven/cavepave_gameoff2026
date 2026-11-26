@@ -7,6 +7,7 @@ signal fired
 @export var native_facing_left := false
 @export var firing_clip: StringName = &""
 @export var firing_frame := -1
+@export var clip_anchors: Dictionary = {}
 
 @onready var _sprite: AnimatedSprite2D = $Sprite
 var sprite_frames: SpriteFrames:
@@ -42,6 +43,7 @@ func _on_frame_changed() -> void:
 
 func _update_anchor() -> void:
 	var anchor := ranged_anchor if _sprite.animation == &"ranged" else ground_anchor
+	anchor = clip_anchors.get(_sprite.animation, anchor)
 	_sprite.flip_h = _facing_left != native_facing_left
 	if _sprite.flip_h:
 		anchor.x = sprite_frames.get_frame_texture(_sprite.animation, 0).get_width() - anchor.x

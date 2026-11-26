@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BattleBiome" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/forest.tscn" id="1_llkyl"]
+[ext_resource type="Texture2D" path="res://resources/combat/presentation/cracked_floor.tres" id="2_ft031"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/village_set/pixil_frame_0.png" id="3_8b3id"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/music/raze.ogg" id="4_klaeb"]
+[ext_resource type="Script" path="res://scripts/combat/battle_biome.gd" id="5_f5wdq"]
+
+[resource]
+script = ExtResource("5_f5wdq")
+display_name = "Fluttering Grove"
+backdrop = ExtResource("1_llkyl")
+intact_tile = ExtResource("3_8b3id")
+cracked_tile = ExtResource("2_ft031")
+music = ExtResource("4_klaeb")

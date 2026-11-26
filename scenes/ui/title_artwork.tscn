@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cavepave/title_screen/title_screen_backdrop/pixil_layer_0.png" id="1_n4rsj"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/title_screen/title_screen_backdrop/pixil_layer_1.png" id="2_j7fkv"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/title_screen/title_screen_backdrop/pixil_layer_2.png" id="3_4xfsv"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/title_screen/title_screen_backdrop/pixil_layer_3.png" id="4_v5vfq"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/title_screen/title_screen_backdrop/pixil_layer_4.png" id="5_r12ng"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/title_screen/title_screen_backdrop/pixil_layer_5.png" id="6_yq563"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/title_screen/title_screen_backdrop/pixil_layer_7.png" id="7_x6n3g"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/title_screen/title_screen_backdrop/pixil_layer_8.png" id="8_b2vgu"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/title_screen/title_screen_backdrop/pixil_layer_9.png" id="9_pne2s"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/title_screen/title_screen_backdrop/pixil_layer_10.png" id="10_oxx7t"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/title_screen/title_screen_backdrop/pixil_layer_13.png" id="11_nq6ii"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/title_screen/title_screen_menu/pixil_layer_0.png" id="12_1hxal"]
+[ext_resource type="Script" path="res://scripts/environments/ambient_particles.gd" id="13_exgwk"]
+
+[node name="TitleArtwork" type="Node2D" unique_id=857355537]
+texture_filter = 1
+position = Vector2(0, 72)
+scale = Vector2(2, 2)
+
+[node name="Layer0" type="Sprite2D" parent="." unique_id=1217512750]
+texture = ExtResource("1_n4rsj")
+centered = false
+
+[node name="Layer1" type="Sprite2D" parent="." unique_id=1685182216]
+texture = ExtResource("2_j7fkv")
+centered = false
+
+[node name="Layer2" type="Sprite2D" parent="." unique_id=1282030419]
+texture = ExtResource("3_4xfsv")
+centered = false
+
+[node name="Layer3" type="Sprite2D" parent="." unique_id=102030664]
+texture = ExtResource("4_v5vfq")
+centered = false
+
+[node name="Layer4" type="Sprite2D" parent="." unique_id=978227102]
+texture = ExtResource("5_r12ng")
+centered = false
+
+[node name="Layer5" type="Sprite2D" parent="." unique_id=1601761277]
+texture = ExtResource("6_yq563")
+centered = false
+
+[node name="Layer7" type="Sprite2D" parent="." unique_id=1365940226]
+modulate = Color(1, 1, 1, 0.25)
+texture = ExtResource("7_x6n3g")
+centered = false
+
+[node name="Layer8" type="Sprite2D" parent="." unique_id=1777169595]
+modulate = Color(1, 1, 1, 0.25)
+texture = ExtResource("8_b2vgu")
+centered = false
+
+[node name="Layer9" type="Sprite2D" parent="." unique_id=690852439]
+texture = ExtResource("9_pne2s")
+centered = false
+
+[node name="Layer10" type="Sprite2D" parent="." unique_id=1307200656]
+texture = ExtResource("10_oxx7t")
+centered = false
+
+[node name="Layer13" type="Sprite2D" parent="." unique_id=1828877425]
+texture = ExtResource("11_nq6ii")
+centered = false
+
+[node name="ArtistLogo" type="Sprite2D" parent="." unique_id=86690499]
+texture = ExtResource("12_1hxal")
+centered = false
+
+[node name="Motes" type="Node2D" parent="." unique_id=1597124540]
+script = ExtResource("13_exgwk")
+region = Rect2(0, 0, 640, 360)
+velocity = Vector2(4, -8)
+particle_scale = 0.7
+tint = Color(1, 0.9, 0.6, 0.4)

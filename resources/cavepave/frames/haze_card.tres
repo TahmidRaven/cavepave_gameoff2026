@@ -1,0 +1,38 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cavepave/combat_cards/haze_combat_card/pixil_frame_0.png" id="1_g1yy2"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/combat_cards/haze_combat_card/pixil_frame_1.png" id="2_prgne"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/combat_cards/haze_combat_card/pixil_frame_2.png" id="3_g14x8"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/combat_cards/haze_combat_card/pixil_frame_3.png" id="4_5grrf"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/combat_cards/haze_combat_card/pixil_frame_4.png" id="5_i8mvg"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/combat_cards/haze_combat_card/pixil_frame_5.png" id="6_s0arc"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/combat_cards/haze_combat_card/pixil_frame_6.png" id="7_4lqia"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_g1yy2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_prgne")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_g14x8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_5grrf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_i8mvg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_s0arc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_4lqia")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 12.0
+}]

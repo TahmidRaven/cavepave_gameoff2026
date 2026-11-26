@@ -3,7 +3,78 @@
 Requested target: browser-playable ZIP, not a Windows download. Building a package
 does not authorize uploading or publishing it to itch.io.
 
-## Current HTML5 package
+## Current Cave Pave playable demo
+
+- **ZIP:** `builds/CavePave-playable-demo-2026-11-26-html5.zip` — **29,645,429 bytes**.
+- **SHA-256:** `8a458d1e840c7827cf2ed7156eb4a29a5ece0de60a94137f5fe80e29339984b6`.
+- **Manifest:** `builds/CavePave-playable-demo-2026-11-26-html5.build.json` records
+  the exact source/runtime hashes, isolated source snapshot, base commit, test
+  commands/results and exported-file hashes. This includes the current uncommitted
+  game work; no commit, push or publication was performed.
+- Keeps current artist animations for later replacement. Includes all five rooms,
+  current combat, leaf shaders, **46 leaves per outdoor room**, and the full-width
+  opaque dialogue backing that prevents foreground trees showing through the dock.
+- Fresh isolated Godot 4.7.2 import and single-threaded Compatibility Web export
+  complete without warnings/errors. Import makes no source metadata changes.
+  **22/22 regression suites pass from the snapshot.** Three additional rendered
+  suites run against the **actual exported PCK**: main menu/credits/Ker startup,
+  dialogue/tree occlusion and foliage GPU motion/pause/alpha checks.
+- ZIP CRC/root layout pass. Thirteen root files include the nine runtime companions,
+  credits, Godot MIT notice, original Kenney license and launch/control instructions.
+  The animation review catalogue, tests and authoring tools are not shipped in the game.
+- Logs/captures: `builds/CavePave-playable-demo-2026-11-26-html5-qa/`.
+  Known accelerated native ObjectDB/resource teardown warnings remain recorded.
+  Exported-PCK checks are native, not a full WebAssembly/hosted-iframe playthrough;
+  human audio/balance and final redistribution approval remain separate checks.
+- Rebuild without overwriting an existing package:
+  `python tools/build_playable_demo.py --name CavePave-playable-demo-2026-11-26-html5-v2`.
+  Earlier ZIPs/manifests are preserved. Nothing has been uploaded to itch.io.
+
+## Previous Cave Pave leaf shader preview
+
+- **ZIP:** `builds/CavePave-leaf-shader-preview-2026-11-26-html5.zip` — **29,644,681 bytes**.
+- **SHA-256:** `3950c419e64f6f2b42c281f7019447b7481a89f61a20fad24257fe1ef39eecdb`.
+- Matching `.build.json` records the current uncommitted runtime sources, including
+  `shaders/`, and **21 passing headless suites**. Web export has no warnings/errors;
+  ZIP CRC and root layout pass. The previous world-preview ZIP remains unchanged.
+- Adds independently timed canopy sway/dappled light, fixed roots/trunks,
+  tumbling leaves and the supplied leaf shadows. Menus, hidden rooms and paused
+  combat freeze the shader clocks. Active battle scenery animates separately.
+- Actual Compatibility GPU tests verify changing canopy pixels, byte-identical
+  stationary trunk/root pixels and correct faded alpha. Real-game eight-second
+  village/grove recordings: `builds/CavePave-leaf-shaders.mp4` / `.gif`.
+- Logs: `builds/foliage-test-logs/`. Known headless/native shutdown resource warnings
+  remain; no new browser gameplay, human audio/balance or hosted iframe sign-off.
+  No upload/publication or final asset redistribution approval.
+
+## Previous Cave Pave world preview
+
+- **ZIP:** `builds/CavePave-world-preview-2026-11-26-html5.zip` — **29,641,759 bytes**.
+- **SHA-256:** `268f84c6664ea4c69da79ef12f9bf6ec730d2827bec9c0bcf915bcf88a3ddd6a`.
+- **Manifest:** `builds/CavePave-world-preview-2026-11-26-html5.build.json` records
+  the exact runtime-file hashes, source fingerprint, base commit and test results.
+  This preview is built from the current **uncommitted working tree**, not a clean
+  Git snapshot. It contains both the spatial-spell work and November 26 scene work.
+- Original title layers/START/gear, five connected native rooms, camera follow,
+  leaf/mote effects, updated Arthur/Ker, Haze/Thrantis presentation, speaker portraits,
+  entry banners, biome terrain/music/ambience and movement-driven footstep/combat SFX.
+  Haze and Thrantis reuse the existing encounter mechanics, not distinct new boss AI.
+- Matching Godot 4.7.2 single-threaded Compatibility Web export completes without
+  warnings/errors. ZIP CRC/root layout and all 300 handoff manifest hashes pass.
+  Credits, Godot MIT and original Kenney license notices are included at ZIP root.
+- **20/20 headless suites pass**, including a full five-room actual-input round
+  trip and battle returns. Native rendered room/menu checks and normal-speed
+  spell-only Scar victory/retry/defeat pass (18.23s, 22 casts, three shuffles,
+  zero weapon shots). Captures: `builds/cavepave-captures/`.
+- The final export starts over localhost in the in-app browser, creates a live
+  1000×700 canvas and reports no console warnings/errors. Browser screenshots
+  could not be obtained because the desktop tab was not visible; this is a startup
+  smoke check, not a Web gameplay, hosted iframe or actual OS-focus sign-off.
+- Accelerated native tests/PCK teardown retain ObjectDB/resource-in-use warnings;
+  logs remain in `builds/cavepave-test-logs/`. No human audio/balance or final asset
+  redistribution approval is implied. **Nothing was uploaded or published.**
+
+## Previous menu resume HTML5 package
 
 - **ZIP:** `builds/SHIFT-menu-resume-34755bc-html5.zip` — **18,474,906 bytes**.
 - **SHA-256:** `3a5933a7e308fecc8ddf22c7d5470cd32cf786499bb1b40cdcc766f6d8a89fd6`.

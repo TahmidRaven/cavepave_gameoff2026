@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 signal state_changed(previous_state: int, current_state: int)
+signal footstep
 
 enum State { IDLE, WALK, RUN, JUMP }
 
@@ -19,12 +20,18 @@ var state: State = State.IDLE
 var is_airborne := false
 var jump_height := 0.0
 var jump_velocity := 0.0
+var _step_distance := 0.0
+var _footsteps: AudioStreamPlayer
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var ground_shadow: Polygon2D = $GroundShadow
 @onready var sprite_rest_position: Vector2 = animated_sprite.position
 
 func _ready() -> void:
+	_footsteps = AudioStreamPlayer.new()
+	_footsteps.stream = preload("res://assets/cavepave/sfx/footstep_oneshot.wav")
+	_footsteps.volume_db = -15
+	add_child(_footsteps)
 	update_visuals()
 
 func _physics_process(delta: float) -> void:
@@ -34,8 +41,16 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump"):
 		start_jump()
 	update_jump(delta)
+	var before := global_position
 	move_and_slide()
 	clamp_to_movement_bounds()
+	if not is_airborne:
+		_step_distance += global_position.distance_to(before)
+		if _step_distance >= 48:
+			_step_distance = 0
+			_footsteps.pitch_scale = 1.08 if running else 1.0
+			_footsteps.play()
+			footstep.emit()
 	update_state(running)
 	update_visuals()
 
@@ -43,6 +58,11 @@ func update_velocity(direction: Vector2, running: bool, delta: float) -> void:
 	var speed := run_speed if running else walk_speed
 	var rate := braking if direction.is_zero_approx() else acceleration
 	velocity = velocity.move_toward(direction * speed, rate * delta)
+
+func _exit_tree() -> void:
+	if is_instance_valid(_footsteps):
+		_footsteps.stop()
+		_footsteps.stream = null
 
 func start_jump() -> void:
 	if is_airborne:

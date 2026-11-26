@@ -1,0 +1,182 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/environments/canopy_wind.gd" id="wind_script"]
+[ext_resource type="Material" path="res://resources/cavepave/materials/canopy_wind.tres" id="wind_material"]
+[ext_resource type="Material" path="res://resources/cavepave/materials/falling_leaf.tres" id="leaf_material"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_one_shadow.png" id="shadow_one"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_two_shadow.png" id="shadow_two"]
+
+[ext_resource type="Script" path="res://scripts/environments/exploration_room.gd" id="1_f3k41"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/music/firstbiome.ogg" id="2_w5gaw"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/sfx/ambient_biome1.ogg" id="3_k35kg"]
+[ext_resource type="Script" path="res://scripts/environments/world_exit.gd" id="4_dq8c5"]
+[ext_resource type="TileSet" path="res://resources/cavepave/tiles/village.tres" id="5_levu1"]
+[ext_resource type="Script" path="res://scripts/environments/ambient_particles.gd" id="6_hd8as"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_one.png" id="7_1r5dg"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_two.png" id="8_tfuyl"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/props/forest_assets/tree_1.png" id="9_yyguj"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/props/forest_assets/tree_2.png" id="10_1u86o"]
+[ext_resource type="SpriteFrames" path="res://resources/cavepave/frames/haze.tres" id="11_8urfd"]
+[ext_resource type="Script" path="res://scripts/environments/ambient_motion.gd" id="12_oj0lq"]
+[ext_resource type="SpriteFrames" path="res://resources/cavepave/frames/lumen.tres" id="13_dp780"]
+[ext_resource type="Script" path="res://scripts/environments/portal_marker.gd" id="14_7pdv6"]
+[ext_resource type="FontFile" path="res://assets/fonts/m5x7.ttf" id="15_6xej3"]
+
+[sub_resource type="Resource" id="Resource_oed0j"]
+script = ExtResource("4_dq8c5")
+label = "Village"
+position = Vector2(90, 710)
+radius = 130.0
+destination = &"village"
+arrival = Vector2(1080, 710)
+
+[sub_resource type="Resource" id="Resource_w1tah"]
+script = ExtResource("4_dq8c5")
+label = "Cave"
+position = Vector2(1550, 350)
+destination = &"cave"
+arrival = Vector2(700, 640)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a5b32"]
+size = Vector2(28, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8khuq"]
+size = Vector2(28, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t4pae"]
+size = Vector2(28, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bcsci"]
+size = Vector2(28, 22)
+
+[node name="Forest" type="Node2D" unique_id=2016020169]
+y_sort_enabled = true
+texture_filter = 1
+script = ExtResource("1_f3k41")
+display_name = "Fluttering Grove"
+music = ExtResource("2_w5gaw")
+ambience = ExtResource("3_k35kg")
+exits = Array[ExtResource("4_dq8c5")]([SubResource("Resource_oed0j"), SubResource("Resource_w1tah")])
+canopy_paths = Array[NodePath]([NodePath("CanopyWest/Sprite"), NodePath("CanopyEast/Sprite")])
+encounter_id = &"haze"
+encounter_position = Vector2(1450, 510)
+
+[node name="Backdrop" type="Polygon2D" parent="." unique_id=550630885]
+z_index = -20
+color = Color(0.1882353, 0.13333334, 0.08235294, 1)
+polygon = PackedVector2Array(-2048, -2048, 4096, -2048, 4096, 4096, -2048, 4096)
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=76090532]
+z_index = -10
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAAABAAAAAQAAAAAAAAACAAAAAQAAAAAAAAADAAAAAQAAAAAAAAAEAAAAAQAAAAAAAAAFAAAAAQAAAAAAAAAGAAAAAQAAAAAAAAAHAAAAAQAAAAAAAAAIAAAAAQAAAAAAAAAJAAAAAQAAAAAAAAAKAAAAAQAAAAAAAAALAAAAAQAAAAAAAAAMAAAAAQAAAAAAAAANAAAAAQAAAAAAAAAOAAAAAQAAAAAAAAAPAAAAAQAAAAAAAAAQAAAAAQAAAAAAAAARAAAAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAGAAEAAQAAAAAAAAAHAAEAAQAAAAAAAAAIAAEAAQAAAAAAAAAJAAEAAQAAAAAAAAAKAAEAAQAAAAAAAAALAAEAAQAAAAAAAAAMAAEAAQAAAAAAAAANAAEAAQAAAAAAAAAOAAEAAQAAAAAAAAAPAAEAAQAAAAAAAAAQAAEAAQAAAAAAAAARAAEAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAACAAIAAQAAAAAAAAADAAIAAQAAAAAAAAAEAAIAAQAAAAAAAAAFAAIAAQAAAAAAAAAGAAIAAQAAAAAAAAAHAAIAAQAAAAAAAAAIAAIAAQAAAAAAAAAJAAIAAQAAAAAAAAAKAAIAAQAAAAAAAAALAAIAAQAAAAAAAAAMAAIAAQAAAAAAAAANAAIAAQAAAAAAAAAOAAIAAQAAAAAAAAAPAAIAAQAAAAAAAAAQAAIAAQAAAAAAAAARAAIAAQAAAAAAAAAAAAMAAQAAAAAAAAABAAMAAQAAAAAAAAACAAMAAQAAAAAAAAADAAMAAQAAAAAAAAAEAAMAAQAAAAAAAAAFAAMAAQAAAAAAAAAGAAMAAQAAAAAAAAAHAAMAAQAAAAAAAAAIAAMAAQAAAAAAAAAJAAMAAQAAAAAAAAAKAAMAAQAAAAAAAAALAAMAAQAAAAAAAAAMAAMAAQAAAAAAAAANAAMAAQAAAAAAAAAOAAMAAAAAAAAAAAAPAAMAAAAAAAAAAAAQAAMAAQAAAAAAAAARAAMAAQAAAAAAAAAAAAQAAQAAAAAAAAABAAQAAQAAAAAAAAACAAQAAQAAAAAAAAADAAQAAQAAAAAAAAAEAAQAAQAAAAAAAAAFAAQAAQAAAAAAAAAGAAQAAQAAAAAAAAAHAAQAAQAAAAAAAAAIAAQAAQAAAAAAAAAJAAQAAQAAAAAAAAAKAAQAAQAAAAAAAAALAAQAAQAAAAAAAAAMAAQAAQAAAAAAAAANAAQAAQAAAAAAAAAOAAQAAAAAAAAAAAAPAAQAAAAAAAAAAAAQAAQAAQAAAAAAAAARAAQAAQAAAAAAAAAAAAUAAQAAAAAAAAABAAUAAQAAAAAAAAACAAUAAQAAAAAAAAADAAUAAQAAAAAAAAAEAAUAAQAAAAAAAAAFAAUAAQAAAAAAAAAGAAUAAQAAAAAAAAAHAAUAAQAAAAAAAAAIAAUAAQAAAAAAAAAJAAUAAQAAAAAAAAAKAAUAAQAAAAAAAAALAAUAAQAAAAAAAAAMAAUAAQAAAAAAAAANAAUAAQAAAAAAAAAOAAUAAAAAAAAAAAAPAAUAAAAAAAAAAAAQAAUAAQAAAAAAAAARAAUAAQAAAAAAAAAAAAYAAAAAAAAAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAADAAYAAAAAAAAAAAAEAAYAAAAAAAAAAAAFAAYAAAAAAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAAAAAAAAAAIAAYAAAAAAAAAAAAJAAYAAAAAAAAAAAAKAAYAAAAAAAAAAAALAAYAAAAAAAAAAAAMAAYAAAAAAAAAAAANAAYAAAAAAAAAAAAOAAYAAAAAAAAAAAAPAAYAAAAAAAAAAAAQAAYAAAAAAAAAAAARAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAABAAcAAAAAAAAAAAACAAcAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAcAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAcAAAAAAAAAAAAJAAcAAAAAAAAAAAAKAAcAAAAAAAAAAAALAAcAAAAAAAAAAAAMAAcAAAAAAAAAAAANAAcAAAAAAAAAAAAOAAcAAAAAAAAAAAAPAAcAAAAAAAAAAAAQAAcAAAAAAAAAAAARAAcAAAAAAAAAAAAAAAgAAQAAAAAAAAABAAgAAQAAAAAAAAACAAgAAQAAAAAAAAADAAgAAQAAAAAAAAAEAAgAAQAAAAAAAAAFAAgAAQAAAAAAAAAGAAgAAQAAAAAAAAAHAAgAAQAAAAAAAAAIAAgAAQAAAAAAAAAJAAgAAQAAAAAAAAAKAAgAAQAAAAAAAAALAAgAAQAAAAAAAAAMAAgAAQAAAAAAAAANAAgAAQAAAAAAAAAOAAgAAAAAAAAAAAAPAAgAAAAAAAAAAAAQAAgAAQAAAAAAAAARAAgAAQAAAAAAAAAAAAkAAQAAAAAAAAABAAkAAQAAAAAAAAACAAkAAQAAAAAAAAADAAkAAQAAAAAAAAAEAAkAAQAAAAAAAAAFAAkAAQAAAAAAAAAGAAkAAQAAAAAAAAAHAAkAAQAAAAAAAAAIAAkAAQAAAAAAAAAJAAkAAQAAAAAAAAAKAAkAAQAAAAAAAAALAAkAAQAAAAAAAAAMAAkAAQAAAAAAAAANAAkAAQAAAAAAAAAOAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAQAAkAAQAAAAAAAAARAAkAAQAAAAAAAAA=")
+tile_set = ExtResource("5_levu1")
+
+[node name="Leaves" type="Node2D" parent="." unique_id=2000706618]
+material = ExtResource("leaf_material")
+z_index = 20
+script = ExtResource("6_hd8as")
+textures = Array[Texture2D]([ExtResource("7_1r5dg"), ExtResource("8_tfuyl")])
+shadow_textures = Array[Texture2D]([ExtResource("shadow_one"), ExtResource("shadow_two")])
+amount = 46
+
+[node name="NorthTree" type="Node2D" parent="." unique_id=458874024]
+position = Vector2(300, 470)
+scale = Vector2(2, 2)
+
+[node name="Sprite" type="Sprite2D" parent="NorthTree" unique_id=1520877985]
+material = ExtResource("wind_material")
+script = ExtResource("wind_script")
+position = Vector2(-100, -241)
+texture = ExtResource("9_yyguj")
+centered = false
+
+[node name="Footprint" type="StaticBody2D" parent="NorthTree" unique_id=1371023958]
+position = Vector2(0, -10)
+
+[node name="Collision" type="CollisionShape2D" parent="NorthTree/Footprint" unique_id=988625493]
+shape = SubResource("RectangleShape2D_a5b32")
+
+[node name="NorthEastTree" type="Node2D" parent="." unique_id=911264062]
+position = Vector2(980, 430)
+scale = Vector2(2, 2)
+
+[node name="Sprite" type="Sprite2D" parent="NorthEastTree" unique_id=503913493]
+material = ExtResource("wind_material")
+script = ExtResource("wind_script")
+position = Vector2(-106.5, -244)
+texture = ExtResource("10_1u86o")
+centered = false
+
+[node name="Footprint" type="StaticBody2D" parent="NorthEastTree" unique_id=676148220]
+position = Vector2(0, -10)
+
+[node name="Collision" type="CollisionShape2D" parent="NorthEastTree/Footprint" unique_id=1933105456]
+shape = SubResource("RectangleShape2D_8khuq")
+
+[node name="CanopyWest" type="Node2D" parent="." unique_id=1348701200]
+position = Vector2(450, 1000)
+scale = Vector2(2, 2)
+
+[node name="Sprite" type="Sprite2D" parent="CanopyWest" unique_id=1564950913]
+material = ExtResource("wind_material")
+script = ExtResource("wind_script")
+position = Vector2(-100, -241)
+texture = ExtResource("9_yyguj")
+centered = false
+
+[node name="Footprint" type="StaticBody2D" parent="CanopyWest" unique_id=852788932]
+position = Vector2(0, -10)
+
+[node name="Collision" type="CollisionShape2D" parent="CanopyWest/Footprint" unique_id=2003798295]
+shape = SubResource("RectangleShape2D_t4pae")
+
+[node name="CanopyEast" type="Node2D" parent="." unique_id=909312865]
+position = Vector2(1500, 1000)
+scale = Vector2(2, 2)
+
+[node name="Sprite" type="Sprite2D" parent="CanopyEast" unique_id=1633914892]
+material = ExtResource("wind_material")
+script = ExtResource("wind_script")
+position = Vector2(-106.5, -244)
+texture = ExtResource("10_1u86o")
+centered = false
+
+[node name="Footprint" type="StaticBody2D" parent="CanopyEast" unique_id=707864142]
+position = Vector2(0, -10)
+
+[node name="Collision" type="CollisionShape2D" parent="CanopyEast/Footprint" unique_id=329385634]
+shape = SubResource("RectangleShape2D_bcsci")
+
+[node name="Haze" type="Node2D" parent="." unique_id=1206866285]
+position = Vector2(1450, 510)
+scale = Vector2(1.5, 1.5)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Haze" unique_id=907154940]
+position = Vector2(-50, -96)
+sprite_frames = ExtResource("11_8urfd")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+
+[node name="Lumen" type="Node2D" parent="." unique_id=1900584375]
+position = Vector2(650, 510)
+script = ExtResource("12_oj0lq")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Lumen" unique_id=546340319]
+position = Vector2(-65, -60)
+sprite_frames = ExtResource("13_dp780")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+
+[node name="VillageGate" type="Node2D" parent="." unique_id=1668358571]
+position = Vector2(90, 710)
+script = ExtResource("14_7pdv6")
+caption = "Village"
+font = ExtResource("15_6xej3")
+
+[node name="CaveGate" type="Node2D" parent="." unique_id=154360774]
+position = Vector2(1550, 350)
+script = ExtResource("14_7pdv6")
+font = ExtResource("15_6xej3")

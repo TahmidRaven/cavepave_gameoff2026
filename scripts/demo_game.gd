@@ -5,11 +5,7 @@ extends Node2D
 @export var victory_line: DialogueLine
 @export var return_line: DialogueLine
 @export var movement_bounds := Rect2(70, 635, 1140, 55)
-@export var village_exit_x := 1040.0
-@export var forest_exit_x := 210.0
 @export var scar_interaction_radius := 150.0
-@export_file("*.mp3") var title_music := "res://assets/audio/titlescreen.mp3"
-@export_file("*.mp3") var field_music := "res://assets/audio/predemo.mp3"
 
 var _mode: StringName = &"dialogue"
 var _zone: StringName = &"village"
@@ -26,11 +22,18 @@ var _resume_input_frame := -1
 @onready var _battle = $UI/Battle
 @onready var _prompt: Label = %InteractionPrompt
 @onready var _music: AudioStreamPlayer = $Music
+@onready var _ambience: AudioStreamPlayer = $Ambience
+@onready var _camera: Camera2D = $Exploration/Arthur/Camera
+var _rooms: Dictionary = {}
+var _room: ExplorationRoom
+var _opponent: StringName = &"scar"
 
 func _ready() -> void:
 	get_window().theme = preload("res://assets/ui/demo_theme.tres")
+	for child in $Exploration.get_children():
+		if child is ExplorationRoom:
+			_rooms[StringName(child.name.to_lower())] = child
 	$Exploration/Village/Ker.face_left(true)
-	_play_music(title_music)
 	_dialogue.finished.connect(_on_dialogue_finished)
 	_battle.return_requested.connect(_on_battle_return)
 	_set_zone(&"village", $Spawns/VillageStart.position)
@@ -58,18 +61,22 @@ func set_menu_suspended(value: bool) -> void:
 		_arthur.set_physics_process(_resume_blocked_actions.is_empty())
 	process_mode = Node.PROCESS_MODE_DISABLED if value else Node.PROCESS_MODE_INHERIT
 	_music.stream_paused = value
+	_ambience.stream_paused = value
+	for player in find_children("*", "AudioStreamPlayer", true, false):
+		player.stream_paused = value
 	$Exploration.visible = not value
 	$UI.visible = not value
 
 func set_music_muted(muted: bool) -> void:
 	_music_muted = muted
 	_music.volume_db = -80.0 if muted else -12.0
+	_ambience.volume_db = -80.0 if muted else -22.0
 
 func _play_music(path: String) -> void:
 	if _music_track == path:
 		return
 	_music_track = path
-	var stream := load(path).duplicate() as AudioStreamMP3
+	var stream := load(path).duplicate() as AudioStream
 	stream.loop = true
 	_music.stream = stream
 	set_music_muted(_music_muted)
@@ -78,6 +85,8 @@ func _play_music(path: String) -> void:
 func _exit_tree() -> void:
 	_music.stop()
 	_music.stream = null
+	_ambience.stop()
+	_ambience.stream = null
 
 func advance_dialogue() -> bool:
 	return _dialogue.advance() if not _menu_suspended else false
@@ -85,14 +94,20 @@ func advance_dialogue() -> bool:
 func interact() -> bool:
 	if _mode != &"exploration" or _menu_suspended:
 		return false
-	if _zone == &"village" and _arthur.position.x > village_exit_x:
-		_set_zone(&"forest", $Spawns/ForestStart.position)
-		return true
-	if _zone == &"forest" and _arthur.position.x < forest_exit_x:
-		_set_zone(&"village", $Spawns/VillageReturn.position)
+	var exit := _room.exit_near(_arthur.global_position)
+	if exit != null:
+		_set_zone(exit.destination, exit.arrival)
 		return true
 	if _zone == &"forest" and _arthur.position.distance_to(_scar.position) < scar_interaction_radius:
+		_opponent = &"scar"
 		_open_dialogue(encounter_lines, &"battle")
+		return true
+	if _room.encounter_near(_arthur.global_position):
+		_opponent = _room.encounter_id
+		var line := DialogueLine.new()
+		line.speaker = str(_opponent).capitalize()
+		line.text = "A challenger in %s. Ready your spells." % _room.display_name
+		_open_dialogue([line], &"battle")
 		return true
 	return false
 
@@ -111,29 +126,71 @@ func _open_dialogue(lines: Array[DialogueLine], next_mode: StringName) -> void:
 	_update_prompt()
 
 func _set_zone(zone: StringName, position_in_zone: Vector2) -> void:
+	if not _rooms.has(zone):
+		return
 	_zone = zone
-	$Exploration/Village.visible = zone == &"village"
-	$Exploration/Forest.visible = zone == &"forest"
+	_room = _rooms[zone]
+	for room_node: ExplorationRoom in _rooms.values():
+		room_node.visible = room_node == _room
+		room_node.process_mode = Node.PROCESS_MODE_INHERIT if room_node == _room else Node.PROCESS_MODE_DISABLED
+		room_node.get_node("Ground").collision_enabled = room_node == _room
+		for body in room_node.find_children("*", "StaticBody2D", true, false):
+			body.collision_layer = 1 if room_node == _room else 0
 	_scar.visible = zone == &"forest"
 	_scar.face_left(true)
 	_arthur.position = position_in_zone
 	_arthur.velocity = Vector2.ZERO
+	movement_bounds = _room.movement_bounds
 	_arthur.movement_bounds = movement_bounds
+	_camera.limit_left = int(_room.camera_bounds.position.x)
+	_camera.limit_top = int(_room.camera_bounds.position.y)
+	_camera.limit_right = int(_room.camera_bounds.end.x)
+	_camera.limit_bottom = int(_room.camera_bounds.end.y + 144)
+	var compact := zone in [&"cavern", &"depths"]
+	_camera.zoom = Vector2.ONE * (0.85 if compact else 1.0)
+	_camera.position_smoothing_enabled = not compact
+	_camera.limit_left = -114 if compact else 0
+	_camera.limit_right = 1394 if compact else 1800
+	if compact:
+		_camera.global_position = Vector2(640, 508.25)
+	else:
+		_camera.position = Vector2(0, 72.0 / _arthur.scale.y)
+	_camera.reset_smoothing()
+	_play_music(_room.music.resource_path)
+	_ambience.stop()
+	if _room.ambience != null:
+		_ambience.stream = _room.ambience.duplicate()
+		_ambience.stream.loop = true
+		_ambience.play()
 	_update_prompt()
 
 func _on_dialogue_finished() -> void:
 	_mode = _after_dialogue
-	_play_music(field_music)
+	_play_music(_room.music.resource_path)
 	_arthur.velocity = Vector2.ZERO
 	_arthur.set_physics_process(_mode == &"exploration")
 	if _mode == &"battle":
+		$Exploration.process_mode = Node.PROCESS_MODE_DISABLED
+		_battle.set_biome(load("res://resources/cavepave/biomes/" + str(_room.biome) + ".tres"))
+		_play_music(_battle.biome.music.resource_path)
+		_ambience.stream_paused = true
 		_battle.show()
-		_battle.start_battle()
+		_battle.start_battle(_opponent)
+	else:
+		_ambience.stream_paused = false
 	_update_prompt()
 
 func _on_battle_return(outcome: StringName) -> void:
+	$Exploration.process_mode = Node.PROCESS_MODE_INHERIT
 	_battle.hide()
-	_open_dialogue([victory_line if outcome == &"victory" else return_line], &"exploration")
+	_play_music(_room.music.resource_path)
+	_ambience.stream_paused = false
+	if _opponent == &"scar":
+		_open_dialogue([victory_line if outcome == &"victory" else return_line], &"exploration")
+	else:
+		var line := DialogueLine.new()
+		line.text = "Back in %s. The challenger can be faced again." % _room.display_name
+		_open_dialogue([line], &"exploration")
 
 func _physics_process(_delta: float) -> void:
 	if not _resume_blocked_actions.is_empty():
@@ -147,21 +204,29 @@ func _physics_process(_delta: float) -> void:
 		if _resume_blocked_actions.is_empty() and _mode == &"exploration":
 			_arthur.set_physics_process(true)
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if _room != null:
+		if _zone in [&"cavern", &"depths"]:
+			_camera.global_position = Vector2(640, 508.25)
+		_room.update_occlusion(_arthur.global_position, delta)
 	_update_prompt()
 
 func _update_prompt() -> void:
 	if _mode != &"exploration":
 		_prompt.text = ""
-	elif _zone == &"village":
-		_prompt.text = "Press E to enter the forest." if _arthur.position.x > village_exit_x else ""
 	else:
-		if _arthur.position.distance_to(_scar.position) < scar_interaction_radius:
+		var exit := _room.exit_near(_arthur.global_position)
+		if exit != null:
+			_prompt.text = "Press E · " + exit.label
+		elif _zone == &"forest" and _arthur.position.distance_to(_scar.position) < scar_interaction_radius:
 			_prompt.text = "Press E to talk to Scar."
+		elif _room.encounter_near(_arthur.global_position):
+			_prompt.text = "Press E · Challenge " + str(_room.encounter_id).capitalize()
 		else:
-			_prompt.text = "Press E to return to the village." if _arthur.position.x < forest_exit_x else ""
+			_prompt.text = ""
 	_prompt.visible = not _prompt.text.is_empty()
-	_prompt.position = Vector2(clampf(_arthur.position.x - _prompt.size.x * 0.5, 16.0, 1280.0 - _prompt.size.x - 16.0), _arthur.position.y - _arthur.jump_height - 132.0)
+	var screen_point: Vector2 = _arthur.get_global_transform_with_canvas().origin
+	_prompt.position = Vector2(clampf(screen_point.x - _prompt.size.x * 0.5, 16.0, 1280.0 - _prompt.size.x - 16.0), clampf(screen_point.y - _arthur.jump_height - 132.0, 16, 670))
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo:

@@ -1,0 +1,112 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/environments/exploration_room.gd" id="1_sa0j5"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/music/cave.ogg" id="2_j5utc"]
+[ext_resource type="Script" path="res://scripts/environments/world_exit.gd" id="3_sxsmn"]
+[ext_resource type="TileSet" path="res://resources/cavepave/tiles/cave.tres" id="4_dx2x6"]
+[ext_resource type="Script" path="res://scripts/environments/ambient_particles.gd" id="5_r6ml7"]
+[ext_resource type="SpriteFrames" path="res://resources/cavepave/frames/puddle.tres" id="6_2ul14"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/props/beach_assets/cave_thing_3.png" id="7_05rqh"]
+[ext_resource type="Script" path="res://scripts/environments/portal_marker.gd" id="8_ojres"]
+[ext_resource type="FontFile" path="res://assets/fonts/m5x7.ttf" id="9_7be50"]
+[ext_resource type="SpriteFrames" path="res://resources/cavepave/frames/haze.tres" id="10_lsyc3"]
+
+[sub_resource type="Resource" id="Resource_lxf4j"]
+script = ExtResource("3_sxsmn")
+label = "Quay"
+position = Vector2(250, 680)
+radius = 100.0
+destination = &"cave"
+arrival = Vector2(1380, 650)
+
+[sub_resource type="Resource" id="Resource_42hrs"]
+script = ExtResource("3_sxsmn")
+label = "Depths"
+position = Vector2(1000, 680)
+radius = 100.0
+destination = &"depths"
+arrival = Vector2(340, 640)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1mrb8"]
+size = Vector2(28, 22)
+
+[node name="Cavern" type="Node2D" unique_id=702432396]
+y_sort_enabled = true
+texture_filter = 1
+script = ExtResource("1_sa0j5")
+display_name = "Ember Cavern"
+biome = &"cave"
+movement_bounds = Rect2(160, 180, 960, 660)
+camera_bounds = Rect2(0, 0, 1280, 1000)
+music = ExtResource("2_j5utc")
+exits = Array[ExtResource("3_sxsmn")]([SubResource("Resource_lxf4j"), SubResource("Resource_42hrs")])
+encounter_id = &"haze"
+encounter_position = Vector2(720, 630)
+
+[node name="Backdrop" type="Polygon2D" parent="." unique_id=1936794675]
+z_index = -20
+color = Color(0.09019608, 0.050980393, 0.08235294, 1)
+polygon = PackedVector2Array(-2048, -2048, 4096, -2048, 4096, 4096, -2048, 4096)
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=3782165]
+z_index = -10
+position = Vector2(140, 30)
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAAAAAACgAAAAAAAAABAAAACgAAAAAAAAACAAAAAwAAAAAAAAADAAAAAQAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAQAAAAAAAAAJAAAAAAAAAAAAAAAAAAEACgAAAAAAAAABAAEACgAAAAAAAAACAAEAAwAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAQAAAAAAAAAGAAEAAQAAAAAAAAAHAAEAAAAAAAAAAAAIAAEAAQAAAAAAAAAJAAEAAAAAAAAAAAAAAAIABQAAAAAAAAABAAIABQAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAQAAAAAAAAAFAAIAAQAAAAAAAAAGAAIAAQAAAAAAAAAHAAIAAQAAAAAAAAAIAAIAAQAAAAAAAAAJAAIAAAAAAAAAAAAAAAMAAQAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAQAAAAAAAAAEAAMAAQAAAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAQAAAAAAAAAIAAMAAQAAAAAAAAAJAAMAAQAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAQAAAAAAAAACAAQAAAAAAAAAAAADAAQAAQAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQABAAAAAAAAAAIAAQABAAAAAAAAAAJAAQABAAAAAAAAAAAAAUAAQAAAAAAAAABAAUAAAAAAAAAAAACAAUAAQAAAAAAAAADAAUAAQAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAAAAAAAAAAGAAUABwAAAAAAAAAHAAUACgAAAAAAAAAIAAUACgAAAAAAAAAJAAUACgAAAAAAAAAAAAYAAQAAAAAAAAABAAYAAQAAAAAAAAACAAYAAQAAAAAAAAADAAYAAQAAAAAAAAAEAAYAAAAAAAAAAAAFAAYAAgAAAAAAAAAGAAYACgAAAAAAAAAHAAYACgAAAAAAAAAIAAYACgAAAAAAAAAJAAYACgAAAAAAAAAAAAcAAQAAAAAAAAABAAcAAQAAAAAAAAACAAcAAQAAAAAAAAADAAcAAQAAAAAAAAAEAAcAAAAAAAAAAAAFAAcAAQAAAAAAAAAGAAcABQAAAAAAAAAHAAcABQAAAAAAAAAIAAcABQAAAAAAAAAJAAcABQAAAAAAAAA=")
+tile_set = ExtResource("4_dx2x6")
+
+[node name="CaveMotes" type="Node2D" parent="." unique_id=629210894]
+z_index = 20
+script = ExtResource("5_r6ml7")
+amount = 44
+velocity = Vector2(5, -12)
+tint = Color(1, 0.8, 0.45, 0.4)
+
+[node name="Puddle" type="Node2D" parent="." unique_id=29029122]
+position = Vector2(780, 430)
+scale = Vector2(1.2, 1.2)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Puddle" unique_id=1867917834]
+position = Vector2(-50, -50)
+sprite_frames = ExtResource("6_2ul14")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+
+[node name="Pillar" type="Node2D" parent="." unique_id=993398992]
+position = Vector2(1000, 420)
+scale = Vector2(0.8, 0.8)
+
+[node name="Sprite" type="Sprite2D" parent="Pillar" unique_id=305567608]
+position = Vector2(-91, -218)
+texture = ExtResource("7_05rqh")
+centered = false
+
+[node name="Footprint" type="StaticBody2D" parent="Pillar" unique_id=1077525640]
+position = Vector2(0, -10)
+
+[node name="Collision" type="CollisionShape2D" parent="Pillar/Footprint" unique_id=2095707062]
+shape = SubResource("RectangleShape2D_1mrb8")
+
+[node name="QuayGate" type="Node2D" parent="." unique_id=492253922]
+position = Vector2(250, 680)
+script = ExtResource("8_ojres")
+caption = "Quay"
+font = ExtResource("9_7be50")
+
+[node name="Haze" type="Node2D" parent="." unique_id=1327791886]
+position = Vector2(720, 630)
+scale = Vector2(1.5, 1.5)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Haze" unique_id=824374659]
+position = Vector2(-50, -96)
+sprite_frames = ExtResource("10_lsyc3")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+
+[node name="DepthsGate" type="Node2D" parent="." unique_id=437950235]
+position = Vector2(1000, 680)
+script = ExtResource("8_ojres")
+caption = "Depths"
+font = ExtResource("9_7be50")

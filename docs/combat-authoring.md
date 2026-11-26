@@ -1,16 +1,22 @@
 # Reference combat authoring
 
-Current authority: [reference replacement](plans/reference-combat.md). The older
-row-Shift contract is superseded, not a selectable game mode.
+Current authority: [reference replacement, November 24 revision](plans/reference-combat.md).
+The production fight follows ordinary Eden's split territories, superseding the
+earlier whole-board special-boss setup. The older row-Shift contract is superseded.
 
 ## Tuning without code edits
 
 Open `scenes/combat/arena.tscn`:
 
 1. Arthur/Scar **Stats** own HP, movement/fire timing, weapon damage/speed and hit
-   protection. **Spawn Cell** uses zero-based grid coordinates. Defaults `(1,2)`
-   and `(6,2)`; use **Make Unique** before changing shared resources.
-2. Arena **Layout** owns dimensions, initial cracked/broken cells and repair time.
+   protection. Scar's **Move Interval** controls the independent cardinal patrol
+   (default 0.65s); Arthur's controls held step repeat (0.1s). A new direction
+   interrupts the repeat cooldown immediately. **Spawn Cell** uses zero-based grid
+   coordinates. Defaults `(1,2)` and `(6,2)`; use **Make Unique** for shared resources.
+2. Arena **Layout** owns dimensions, split territories, initial damaged cells and repair time.
+   The production split assigns the left half to Arthur and right half to Scar;
+   an even column count and correctly sided spawns are required. Neither can cross
+   the center line, and both face forward. Neutral authored layouts remain supported.
    A 6×3 board is supported with valid spawns. Resize **Board** for pixel placement;
    actors/projectiles/bombs derive positions from that rectangle.
 3. Arena **Loadout** owns the spell array, maximum/regenerating mana, shuffle
@@ -18,11 +24,17 @@ Open `scenes/combat/arena.tscn`:
    `shuffle_seed = 0` randomizes; nonzero seeds reproduce authored deck orders.
    `resources/combat/spells/` contains each card's ID, name, cost, description,
    effect, amount, color, projectile speed, burst cadence and forward strike range.
+   Spatial spells also expose **Area Radius**, **Windup Seconds**, **Duration Seconds**
+   and **Root Seconds**. Slash uses a forward rectangle; blast uses a cross centered
+   forward; trap uses the authored target cells, arming time and lifetime.
+   Production defaults are Gale Cleave, Thorn Sigil, Starfall, shield, heal and one bolt.
    Shared cards are immutable during fights; battle counters are runtime state.
-4. Arena **Patterns** sets sequence order. The five Resources are column charge,
-   cross rain, horizontal wave, vertical stakes and bomb chain. Each owns windup,
+4. Arena **Patterns** sets sequence order. The five production Resources are scythe
+   sweep, cross rain, tile eruption, horizontal wave and bomb chain. Each owns windup,
    step cadence, recovery and damage; relevant shapes expose projectile speed,
-   volley/row count, decreasing wave height, push distance and bomb HP.
+   volley/row count, decreasing wave height, push distance and bomb HP. Split-board
+   rain/stakes/bombs are limited to Arthur's half; waves no longer push by default.
+   Scar patrols while an attack runs, but announced shot origins/targets stay locked.
 5. **Projectile Scene** and **Bomb Scene** are authored PackedScenes with typed
    roots. Their color/size presentation is editable. No reference art/audio is used.
 6. F6 on `battle.tscn` runs the standalone duel. F5 checks the actual dialogue entry.
@@ -34,6 +46,16 @@ cast/shuffle/state interface. `EnemySequence` owns native timer-based windup,
 sequence steps and recovery. Attack shapes are Resource logic, not display-name
 checks. Adding a new effect/shape is a deliberate code change; tuning existing
 content is not. This is a two-fighter encounter, not a general campaign editor.
+
+The authored **Fields** node owns locked delayed attacks, persistent trap arming/
+expiry and single-trigger impacts. Its **Impact Seconds** and **Max Impact Visuals**
+only tune spent hit feedback; the cap never removes pending damage or traps.
+**SpatialEffects** draws arcs, windup rings, blast pillars, sigils and support pulses
+from field snapshots. **Line Width** is editable. No generated/extracted art is used.
+New effects freeze with world time and clear on stop/retry/results. A root pauses
+Scar's movement clock but leaves attacks active. Shield arcs/root vines appear on
+the fighter; weapon animations cannot overwrite an active melee cast pose, but
+weapons/casts/movement remain legal throughout that pose.
 
 ## Presentation and preserved infrastructure
 
@@ -63,6 +85,10 @@ panel/timer and its skip flow are removed. Warning names are short; there is no
 idle slogan or deck counter. Shield/power only appear while active, and reload
 status only while shuffling. One compact controls line names Space fire and R
 shuffle, with `|` separators between control groups. Exploration Space/E remain unchanged.
+The blue meter under the hand shows actual mana; the gold reload meter only
+appears during shuffle. Loaded targeted strikes show gold crosshairs on the board.
+Blue/red tile borders and a center divider distinguish movement territories;
+red warning tiles include a filling countdown strip.
 Supplied SpriteFrames keep their order, duplicates and transparency. Attack
 animation timing never gates legal input. Dialogue remains scene-authored, centered,
 with white exploration hints in a bottom footer and E/touch continuation. The
@@ -112,7 +138,9 @@ JavaScriptBridge blur/visibility listeners pause until explicit Resume. Held
 transition controls require release. This infrastructure is retained independently
 of the rejected gameplay design.
 
-The optional shuffle charm freezes world attacks, projectiles, terrain repair,
+The production kit has **no shuffle charm**: enemy patrol, attacks, travelling
+shots, terrain repair, mana and reload continue while Arthur shuffles. The
+optional explicitly authored charm freezes enemy patrol/world attacks, projectiles, terrain repair,
 mana and reload, not player movement/casting or burst emission. Newly emitted
 shots wait in place until world time resumes. Retry clears all runtime state,
 including pending burst emissions and chain bombs, before reloading the kit.

@@ -1,0 +1,84 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/haze_combat_sprites/haze_slash/pixil_frame_0.png" id="1_1qmen"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/haze_combat_sprites/haze_slash/pixil_frame_1.png" id="2_g6lqp"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/haze_combat_sprites/haze_slash/pixil_frame_2.png" id="3_46k6q"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/haze_combat_sprites/haze_slash/pixil_frame_3.png" id="4_5ixvj"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/haze_combat_sprites/haze_slash/pixil_frame_4.png" id="5_6vgbh"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/haze_combat_sprites/haze_idle_and_prep/pixil_frame_0.png" id="6_1vkq6"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/haze_combat_sprites/haze_idle_and_prep/pixil_frame_1.png" id="7_iavdp"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/haze_combat_sprites/haze_idle_and_prep/pixil_frame_2.png" id="8_jas5n"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/haze_combat_sprites/haze_idle_and_prep/pixil_frame_3.png" id="9_iuq3o"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/haze_combat_sprites/haze_idle_and_prep/pixil_frame_4.png" id="10_pi255"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/haze_combat_sprites/haze_idle_and_prep/pixil_frame_5.png" id="11_het25"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/haze_combat_sprites/haze_idle_and_prep/pixil_frame_6.png" id="12_4qj88"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/haze_combat_sprites/haze_idle_and_prep/pixil_frame_7.png" id="13_ushq6"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/haze_combat_sprites/haze_idle_and_prep/pixil_frame_8.png" id="14_ywkti"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/haze_combat_sprites/haze_idle_and_prep/pixil_frame_9.png" id="15_bpaxa"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/haze_combat_sprites/haze_idle_and_prep/pixil_frame_10.png" id="16_xp4e7"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_1qmen")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_g6lqp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_46k6q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_5ixvj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_6vgbh")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_1vkq6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_iavdp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_jas5n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_iuq3o")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_pi255")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_het25")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_4qj88")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_ushq6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_ywkti")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_bpaxa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_xp4e7")
+}],
+"loop": 0,
+"name": &"prep",
+"speed": 10.0
+}]
