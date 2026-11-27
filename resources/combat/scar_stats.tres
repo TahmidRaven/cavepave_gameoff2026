@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="FighterStats" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="FighterStats" format=3 uid="uid://coshnan6eug18"]
 
-[ext_resource type="Script" path="res://scripts/combat/fighter_stats.gd" id="1"]
+[ext_resource type="Script" uid="uid://qk47uj5y3vxu" path="res://scripts/combat/fighter_stats.gd" id="1"]
 
 [resource]
 script = ExtResource("1")

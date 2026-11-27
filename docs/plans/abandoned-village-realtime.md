@@ -93,7 +93,7 @@ The user accepted Q5–Q10 with "yes to all" on November 11, 2026.
 9. Enemy targets lock when their warning is announced, not during a later retarget.
    Warning and firing intervals are editor-tunable.
 10. Dialogue, pause menus, and browser/window focus loss freeze combat. Ordinary
-    attacks/Shift do not pause it. Held transition inputs must not leak on resume.
+	attacks/Shift do not pause it. Held transition inputs must not leak on resume.
 
 ### Confirmed third round and implementation approval
 
@@ -101,7 +101,7 @@ The user accepted the recommended controls, aiming, starter values, Scar pattern
 outcome/reset rules, and public acceptance seams with "go ahead do it".
 
 11. Controls: WASD/arrows move, hold J/left mouse to fire, Q/E Shift left/right,
-    Esc pauses; overworld controls remain unchanged.
+	Esc pauses; overworld controls remain unchanged.
 12. Aiming: fire toward the nearest enemy in Arthur's row, including after wrapping;
     keep last facing if no enemy shares the row; projectiles never home.
 13. Allow beginner-focused realtime stat/timing changes instead of retaining the
