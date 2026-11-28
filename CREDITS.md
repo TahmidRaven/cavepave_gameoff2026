@@ -1,4 +1,4 @@
-# Cave Pave credits
+# CavePave credits
 
 ## Development team
 
@@ -17,6 +17,10 @@ The November 26 `CavePave Assets`, music and SFX handoff is imported separately
 under `assets/cavepave/`. Its manifest records source and derivative hashes.
 PNG and one-shot WAV bytes are preserved; long music/ambience tracks use documented
 Vorbis derivatives. The original handoff and earlier deliveries are unchanged.
+
+The November 28 Arthur taser and combat-effects handoff is preserved byte-for-byte
+under `assets/cavepave/animations/combat_update/`; ordered source hashes are in
+`assets/cavepave/combat_update_manifest.json`. Artist credit remains with Steaksubs.
 
 ## Online assets and font
 

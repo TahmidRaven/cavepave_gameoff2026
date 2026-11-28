@@ -1,0 +1,422 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/environments/exploration_room.gd" id="room"]
+[ext_resource type="TileSet" path="res://resources/cavepave/tiles/connected.tres" id="tiles"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/music/firstbiome.ogg" id="music"]
+[ext_resource type="Texture2D" path="res://assets/environments/forest/pixil-layer-10.png" id="2_65k7n"]
+[ext_resource type="Texture2D" path="res://assets/environments/forest/pixil-layer-6.png" id="3_ug1o7"]
+[ext_resource type="Texture2D" path="res://assets/environments/forest/pixil-layer-5.png" id="4_fsuwq"]
+[ext_resource type="Texture2D" path="res://assets/environments/village/props/Tree_1.png" id="8_0yfen"]
+[ext_resource type="Texture2D" path="res://assets/environments/village/props/Tree_2.png" id="9_yekl8"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/sfx/ambient_biome1.ogg" id="ambience"]
+[ext_resource type="Script" path="res://scripts/environments/canopy_wind.gd" id="wind"]
+[ext_resource type="Material" path="res://resources/cavepave/materials/canopy_wind.tres" id="wind_material"]
+[ext_resource type="Material" path="res://resources/cavepave/materials/falling_leaf.tres" id="leaf_material"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_one.png" id="leaf1"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_two.png" id="leaf2"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_one_shadow.png" id="shadow1"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_two_shadow.png" id="shadow2"]
+[ext_resource type="Script" path="res://scripts/environments/ambient_particles.gd" id="particles"]
+[ext_resource type="SpriteFrames" path="res://resources/cavepave/frames/haze.tres" id="challenger"]
+[sub_resource type="RectangleShape2D" id="shape_0"]
+size = Vector2(45.00000000, 14.00000000)
+[sub_resource type="RectangleShape2D" id="shape_1"]
+size = Vector2(45.00000000, 14.00000000)
+[sub_resource type="RectangleShape2D" id="shape_2"]
+size = Vector2(45.00000000, 14.00000000)
+[sub_resource type="RectangleShape2D" id="shape_3"]
+size = Vector2(45.00000000, 14.00000000)
+[sub_resource type="RectangleShape2D" id="shape_4"]
+size = Vector2(45.00000000, 14.00000000)
+[sub_resource type="RectangleShape2D" id="shape_5"]
+size = Vector2(45.00000000, 14.00000000)
+[sub_resource type="RectangleShape2D" id="shape_6"]
+size = Vector2(45.00000000, 14.00000000)
+[sub_resource type="RectangleShape2D" id="shape_7"]
+size = Vector2(45.00000000, 14.00000000)
+[sub_resource type="RectangleShape2D" id="shape_8"]
+size = Vector2(45.00000000, 14.00000000)
+[sub_resource type="RectangleShape2D" id="shape_9"]
+size = Vector2(45.00000000, 14.00000000)
+[sub_resource type="RectangleShape2D" id="shape_10"]
+size = Vector2(45.00000000, 14.00000000)
+[sub_resource type="RectangleShape2D" id="shape_11"]
+size = Vector2(45.00000000, 14.00000000)
+[sub_resource type="RectangleShape2D" id="shape_12"]
+size = Vector2(45.00000000, 14.00000000)
+[sub_resource type="RectangleShape2D" id="shape_13"]
+size = Vector2(45.00000000, 14.00000000)
+[sub_resource type="RectangleShape2D" id="shape_14"]
+size = Vector2(45.00000000, 14.00000000)
+[sub_resource type="RectangleShape2D" id="shape_15"]
+size = Vector2(45.00000000, 14.00000000)
+[sub_resource type="RectangleShape2D" id="shape_16"]
+size = Vector2(45.00000000, 14.00000000)
+[sub_resource type="RectangleShape2D" id="shape_17"]
+size = Vector2(45.00000000, 14.00000000)
+[sub_resource type="RectangleShape2D" id="shape_18"]
+size = Vector2(45.00000000, 14.00000000)
+[sub_resource type="RectangleShape2D" id="shape_19"]
+size = Vector2(45.00000000, 14.00000000)
+[sub_resource type="RectangleShape2D" id="shape_20"]
+size = Vector2(45.00000000, 14.00000000)
+[sub_resource type="RectangleShape2D" id="shape_21"]
+size = Vector2(45.00000000, 14.00000000)
+[sub_resource type="RectangleShape2D" id="shape_22"]
+size = Vector2(45.00000000, 14.00000000)
+[sub_resource type="RectangleShape2D" id="shape_23"]
+size = Vector2(45.00000000, 14.00000000)
+[sub_resource type="RectangleShape2D" id="shape_24"]
+size = Vector2(45.00000000, 14.00000000)
+[node name="Forest" type="Node2D"]
+y_sort_enabled = true
+texture_filter = 1
+script = ExtResource("room")
+display_name = "Fluttering Grove"
+biome = &"forest"
+music = ExtResource("music")
+movement_bounds = Rect2(0, 0, 850, 3300)
+canopy_paths = Array[NodePath]([NodePath("VillageProps_PixilLayer12/Sprite"), NodePath("VillageProps_PixilLayer7/Sprite"), NodePath("VillageProps_PixilLayer5/Sprite"), NodePath("VillageProps_PixilLayer8/Sprite"), NodePath("VillageProps_PixilLayer9/Sprite"), NodePath("VillageProps_PixilLayer6/Sprite"), NodePath("VillageProps_PixilLayer11/Sprite"), NodePath("VillageProps_Tree22/Sprite"), NodePath("VillageProps_Tree23/Sprite"), NodePath("VillageProps_Tree19/Sprite"), NodePath("VillageProps_Tree20/Sprite"), NodePath("VillageProps_Tree21/Sprite"), NodePath("VillageProps_Tree3/Sprite"), NodePath("VillageProps_Tree4/Sprite"), NodePath("VillageProps_Tree11/Sprite"), NodePath("VillageProps_Tree13/Sprite"), NodePath("VillageProps_Tree14/Sprite"), NodePath("VillageProps_Tree12/Sprite"), NodePath("VillageProps_Tree7/Sprite"), NodePath("VillageProps_Tree5/Sprite"), NodePath("VillageProps_Tree9/Sprite"), NodePath("VillageProps_Tree15/Sprite"), NodePath("VillageProps_Tree16/Sprite"), NodePath("VillageProps_Tree17/Sprite"), NodePath("VillageProps_Tree18/Sprite")])
+ambience = ExtResource("ambience")
+encounter_id = &"haze"
+encounter_position = Vector2(575.00000000, 425.00000000)
+encounter_radius = 95.0
+[node name="Ground" type="TileMapLayer" parent="."]
+z_index = -10
+tile_set = ExtResource("tiles")
+tile_map_data = PackedByteArray("AAAAAAIAAAAEAAIAAAAAAAMAAAAEAAIAAAAAAAQAAAAEAAIAAAAAAAUAAAAEAAIAAAAAAAYAAAAEAAIAAAAAAAcAAAAEAAIAAAAAAAgAAAAEAAIAAAAAAAkAAAAEAAIAAAAAAAoAAAACAAIAAAAAAAsAAAAFAAIAAAAAAAwAAAAFAAIAAAAAAA0AAAAFAAIAAAAAAA4AAAAFAAIAAAAAAA8AAAABAAIAAAAAABAAAAACAAIAAAAAABEAAAAFAAIAAAAAABIAAAAFAAIAAAAAABMAAAAFAAIAAAAAABQAAAAFAAIAAAAAABUAAAABAAIAAAAAABYAAAAJAAEAAAAAABcAAAAEAAIAAAAAABgAAAAEAAIAAAAAABkAAAAEAAIAAAAAABoAAAAHAAEAAAAAABsAAAAFAAIAAAAAABwAAAAFAAIAAAAAAB0AAAAGAAEAAAABAAIAAAAEAAIAAAABAAMAAAAEAAIAAAABAAQAAAAEAAIAAAABAAUAAAAEAAIAAAABAAYAAAAEAAIAAAABAAcAAAAEAAIAAAABAAgAAAAEAAIAAAABAAkAAAAHAAEAAAABAAoAAAAFAAIAAAABAAsAAAAFAAIAAAABAAwAAAAFAAIAAAABAA0AAAAFAAIAAAABAA4AAAAFAAIAAAABAA8AAAAFAAIAAAABABAAAAAFAAIAAAABABEAAAAFAAIAAAABABIAAAAFAAIAAAABABMAAAAFAAIAAAABABQAAAAFAAIAAAABABUAAAAFAAIAAAABABYAAAAFAAIAAAABABcAAAAFAAIAAAABABgAAAAFAAIAAAABABkAAAAJAAEAAAABABoAAAACAAIAAAABABsAAAAFAAIAAAABABwAAAAFAAIAAAABAB0AAAAGAAEAAAACAAIAAAAEAAIAAAACAAMAAAAEAAIAAAACAAQAAAAEAAIAAAACAAUAAAAEAAIAAAACAAYAAAAEAAIAAAACAAcAAAAEAAIAAAACAAgAAAAEAAIAAAACAAkAAAAHAAEAAAACAAoAAAAFAAIAAAACAAsAAAAFAAIAAAACAAwAAAAFAAIAAAACAA0AAAAFAAIAAAACAA4AAAAFAAIAAAACAA8AAAAFAAIAAAACABAAAAAFAAIAAAACABEAAAAFAAIAAAACABIAAAAFAAIAAAACABMAAAAFAAIAAAACABQAAAAFAAIAAAACABUAAAAFAAIAAAACABYAAAAFAAIAAAACABcAAAAFAAIAAAACABgAAAAFAAIAAAACABkAAAAFAAIAAAACABoAAAAFAAIAAAACABsAAAAFAAIAAAACABwAAAAAAAIAAAACAB0AAAAEAAIAAAADAAIAAAAEAAIAAAADAAMAAAAEAAIAAAADAAQAAAAEAAIAAAADAAUAAAAEAAIAAAADAAYAAAAEAAIAAAADAAcAAAAEAAIAAAADAAgAAAAEAAIAAAADAAkAAAAHAAEAAAADAAoAAAAFAAIAAAADAAsAAAAFAAIAAAADAAwAAAAFAAIAAAADAA0AAAAFAAIAAAADAA4AAAAAAAIAAAADAA8AAAAIAAEAAAADABAAAAAIAAEAAAADABEAAAAIAAEAAAADABIAAAAFAAIAAAADABMAAAAFAAIAAAADABQAAAAFAAIAAAADABUAAAAFAAIAAAADABYAAAAFAAIAAAADABcAAAAIAAEAAAADABgAAAADAAIAAAADABkAAAAFAAIAAAADABoAAAAFAAIAAAADABsAAAAFAAIAAAADABwAAAABAAIAAAADAB0AAAAEAAIAAAAEAAIAAAAEAAIAAAAEAAMAAAAEAAIAAAAEAAQAAAAEAAIAAAAEAAUAAAAEAAIAAAAEAAYAAAAEAAIAAAAEAAcAAAAEAAIAAAAEAAgAAAAEAAIAAAAEAAkAAAAEAAIAAAAEAAoAAAADAAIAAAAEAAsAAAAFAAIAAAAEAAwAAAAFAAIAAAAEAA0AAAAFAAIAAAAEAA4AAAAGAAEAAAAEAA8AAAAEAAIAAAAEABAAAAAEAAIAAAAEABEAAAAEAAIAAAAEABIAAAADAAIAAAAEABMAAAAFAAIAAAAEABQAAAAFAAIAAAAEABUAAAAAAAIAAAAEABYAAAAIAAEAAAAEABcAAAAEAAIAAAAEABgAAAAEAAIAAAAEABkAAAADAAIAAAAEABoAAAAFAAIAAAAEABsAAAAFAAIAAAAEABwAAAAFAAIAAAAEAB0AAAAGAAEAAAAFAAIAAAAEAAIAAAAFAAMAAAAEAAIAAAAFAAQAAAAEAAIAAAAFAAUAAAAEAAIAAAAFAAYAAAAEAAIAAAAFAAcAAAAEAAIAAAAFAAgAAAAEAAIAAAAFAAkAAAAEAAIAAAAFAAoAAAAHAAEAAAAFAAsAAAAFAAIAAAAFAAwAAAAFAAIAAAAFAA0AAAAFAAIAAAAFAA4AAAAGAAEAAAAFAA8AAAAEAAIAAAAFABAAAAAEAAIAAAAFABEAAAAEAAIAAAAFABIAAAACAAIAAAAFABMAAAAFAAIAAAAFABQAAAAFAAIAAAAFABUAAAAGAAEAAAAFABYAAAAEAAIAAAAFABcAAAAEAAIAAAAFABgAAAAEAAIAAAAFABkAAAAHAAEAAAAFABoAAAAFAAIAAAAFABsAAAAFAAIAAAAFABwAAAAFAAIAAAAFAB0AAAAGAAEAAAAGAAIAAAAEAAIAAAAGAAMAAAAEAAIAAAAGAAQAAAAEAAIAAAAGAAUAAAAEAAIAAAAGAAYAAAAEAAIAAAAGAAcAAAAEAAIAAAAGAAgAAAAEAAIAAAAGAAkAAAAEAAIAAAAGAAoAAAAEAAIAAAAGAAsAAAADAAIAAAAGAAwAAAAFAAIAAAAGAA0AAAAFAAIAAAAGAA4AAAAGAAEAAAAGAA8AAAAEAAIAAAAGABAAAAAEAAIAAAAGABEAAAAHAAEAAAAGABIAAAAFAAIAAAAGABMAAAAFAAIAAAAGABQAAAAFAAIAAAAGABUAAAAGAAEAAAAGABYAAAAEAAIAAAAGABcAAAAEAAIAAAAGABgAAAAEAAIAAAAGABkAAAAHAAEAAAAGABoAAAAFAAIAAAAGABsAAAAFAAIAAAAGABwAAAAAAAIAAAAGAB0AAAAEAAIAAAAHAAIAAAAEAAIAAAAHAAMAAAAEAAIAAAAHAAQAAAAEAAIAAAAHAAUAAAAEAAIAAAAHAAYAAAAEAAIAAAAHAAcAAAAEAAIAAAAHAAgAAAAEAAIAAAAHAAkAAAAEAAIAAAAHAAoAAAAEAAIAAAAHAAsAAAACAAIAAAAHAAwAAAAFAAIAAAAHAA0AAAAFAAIAAAAHAA4AAAAGAAEAAAAHAA8AAAAEAAIAAAAHABAAAAAEAAIAAAAHABEAAAAHAAEAAAAHABIAAAAFAAIAAAAHABMAAAAFAAIAAAAHABQAAAAFAAIAAAAHABUAAAAGAAEAAAAHABYAAAAEAAIAAAAHABcAAAAEAAIAAAAHABgAAAAEAAIAAAAHABkAAAACAAIAAAAHABoAAAAFAAIAAAAHABsAAAAFAAIAAAAHABwAAAAGAAEAAAAHAB0AAAAEAAIAAAAIAAIAAAAEAAIAAAAIAAMAAAAEAAIAAAAIAAQAAAAEAAIAAAAIAAUAAAAEAAIAAAAIAAYAAAAEAAIAAAAIAAcAAAAEAAIAAAAIAAgAAAAEAAIAAAAIAAkAAAAEAAIAAAAIAAoAAAAHAAEAAAAIAAsAAAAFAAIAAAAIAAwAAAAFAAIAAAAIAA0AAAAFAAIAAAAIAA4AAAAGAAEAAAAIAA8AAAAEAAIAAAAIABAAAAAEAAIAAAAIABEAAAAEAAIAAAAIABIAAAADAAIAAAAIABMAAAAFAAIAAAAIABQAAAAFAAIAAAAIABUAAAAGAAEAAAAIABYAAAAEAAIAAAAIABcAAAAEAAIAAAAIABgAAAAHAAEAAAAIABkAAAAFAAIAAAAIABoAAAAFAAIAAAAIABsAAAAFAAIAAAAIABwAAAAGAAEAAAAIAB0AAAAEAAIAAAAJAAIAAAAEAAIAAAAJAAMAAAAEAAIAAAAJAAQAAAAEAAIAAAAJAAUAAAAEAAIAAAAJAAYAAAAEAAIAAAAJAAcAAAAEAAIAAAAJAAgAAAAEAAIAAAAJAAkAAAAEAAIAAAAJAAoAAAAHAAEAAAAJAAsAAAAFAAIAAAAJAAwAAAAFAAIAAAAJAA0AAAAFAAIAAAAJAA4AAAAGAAEAAAAJAA8AAAAEAAIAAAAJABAAAAAEAAIAAAAJABEAAAAEAAIAAAAJABIAAAACAAIAAAAJABMAAAAFAAIAAAAJABQAAAAFAAIAAAAJABUAAAAGAAEAAAAJABYAAAAEAAIAAAAJABcAAAAEAAIAAAAJABgAAAACAAIAAAAJABkAAAAFAAIAAAAJABoAAAAFAAIAAAAJABsAAAAAAAIAAAAJABwAAAAEAAIAAAAJAB0AAAAEAAIAAAAKAAIAAAAEAAIAAAAKAAMAAAAEAAIAAAAKAAQAAAAEAAIAAAAKAAUAAAAEAAIAAAAKAAYAAAAEAAIAAAAKAAcAAAAEAAIAAAAKAAgAAAAEAAIAAAAKAAkAAAAEAAIAAAAKAAoAAAAEAAIAAAAKAAsAAAADAAIAAAAKAAwAAAAFAAIAAAAKAA0AAAAFAAIAAAAKAA4AAAABAAIAAAAKAA8AAAAJAAEAAAAKABAAAAAJAAEAAAAKABEAAAACAAIAAAAKABIAAAAFAAIAAAAKABMAAAAFAAIAAAAKABQAAAAFAAIAAAAKABUAAAABAAIAAAAKABYAAAAJAAEAAAAKABcAAAACAAIAAAAKABgAAAAFAAIAAAAKABkAAAAFAAIAAAAKABoAAAAFAAIAAAAKABsAAAAGAAEAAAAKABwAAAAEAAIAAAAKAB0AAAAEAAIAAAALAAIAAAAEAAIAAAALAAMAAAAEAAIAAAALAAQAAAAEAAIAAAALAAUAAAAEAAIAAAALAAYAAAAEAAIAAAALAAcAAAAEAAIAAAALAAgAAAAEAAIAAAALAAkAAAAEAAIAAAALAAoAAAAEAAIAAAALAAsAAAAEAAIAAAALAAwAAAADAAIAAAALAA0AAAAFAAIAAAALAA4AAAAFAAIAAAALAA8AAAAFAAIAAAALABAAAAAFAAIAAAALABEAAAAFAAIAAAALABIAAAAFAAIAAAALABMAAAAFAAIAAAALABQAAAAFAAIAAAALABUAAAAFAAIAAAALABYAAAAFAAIAAAALABcAAAAFAAIAAAALABgAAAAFAAIAAAALABkAAAAFAAIAAAALABoAAAAAAAIAAAALABsAAAAEAAIAAAALABwAAAAEAAIAAAALAB0AAAAEAAIAAAAMAAIAAAAEAAIAAAAMAAMAAAAEAAIAAAAMAAQAAAAEAAIAAAAMAAUAAAAEAAIAAAAMAAYAAAAEAAIAAAAMAAcAAAAEAAIAAAAMAAgAAAAEAAIAAAAMAAkAAAAEAAIAAAAMAAoAAAAEAAIAAAAMAAsAAAAEAAIAAAAMAAwAAAAEAAIAAAAMAA0AAAAFAAIAAAAMAA4AAAAFAAIAAAAMAA8AAAAFAAIAAAAMABAAAAAFAAIAAAAMABEAAAAFAAIAAAAMABIAAAAFAAIAAAAMABMAAAAFAAIAAAAMABQAAAAFAAIAAAAMABUAAAAFAAIAAAAMABYAAAAFAAIAAAAMABcAAAAFAAIAAAAMABgAAAAFAAIAAAAMABkAAAAAAAIAAAAMABoAAAAEAAIAAAAMABsAAAAEAAIAAAAMABwAAAAEAAIAAAAMAB0AAAAEAAIAAAANAAIAAAAEAAIAAAANAAMAAAAEAAIAAAANAAQAAAAEAAIAAAANAAUAAAAEAAIAAAANAAYAAAAEAAIAAAANAAcAAAAEAAIAAAANAAgAAAAEAAIAAAANAAkAAAAEAAIAAAANAAoAAAAEAAIAAAANAAsAAAAEAAIAAAANAAwAAAAEAAIAAAANAA0AAAAIAAEAAAANAA4AAAAIAAEAAAANAA8AAAAIAAEAAAANABAAAAAIAAEAAAANABEAAAADAAIAAAANABIAAAAFAAIAAAANABMAAAAFAAIAAAANABQAAAAFAAIAAAANABUAAAAAAAIAAAANABYAAAAIAAEAAAANABcAAAAIAAEAAAANABgAAAAIAAEAAAANABkAAAAEAAIAAAANABoAAAAEAAIAAAANABsAAAAEAAIAAAANABwAAAAEAAIAAAANAB0AAAAEAAIAAAAOAAIAAAAEAAIAAAAOAAMAAAAEAAIAAAAOAAQAAAAEAAIAAAAOAAUAAAAEAAIAAAAOAAYAAAAEAAIAAAAOAAcAAAAEAAIAAAAOAAgAAAAEAAIAAAAOAAkAAAAEAAIAAAAOAAoAAAAEAAIAAAAOAAsAAAAEAAIAAAAOAAwAAAAEAAIAAAAOAA0AAAAEAAIAAAAOAA4AAAAEAAIAAAAOAA8AAAAEAAIAAAAOABAAAAAEAAIAAAAOABEAAAAHAAEAAAAOABIAAAAFAAIAAAAOABMAAAAFAAIAAAAOABQAAAAFAAIAAAAOABUAAAAGAAEAAAAOABYAAAAEAAIAAAAOABcAAAAEAAIAAAAOABgAAAAEAAIAAAAOABkAAAAEAAIAAAAOABoAAAAEAAIAAAAOABsAAAAEAAIAAAAOABwAAAAEAAIAAAAOAB0AAAAEAAIAAAAPAAIAAAAEAAIAAAAPAAMAAAAEAAIAAAAPAAQAAAAEAAIAAAAPAAUAAAAEAAIAAAAPAAYAAAAEAAIAAAAPAAcAAAAEAAIAAAAPAAgAAAAEAAIAAAAPAAkAAAAEAAIAAAAPAAoAAAAEAAIAAAAPAAsAAAAEAAIAAAAPAAwAAAAEAAIAAAAPAA0AAAAEAAIAAAAPAA4AAAAEAAIAAAAPAA8AAAAEAAIAAAAPABAAAAAEAAIAAAAPABEAAAAHAAEAAAAPABIAAAAFAAIAAAAPABMAAAAFAAIAAAAPABQAAAAFAAIAAAAPABUAAAAGAAEAAAAPABYAAAAEAAIAAAAPABcAAAAEAAIAAAAPABgAAAAEAAIAAAAPABkAAAAEAAIAAAAPABoAAAAEAAIAAAAPABsAAAAEAAIAAAAPABwAAAAEAAIAAAAPAB0AAAAEAAIAAAAQAAIAAAAEAAIAAAAQAAMAAAAEAAIAAAAQAAQAAAAEAAIAAAAQAAUAAAAEAAIAAAAQAAYAAAAEAAIAAAAQAAcAAAAEAAIAAAAQAAgAAAAEAAIAAAAQAAkAAAAEAAIAAAAQAAoAAAAEAAIAAAAQAAsAAAAEAAIAAAAQAAwAAAAEAAIAAAAQAA0AAAAEAAIAAAAQAA4AAAAEAAIAAAAQAA8AAAAEAAIAAAAQABAAAAAEAAIAAAAQABEAAAAEAAIAAAAQABIAAAADAAIAAAAQABMAAAAFAAIAAAAQABQAAAAFAAIAAAAQABUAAAAGAAEAAAAQABYAAAAEAAIAAAAQABcAAAAEAAIAAAAQABgAAAAEAAIAAAAQABkAAAAEAAIAAAAQABoAAAAEAAIAAAAQABsAAAAEAAIAAAAQABwAAAAEAAIAAAAQAB0AAAAEAAIAAAA=")
+[node name="Limits" type="TileMapLayer" parent="."]
+z_index = -10
+tile_set = ExtResource("tiles")
+tile_map_data = PackedByteArray("AAAAAAEAAAAGAAQAAAAAAB4AAAAGAAQAAAABAAEAAAAGAAQAAAABAB4AAAAGAAQAAAACAAEAAAAGAAQAAAACAB4AAAAGAAQAAAADAAEAAAAGAAQAAAADAB4AAAAGAAQAAAAEAAEAAAAGAAQAAAAEAB4AAAAGAAQAAAAFAAEAAAAGAAQAAAAFAB4AAAAGAAQAAAAGAAEAAAAGAAQAAAAGAB4AAAAGAAQAAAAHAAEAAAAGAAQAAAAHAB4AAAAGAAQAAAAIAAEAAAAGAAQAAAAIAB4AAAAGAAQAAAAJAAEAAAAGAAQAAAAJAB4AAAAGAAQAAAAKAAEAAAAGAAQAAAAKAB4AAAAGAAQAAAALAAEAAAAGAAQAAAALAB4AAAAGAAQAAAAMAAEAAAAGAAQAAAAMAB4AAAAGAAQAAAANAAEAAAAGAAQAAAANAB4AAAAGAAQAAAAOAAEAAAAGAAQAAAAOAB4AAAAGAAQAAAAPAAEAAAAGAAQAAAAPAB4AAAAGAAQAAAAQAAEAAAAGAAQAAAAQAB4AAAAGAAQAAAA=")
+visible = false
+[node name="Arrival" type="Marker2D" parent="."]
+position = Vector2(475.00000000, 725.00000000)
+[node name="ScarArrival" type="Marker2D" parent="."]
+position = Vector2(525.00000000, 1075.00000000)
+[node name="Encounter" type="Marker2D" parent="."]
+position = Vector2(575.00000000, 425.00000000)
+[node name="Challenger" type="AnimatedSprite2D" parent="."]
+position = Vector2(575.00000000, 385.00000000)
+sprite_frames = ExtResource("challenger")
+animation = &"idle"
+autoplay = "idle"
+[node name="VillageProps_PixilLayer12" type="Node2D" parent="."]
+position = Vector2(701.00000000, 250.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_PixilLayer12"]
+position = Vector2(-101.00000000, -100.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("2_65k7n")
+flip_h = true
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_PixilLayer12"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_PixilLayer12/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_0")
+[node name="VillageProps_PixilLayer7" type="Node2D" parent="."]
+position = Vector2(516.50000000, 200.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_PixilLayer7"]
+position = Vector2(133.50000000, -100.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("3_ug1o7")
+flip_h = true
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_PixilLayer7"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_PixilLayer7/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_1")
+[node name="VillageProps_PixilLayer5" type="Node2D" parent="."]
+position = Vector2(133.00000000, 195.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_PixilLayer5"]
+position = Vector2(-33.00000000, -95.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("4_fsuwq")
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_PixilLayer5"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_PixilLayer5/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_2")
+[node name="VillageProps_PixilLayer8" type="Node2D" parent="."]
+position = Vector2(433.00000000, 295.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_PixilLayer8"]
+position = Vector2(-33.00000000, -95.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("4_fsuwq")
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_PixilLayer8"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_PixilLayer8/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_3")
+[node name="VillageProps_PixilLayer9" type="Node2D" parent="."]
+position = Vector2(733.00000000, 395.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_PixilLayer9"]
+position = Vector2(-33.00000000, -95.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("4_fsuwq")
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_PixilLayer9"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_PixilLayer9/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_4")
+[node name="VillageProps_PixilLayer6" type="Node2D" parent="."]
+position = Vector2(233.50000000, 250.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_PixilLayer6"]
+position = Vector2(-133.50000000, -100.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("3_ug1o7")
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_PixilLayer6"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_PixilLayer6/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_5")
+[node name="VillageProps_PixilLayer11" type="Node2D" parent="."]
+position = Vector2(351.00000000, 200.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_PixilLayer11"]
+position = Vector2(-101.00000000, -100.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("2_65k7n")
+flip_h = true
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_PixilLayer11"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_PixilLayer11/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_6")
+[node name="VillageProps_Tree22" type="Node2D" parent="."]
+position = Vector2(150.00000000, 341.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_Tree22"]
+position = Vector2(0.00000000, -91.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("8_0yfen")
+flip_h = true
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_Tree22"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_Tree22/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_7")
+[node name="VillageProps_Tree23" type="Node2D" parent="."]
+position = Vector2(600.00000000, 291.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_Tree23"]
+position = Vector2(0.00000000, -91.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("8_0yfen")
+flip_h = true
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_Tree23"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_Tree23/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_8")
+[node name="VillageProps_Tree19" type="Node2D" parent="."]
+position = Vector2(256.50000000, 394.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_Tree19"]
+position = Vector2(-6.50000000, -94.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("9_yekl8")
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_Tree19"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_Tree19/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_9")
+[node name="VillageProps_Tree20" type="Node2D" parent="."]
+position = Vector2(543.50000000, 344.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_Tree20"]
+position = Vector2(6.50000000, -94.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("9_yekl8")
+flip_h = true
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_Tree20"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_Tree20/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_10")
+[node name="VillageProps_Tree21" type="Node2D" parent="."]
+position = Vector2(93.50000000, 344.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_Tree21"]
+position = Vector2(6.50000000, -94.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("9_yekl8")
+flip_h = true
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_Tree21"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_Tree21/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_11")
+[node name="VillageProps_Tree3" type="Node2D" parent="."]
+position = Vector2(56.50000000, 1294.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_Tree3"]
+position = Vector2(-6.50000000, -94.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("9_yekl8")
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_Tree3"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_Tree3/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_12")
+[node name="VillageProps_Tree4" type="Node2D" parent="."]
+position = Vector2(200.00000000, 941.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_Tree4"]
+position = Vector2(0.00000000, -91.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("8_0yfen")
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_Tree4"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_Tree4/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_13")
+[node name="VillageProps_Tree11" type="Node2D" parent="."]
+position = Vector2(200.00000000, 491.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_Tree11"]
+position = Vector2(0.00000000, -91.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("8_0yfen")
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_Tree11"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_Tree11/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_14")
+[node name="VillageProps_Tree13" type="Node2D" parent="."]
+position = Vector2(450.00000000, 441.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_Tree13"]
+position = Vector2(0.00000000, -91.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("8_0yfen")
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_Tree13"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_Tree13/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_15")
+[node name="VillageProps_Tree14" type="Node2D" parent="."]
+position = Vector2(650.00000000, 441.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_Tree14"]
+position = Vector2(0.00000000, -91.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("8_0yfen")
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_Tree14"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_Tree14/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_16")
+[node name="VillageProps_Tree12" type="Node2D" parent="."]
+position = Vector2(350.00000000, 391.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_Tree12"]
+position = Vector2(0.00000000, -91.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("8_0yfen")
+flip_h = true
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_Tree12"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_Tree12/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_17")
+[node name="VillageProps_Tree7" type="Node2D" parent="."]
+position = Vector2(650.00000000, 1341.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_Tree7"]
+position = Vector2(0.00000000, -91.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("8_0yfen")
+flip_h = true
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_Tree7"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_Tree7/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_18")
+[node name="VillageProps_Tree5" type="Node2D" parent="."]
+position = Vector2(693.50000000, 694.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_Tree5"]
+position = Vector2(6.50000000, -94.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("9_yekl8")
+flip_h = true
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_Tree5"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_Tree5/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_19")
+[node name="VillageProps_Tree9" type="Node2D" parent="."]
+position = Vector2(543.50000000, 494.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_Tree9"]
+position = Vector2(6.50000000, -94.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("9_yekl8")
+flip_h = true
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_Tree9"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_Tree9/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_20")
+[node name="VillageProps_Tree15" type="Node2D" parent="."]
+position = Vector2(706.50000000, 494.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_Tree15"]
+position = Vector2(-6.50000000, -94.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("9_yekl8")
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_Tree15"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_Tree15/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_21")
+[node name="VillageProps_Tree16" type="Node2D" parent="."]
+position = Vector2(356.50000000, 444.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_Tree16"]
+position = Vector2(-6.50000000, -94.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("9_yekl8")
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_Tree16"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_Tree16/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_22")
+[node name="VillageProps_Tree17" type="Node2D" parent="."]
+position = Vector2(6.50000000, 444.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_Tree17"]
+position = Vector2(-6.50000000, -94.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("9_yekl8")
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_Tree17"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_Tree17/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_23")
+[node name="VillageProps_Tree18" type="Node2D" parent="."]
+position = Vector2(106.50000000, 494.00000000)
+[node name="Sprite" type="Sprite2D" parent="VillageProps_Tree18"]
+position = Vector2(-6.50000000, -94.00000000)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("9_yekl8")
+script = ExtResource("wind")
+material = ExtResource("wind_material")
+[node name="Body" type="StaticBody2D" parent="VillageProps_Tree18"]
+[node name="Collision" type="CollisionShape2D" parent="VillageProps_Tree18/Body"]
+position = Vector2(0.00000000, -7.00000000)
+shape = SubResource("shape_24")
+[node name="Leaves" type="Node2D" parent="."]
+z_index = 8
+script = ExtResource("particles")
+region = Rect2(0, 0, 850, 3300)
+amount = 46
+material = ExtResource("leaf_material")
+textures = Array[Texture2D]([ExtResource("leaf1"), ExtResource("leaf2")])
+shadow_textures = Array[Texture2D]([ExtResource("shadow1"), ExtResource("shadow2")])
+particle_scale = 0.6

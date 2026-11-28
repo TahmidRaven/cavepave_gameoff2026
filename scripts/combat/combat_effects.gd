@@ -3,6 +3,35 @@ extends Node2D
 @export var spark_scene: PackedScene
 @export var explosion_scene: PackedScene
 @export_range(1, 128) var max_active := 48
+const ARTIST_FRAMES = preload("res://resources/cavepave/frames/combat_effects.tres")
+const INK_BOUNDS = {
+	&"sword": Rect2(14, 7, 61, 50), &"dagger": Rect2(37, 17, 44, 63),
+	&"mantis": Rect2(24, 25, 62, 61), &"gun_poof": Rect2(22, 21, 62, 46),
+	&"taze": Rect2(1, 0, 99, 100),
+}
+
+func artist(clip: StringName, at: Vector2, facing := 1, world := true, visible_size := Vector2.ZERO) -> void:
+	if max_active < 1 or not ARTIST_FRAMES.has_animation(clip):
+		return
+	var effect := AnimatedSprite2D.new()
+	effect.sprite_frames = ARTIST_FRAMES
+	effect.animation = clip
+	effect.position = at
+	effect.flip_h = facing < 0
+	effect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	effect.scale = Vector2.ONE * 1.8
+	var ink: Rect2 = INK_BOUNDS[clip]
+	effect.offset = Vector2(50, 50) - ink.get_center()
+	if facing < 0:
+		effect.offset.x = -effect.offset.x
+	if visible_size != Vector2.ZERO:
+		effect.scale = Vector2.ONE * minf(visible_size.x / ink.size.x, visible_size.y / ink.size.y)
+	var active: Array[Node] = $World.get_children() + $Casting.get_children()
+	if active.size() >= max_active:
+		active[0].free()
+	effect.animation_finished.connect(effect.queue_free)
+	($World if world else $Casting).add_child(effect)
+	effect.play(clip)
 
 func spark(at: Vector2, tint: Color, scale_factor := 2.0, world := true) -> void:
 	_spawn(spark_scene, at, tint, scale_factor, $World if world else $Casting)

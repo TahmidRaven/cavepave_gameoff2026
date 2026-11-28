@@ -37,6 +37,13 @@
 [ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_walk/pixil_frame_21.png" id="35_s2rsl"]
 [ext_resource type="Texture2D" path="res://assets/cavepave/animations/updated_arthur_animations/arthur_walk/pixil_frame_22.png" id="36_e1pnf"]
 
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/arthur_taser/pixil-frame-0.png" id="taser_0"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/arthur_taser/pixil-frame-1.png" id="taser_1"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/arthur_taser/pixil-frame-2.png" id="taser_2"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/arthur_taser/pixil-frame-3.png" id="taser_3"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/arthur_taser/pixil-frame-4.png" id="taser_4"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/arthur_taser/pixil-frame-5.png" id="taser_5"]
+
 [resource]
 animations = [{
 "frames": [{
@@ -199,4 +206,4 @@ animations = [{
 "loop": 1,
 "name": &"walk",
 "speed": 10.0
-}]
+}, {"frames": [{"duration": 1.0, "texture": ExtResource("taser_0")}, {"duration": 1.0, "texture": ExtResource("taser_1")}, {"duration": 1.0, "texture": ExtResource("taser_2")}, {"duration": 1.0, "texture": ExtResource("taser_3")}, {"duration": 1.0, "texture": ExtResource("taser_4")}, {"duration": 1.0, "texture": ExtResource("taser_5")}], "loop": false, "name": &"taser", "speed": 15.0}]

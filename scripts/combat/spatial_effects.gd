@@ -15,43 +15,27 @@ func _draw() -> void:
 		return
 	var step: Vector2 = _board.cell_size()
 	for field: Dictionary in _fields.snapshot():
+		# Slash impact artwork is owned by the artist SpriteFrames presenter.
+		# Keep warnings/support cues, never draw a second animated slash on top.
+		if field.kind == &"slash" and field.phase == &"impact":
+			continue
 		var progress := clampf(1.0 - field.remaining / field.duration, 0, 1)
 		var color: Color = field.color
 		if field.phase == &"impact":
 			color.a = 1.0 - progress
-		if field.kind == &"slash" and field.phase == &"impact":
-			_draw_slash(field, step, color, progress)
-		else:
-			for cell: Vector2i in field.cells:
-				var center: Vector2 = _board.cell_center(Vector2(cell)) - Vector2(0, step.y * 0.22)
-				var radius := minf(step.x, step.y) * 0.28
-				if field.kind in [&"heal", &"guard"]:
-					_draw_support(center - Vector2(0, radius), radius, color, progress, field.kind)
-				elif field.kind == &"trap":
-					_draw_trap(center, radius, color, field.phase, progress)
-				elif field.phase == &"windup":
-					draw_arc(center, radius, 0, TAU, 24, Color(color, 0.35), 2.0)
-					draw_arc(center, radius * (1.5 - progress * 0.5), -PI / 2, -PI / 2 + TAU * progress, 24, color, line_width)
-					draw_line(center - Vector2(10, 0), center + Vector2(10, 0), color, 2)
-				else:
-					_draw_blast(center, radius, color, progress)
-
-func _draw_slash(field: Dictionary, step: Vector2, color: Color, progress: float) -> void:
-	var base: Vector2 = _board.cell_center(Vector2(field.origin)) - Vector2(0, step.y * 0.5)
-	var reach := 1.0
-	for cell: Vector2i in field.cells:
-		reach = maxf(reach, absf(cell.x - field.origin.x))
-	var points := PackedVector2Array()
-	var inner := PackedVector2Array()
-	for index in range(25):
-		var angle := lerpf(-1.15, 1.15, index / 24.0) + (progress - 0.5) * 0.45
-		var axis := Vector2(cos(angle) * field.facing * step.x * reach, sin(angle) * step.y * 1.35)
-		points.append(base + axis)
-		inner.append(base + axis * 0.76)
-	draw_polyline(points, color, line_width * 2)
-	draw_polyline(inner, Color(1, 1, 1, color.a * 0.85), line_width)
-	var tip := points[points.size() / 2]
-	draw_line(base, tip, Color(color, color.a * 0.5), line_width)
+		for cell: Vector2i in field.cells:
+			var center: Vector2 = _board.cell_center(Vector2(cell)) - Vector2(0, step.y * 0.22)
+			var radius := minf(step.x, step.y) * 0.28
+			if field.kind in [&"heal", &"guard"]:
+				_draw_support(center - Vector2(0, radius), radius, color, progress, field.kind)
+			elif field.kind == &"trap":
+				_draw_trap(center, radius, color, field.phase, progress)
+			elif field.phase == &"windup":
+				draw_arc(center, radius, 0, TAU, 24, Color(color, 0.35), 2.0)
+				draw_arc(center, radius * (1.5 - progress * 0.5), -PI / 2, -PI / 2 + TAU * progress, 24, color, line_width)
+				draw_line(center - Vector2(10, 0), center + Vector2(10, 0), color, 2)
+			else:
+				_draw_blast(center, radius, color, progress)
 
 func _draw_trap(center: Vector2, radius: float, color: Color, phase: StringName, progress: float) -> void:
 	if phase == &"impact":

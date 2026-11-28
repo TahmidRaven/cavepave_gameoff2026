@@ -1,7 +1,8 @@
-# Cave Pave
+# CavePave
 
-A Game Off 2026 prototype with an autumn village, forest grove, lantern quay,
-two cavern rooms, Ker's opening dialogue, and real-time spell combat.
+A Game Off 2026 prototype with one connected overworld assembled from separate
+village, grove, shoreline, cavern, depths, wheat-maze and field scenes, Ker's
+opening dialogue, and real-time spell combat.
 
 Combat uses Eden-inspired split 4×4 territories: move forward for a melee cleave,
 mark delayed Starfall blasts, or root Scar with a persistent Thorn Sigil trap.
@@ -11,10 +12,14 @@ shuffle. Space is an optional ranged weapon, not the whole combat loop.
 ## Play
 
 Open `project.godot` in **Godot 4.7.2 stable** and press **F5**.
-Choose the artist's **START** button. Advance Ker's dialogue with **E**, follow
-the **Forest** marker, then explore northeast to **Cave**, **Cavern**, and **Depths**.
-Press **E** near a gate or challenger. Scar remains on the forest's southern path;
+Choose the artist's **START** button and advance Ker's dialogue with **E**.
+Walk east through the grove to the wheat maze and field, or west through the
+cave network to the shoreline. Area joins need no interaction key or teleport.
+Press **E** near a challenger. Scar remains in the grove;
 Haze and Thrantis use the current encounter rules with their supplied animations.
+Large cavern/depths puddles kill Arthur on entry; **Retry** returns him to safe
+ground. Puddles and shoreline water have animated, pixel-preserving shaders.
+Combat includes the new six-frame Arthur taser and artist-drawn impact/slash effects.
 
 Press **Esc** during play to open the menu. **Resume** continues without resetting
 progress; **Credits** shows the team and asset sources.
@@ -35,13 +40,18 @@ progress; **Credits** shows the team and asset sources.
 ## Project
 
 - `scenes/ui/main_screen.tscn` — main menu and credits
-- `scenes/demo.tscn` — exploration and dialogue
+- `scenes/connected_demo.tscn` — production exploration and dialogue
+- `scenes/world/connected_world.tscn` — parent world with seven individual area instances
 - `scenes/combat/battle.tscn` — combat and HUD
 - `resources/combat/` — editable stats, spells and attack patterns
-- `scenes/world/` — five native tile/prop rooms with editable exits and collisions
+- `scenes/world/connected/` — individually editable connected areas and collisions
+- `scenes/level_design.tscn` — preserved, untouched artist layout from PR #2
+- `scenes/demo.tscn` / older `scenes/world/` rooms — legacy flow fixtures and battle scenery
 - `resources/cavepave/` — updated animations, TileSets and battle biomes
-- `assets/cavepave/` — November 26 handoff and source-hash manifest
+- `assets/cavepave/` — November 26/28 handoffs and source-hash manifests
 - `shaders/foliage/` — wind-sway canopies and falling-leaf lighting
+- `shaders/puddle_surface.gdshader` — soft mauve puddle rims and slow circular ripples
+- `shaders/shoreline_surface.gdshader` — directional coastal waves and pale foam
 
 ## Tuning in Godot
 
@@ -73,8 +83,11 @@ This is a playable prototype, not the complete chapter. Shops, inventory,
 Raze/Ker battles and save-to-disk persistence are not implemented.
 
 The local HTML5 preview is
-`builds/CavePave-playable-demo-2026-11-26-html5-v2.zip` (not uploaded or published).
-This version fixes Arthur disappearing and getting trapped behind the village houses.
+`builds/CavePave-2026-11-28-html5-v2.zip` (not uploaded or published).
+It includes the fully stitched seven-scene world, updated combat animations,
+lethal cavern puddles with Retry, animated water, safe collisions and battle returns.
+The latest revision fixes full wheat-wall collisions and area-aware camera framing,
+removes the duplicate procedural slash, and gives puddles/coast distinct shaders.
 See [build notes](docs/builds/itch-html5.md) for details and verification limits.
 
 [Credits](CREDITS.md) · [Tasks](TODO.md) · [Tests](tests/README.md) ·

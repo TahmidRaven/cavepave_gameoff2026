@@ -50,7 +50,7 @@ def make_sheet(identifier, paths):
 def main():
     native = json.loads((OUT / "native_clips.json").read_text(encoding="utf-8"))
     artist = {}
-    for manifest in ["assets/november_handoff_manifest.json", "assets/cavepave/manifest.json"]:
+    for manifest in ["assets/november_handoff_manifest.json", "assets/cavepave/manifest.json", "assets/cavepave/combat_update_manifest.json"]:
         for record in json.loads((ROOT / manifest).read_text(encoding="utf-8"))["files"]:
             artist[record["asset"]] = record
     artist_hashes = {record["sha256"] for record in artist.values()}
@@ -65,7 +65,7 @@ def main():
 
     titles = {"arthur": "Arthur", "haze": "Haze", "ker": "Ker", "thrantis": "Thrantis", "lumen": "Lumen fly",
               "npc_one": "Villager one", "npc_two": "Villager two", "boat": "Lantern boat", "puddle": "Cave puddle"}
-    active_arthur = {"idle", "walk", "run", "jump", "attack", "ranged"}
+    active_arthur = {"idle", "walk", "run", "jump", "attack", "ranged", "taser"}
     entries = []
     covered = set()
     sequence_map = {}
@@ -105,6 +105,9 @@ def main():
                     entry["note"] = "One earlier artist jump pose retained as a fallback. Actual hop motion and shadow are coded; inspect Arthur top-down hop under Artist + code."
             if key in ["haze", "thrantis"]:
                 entry["note"] += " The opponent currently shares the Scar mechanical encounter template; distinct frames do not imply distinct AI."
+            if key == "combat_effects":
+                entry.update(group="Artist combat effects", title="Combat · " + pretty(animation),
+                             note="November 28 artist handoff, unchanged PNG bytes. Triggered by weapon impacts, projectile spell casts or slash field impacts; hit timing remains gameplay-owned.")
             if key == "haze":
                 entry["note"] += (" Idle/prep are deliberately split out of the 11-frame source folder." if animation in ["idle", "prep"]
                                   else " Slash canvas is 150×150 versus 100×100 idle; keep the clip-specific ground anchor.")
@@ -208,7 +211,7 @@ def main():
                 assert frame["x"] + frame["w"] <= image.width and frame["y"] + frame["h"] <= image.height, entry["id"]
                 if frame.get("source"):
                     assert (ROOT / frame["source"]).is_file(), frame["source"]
-    data = {"title": "Cave Pave animation library", "entries": entries,
+    data = {"title": "CavePave animation library", "entries": entries,
             "coverage": {"looseSourceFiles": len(all_source_files), "coveredSourceFiles": len(all_source_files & covered),
                          "nativeClips": sum(bool(item.get("native")) for item in entries), "catalogueEntries": len(entries),
                          "duplicateFolders": sum(len(item["aliases"]) for item in entries)},

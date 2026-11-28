@@ -107,7 +107,9 @@ func export_procedural() -> void:
 	stage.add_child(fields)
 	var spatial = load("res://scripts/combat/spatial_effects.gd").new()
 	stage.add_child(spatial)
-	for setup in [["gale_cleave", "slash"], ["starfall", "blast"], ["thorn_sigil", "trap"], ["bark_guard", "guard"], ["mend", "heal"]]:
+	# Sword/dagger/mantis are exported from the artist SpriteFrames above;
+	# the old procedural slash is no longer a production effect or preview.
+	for setup in [["starfall", "blast"], ["thorn_sigil", "trap"], ["bark_guard", "guard"], ["mend", "heal"]]:
 		var path: String = "res://resources/combat/spells/" + setup[0] + ".tres"
 		var card: SpellCard = load(path)
 		var kind := StringName(setup[1])
@@ -130,7 +132,7 @@ func export_procedural() -> void:
 		record_effect("code-" + setup[0], card.display_name + " VFX", images, fps,
 			[path, "res://scripts/combat/spatial_effects.gd", "res://scripts/combat/combat_fields.gd"], "code",
 			"Actual Godot code rendering, isolated at catalogue board scale. Not artist-drawn sprite frames. Trap preview demonstrates an intentional trigger.")
-	for kind in [&"slash", &"blast"]:
+	for kind in [&"blast"]:
 		fields.clear()
 		var cells: Array[Vector2i] = [Vector2i(2, 1), Vector2i(2, 2), Vector2i(2, 3)]
 		fields.place(kind, cells, 1, 0, 0.0, 0.3, Color("ff8a76"), Vector2i(4, 2), -1)

@@ -45,7 +45,7 @@ func _run() -> void:
 	expect(screen.get_node("Game").get_child(0) == game, "Resume never creates a new game instance")
 	expect(game.get_node("Exploration").visible and game.get_node("UI").visible, "Resume restores the original game visuals")
 	finish_dialogue(game)
-	await walk_right(game, 500.0)
+	await walk_to(game, game.get_node("Exploration/Forest/Arrival").global_position)
 	var position: Vector2 = game.get_demo_state().arthur_position
 	send_key(KEY_ESCAPE)
 	await frames(2)
@@ -56,9 +56,8 @@ func _run() -> void:
 	await frames(8)
 	expect(screen.get_menu_state().view == &"game" and game.get_demo_state().arthur_position == position and not game.get_node("Exploration/Arthur").is_airborne,
 		"Keyboard Resume preserves position without leaking Space into a jump (view %s, position %s -> %s, airborne %s)" % [screen.get_menu_state().view, position, game.get_demo_state().arthur_position, game.get_node("Exploration/Arthur").is_airborne])
-	await walk_right(game, 1080.0)
-	expect(game.interact(), "The existing village exit still enters the forest after resuming")
-	await walk_right(game, 860.0)
+	await walk_to(game, game.get_node("Exploration/Forest/ScarArrival").global_position)
+	expect(game.get_demo_state().zone == &"forest", "Walking between scene instances still reaches the forest after resuming")
 	expect(game.interact(), "Scar still opens the actual encounter dialogue")
 	finish_dialogue(game)
 	press_key(KEY_SPACE, true)
@@ -115,16 +114,26 @@ func finish_dialogue(game) -> void:
 			return
 		game.advance_dialogue()
 
-func walk_right(game, target: float) -> void:
-	Input.action_press(&"move_right")
-	Input.action_press(&"run")
-	for frame in range(500):
-		if game.get_demo_state().arthur_position.x >= target:
-			break
-		await physics_frame
-	Input.action_release(&"move_right")
-	Input.action_release(&"run")
+func walk_to(game, target: Vector2) -> void:
+	var world: ContinuousWorld = game.get_node("Exploration")
+	var arthur: CharacterBody2D = world.get_node("Arthur")
+	for point in world.path_between(arthur.global_position, target):
+		for frame in range(150):
+			var difference := point - arthur.global_position
+			if difference.length() < 6:
+				break
+			var direction := difference.normalized() * minf(1, difference.length() / 24)
+			for item in [[&"move_right", direction.x], [&"move_left", -direction.x], [&"move_down", direction.y], [&"move_up", -direction.y]]:
+				if item[1] > 0:
+					Input.action_press(item[0], item[1])
+				else:
+					Input.action_release(item[0])
+			Input.action_press(&"run")
+			await physics_frame
+	for action in [&"move_right", &"move_left", &"move_down", &"move_up", &"run"]:
+		Input.action_release(action)
 	await frames(12)
+	expect(arthur.global_position.distance_to(target) < 25, "Actual input reaches the connected-world landmark " + str(target))
 
 func frames(count: int) -> void:
 	for frame in range(count):

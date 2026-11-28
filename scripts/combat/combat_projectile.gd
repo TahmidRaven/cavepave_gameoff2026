@@ -9,6 +9,7 @@ var direction := Vector2i.RIGHT
 var speed := 10.0
 var damage := 2
 var team := 0
+var impact_clip: StringName = &""
 
 # Swept cardinal-grid collision prevents tunnelling even on a slow frame.
 func advance(delta: float, fighters: Array[Node2D]) -> Node2D:

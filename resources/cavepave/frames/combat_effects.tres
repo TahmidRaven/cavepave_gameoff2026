@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/effects/dagger 1.png" id="dagger_0"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/effects/dagger 2.png" id="dagger_1"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/effects/dagger 3.png" id="dagger_2"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/effects/dagger 4.png" id="dagger_3"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/effects/gun poof 1.png" id="gun_poof_0"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/effects/gun poof 2.png" id="gun_poof_1"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/effects/gun poof 3.png" id="gun_poof_2"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/effects/gun poof 4.png" id="gun_poof_3"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/effects/gun poof 5.png" id="gun_poof_4"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/effects/mantis.png" id="mantis_0"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/effects/mantis 1.png" id="mantis_1"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/effects/mantis 2.png" id="mantis_2"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/effects/mantis 3.png" id="mantis_3"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/effects/sword 1.png" id="sword_0"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/effects/sword 2.png" id="sword_1"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/effects/sword 3.png" id="sword_2"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/effects/sword 4.png" id="sword_3"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/effects/taze 1.png" id="taze_0"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/effects/taze 2.png" id="taze_1"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/animations/combat_update/effects/taze 3.png" id="taze_2"]
+
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("dagger_0")}, {"duration": 1.0, "texture": ExtResource("dagger_1")}, {"duration": 1.0, "texture": ExtResource("dagger_2")}, {"duration": 1.0, "texture": ExtResource("dagger_3")}], "loop": false, "name": &"dagger", "speed": 15.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("gun_poof_0")}, {"duration": 1.0, "texture": ExtResource("gun_poof_1")}, {"duration": 1.0, "texture": ExtResource("gun_poof_2")}, {"duration": 1.0, "texture": ExtResource("gun_poof_3")}, {"duration": 1.0, "texture": ExtResource("gun_poof_4")}], "loop": false, "name": &"gun_poof", "speed": 15.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("mantis_0")}, {"duration": 1.0, "texture": ExtResource("mantis_1")}, {"duration": 1.0, "texture": ExtResource("mantis_2")}, {"duration": 1.0, "texture": ExtResource("mantis_3")}], "loop": false, "name": &"mantis", "speed": 15.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("sword_0")}, {"duration": 1.0, "texture": ExtResource("sword_1")}, {"duration": 1.0, "texture": ExtResource("sword_2")}, {"duration": 1.0, "texture": ExtResource("sword_3")}], "loop": false, "name": &"sword", "speed": 15.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("taze_0")}, {"duration": 1.0, "texture": ExtResource("taze_1")}, {"duration": 1.0, "texture": ExtResource("taze_2")}], "loop": false, "name": &"taze", "speed": 10.0}]

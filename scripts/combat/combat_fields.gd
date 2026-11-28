@@ -2,6 +2,7 @@ class_name CombatFields
 extends Node
 
 signal impact(cells: Array[Vector2i], damage: int, team: int, root_seconds: float)
+signal visual_impact(kind: StringName, cells: Array[Vector2i], team: int, facing: int)
 
 @export_range(1, 128) var max_impact_visuals := 32
 @export_range(0.05, 1.0) var impact_seconds := 0.32
@@ -64,6 +65,7 @@ func _detonate(entry: Dictionary) -> void:
 	entry.duration = impact_seconds
 	if entry.kind not in [&"heal", &"guard"]:
 		impact.emit(entry.cells, entry.damage, entry.team, entry.root_seconds)
+	visual_impact.emit(entry.kind, entry.cells, entry.team, entry.facing)
 
 func snapshot() -> Array[Dictionary]:
 	return _entries.duplicate(true)

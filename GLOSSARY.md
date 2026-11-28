@@ -1,4 +1,4 @@
-# SHIFT
+# CavePave
 
 A grid-combat adventure beginning in the Abandoned Village.
 
@@ -63,7 +63,7 @@ A shot that travels along its fired direction and hits the first eligible target
 ## Superseded combat vocabulary (history only)
 
 **Shift**:
-The rejected manual wrapping row slide. Removed from current gameplay; SHIFT remains the project title.
+The rejected manual wrapping row slide. Removed from current gameplay; the game is named CavePave.
 
 **Claim**:
 An action that converts an adjacent, unoccupied enemy tile into friendly territory.

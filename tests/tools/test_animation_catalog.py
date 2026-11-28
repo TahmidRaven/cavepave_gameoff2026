@@ -76,6 +76,13 @@ class AnimationCatalogueTests(unittest.TestCase):
         for identifier in ["code-canopy", "code-leaves", "code-hop", "code-hit-flash", "code-lumen-bob"]:
             self.assertEqual(next(item for item in self.entries if item["id"] == identifier)["origin"], "hybrid")
 
+    def test_artist_slashes_replace_the_retired_procedural_previews(self):
+        self.assertNotIn("code-gale_cleave", {item["id"] for item in self.entries})
+        self.assertNotIn("code-enemy-slash", {item["id"] for item in self.entries})
+        effects = {item["animation"] for item in self.entries
+                   if item.get("resource") == "res://resources/cavepave/frames/combat_effects.tres" and item["origin"] == "artist"}
+        self.assertTrue({"sword", "dagger", "mantis"}.issubset(effects))
+
     def test_loose_frame_timing_is_marked_suggested(self):
         for entry in self.entries:
             if entry["id"].startswith("loose-"):

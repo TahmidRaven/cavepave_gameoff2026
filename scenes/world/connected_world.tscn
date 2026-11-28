@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/environments/continuous_world.gd" id="world"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/connected/cave.tscn" id="Cave"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/connected/cavern.tscn" id="Cavern"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/connected/depths.tscn" id="Depths"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/connected/village.tscn" id="Village"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/connected/forest.tscn" id="Forest"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/connected/wheatmaze.tscn" id="WheatMaze"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/connected/wheatfield.tscn" id="WheatField"]
+
+[node name="ConnectedWorld" type="Node2D"]
+
+y_sort_enabled = true
+
+script = ExtResource("world")
+
+camera_bounds = Rect2(1200, 1500, 11100, 3350)
+
+[node name="Backdrop" type="Polygon2D" parent="."]
+
+z_index = -30
+
+color = Color(0.045, 0.04, 0.05, 1)
+
+polygon = PackedVector2Array(1000, 1400, 13400, 1400, 13400, 5500, 1000, 5500)
+
+[node name="Cave" parent="." instance=ExtResource("Cave")]
+
+position = Vector2(1400.00000000, 1800.00000000)
+
+[node name="Cavern" parent="." instance=ExtResource("Cavern")]
+
+position = Vector2(3250.00000000, 1800.00000000)
+
+[node name="Depths" parent="." instance=ExtResource("Depths")]
+
+position = Vector2(5750.00000000, 1800.00000000)
+
+[node name="Village" parent="." instance=ExtResource("Village")]
+
+position = Vector2(7700.00000000, 1800.00000000)
+
+[node name="Forest" parent="." instance=ExtResource("Forest")]
+
+position = Vector2(8900.00000000, 1800.00000000)
+
+[node name="WheatMaze" parent="." instance=ExtResource("WheatMaze")]
+
+position = Vector2(9750.00000000, 1800.00000000)
+
+[node name="WheatField" parent="." instance=ExtResource("WheatField")]
+
+position = Vector2(10650.00000000, 1800.00000000)

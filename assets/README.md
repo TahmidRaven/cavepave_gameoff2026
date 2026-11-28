@@ -1,6 +1,6 @@
 # November demo assets
 
-## November 26 Cave Pave handoff
+## November 26 CavePave handoff
 
 `cavepave/manifest.json` records 300 imported files from `V:/Assetst`, including
 safely unpacked nested animation ZIPs, unchanged art/one-shot SFX, Vorbis music

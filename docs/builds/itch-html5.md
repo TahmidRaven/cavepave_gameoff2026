@@ -3,7 +3,152 @@
 Requested target: browser-playable ZIP, not a Windows download. Building a package
 does not authorize uploading or publishing it to itch.io.
 
-## Current Cave Pave playable demo
+## Current CavePave playtest fixes · November 28, v2
+
+- **ZIP:** `builds/CavePave-2026-11-28-html5-v2.zip` — **30,121,185 bytes**.
+- **SHA-256:** `804daacfa5069551c160185c3277216e70bc2d5fab57b9c177bc26e3fa03f362`.
+- **Manifest:** `builds/CavePave-2026-11-28-html5-v2.build.json`.
+- Wheat maze/field sprites now have full snapped 50×50 solid wall footprints,
+  replacing 46×22 root-only colliders. Artist pixels/positions are unchanged;
+  physical run/hop collisions and routes through the maze are verified.
+- Runtime camera limits use actual area Ground extents and nearby connected
+  neighbours, fitting their common height and zooming for narrow maze/field areas.
+  Shoreline outer void and top/bottom maze overscan no longer fill the screen.
+  Original cave silhouette darkness is intentional and is not filled with terrain.
+- Removed the procedural cyan/white slash arc. One ink-centred artist sword,
+  dagger or mantis animation now fits the attack region; redundant generic casting
+  sparks are omitted where sword/gun-poof art exists. Gameplay hit timing is
+  unchanged. Telegraphs/support/blast cues lacking supplied equivalents remain.
+- Separate shaders: puddles use softened mauve inner rims and sparse slow circular
+  ripples; shoreline uses directional waves and pale edge foam/backwash. A runtime
+  world-cell mask prevents false puddle rims on atlas seams. Dry terrain, alpha,
+  hazard pixels and original asset bytes remain unchanged; clocks freeze normally.
+- **Validation:** fresh import/export; **28/28** Godot regression suites;
+  **9/9** native exported-PCK rendered suites; **11** active snapshot Python checks
+  plus ten deliberate catalogue-only skips; all **21** local Python checks pass
+  after catalogue regeneration (332/332 loose source files covered). ZIP CRC/root
+  layout, SHA-256, credits/licenses and runtime-source match pass. Known accelerated
+  resource/ObjectDB teardown warnings remain recorded; native rendering is not a
+  full WebAssembly/itch.io iframe/human balance playtest.
+- QA: `builds/CavePave-2026-11-28-html5-v2-qa/` and `builds/qa-cavepave-refinement/`.
+  Water-style preview: `builds/qa-cavepave-refinement/water-styles-v2.gif`.
+- Local Chromium startup recheck passes with `CavePave` title, removed loading
+  overlay, no cross-origin isolation and no console warnings/errors. The desktop
+  window was not visible for a fresh browser screenshot, so no additional browser
+  visual/gameplay verification is claimed. Test tab/server were closed.
+- All earlier archives remain unchanged. The package was built before the source
+  commit; its manifest retains that exact working-tree snapshot and base commit.
+  Source is versioned separately from ignored local build outputs. No itch.io
+  upload or publication was performed.
+
+## Previous CavePave fully stitched demo · November 28, before playtest fixes
+
+- **ZIP:** `builds/CavePave-2026-11-28-html5.zip` — **30,118,128 bytes**.
+- **SHA-256:** `7f2a73f4306b1bdf61d0b94776f5d32cd82b9dfa88f5b639a20b84b6cf918359`.
+- **Manifest:** `builds/CavePave-2026-11-28-html5.build.json`.
+- Built from an isolated snapshot of the uncommitted working tree based on
+  `045c1f22dee80d49e58a026bb9bc322c393b047b`, with Godot 4.7.2 stable,
+  Compatibility rendering and the single-threaded Web preset. No commit/push,
+  itch.io upload or publication was performed. Prior packages remain unchanged.
+- Implements the approved full-level stitching: seven individual editable scenes,
+  compacted cavern/depths chambers and shoreline/outdoor vertical alignment.
+  All 394 original props, 64 transformed terrain tiles, original pools/shoreline
+  artwork and approved Ker dialogue remain. Only declared black/leaf spacer cells
+  are removed; ten minimal doorway cells ensure safe routes around real hazards.
+- Imports all 26 newly supplied PNGs unchanged: Arthur's six-frame taser plus
+  dagger, gun poof, mantis, sword and taze effects. Gameplay shot/hit/windup timing
+  remains independent of animation playback. Existing artist/third-party credits
+  and prior resources are preserved.
+- Purple cavern/depths puddles larger than two connected terrain tiles are lethal
+  on entering the actual purple pixels, including during a hop. A death popup
+  freezes exploration; Retry restores last safe ground and gates held controls.
+  Shoreline water remains solid. New puddle/shoreline shaders add subtle ripples,
+  shimmer and sand-edge foam without changing dry terrain, alpha or collisions.
+- **Validation:** fresh import and Web export without warnings/errors; **27/27**
+  headless Godot suites; **8/8** native exported-PCK rendered suites; **11** active
+  snapshot terrain/delivery Python checks (nine catalogue-only skips). All **20**
+  local Python checks pass after catalogue regeneration, covering 332/332 loose
+  animation-source files. Root ZIP layout, required licenses, CRC, SHA-256 and exact
+  runtime-source match pass. Known accelerated ObjectDB teardown warnings remain.
+- **Browser smoke:** local Chromium HTTP startup without cross-origin isolation
+  headers, CavePave page title, START, approved Ker dialogue, visible exploration
+  and keyboard movement; no console warnings/errors. Full browser combat, puddle
+  death/shaders, itch.io iframe, browser matrix and human audio/balance sign-off
+  remain unverified. Test tab and temporary local HTTP server were closed.
+- **QA:** `builds/CavePave-2026-11-28-html5-qa/`; actual full-level render and water
+  previews at `builds/qa-cavepave-update/world-preview/`. Earlier walkthrough movies
+  predate full stitching and are historical, not current-layout evidence.
+
+## Previous CavePave outdoor-stitched demo
+
+- **ZIP:** `builds/CavePave-stitched-world-2026-11-27-html5.zip` — **30,061,569 bytes**.
+- **SHA-256:** `110085f2e357952d3464537ba59a2bec65ffcdc49140c81a25791ec4d8b53985`.
+- **Manifest:** `builds/CavePave-stitched-world-2026-11-27-html5.build.json`
+  records exact runtime/snapshot/export hashes and checks. Built from `045c1f2`
+  plus the local connected-world and stitching work; not committed or pushed.
+- Removes the outdoor layout gutters rather than retaining black strips with
+  narrow crossings. Village/grove chunks meet edge-to-edge; wheat areas follow
+  the compacted layout. All seven areas remain individually editable scenes.
+  Props, collisions, markers and scene origins translate with their chunks;
+  artwork, sprite scale/rotation/flip, approved dialogue and combat are unchanged.
+- Five spacer columns and three village spacer rows are removed. Only 53 plain
+  leaf-filler cells inside those editor gutters are trimmed. All 394 source props
+  and 64 transformed terrain tiles remain; cave/shore geometry and real hazards
+  are preserved. Thirty remaining doorway/bridge cells connect other sections.
+- **24/24 regression suites, 7/7 snapshot authoring checks and 5/5 actual exported-PCK
+  rendered checks pass.** All 16 local Python checks (seven layout, nine catalogue)
+  pass. Fresh isolated import/export has no warnings/errors or metadata changes.
+- ZIP CRC/root layout, file hashes, credits and license notices pass. Logs/captures:
+  `builds/CavePave-stitched-world-2026-11-27-html5-qa/`. Overview:
+  `builds/qa-stitched-world/captures/village-stitched.png`.
+- Known accelerated native teardown warnings remain recorded. Native packed
+  checks are not a full browser/WebAssembly/hosted-iframe playthrough or human
+  audio/balance/redistribution sign-off. No upload/publication occurred.
+  Earlier ZIPs and previews are preserved; the earlier walkthrough GIF/MP4
+  predates this stitching fix and still shows the old gutters.
+
+## Previous CavePave connected-world demo · before layout stitching
+
+- **ZIP:** `builds/CavePave-connected-world-2026-11-27-html5-v3.zip` — **30,062,025 bytes**.
+- **SHA-256:** `4c3ed99f539fdaf9cc8a24828d8ed61cf6e340611a9346e8f98e162499a28b5c`.
+- **Manifest:** `builds/CavePave-connected-world-2026-11-27-html5-v3.build.json`
+  records exact runtime hashes, isolated source snapshot, base commit, checks and
+  exported-file hashes. Based on `045c1f2` plus the local connected-world work;
+  this work has not been committed, pushed or published.
+- START now opens one continuous world assembled from **seven separately editable
+  area scenes**: village, grove, shoreline, cavern, depths, wheat maze and field.
+  Walk between areas without E gates, teleports or camera resets. Area music and
+  ambience follow the current area; identical tracks continue across outdoor joins.
+- Keeps all 394 source props, including eight rotated cave props, and all 64
+  transformed terrain tiles. Forty door/bridge tiles connect the separated floor
+  sections. Original PNGs and `scenes/level_design.tscn` remain unchanged.
+  The unused reference scene is excluded from the runtime export because its
+  out-of-range atlas entries are not valid runtime resources.
+- Native water/pool/void/prop collisions, full house footprints and safe-position
+  recovery prevent hidden-area traps. Menu, shaders, approved Ker dialogue,
+  existing combat, opponent presentation and exact-position battle returns remain.
+- Fresh isolated Godot 4.7.2 import and single-threaded Compatibility Web export
+  complete without warnings/errors or import metadata changes.
+  **24/24 headless regression suites and 5/5 layout-authoring checks pass.**
+  All nine catalogue Python checks also pass locally, outside the build snapshot.
+- **5/5 rendered suites pass against the actual exported PCK**: main screen/Ker,
+  legacy dialogue/tree occlusion, foliage shaders, legacy house bounds and the
+  production connected-world round trip, collisions, recovery, visible Arthur
+  pixels, area audio, combat returns and menu/shader suspension. The long world
+  check uses fixed simulation time, V-Sync disabled and a 240-second timeout;
+  it is not a real-time human playtest.
+- ZIP CRC/root layout and included license/credit notices pass. The catalogue,
+  tests, authoring tools and raw reference scene are not shipped in the game.
+- Logs/captures: `builds/CavePave-connected-world-2026-11-27-html5-v3-qa/`.
+  Known accelerated native ObjectDB/resource teardown warnings remain recorded.
+  Native exported-PCK checks do not replace a full browser/WebAssembly/hosted-iframe
+  playthrough, human audio/balance checks or final redistribution approval.
+- The earlier connected-world attempts remain diagnostic outputs only: the first
+  export caught the raw reference atlas errors, and the second exceeded the old
+  90-second rendered traversal timeout. Use the verified **v3** ZIP above.
+  Earlier playable demo ZIPs/manifests remain unchanged. No itch.io upload.
+
+## Previous CavePave playable demo · house fix
 
 - **ZIP:** `builds/CavePave-playable-demo-2026-11-26-html5-v2.zip` — **29,645,532 bytes**.
 - **SHA-256:** `cf6f80ada5230a6241a148d3cebcc7a4f423029a596be14a28bad26f45c89a81`.
@@ -34,7 +179,7 @@ does not authorize uploading or publishing it to itch.io.
   `python tools/build_playable_demo.py --name CavePave-playable-demo-2026-11-26-html5-v3`.
   Previous ZIPs/manifests remain unchanged. Nothing has been uploaded to itch.io.
 
-## Previous Cave Pave playable demo · before house fix
+## Previous CavePave playable demo · before house fix
 
 - **ZIP:** `builds/CavePave-playable-demo-2026-11-26-html5.zip` — **29,645,429 bytes**.
 - **SHA-256:** `8a458d1e840c7827cf2ed7156eb4a29a5ece0de60a94137f5fe80e29339984b6`.
@@ -61,7 +206,7 @@ does not authorize uploading or publishing it to itch.io.
   `python tools/build_playable_demo.py --name CavePave-playable-demo-2026-11-26-html5-v2`.
   Earlier ZIPs/manifests are preserved. Nothing has been uploaded to itch.io.
 
-## Previous Cave Pave leaf shader preview
+## Previous CavePave leaf shader preview
 
 - **ZIP:** `builds/CavePave-leaf-shader-preview-2026-11-26-html5.zip` — **29,644,681 bytes**.
 - **SHA-256:** `3950c419e64f6f2b42c281f7019447b7481a89f61a20fad24257fe1ef39eecdb`.
@@ -78,7 +223,7 @@ does not authorize uploading or publishing it to itch.io.
   remain; no new browser gameplay, human audio/balance or hosted iframe sign-off.
   No upload/publication or final asset redistribution approval.
 
-## Previous Cave Pave world preview
+## Previous CavePave world preview
 
 - **ZIP:** `builds/CavePave-world-preview-2026-11-26-html5.zip` — **29,641,759 bytes**.
 - **SHA-256:** `268f84c6664ea4c69da79ef12f9bf6ec730d2827bec9c0bcf915bcf88a3ddd6a`.
@@ -333,16 +478,14 @@ The committed **Web** preset disables threads and GDExtensions; the game uses
 the Compatibility renderer. No cross-origin isolation headers should be needed.
 
 ```powershell
-New-Item -ItemType Directory -Force builds/itch-html5
-& 'T:\GODOT\Godot_v4.7.2-stable_win64_console.exe' --headless --editor --path . --import
-& 'T:\GODOT\Godot_v4.7.2-stable_win64_console.exe' --headless --path . --export-release Web builds/itch-html5/index.html
-Compress-Archive -Path builds/itch-html5/* -DestinationPath builds/SHIFT-demo-html5.zip
+python tools/build_playable_demo.py --name CavePave-YYYY-MM-DD-html5
 ```
 
-For the delivered archive, export from a clean snapshot of the recorded Git
-commit so unrelated local `project.godot` serialization does not enter the build.
-Record the source commit and archive checksum in a sidecar build manifest.
-Do not commit generated binaries or silently overwrite an earlier release ZIP.
+Use a new build name each time. The builder takes an isolated snapshot of the
+current working tree (including intended uncommitted runtime work), imports,
+tests and exports it, adds credits/licenses and verifies ZIP CRC/root files.
+Its sidecar records the base commit, exact runtime hashes, checks and checksum.
+It refuses to overwrite an earlier package and performs no commit or publication.
 
 ## itch.io settings
 

@@ -22,7 +22,7 @@ func _initialize() -> void:
 	_test_actor_playback.call_deferred()
 
 func _test_actor_playback() -> void:
-	for entry in [["res://scenes/characters/battle_arthur.tscn", &"ranged"], ["res://scenes/characters/scar.tscn", &"shoot"]]:
+	for entry in [["res://scenes/characters/battle_arthur.tscn", &"taser"], ["res://scenes/characters/scar.tscn", &"shoot"]]:
 		var actor = load(entry[0]).instantiate()
 		root.add_child(actor)
 		expect(actor.has_signal(&"fired"), "Supplied attack playback exposes its firing cue for synchronized feedback")

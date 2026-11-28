@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cdy85nv5qr2hj" path="res://scripts/audio/audio_player.gd" id="6_51vel"]
 [ext_resource type="AudioStream" path="res://assets/cavepave/sfx/button1.wav" id="7_s4t25"]
-[ext_resource type="PackedScene" path="res://scenes/demo.tscn" id="game"]
+[ext_resource type="PackedScene" path="res://scenes/connected_demo.tscn" id="game"]
 [ext_resource type="AudioStream" path="res://assets/cavepave/music/titlescreen.ogg" id="music"]
 [ext_resource type="Script" uid="uid://dcgdx8u7fj8y1" path="res://scripts/ui/main_screen.gd" id="screen"]
 [ext_resource type="Theme" path="res://assets/ui/demo_theme.tres" id="theme"]
@@ -107,7 +107,7 @@ visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.7, 0.37, 1)
 theme_override_font_sizes/font_size = 128
-text = "SHIFT"
+text = "CavePave"
 horizontal_alignment = 1
 
 [node name="Subtitle" type="Label" parent="MenuUI/Screen/MainPanel/Column" unique_id=77166295]

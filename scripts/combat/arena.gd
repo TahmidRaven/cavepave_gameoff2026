@@ -47,6 +47,7 @@ func _ready() -> void:
 	_sequence.impact.connect(_fire_pattern)
 	_sequence.windup.connect(func(seconds: float): _enemy.prepare(seconds))
 	_fields.impact.connect(_strike_area)
+	_fields.visual_impact.connect(_field_visual)
 
 func start() -> bool:
 	$Audio.reset()
@@ -237,7 +238,7 @@ func _physics_process(delta: float) -> void:
 	if _pressed(&"combat_fire") and _fire_clock.is_stopped():
 		_weapon_shots += 1
 		weapon_fired.emit()
-		_launch(_player, _player.cell, _player.facing, _player.stats.shot_damage, _player.stats.projectile_speed)
+		_launch(_player, _player.cell, _player.facing, _player.stats.shot_damage, _player.stats.projectile_speed, Color("ffe3a1"), &"taze")
 		_player.shoot(_player.stats.fire_interval)
 		_fire_clock.start(_player.stats.fire_interval)
 	for projectile: CombatProjectile in $Projectiles.get_children():
@@ -247,7 +248,7 @@ func _physics_process(delta: float) -> void:
 		targets.append_array($Bombs.get_children())
 		var hit := projectile.advance(world_delta, targets)
 		if hit != null:
-			_damage(hit, projectile.damage)
+			_damage(hit, projectile.damage, projectile.impact_clip)
 			projectile.free()
 		elif projectile.grid_position.x < -0.5 or projectile.grid_position.x > layout.columns - 0.5 or projectile.grid_position.y < -0.5 or projectile.grid_position.y > layout.rows - 0.5:
 			projectile.free()
@@ -344,7 +345,7 @@ func _typed_cells(cells: Array) -> Array[Vector2i]:
 	result.assign(cells)
 	return result
 
-func _damage(fighter: Node2D, amount: int) -> void:
+func _damage(fighter: Node2D, amount: int, impact_clip: StringName = &"") -> void:
 	if fighter == _player:
 		if _protection_remaining > 0.0:
 			return
@@ -358,7 +359,10 @@ func _damage(fighter: Node2D, amount: int) -> void:
 		fighter.take_hit(amount)
 		if fighter is CombatFighter:
 			fighter_hit.emit(fighter.team)
-		_effects.spark(_board.fighter_center(fighter.cell) - Vector2(0, 40), Color("ffc677"), 2.0)
+		if impact_clip.is_empty():
+			_effects.spark(_board.fighter_center(fighter.cell) - Vector2(0, 40), Color("ffc677"), 2.0)
+		else:
+			_effects.artist(impact_clip, _board.fighter_center(fighter.cell) - Vector2(0, 40))
 	if fighter is CombatBomb and fighter.hp == 0:
 		_effects.explode(_board.cell_center(Vector2(fighter.cell)) - Vector2(0, _board.cell_size().y * 0.2))
 		for axis in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
@@ -401,7 +405,10 @@ func _set_world_paused(value: bool) -> void:
 func _cast_spell(card: SpellCard, cast_count: int) -> void:
 	spell_fired.emit(card.effect)
 	_player.cast_spell(card.effect)
-	_effects.spark(_board.fighter_center(_player.cell) - Vector2(0, 40), card.color, 2.0, false)
+	if card.effect in [SpellCard.Effect.BOLT, SpellCard.Effect.BURST]:
+		_effects.artist(&"gun_poof", _board.fighter_center(_player.cell) + Vector2(_player.facing * 40, -45), _player.facing, false)
+	if card.effect not in [SpellCard.Effect.BOLT, SpellCard.Effect.BURST, SpellCard.Effect.SLASH]:
+		_effects.spark(_board.fighter_center(_player.cell) - Vector2(0, 40), card.color, 2.0, false)
 	match card.effect:
 		SpellCard.Effect.POWER:
 			_spell_power += card.amount
@@ -444,8 +451,20 @@ func _strike_area(cells: Array[Vector2i], damage: int, team: int, root_seconds: 
 		if is_instance_valid(bomb) and cells.has(bomb.cell):
 			_damage(bomb, damage)
 
-func _launch(source: CombatFighter, origin: Vector2i, direction: int, damage: int, speed: float, color := Color("ffe3a1")) -> void:
+func _launch(source: CombatFighter, origin: Vector2i, direction: int, damage: int, speed: float, color := Color("ffe3a1"), impact_clip: StringName = &"") -> void:
 	_launch_vector(source.team, Vector2(origin), Vector2i(direction, 0), damage, speed, color)
+	$Projectiles.get_child(-1).impact_clip = impact_clip
+
+func _field_visual(kind: StringName, cells: Array[Vector2i], team: int, facing: int) -> void:
+	if kind != &"slash" or cells.is_empty():
+		return
+	var clip: StringName = &"sword" if team == 0 else (&"mantis" if _enemy.stats.display_name == "Thrantis" else &"dagger")
+	var region := Rect2(_board.fighter_center(cells[0]), Vector2.ZERO)
+	for cell in cells:
+		region = region.expand(_board.fighter_center(cell))
+	# One legible artist swing covers the locked hit region, not a repeated
+	# tiny copy on every cell with a large procedural arc drawn over it.
+	_effects.artist(clip, region.get_center() - Vector2(0, 35), facing, true, region.size + _board.cell_size() * 0.85)
 
 func _launch_vector(team: int, origin: Vector2, direction: Vector2i, damage: int, speed: float, color: Color) -> void:
 	var projectile: CombatProjectile = projectile_scene.instantiate()

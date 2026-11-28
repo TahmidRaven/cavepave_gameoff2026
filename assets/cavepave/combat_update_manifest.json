@@ -1,0 +1,141 @@
+{
+  "delivery": "November 28 combat animation update",
+  "transforms": "None; all 26 PNGs copied byte-for-byte",
+  "frame_order": {
+    "arthur_taser": "pixil-frame-0 through 5",
+    "mantis": "mantis.png, mantis 1.png through 3.png",
+    "other_effects": "ascending numbered frames starting at 1"
+  },
+  "files": [
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\arthur Tazer\\pixil-frame-0.png",
+      "asset": "assets/cavepave/animations/combat_update/arthur_taser/pixil-frame-0.png",
+      "sha256": "3757a819db9457064d3980003d30b6372a9c9bfb003f1a369ba509cfe349798c"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\arthur Tazer\\pixil-frame-1.png",
+      "asset": "assets/cavepave/animations/combat_update/arthur_taser/pixil-frame-1.png",
+      "sha256": "1219d72f5562551aaf424fe2d3145e4976385e7c41d76e3064d3e4316483d46e"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\arthur Tazer\\pixil-frame-2.png",
+      "asset": "assets/cavepave/animations/combat_update/arthur_taser/pixil-frame-2.png",
+      "sha256": "5d1c1177acd7e8c97ca727bd2ea2b0458013c1828d651487228633894f76d948"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\arthur Tazer\\pixil-frame-3.png",
+      "asset": "assets/cavepave/animations/combat_update/arthur_taser/pixil-frame-3.png",
+      "sha256": "5f355515ee42d2cc84ad020d3f08bd593fd2e2cea2d595a1949439238d6a1971"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\arthur Tazer\\pixil-frame-4.png",
+      "asset": "assets/cavepave/animations/combat_update/arthur_taser/pixil-frame-4.png",
+      "sha256": "0c636491b21896e29c9383fb1e7019e3182cbdf6bf14acedc898a6ba2821460f"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\arthur Tazer\\pixil-frame-5.png",
+      "asset": "assets/cavepave/animations/combat_update/arthur_taser/pixil-frame-5.png",
+      "sha256": "6c3ab1fc7a579a661c96bba06bef4ef362cb5bd63a1a249cc0679f332211549b"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\combat effects\\dagger 1.png",
+      "asset": "assets/cavepave/animations/combat_update/effects/dagger 1.png",
+      "sha256": "ebdd85844820993f239213501e8cd1fa3cb148414a5fe973dbf40a2d0d5b6a79"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\combat effects\\dagger 2.png",
+      "asset": "assets/cavepave/animations/combat_update/effects/dagger 2.png",
+      "sha256": "63f6e3a7511f0f5187615d1d6ba1a4a2040cd3ba94fc48d25eef73c4903be019"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\combat effects\\dagger 3.png",
+      "asset": "assets/cavepave/animations/combat_update/effects/dagger 3.png",
+      "sha256": "f6ea80d63af5ea94b9b2e32fdd9f0d53e8df05889c6e6d425d2af44a9f91f0e0"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\combat effects\\dagger 4.png",
+      "asset": "assets/cavepave/animations/combat_update/effects/dagger 4.png",
+      "sha256": "9a48120ab4de6577af1da37996a7dc1a4c5a668462a407067fb711a2247965fc"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\combat effects\\gun poof 1.png",
+      "asset": "assets/cavepave/animations/combat_update/effects/gun poof 1.png",
+      "sha256": "1cff6cd4bf975f2f642ec14a5623a07ddfeef1cfe407b30a170ddbc2f95afc17"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\combat effects\\gun poof 2.png",
+      "asset": "assets/cavepave/animations/combat_update/effects/gun poof 2.png",
+      "sha256": "271308236977ea4eecfbc17d07ae3c2d47a2f14017a278bb2ce13f753dedcf07"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\combat effects\\gun poof 3.png",
+      "asset": "assets/cavepave/animations/combat_update/effects/gun poof 3.png",
+      "sha256": "7011b69367e2e38c30b8c53bd1c1798b340694cd7dda6d2bc1bad6e8bd6aa4a7"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\combat effects\\gun poof 4.png",
+      "asset": "assets/cavepave/animations/combat_update/effects/gun poof 4.png",
+      "sha256": "7b16fef34c7d1b65d309257891b00119628f1cce6e7babd3c0b6dd3fb40cd360"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\combat effects\\gun poof 5.png",
+      "asset": "assets/cavepave/animations/combat_update/effects/gun poof 5.png",
+      "sha256": "6917a86fef21f064db8d3b64e930a1cf2e46b71fa2bcf2b9af143536b043d42b"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\combat effects\\mantis.png",
+      "asset": "assets/cavepave/animations/combat_update/effects/mantis.png",
+      "sha256": "553f34a374fa3d6421970752ea74112df85ff878cf1346eaacf201aef9f9597c"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\combat effects\\mantis 1.png",
+      "asset": "assets/cavepave/animations/combat_update/effects/mantis 1.png",
+      "sha256": "72097e012402c58fa8175435776c78acff3b43f57ad85d779f8e99a2085a5996"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\combat effects\\mantis 2.png",
+      "asset": "assets/cavepave/animations/combat_update/effects/mantis 2.png",
+      "sha256": "ed91e2397c562ec3b45ef8618778b4da7542c533f541819faef01605d35c0544"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\combat effects\\mantis 3.png",
+      "asset": "assets/cavepave/animations/combat_update/effects/mantis 3.png",
+      "sha256": "9713f4df0234c57f6575ff81bfe9d90cb53bcf3a136651037e5863aae9a934ac"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\combat effects\\sword 1.png",
+      "asset": "assets/cavepave/animations/combat_update/effects/sword 1.png",
+      "sha256": "c9c31ce84a522018c4078f84942d7bf186f9b024aa3f5e8f8c039af1697d5bb3"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\combat effects\\sword 2.png",
+      "asset": "assets/cavepave/animations/combat_update/effects/sword 2.png",
+      "sha256": "37a7e71d435e261ffcfd6dd9d509de76d4c70d83d9120c44dae94c52dfe24670"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\combat effects\\sword 3.png",
+      "asset": "assets/cavepave/animations/combat_update/effects/sword 3.png",
+      "sha256": "28ba11e5dfca1129bea5d9abcc1d175dfe23bef2cc5fe468ede03b231167c53c"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\combat effects\\sword 4.png",
+      "asset": "assets/cavepave/animations/combat_update/effects/sword 4.png",
+      "sha256": "40732e6270f2489e86452553542e4813e43a781ef6dc9690c55ebdb76707e1cc"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\combat effects\\taze 1.png",
+      "asset": "assets/cavepave/animations/combat_update/effects/taze 1.png",
+      "sha256": "b46784e092710b40b6e92a0a2bc69453626cde92166c8de1ee34ac33281d9ce5"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\combat effects\\taze 2.png",
+      "asset": "assets/cavepave/animations/combat_update/effects/taze 2.png",
+      "sha256": "c87041591fe8e7b67dd4096b66ddacdf818aa07f997e87e0fe44134b30a4829d"
+    },
+    {
+      "source": "C:\\Users\\raven\\Downloads\\xoxo\\combat effects\\taze 3.png",
+      "asset": "assets/cavepave/animations/combat_update/effects/taze 3.png",
+      "sha256": "8b959f0584f999fab3bf2d1d8d01c1251d9c8d12b9aff1ed4fd58bc561cd1a38"
+    }
+  ]
+}

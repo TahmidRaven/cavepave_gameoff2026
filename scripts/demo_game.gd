@@ -6,12 +6,14 @@ extends Node2D
 @export var return_line: DialogueLine
 @export var movement_bounds := Rect2(70, 635, 1140, 55)
 @export var scar_interaction_radius := 150.0
+@export var connected_world := false
 
 var _mode: StringName = &"dialogue"
 var _zone: StringName = &"village"
 var _after_dialogue: StringName = &"exploration"
 var _music_muted := false
 var _music_track := ""
+var _ambience_track := ""
 var _menu_suspended := false
 var _resume_blocked_actions: Array[StringName] = []
 var _resume_input_frame := -1
@@ -24,9 +26,12 @@ var _resume_input_frame := -1
 @onready var _music: AudioStreamPlayer = $Music
 @onready var _ambience: AudioStreamPlayer = $Ambience
 @onready var _camera: Camera2D = $Exploration/Arthur/Camera
+@onready var _world: ContinuousWorld = $Exploration as ContinuousWorld
 var _rooms: Dictionary = {}
 var _room: ExplorationRoom
 var _opponent: StringName = &"scar"
+var _puddle_death: Control
+var _puddle_respawn := Vector2.ZERO
 
 func _ready() -> void:
 	get_window().theme = preload("res://assets/ui/demo_theme.tres")
@@ -36,6 +41,11 @@ func _ready() -> void:
 	$Exploration/Village/Ker.face_left(true)
 	_dialogue.finished.connect(_on_dialogue_finished)
 	_battle.return_requested.connect(_on_battle_return)
+	if connected_world:
+		_puddle_death = preload("res://scenes/ui/puddle_death.tscn").instantiate()
+		$UI.add_child(_puddle_death)
+		_puddle_death.get_node("Center/Panel/Margin/Rows/Retry").pressed.connect(retry_puddle)
+		_arthur.puddle_entered.connect(_on_puddle_entered)
 	_set_zone(&"village", $Spawns/VillageStart.position)
 	_arthur.set_physics_process(false)
 	_dialogue.open(opening_lines)
@@ -114,6 +124,36 @@ func interact() -> bool:
 func retry_battle() -> bool:
 	return _battle.retry_encounter() if _mode == &"battle" and not _menu_suspended else false
 
+func _on_puddle_entered(safe_position: Vector2) -> void:
+	if _mode != &"exploration":
+		return
+	_puddle_respawn = _world.constrain_position(safe_position, safe_position)
+	_mode = &"puddle_death"
+	_arthur.velocity = Vector2.ZERO
+	_arthur.set_physics_process(false)
+	$Exploration.process_mode = Node.PROCESS_MODE_DISABLED
+	_puddle_death.show()
+	_puddle_death.get_node("Center/Panel/Margin/Rows/Retry").grab_focus()
+	_update_prompt()
+
+func retry_puddle() -> bool:
+	if _mode != &"puddle_death" or _menu_suspended:
+		return false
+	_puddle_death.hide()
+	_arthur.global_position = _puddle_respawn
+	_arthur.jump_height = 0.0
+	_arthur.jump_velocity = 0.0
+	_arthur.is_airborne = false
+	_arthur.velocity = Vector2.ZERO
+	_arthur.update_state(false)
+	_arthur.update_visuals()
+	$Exploration.process_mode = Node.PROCESS_MODE_INHERIT
+	_mode = &"exploration"
+	# Reuse the menu's release gate so held movement cannot cause an instant death.
+	_menu_suspended = true
+	set_menu_suspended(false)
+	return true
+
 func return_from_battle() -> bool:
 	return _battle.request_return() if _mode == &"battle" and not _menu_suspended else false
 
@@ -130,6 +170,18 @@ func _set_zone(zone: StringName, position_in_zone: Vector2) -> void:
 		return
 	_zone = zone
 	_room = _rooms[zone]
+	if connected_world:
+		_arthur.movement_world = _world
+		_arthur.global_position = _world.constrain_position(position_in_zone, position_in_zone)
+		_arthur.velocity = Vector2.ZERO
+		movement_bounds = _world.bounds
+		_arthur.movement_bounds = movement_bounds
+		_scar.face_left(true)
+		_update_connected_camera()
+		_camera.reset_smoothing()
+		_apply_room_audio()
+		_update_prompt()
+		return
 	for room_node: ExplorationRoom in _rooms.values():
 		room_node.visible = room_node == _room
 		room_node.process_mode = Node.PROCESS_MODE_INHERIT if room_node == _room else Node.PROCESS_MODE_DISABLED
@@ -157,13 +209,21 @@ func _set_zone(zone: StringName, position_in_zone: Vector2) -> void:
 	else:
 		_camera.position = Vector2(0, 72.0 / _arthur.scale.y)
 	_camera.reset_smoothing()
+	_apply_room_audio()
+	_update_prompt()
+
+func _apply_room_audio() -> void:
 	_play_music(_room.music.resource_path)
+	var ambience_path := _room.ambience.resource_path if _room.ambience != null else ""
+	if _ambience_track == ambience_path:
+		return
+	_ambience_track = ambience_path
 	_ambience.stop()
+	_ambience.stream = null
 	if _room.ambience != null:
 		_ambience.stream = _room.ambience.duplicate()
 		_ambience.stream.loop = true
 		_ambience.play()
-	_update_prompt()
 
 func _on_dialogue_finished() -> void:
 	_mode = _after_dialogue
@@ -204,12 +264,34 @@ func _physics_process(_delta: float) -> void:
 				_resume_blocked_actions.erase(action)
 		if _resume_blocked_actions.is_empty() and _mode == &"exploration":
 			_arthur.set_physics_process(true)
+	if connected_world and _mode == &"exploration":
+		var next_room := _world.room_at(_arthur.global_position)
+		if next_room != null and next_room != _room:
+			_room = next_room
+			_zone = StringName(_room.name.to_lower())
+			_apply_room_audio()
+	if connected_world:
+		_update_connected_camera()
+
+func _update_connected_camera() -> void:
+	var size := get_viewport_rect().size
+	var region := _world.camera_region(_arthur.global_position, size)
+	var zoom := maxf(1.25, maxf(size.x / region.size.x, size.y / region.size.y))
+	_camera.zoom = Vector2.ONE * zoom
+	_camera.limit_left = ceili(region.position.x)
+	_camera.limit_top = ceili(region.position.y)
+	_camera.limit_right = floori(region.end.x)
+	_camera.limit_bottom = floori(region.end.y)
+	_camera.position = Vector2.ZERO
 
 func _process(delta: float) -> void:
 	if _room != null:
-		if _zone in [&"cavern", &"depths"]:
+		if connected_world:
+			_world.update_occlusion(_arthur.global_position, delta)
+		elif _zone in [&"cavern", &"depths"]:
 			_camera.global_position = Vector2(640, 508.25)
-		_room.update_occlusion(_arthur.global_position, delta)
+		if not connected_world:
+			_room.update_occlusion(_arthur.global_position, delta)
 	_update_prompt()
 
 func _update_prompt() -> void:

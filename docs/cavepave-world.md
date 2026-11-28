@@ -1,25 +1,127 @@
-# Cave Pave world and asset authoring
+# CavePave world and asset authoring
 
-The November 26 artist handoff now drives the title screen and five connected,
-editable Godot rooms. The HTML prototypes supply the native terrain layouts;
-the artist's video supplies composition and atmosphere references.
+The November 26 artist handoff drives the title screen, actors and atmosphere.
+The November 27 level design from PR #2 now supplies a continuous overworld made
+of **seven separate, editable area scenes**, not a flattened map or one giant
+authored scene. The original `scenes/level_design.tscn` and source PNGs are unchanged.
 
 ## Play the rooms
 
 Start `project.godot` in Godot 4.7.2. Choose START and advance Ker's unchanged
-opening with E. Follow the gold exit markers:
+opening with E. Walk directly between areas; **E is for dialogue/challenges, not
+area joins**:
 
-**Autumn Village → Fluttering Grove → Lantern Quay → Ember Cavern → Sunken Chamber**.
+**Lantern Quay ↔ Ember Cavern ↔ Sunken Chambers ↔ Autumn Village ↔ Fluttering Grove ↔ Wheat Maze ↔ Wheat Field**.
 
-All exits work in both directions. Move northeast through the grove to find the
-cave gate. Scar remains on the lower forest path. Haze appears in the grove,
+Arthur starts in the village. Walk east for the grove/wheat areas and west for
+the caves/shoreline. Every join works in both directions without teleporting or
+resetting the camera. Scar remains in the grove. Haze appears in the grove,
 quay and cavern; Thrantis is in the depths. E near a challenger starts a battle.
 Haze and Thrantis currently share Scar's 800-HP mechanical encounter template;
 their supplied sprites, entry cards, names and biome presentation are distinct,
 not new independently balanced boss AI. Retry/return and same-instance Esc-menu
 resume retain the existing combat contract.
 
-## Edit native scenes
+## Continuous world authoring
+
+- `scenes/connected_demo.tscn` reuses the existing dialogue, menu, Arthur controller
+  and combat flow. `main_screen.tscn` now starts this scene.
+- `scenes/world/connected_world.tscn` instances `connected/{village,forest,cave,
+  cavern,depths,wheatmaze,wheatfield}.tscn` at their stitched layout positions.
+  Open each area separately to paint its `Ground`, edit prop footprints, or move
+  its `Arrival` and `Encounter` markers. Each owns its biome/music/ambience settings.
+  Keep area origins snapped to the 50px world grid. The parent world's
+  `camera_bounds` remains the full-map overview extent. Runtime camera limits come
+  from the current area's actual Ground rectangle and nearby connected areas,
+  not that padded overview. The camera fits their common height, zooming in for
+  narrow maze/field strips and responding to viewport size. It cannot scroll past
+  shoreline/map outer edges; intentional darkness inside cave silhouettes remains.
+- `scripts/environments/continuous_world.gd` derives safe ground, area lookup,
+  recovery and cardinal navigation from the actual TileMapLayer data and prop
+  rectangles. Arthur uses physical tile/prop collisions and rejects void/shoreline
+  water positions. Invalid positions recover to safe ground rather than getting trapped.
+- All area instances stay visible and collidable, including their neighbours.
+  Crossing a painted area edge changes audio/encounter context without moving
+  Arthur. Identical music/ambience streams are not restarted at outdoor joins.
+  Menu and battle suspension freeze the entire exploration hierarchy and shaders;
+  battle return retains Arthur's exact position.
+- The split preserves all **394 source props**, including eight rotated cave props,
+  and all 64 rotated/flipped terrain tiles. Village and cave chunks meet edge-to-edge:
+  five outdoor spacer columns, three village spacer rows, ten cave/seam columns
+  and seven cave spacer rows are removed. Shoreline shifts up 200px and the
+  already-compacted outdoor map up 100px, matching the approved full-map proposal.
+  Props, footprints, markers
+  and neighbouring scene origins move with their chunks; their scale, rotation
+  and artwork are unchanged. Only 53 generic leaf-filler cells and 703 black
+  spacer cells are trimmed. Ten minimal doorway cells connect remaining safe
+  floor sections without crossing purple pools. Shoreline water, exterior void,
+  trunks, wheat, wells and houses have physical collisions. Homes use their full opaque footprint;
+  foreground props are ground-anchored, Y-sorted and fade over Arthur.
+  Wheat uses full snapped 50×50 wall footprints, not small root colliders: adjacent
+  wheat cells form continuous solid maze walls and run/hop cannot pass through.
+- `resources/cavepave/tiles/connected.tres` uses the original 50×50 terrain atlas,
+  with explicit walkability, puddle and collision settings. It excludes the source scene's
+  unused out-of-range atlas entries; the source scene itself is not rewritten.
+  Invisible `Limits` tile layers close unpainted outer edges, never area joins.
+  The untouched reference scene is excluded from Web exports; it remains in the
+  repository for editing and comparison, not as an unused runtime resource.
+- Regenerate only deliberately: `python tools/build_connected_world.py --replace-generated`.
+  This overwrites the connected scenes and manual edits; an ordinary rerun refuses
+  to overwrite them. Importing or playing does not require Python or the generator.
+
+### Cavern puddle death
+
+In Cavern and Depths, connected purple puddles spanning more than two terrain
+tiles are lethal when Arthur's ground position enters the visible purple pixels.
+Red ground within mixed edge tiles is safe; tile flips/transposition are respected.
+Safe navigation avoids the entire puddle edge so automatic route checks do not
+clip a purple corner. Small one/two-tile puddles retain their safe-ground constraint;
+shoreline water remains solid. A hop does not bypass the hazard.
+
+Death freezes exploration and opens `scenes/ui/puddle_death.tscn`. Retry restores
+the last safe ground position, resets jump/velocity, and waits for held movement,
+run and jump controls to be released. Esc/menu suspension preserves the death state.
+
+Puddles and shoreline have different shaders, not tinted versions of one effect:
+
+- `shaders/puddle_surface.gdshader`: a subdued dark shoulder/soft mauve inner
+  meniscus and sparse, slow circular ripples. A two-world-pixel mask is assembled
+  at runtime from the actual edited pool tiles, respecting flips/transposition.
+  It samples real neighbouring world cells, avoiding false rims along atlas seams.
+- `shaders/shoreline_surface.gdshader`: directional travelling wave bands and pale
+  sand-edge foam/backwash. No concentric cavern ripples or purple meniscus.
+
+Neither shader displaces geometry, UVs or collision boundaries. Dry sand/red rock
+and alpha remain unchanged. ShaderMaterials live under `resources/cavepave/materials/`;
+each world duplicates its TileSet/materials and drives explicit clocks, so menu,
+death and battle suspension freeze water as well. Original PNG bytes stay intact.
+
+### November 28 combat animation update
+
+- `tools/import_combat_update.py` copies all 26 delivered PNGs unchanged and records
+  their source paths and SHA-256 hashes in `assets/cavepave/combat_update_manifest.json`.
+- Space fires using Arthur's six-frame `taser` clip, anchor `(50, 94)` and cue frame
+  3. Projectile spells retain the existing `ranged` pose. Damage, shot cadence,
+  projectile collision and spell windup remain independent of sprite playback.
+- `resources/cavepave/frames/combat_effects.tres`: taze on basic-weapon hits,
+  gun poof on projectile-spell casts, sword at Arthur slash impacts, dagger at
+  Haze/Scar slash impacts, and mantis at Thrantis slash impacts. Mantis order is
+  the unnumbered frame followed by frames 1–3; other effects use ascending numbers.
+- Effects share the existing bounded World/Casting layers, pause/freeze behavior,
+  completion cleanup and Retry cleanup. Existing third-party sparks/explosions and
+  their credits remain for other combat feedback. Unique boss AI is still not added.
+- Artist priority: sword/dagger/mantis each play as one ink-centred effect fitted
+  to the locked slash region. The old procedural cyan/white slash arc and duplicate
+  cast spark behind artist sword/gun-poof clips are removed. The catalogue no longer
+  advertises the retired code slash. Grid/windup telegraphs and support/blast cues
+  without matching supplied clips remain; this is not a claim of all-artist VFX.
+
+## Legacy room and battle-scenery authoring
+
+The earlier five-room `scenes/demo.tscn` remains a regression fixture, not another
+production game mode. Its rooms also supply the unchanged battle backdrops.
+The following notes concern those older rooms; their E-operated exits are not
+used by the connected overworld.
 
 - `scenes/world/{village,forest,cave,cavern,depths}.tscn`: paint `Ground` with the
   TileMapLayer tools. Source tiles remain 50×50, displayed at 2× scale.
@@ -89,18 +191,31 @@ and jump suppression, rather than menu WASD events. Arena shot/cast/hit signals
 trigger the supplied SFX. Menu/pause freezes active audio along with gameplay;
 M mutes music and ambience without disabling combat effects.
 
-All 23 headless suites pass. The world suite walks the complete outward and
-return route using actual input, verifies water collision and stopped footsteps,
-enters shore/cavern/depths encounters, and rehashes every imported file. Rendered
-native captures are in `builds/cavepave-captures/`. Accelerated headless teardown
-still reports known ObjectDB/resource-in-use warnings; passing suites are not a
-claim of universally clean logs or a human audio/balance playtest.
+All **28 headless suites pass** from the isolated build snapshot. The production
+connected-world suite walks the full seven-area round trip with actual input,
+verifies no teleporting, physical house/water collisions, stopped footsteps,
+run/hop safety, invalid-position recovery, area music and exact-position returns
+from Scar, Haze and Thrantis battles. The older room suite retains the legacy
+flow/backdrop checks and rehashes all 300 earlier imported files. Eleven Python
+terrain/delivery checks pass from the snapshot; ten catalogue checks skip there
+and pass separately after regeneration (21 local Python tests pass in total).
+The delivery checks verify all 26 new PNG hashes against the untouched sources.
+Known accelerated ObjectDB/resource teardown warnings remain recorded; passing
+suites do not imply universally clean logs or a human audio/balance playtest.
 
 The house-boundary suite checks eleven northern approach routes, automatic
 recovery from old hidden positions, walking away, run/hop boundaries and village
-spawns. Four rendered suites also pass against the actual exported PCK: main
-screen, dialogue occlusion, foliage shaders and house visibility/recovery.
-House captures: `builds/CavePave-playable-demo-2026-11-26-html5-v2-qa/captures/test_village_house_bounds/`.
+spawns. **Nine rendered suites pass against the actual exported PCK**: main
+screen, legacy dialogue occlusion, foliage shaders, legacy house visibility, and
+the production connected-world traversal/collision/visibility checks, puddle death,
+artist combat updates, water shaders, and maze walls/camera framing. GPU water
+tests verify edge-specific puddle treatment, moving highlights, unchanged dry
+sand/rock/alpha and independent clocks; combat checks verify no procedural slash
+remains behind the artist effect. Four native run/hop approaches test solid wheat.
+Current captures and logs: `builds/CavePave-2026-11-28-html5-v2-qa/`.
+Full-level overview: `builds/qa-cavepave-refinement/world-preview/implemented-full-level.png`.
+Earlier local Chromium HTTP smoke covers engine/START/Ker/exploration, not a full
+WebAssembly combat/puddle/shader playthrough or a hosted-iframe test.
 
 The foliage suite also runs on the actual Compatibility GPU renderer: canopy
 pixels change over time, trunk/root pixels are byte-identical, and faded trees
@@ -110,6 +225,6 @@ retain their intended alpha. Capture an eight-second native wind preview with:
 godot --path . --fixed-fps 60 --script res://tools/record_foliage_preview.gd -- builds/foliage-preview-frames
 ```
 
-The local Web build is `builds/CavePave-playable-demo-2026-11-26-html5-v2.zip`.
+The local Web build is `builds/CavePave-2026-11-28-html5-v2.zip`.
 The recorded wind preview is `builds/CavePave-leaf-shaders.mp4` (also available as GIF).
 See [HTML5 build notes](builds/itch-html5.md) for hashes and browser smoke-check scope.

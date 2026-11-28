@@ -6,6 +6,19 @@ These cover source-byte preservation, complete clip coverage, attribution, frame
 bounds, static/reference classification and the self-contained offline HTML file.
 See [`tools/animation_catalog/README.md`](../tools/animation_catalog/README.md).
 
+Connected-layout authoring checks run with
+`python -m unittest discover -s tests/tools -p test_connected_layout.py`.
+Eight checks compare the seven area instances against the untouched PR #2 layout:
+village and cave chunk edges have no editor gutters; only declared spacers, 53 plain
+leaf-filler cells, 703 black spacer cells and remaining door/bridge cells change;
+cave/water/pit terrain translates intact; all 64 transformed terrain tiles and 394 source props retain their
+artwork, scale, rotation and flip while translating with their chunks. The original
+reference scene stays out of the runtime export. The build pipeline runs these
+against its isolated source snapshot. `test_combat_delivery.py` adds three checks
+for all 26 new PNG hashes, effect ordering/nonlooping clips and CavePave branding.
+All three Python suites together contain 21 tests; ten catalogue-only tests skip
+inside the isolated snapshot, where the generated catalogue is intentionally absent.
+
 Use **Godot 4.7.2 stable**. Import first:
 
 ```sh
@@ -18,9 +31,14 @@ Run each scene suite with `godot --headless --path . --script res://<path>`:
 | --- | --- |
 | `tests/world/test_main_screen.gd` | Project startup, native main/credits/back controls, exact five-person ordered roster/roles, imported source/license links, scroll/focus/music/mute, keyboard Play into actual Ker, duplicate guard/config diagnostics and native Quit |
 | `tests/world/test_menu_resume.gd` | Actual full-game Escape menu/credits/Resume in dialogue, exploration and combat; frozen progress/typewriter/hazards/audio, same instance, two-way mute, no Space-jump or held move/fire leak |
+| `tests/world/test_connected_world.gd` | Actual START into seven individually instanced areas; real-input round trip without teleports or E gates, area music, house/void recovery, Scar/Haze/Thrantis combat returns, menu/shader pause; rendered mode checks Arthur's visible pixels in each area |
+| `tests/world/test_maze_camera.gd` | All wheat wall upper/middle/lower footprints, four native run/hop collision approaches, and actual shoreline/maze/field camera frames staying inside terrain edges |
+| `tests/world/test_puddle_death.gd` | Actual movement/hop into a large puddle, death popup, frozen controls, menu suspension, actual Retry button, safe respawn and held-input release gate |
+| `tests/world/test_water_shaders.gd` | Distinct puddle/coast programs, world-cell puddle rim mask, independent clocks and menu/death/battle freeze; GPU checks animation, edge-specific puddle treatment and byte-identical dry terrain/alpha |
+| `tests/combat/test_artist_combat_update.gd` | Six taser frames/anchor/cue, actual Space and spell input, five artist effect triggers, rendered visibility and no duplicate procedural slash, pause, completion/cap/Retry cleanup and unchanged shot timing |
 | `tests/characters/test_animation_imports.gd` | Arthur/Haze/Ker frames, order, transparency, loops |
 | `tests/characters/test_arthur_controller.gd` | Existing exploration input/movement/animation lifecycle |
-| `tests/characters/test_demo_assets.gd` | Original ranged/Scar frame counts, playback, firing cues |
+| `tests/characters/test_demo_assets.gd` | Original ranged frame count, current taser/Scar playback and firing cues |
 | `tests/combat/test_realtime_arena.gd` | Split-territory boundaries, immediate direction interruption/held fallback, physical WASD/Q/C, Space fire, R shuffle, retired X, forward facing and terrain |
 | `tests/combat/test_spell_deck.gd` | Two slots, right-slot compaction, empty-slot keys, costs, regeneration, manual/automatic shuffle |
 | `tests/combat/test_spell_effects.gd` | Power/burst scaling, shield loss, explicit shuffle artifact timing, targeted strike, healing cap, reset |
@@ -43,8 +61,11 @@ Run each scene suite with `godot --headless --path . --script res://<path>`:
 These replace the turn-rule/preview/action-lock and rejected custom row-Shift
 assertions; neither obsolete engine remains as a parallel game mode. Current
 contract: [reference combat](../docs/plans/reference-combat.md).
+`test_connected_world`, `test_main_screen` and `test_menu_resume` exercise the
+production connected world. The direct `scenes/demo.tscn` suites retain the earlier
+room-flow, shader, dialogue and house-fix fixtures used by battle scenery.
 Tests operate through approved scenes/resources, input, snapshots/signals, and
-actual flow, not mocks, private helper calls, or waits on presentation completion.
+actual flow, with graph/material inspection for geometry and shader invariants.
 
 For faster deterministic headless runs, add `--fixed-fps 60`. This advances real
 engine physics/timers without wall-clock waits; it is not a timing/audio playtest.
@@ -60,6 +81,7 @@ godot --path . --script res://tests/combat/test_realtime_playthrough.gd -- captu
 godot --path . --script res://tests/world/test_demo_flow.gd -- captures/world
 godot --path . --script res://tests/world/test_realtime_flow.gd -- captures/flow
 godot --path . --fixed-fps 60 --script res://tests/world/test_village_house_bounds.gd -- captures/houses
+godot --path . --fixed-fps 60 --script res://tests/world/test_connected_world.gd -- captures/connected-world
 ```
 
 The production-default test uses scripted controls and records simulated fight

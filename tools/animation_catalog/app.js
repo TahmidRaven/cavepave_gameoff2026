@@ -327,7 +327,7 @@ $("notes").addEventListener("input", event => {
 });
 $("exportReview").addEventListener("click", () => {
   const reviewed = state.entries.filter(entry => choice(entry.id) !== "undecided" || state.review[entry.id]?.notes).map(entry => ({id: entry.id, title: entry.title, origin: ORIGINS[entry.origin], gameStatus: STATUSES[entry.status], sources: entry.sources, decision: choice(entry.id), notes: state.review[entry.id]?.notes || ""}));
-  const blob = new Blob([JSON.stringify({project: "Cave Pave", exportedAt: new Date().toISOString(), note: "Review preferences only; no game assets changed or deleted.", entries: reviewed}, null, 2)], {type: "application/json"});
+  const blob = new Blob([JSON.stringify({project: "CavePave", exportedAt: new Date().toISOString(), note: "Review preferences only; no game assets changed or deleted.", entries: reviewed}, null, 2)], {type: "application/json"});
   const url = URL.createObjectURL(blob); const link = node("a"); link.href = url; link.download = "cavepave-animation-choices.json"; link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   toast(`Exported ${reviewed.length} reviewed entries`);

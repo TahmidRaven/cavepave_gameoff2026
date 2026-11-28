@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 signal state_changed(previous_state: int, current_state: int)
 signal footstep
+signal puddle_entered(safe_position: Vector2)
 
 enum State { IDLE, WALK, RUN, JUMP }
 
@@ -22,6 +23,7 @@ var jump_height := 0.0
 var jump_velocity := 0.0
 var _step_distance := 0.0
 var _footsteps: AudioStreamPlayer
+var movement_world: ContinuousWorld
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var ground_shadow: Polygon2D = $GroundShadow
@@ -44,6 +46,13 @@ func _physics_process(delta: float) -> void:
 	var before := global_position
 	move_and_slide()
 	clamp_to_movement_bounds()
+	if movement_world != null:
+		if movement_world.is_lethal_puddle(global_position):
+			velocity = Vector2.ZERO
+			set_physics_process(false)
+			puddle_entered.emit(before)
+			return
+		global_position = movement_world.constrain_position(global_position, before)
 	if not is_airborne:
 		_step_distance += global_position.distance_to(before)
 		if _step_distance >= 48:

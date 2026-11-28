@@ -1,4 +1,4 @@
-# Cave Pave animation review catalogue
+# CavePave animation review catalogue
 
 Open `builds/animation-catalog/index.html` in a browser. This generated, self-contained
 offline page embeds its artwork, font, data and player. It needs no server, login,
