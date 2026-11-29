@@ -1,15 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dym06rn3mu36l"]
 
-[ext_resource type="Script" path="res://scripts/demo_game.gd" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/characters/arthur.tscn" id="arthur"]
-[ext_resource type="PackedScene" path="res://scenes/characters/scar.tscn" id="scar"]
+[ext_resource type="Script" uid="uid://dovx1wq35fm21" path="res://scripts/demo_game.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://dt6oos2ak4tfe" path="res://scenes/characters/arthur.tscn" id="arthur"]
 [ext_resource type="SpriteFrames" path="res://resources/cavepave/frames/arthur.tres" id="arthur_frames"]
-[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="dialogue"]
 [ext_resource type="PackedScene" path="res://scenes/combat/battle.tscn" id="battle"]
-[ext_resource type="Script" path="res://scripts/ui/dialogue_line.gd" id="line"]
-[ext_resource type="Theme" path="res://assets/ui/demo_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="dialogue"]
 [ext_resource type="Resource" path="res://resources/dialogue/ker_opening.tres" id="ker_opening"]
-
+[ext_resource type="Script" uid="uid://cho0acsudg458" path="res://scripts/ui/dialogue_line.gd" id="line"]
+[ext_resource type="PackedScene" path="res://scenes/characters/scar.tscn" id="scar"]
+[ext_resource type="Theme" path="res://assets/ui/demo_theme.tres" id="theme"]
 [ext_resource type="PackedScene" path="res://scenes/world/connected_world.tscn" id="world"]
 
 [sub_resource type="Resource" id="scar_line"]
@@ -19,7 +18,8 @@ text = "Scar's cannon is waking up. The marked tiles show where the next shot wi
 [sub_resource type="Resource" id="combat_notes"]
 script = ExtResource("line")
 speaker = "Field notes"
-text = "WASD moves. Q / C cast spells; hold Space to fire.\nR shuffles. Dodge red tiles; empty decks reload automatically."
+text = "WASD moves. Q / C cast spells; hold Space to fire.
+R shuffles. Dodge red tiles; empty decks reload automatically."
 
 [sub_resource type="Resource" id="victory"]
 script = ExtResource("line")
@@ -29,80 +29,79 @@ text = "Scar is disabled. The path to the field is clear."
 script = ExtResource("line")
 text = "Back in the forest. Scar is ready for another test when I am."
 
-[node name="ConnectedDemo" type="Node2D"]
+[node name="ConnectedDemo" type="Node2D" unique_id=1615768413]
 script = ExtResource("1")
-connected_world = true
 opening_lines = Array[ExtResource("line")]([ExtResource("ker_opening")])
 encounter_lines = Array[ExtResource("line")]([SubResource("scar_line"), SubResource("combat_notes")])
 victory_line = SubResource("victory")
 return_line = SubResource("return")
-movement_bounds = Rect2(1400, 1700, 10700.0, 2950)
+movement_bounds = Rect2(1400, 1700, 10700, 2950)
+connected_world = true
 
-[node name="Music" type="AudioStreamPlayer" parent="."]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1937043034]
 
-[node name="Ambience" type="AudioStreamPlayer" parent="."]
+[node name="Ambience" type="AudioStreamPlayer" parent="." unique_id=312901659]
 volume_db = -22.0
 
-[node name="Spawns" type="Node2D" parent="."]
+[node name="Spawns" type="Node2D" parent="." unique_id=1623506449]
 
-[node name="VillageStart" type="Marker2D" parent="Spawns"]
-position = Vector2(8575.00000000, 2225.00000000)
+[node name="VillageStart" type="Marker2D" parent="Spawns" unique_id=2017528670]
+position = Vector2(8575, 2225)
 
-[node name="ForestStart" type="Marker2D" parent="Spawns"]
-position = Vector2(9375.00000000, 2525.00000000)
+[node name="ForestStart" type="Marker2D" parent="Spawns" unique_id=1048173940]
+position = Vector2(9375, 2525)
 
-[node name="VillageReturn" type="Marker2D" parent="Spawns"]
-position = Vector2(8575.00000000, 2225.00000000)
+[node name="VillageReturn" type="Marker2D" parent="Spawns" unique_id=839443969]
+position = Vector2(8575, 2225)
 
-[node name="Exploration" parent="." instance=ExtResource("world")]
+[node name="Exploration" parent="." unique_id=1928309786 instance=ExtResource("world")]
 
-[node name="Scar" parent="Exploration" instance=ExtResource("scar")]
-position = Vector2(9425.00000000, 2875.00000000)
+[node name="Scar" parent="Exploration" unique_id=687354746 instance=ExtResource("scar")]
+position = Vector2(9425, 2875)
 scale = Vector2(1.15, 1.15)
 
-[node name="Arthur" parent="Exploration" instance=ExtResource("arthur")]
-position = Vector2(8575.00000000, 2225.00000000)
-scale = Vector2(1, 1)
+[node name="Arthur" parent="Exploration" unique_id=1329158067 instance=ExtResource("arthur")]
+position = Vector2(8575, 2225)
 
-[node name="AnimatedSprite2D" parent="Exploration/Arthur" index="1"]
+[node name="AnimatedSprite2D" parent="Exploration/Arthur" index="1" unique_id=2057271870]
 position = Vector2(0, -48)
 sprite_frames = ExtResource("arthur_frames")
 
-[node name="Camera" type="Camera2D" parent="Exploration/Arthur"]
+[node name="Camera" type="Camera2D" parent="Exploration/Arthur" unique_id=1037664096]
 position = Vector2(0, 51.42857)
-position_smoothing_enabled = true
-position_smoothing_speed = 7.0
 limit_left = 0
 limit_top = 0
 limit_right = 1800
 limit_bottom = 1144
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="UI" type="CanvasLayer" parent="." unique_id=1142228644]
 
-[node name="DialogueDock" type="Control" parent="UI"]
-layout_mode = 0
+[node name="DialogueDock" type="Control" parent="UI" unique_id=629179156]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
 offset_top = 720.0
 offset_right = 1280.0
 offset_bottom = 864.0
 mouse_filter = 2
-clip_contents = true
 
-[node name="DialogueBox" parent="UI/DialogueDock" instance=ExtResource("dialogue")]
+[node name="DialogueBox" parent="UI/DialogueDock" unique_id=1475182653 instance=ExtResource("dialogue")]
+layout_mode = 1
 context_hint = "WASD / arrows move | Shift run | Space hop | E interact | Esc menu"
 
-[node name="InteractionPrompt" type="Label" parent="UI"]
+[node name="InteractionPrompt" type="Label" parent="UI" unique_id=1564637362]
 unique_name_in_owner = true
 visible = false
 offset_right = 400.0
 offset_bottom = 32.0
-mouse_filter = 2
 theme = ExtResource("theme")
 theme_override_colors/font_outline_color = Color(0.025, 0.02, 0.015, 1)
 theme_override_constants/outline_size = 4
 horizontal_alignment = 1
 
-[node name="Battle" parent="UI" instance=ExtResource("battle")]
+[node name="Battle" parent="UI" unique_id=35104924 instance=ExtResource("battle")]
 visible = false
-
 
 [editable path="Exploration/Arthur"]
