@@ -17,8 +17,9 @@ Arthur starts on safe shore beside the boat in Lantern Quay, with Ker nearby.
 His approved introduction plays there; Ker remains at the boat afterwards.
 Walk east through the cave network, village and grove to the wheat areas.
 Every join works in both directions without teleporting or
-resetting the camera. Scar remains in the grove. Haze appears in the grove,
-quay and cavern; Thrantis is in the depths. E near a challenger starts a battle.
+resetting the camera. Scar remains in the grove. Haze appears once in Wheat Maze's
+arrival corridor; the quay/cavern placeholder copies and grove placement are
+removed. Thrantis is in the depths. E near a challenger starts a battle.
 Haze and Thrantis currently share Scar's 800-HP mechanical encounter template;
 their supplied sprites, entry cards, names and biome presentation are distinct,
 not new independently balanced boss AI. Retry/return and same-instance Esc-menu
@@ -33,11 +34,12 @@ resume retain the existing combat contract.
   Open each area separately to paint its `Ground`, edit prop footprints, or move
   its `Arrival` and `Encounter` markers. Each owns its biome/music/ambience settings.
   Keep area origins snapped to the 50px world grid. The parent world's
-  `camera_bounds` remains the full-map overview extent. Runtime camera limits come
-  from the current area's actual Ground rectangle and nearby connected areas,
-  not that padded overview. The camera fits their common height, zooming in for
-  narrow maze/field strips and responding to viewport size. It cannot scroll past
-  shoreline/map outer edges; intentional darkness inside cave silhouettes remains.
+  `camera_bounds` provides one loose full-map camera envelope. All seven areas
+  use the same `exploration_camera_zoom` (default 1.25) and smooth follow;
+  individual Ground rectangles do not clamp the camera or force zoom-to-fit.
+  Framing may show neighbouring scenes or backdrop around narrow terrain.
+  This deliberately replaces the earlier strict scene-edge framing request:
+  changing those limits caused visible snaps even with camera smoothing enabled.
 - `scripts/environments/continuous_world.gd` derives safe ground, area lookup,
   recovery and cardinal navigation from the actual TileMapLayer data and prop
   rectangles. Arthur uses physical tile/prop collisions and rejects void/shoreline
@@ -93,13 +95,30 @@ eleven-page order. Haze's angry/tired and Thrantis's angry/flattered variants ar
 registered for authored dialogue; they are not new dialogue lines or story events.
 
 During connected-world dialogue the camera eases partway toward a nearby matching
-world actor, accounts for the text-box height, and retains the existing area limits.
-It returns smoothly to Arthur after dialogue. Menu suspension freezes the pan;
-no speaking sprite can pull the camera across the map or outside the scene bounds.
+world actor and accounts for the text-box height. It returns smoothly to Arthur
+after dialogue. Menu suspension freezes the pan. The same loose whole-world frame
+and exploration scale apply throughout; no per-scene clamps or zoom changes are
+introduced by speaker changes. Distant actors cannot pull focus across the map.
+
+The camera transition regression crosses every area join in both directions using
+actual run input, plus the former grove framing discontinuity at `(9225, 2725)`.
+It measures the visible Camera2D centre and zoom, not only the camera node's target,
+and covers dialogue focus, speaker changes, narration, return and menu suspension.
 
 PR #3's accepted navigation-island and three older generated-layout snapshot
 failures are tracked separately; this change does not silently regenerate or undo
 the authored levels to satisfy those historical expectations.
+
+### Maze encounter placement
+
+Production has one Haze: `WheatMaze/Encounter` at local `(165, 1025)` / world
+`(9915, 2925)`, in the walkable entrance corridor west of the maze's arrival marker.
+`WheatMaze/Challenger` retains its 40px visual-centre offset above that ground marker.
+The encounter radius remains 95px and does not overlap Scar's interaction radius.
+Both the artwork and encounter triggers are removed from Cave, Cavern and Forest;
+Thrantis and Scar stay in their existing positions. Authored terrain, prop
+collisions and original artwork are untouched. The older `demo.tscn` fixture
+retains its historical room-flow encounters; it is not the production main scene.
 
 ### Cavern puddle death
 

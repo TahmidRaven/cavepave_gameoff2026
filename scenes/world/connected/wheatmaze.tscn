@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_one_shadow.png" id="shadow1"]
 [ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_two_shadow.png" id="shadow2"]
 [ext_resource type="Script" path="res://scripts/environments/ambient_particles.gd" id="particles"]
+[ext_resource type="SpriteFrames" path="res://resources/cavepave/frames/haze.tres" id="challenger"]
 [sub_resource type="RectangleShape2D" id="shape_0"]
 size = Vector2(50.00000000, 50.00000000)
 [sub_resource type="RectangleShape2D" id="shape_1"]
@@ -96,6 +97,9 @@ music = ExtResource("music")
 movement_bounds = Rect2(0, 0, 900, 3300)
 canopy_paths = Array[NodePath]([])
 ambience = ExtResource("ambience")
+encounter_id = &"haze"
+encounter_position = Vector2(165, 1025)
+encounter_radius = 95.0
 [node name="Ground" type="TileMapLayer" parent="."]
 z_index = -10
 tile_set = ExtResource("tiles")
@@ -107,6 +111,13 @@ tile_map_data = PackedByteArray("AAAAAAIAAAAGAAQAAAAAAAMAAAAGAAQAAAAAAAQAAAAGAAQ
 visible = false
 [node name="Arrival" type="Marker2D" parent="."]
 position = Vector2(375.00000000, 1025.00000000)
+[node name="Encounter" type="Marker2D" parent="."]
+position = Vector2(165, 1025)
+[node name="Challenger" type="AnimatedSprite2D" parent="."]
+position = Vector2(165, 985)
+sprite_frames = ExtResource("challenger")
+animation = &"idle"
+autoplay = "idle"
 [node name="MazeWheat_WheatMaze" type="Node2D" parent="."]
 position = Vector2(125.00000000, 1049.00000000)
 [node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze"]

@@ -3,7 +3,51 @@
 Requested target: browser-playable ZIP, not a Windows download. Building a package
 does not authorize uploading or publishing it to itch.io.
 
-## Current CavePave playtest fixes · November 28, v2
+## Current CavePave boat, camera and maze update · November 30
+
+- **ZIP:** `builds/CavePave-2026-11-30-html5.zip` — **30,129,602 bytes**.
+- **SHA-256:** `8111023468acd38b7efa136ec120f6ef27a904c24a8aedb513686073824b9a7b`.
+- **Manifest:** `builds/CavePave-2026-11-30-html5.build.json`.
+- Arthur and Ker open beside the boat with large bottom-anchored talking sprites,
+  active-speaker highlighting and supplied expressions behind the opaque text box.
+- The camera keeps a consistent exploration scale and loose whole-world frame;
+  scene-edge clamps and automatic zoom-to-fit are removed. Dialogue pans/returns
+  and menu suspension remain smooth. The former grove snap has a regression test.
+- Haze appears once, in Wheat Maze's western entrance corridor at local
+  `(165, 1025)`. Shore, cavern and grove copies/triggers are removed. Scar stays
+  in Fluttering Grove and Thrantis in Sunken Chambers. Encounters remain repeatable.
+- **Validation:** clean isolated import and Web export; **30/31 Godot suites**
+  pass, with the accepted PR #3 navigation-graph failure recorded separately;
+  **12/13 native exported-PCK rendered checks** pass, with the same graph failure.
+  New boat, camera, Haze-placement and menu-resume checks all pass. Haze's rendered
+  visibility is **4030/4034** reference sprite pixels, with actual-input approach
+  and the correct dialogue/battle/return verified.
+- Local Python checks: **18/21 pass**, retaining the three PR #3 authoring snapshot
+  failures. The isolated snapshot reports **8 passed, 3 known failures, 10 deliberate
+  catalogue-only skips**. `--allow-pr3-baseline` is explicit opt-in; known failures
+  remain nonzero results in the manifest, not green passes. Other failures block.
+- ZIP CRC/root layout, source fingerprint, credits/licenses, all 506 original PNG
+  bytes and all seven TileMap payloads are checked. Previous builds remain intact.
+- Browser startup smoke test over local HTTP loaded JS/WASM/PCK, removed the loader,
+  used the `CavePave` title and emitted no console warnings/errors. A browser screenshot
+  was unavailable because the desktop tab was not visible; this is not a full browser,
+  hosted iframe, human audio or balance playtest. The test tab/server were closed.
+- QA: `builds/CavePave-2026-11-30-html5-qa/` and
+  `builds/qa-haze-maze-2026-11-30/`. Known accelerated teardown warnings remain logged.
+- The archive captures the working tree based on `eb054cb` before its source commit;
+  source is pushed separately. Builds are ignored local outputs, not Git binaries.
+  No itch.io upload or publication was performed.
+
+Reproduce the local build while explicitly retaining the accepted baseline:
+
+```sh
+python tools/build_playable_demo.py --name CavePave-2026-11-30-html5 --allow-pr3-baseline
+```
+
+Choose a new `--name` if that archive/folder already exists; the builder refuses
+to overwrite prior deliveries. Omitting `--allow-pr3-baseline` retains strict gates.
+
+## Previous CavePave playtest fixes · November 28, v2
 
 - **ZIP:** `builds/CavePave-2026-11-28-html5-v2.zip` — **30,121,185 bytes**.
 - **SHA-256:** `804daacfa5069551c160185c3277216e70bc2d5fab57b9c177bc26e3fa03f362`.

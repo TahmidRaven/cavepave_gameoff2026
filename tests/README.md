@@ -30,6 +30,39 @@ Six native rendered suites passed, including the boat opening, menu resume,
 camera edges, puddle death, main screen and dialogue occlusion. Logs/captures are
 under `builds/qa-boat-dialogue-2026-11-30/`; no new release ZIP was built.
 
+The subsequent camera-transition revision passed **29/30 Godot suites**, all
+**four native rendered checks** (transitions, boat opening, maze framing and menu
+resume), and **18/21 Python checks**, with only the same accepted PR #3 failures.
+The old grove framing jump measured about 150 world pixels in one frame; the
+bidirectional transition regression now measures under 4.4 with no zoom changes.
+Logs/captures: `builds/qa-camera-transitions-2026-11-30/`. The portrait presentation,
+authored scenes, artwork, dialogue resources and credits are unchanged.
+
+The subsequent single-Haze grove placement passed **30/31 Godot suites** and its
+native rendered check, with **4033/4033** reference sprite pixels visible from the
+arrival path. Python checks remain **18/21**, with only the same accepted PR #3
+failures. All seven TileMap payloads, artwork and dialogue resources are unchanged.
+Logs/capture: `builds/qa-haze-grove-2026-11-30/`.
+
+Haze's current production placement is Wheat Maze, replacing the earlier grove
+position. `test_haze_placement` checks its actual maze approach, full sprite
+visibility, unique encounter trigger and dialogue/battle/return. The release
+builder also runs the boat, camera-transition, Haze-placement and menu-resume
+suites against exported PCK resources.
+
+Release builds remain strict by default. `tools/build_playable_demo.py
+--allow-pr3-baseline` explicitly records only the known navigation assertion and
+the exact three PR #3 snapshot failures instead of counting them as passes.
+Unexpected failures, import/export errors and timeouts still block packaging.
+
+The November 30 maze build passed **30/31** isolated Godot suites and **12/13**
+native exported-PCK rendered suites; the known PR #3 graph assertion is reported
+separately in both. The current Haze sprite visibility is **4030/4034** reference
+pixels. Local Python checks remain **18/21**, with the same three PR #3 snapshot
+failures. See `builds/CavePave-2026-11-30-html5-qa/` and
+`builds/qa-haze-maze-2026-11-30/`; [build notes](../docs/builds/itch-html5.md)
+record the archive hash, browser-startup smoke test and verification limits.
+
 Use **Godot 4.7.2 stable**. Import first:
 
 ```sh
@@ -42,9 +75,11 @@ Run each scene suite with `godot --headless --path . --script res://<path>`:
 | --- | --- |
 | `tests/world/test_main_screen.gd` | Project startup, native main/credits/back controls, exact five-person ordered roster/roles, imported source/license links, scroll/focus/music/mute, keyboard Play into actual Ker, duplicate guard/config diagnostics and native Quit |
 | `tests/world/test_boat_opening.gd` | Production START beside the actual boat with one Ker on safe shore, walk-away/return route, unchanged eleven-page verse, large bottom-anchored portraits, foreground-box occlusion, all supplied expression families/fallbacks, speaker highlighting, narration/completion cleanup and bounded camera pan/restore/pause |
+| `tests/world/test_camera_transitions.gd` | Actual run input across all six joins in both directions and the former grove framing discontinuity; visible-camera displacement/constant scale, dialogue speaker/narration/return easing and menu freeze |
+| `tests/world/test_haze_placement.gd` | Exactly one production Haze in Wheat Maze's arrival corridor, no shore/cavern/grove copies or triggers, safe actual-input approach, separate Scar interaction radius, correct portrait/maze-biome battle/return, and rendered sprite visibility compared with an unoccluded reference |
 | `tests/world/test_menu_resume.gd` | Actual full-game Escape menu/credits/Resume in dialogue, exploration and combat; frozen progress/typewriter/hazards/audio, same instance, two-way mute, no Space-jump or held move/fire leak |
 | `tests/world/test_connected_world.gd` | Actual START into seven individually instanced areas; real-input round trip without teleports or E gates, area music, house/void recovery, Scar/Haze/Thrantis combat returns, menu/shader pause; rendered mode checks Arthur's visible pixels in each area |
-| `tests/world/test_maze_camera.gd` | All wheat wall upper/middle/lower footprints, four native run/hop collision approaches, and actual shoreline/maze/field camera frames staying inside terrain edges |
+| `tests/world/test_maze_camera.gd` | All wheat wall upper/middle/lower footprints, four native run/hop collision approaches, and constant-scale whole-world camera framing at shoreline/maze/field edges without per-scene clamps |
 | `tests/world/test_puddle_death.gd` | Actual movement/hop into a large puddle, death popup, frozen controls, menu suspension, actual Retry button, safe respawn and held-input release gate |
 | `tests/world/test_water_shaders.gd` | Distinct puddle/coast programs, world-cell puddle rim mask, independent clocks and menu/death/battle freeze; GPU checks animation, edge-specific puddle treatment and byte-identical dry terrain/alpha |
 | `tests/combat/test_artist_combat_update.gd` | Six taser frames/anchor/cue, actual Space and spell input, five artist effect triggers, rendered visibility and no duplicate procedural slash, pause, completion/cap/Retry cleanup and unchanged shot timing |
@@ -94,6 +129,7 @@ godot --path . --script res://tests/world/test_demo_flow.gd -- captures/world
 godot --path . --script res://tests/world/test_realtime_flow.gd -- captures/flow
 godot --path . --fixed-fps 60 --script res://tests/world/test_village_house_bounds.gd -- captures/houses
 godot --path . --fixed-fps 60 --script res://tests/world/test_connected_world.gd -- captures/connected-world
+godot --path . --fixed-fps 60 --script res://tests/world/test_camera_transitions.gd -- captures/camera-transitions
 ```
 
 The production-default test uses scripted controls and records simulated fight

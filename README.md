@@ -16,10 +16,13 @@ Choose the artist's **START** button. Arthur begins on the shore beside the boat
 with Ker nearby; advance his unchanged introduction with **E**. Large talking
 portraits sit behind the text box, with speaker highlighting and authored expressions.
 The camera eases toward the speaker, then returns to exploration framing.
+Exploration keeps one consistent scale across areas, without scene-edge clamps
+or automatic zoom-to-fit changes.
 Walk east through the caves to the village, grove, wheat maze and field.
 Area joins need no interaction key or teleport. Ker stays at the boat afterwards.
 Press **E** near a challenger. Scar remains in the grove;
-Haze and Thrantis use the current encounter rules with their supplied animations.
+Haze appears once in Wheat Maze's arrival corridor, and Thrantis is
+in Sunken Chambers. Both use the current encounter rules and supplied animations.
 Large cavern/depths puddles kill Arthur on entry; **Retry** returns him to safe
 ground. Puddles and shoreline water have animated, pixel-preserving shaders.
 Combat includes the new six-frame Arthur taser and artist-drawn impact/slash effects.
@@ -86,6 +89,11 @@ See the [combat guide](docs/combat-authoring.md) and
 
 This is a playable prototype, not the complete chapter. Shops, inventory,
 Raze/Ker battles and save-to-disk persistence are not implemented.
+
+The latest local HTML5 preview is `builds/CavePave-2026-11-30-html5.zip`.
+It includes the boat/VN opening, smooth shared-world camera framing and a single
+Haze in Wheat Maze. Tests retain the explicitly recorded PR #3 baseline failures;
+no new regression failures were found. The archive is local, not published.
 
 The previous local HTML5 preview is
 `builds/CavePave-2026-11-28-html5-v2.zip` (not uploaded or published).

@@ -93,8 +93,8 @@ func run() -> void:
 	await capture("house-recovery")
 	await walk_to(world.get_node("Forest/ScarArrival").global_position)
 	await challenge(&"scar", &"forest")
-	await walk_to(world.get_node("Cave/Encounter").global_position)
-	await challenge(&"haze", &"shore")
+	await walk_to(world.get_node("WheatMaze/Encounter").global_position)
+	await challenge(&"haze", &"forest")
 	await walk_to(world.get_node("Depths/Encounter").global_position)
 	await challenge(&"thrantis", &"cave")
 	var stopped := arthur.global_position

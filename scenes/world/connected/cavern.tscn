@@ -7,7 +7,6 @@
 [ext_resource type="Texture2D" uid="uid://dfetta3jiyhbe" path="res://assets/tiles/terrain/bottomless pit 1.png" id="16_ejw8h"]
 [ext_resource type="Texture2D" uid="uid://hmhwk14hh4rt" path="res://assets/tiles/terrain/bottomless pit corner 1.png" id="17_51251"]
 [ext_resource type="Texture2D" uid="uid://yadditgmg0ku" path="res://assets/tiles/terrain/bottomless pit corner 2.png" id="18_wy5al"]
-[ext_resource type="SpriteFrames" path="res://resources/cavepave/frames/haze.tres" id="challenger"]
 [ext_resource type="AudioStream" uid="uid://w03tc6oe7jyj" path="res://assets/cavepave/music/cave.ogg" id="music"]
 [ext_resource type="Script" uid="uid://yff2yli5da6b" path="res://scripts/environments/ambient_particles.gd" id="particles"]
 [ext_resource type="Script" uid="uid://dhrgp1oqb3qv5" path="res://scripts/environments/exploration_room.gd" id="room"]
@@ -55,9 +54,6 @@ biome = &"cave"
 movement_bounds = Rect2(0, 0, 2500, 3300)
 music = ExtResource("music")
 canopy_paths = Array[NodePath]([NodePath("CaveProps_CaveThing3/Sprite"), NodePath("CaveProps_CaveThing/Sprite"), NodePath("CaveProps_CaveThing4/Sprite"), NodePath("CaveProps_CaveThing2/Sprite"), NodePath("CaveProps_CaveThing5/Sprite"), NodePath("CaveProps_CaveThing6/Sprite"), NodePath("CaveProps_CaveThing7/Sprite"), NodePath("CaveProps_CaveThing20/Sprite"), NodePath("CaveProps_CaveThing8/Sprite"), NodePath("CaveProps_CaveThing9/Sprite"), NodePath("CaveProps_CaveThing10/Sprite"), NodePath("CaveProps_CaveThing11/Sprite"), NodePath("CaveProps_CaveThing12/Sprite"), NodePath("CaveProps_CaveThing21/Sprite"), NodePath("CaveProps_CaveThing13/Sprite"), NodePath("CaveEntrance_CaveThing2/Sprite")])
-encounter_id = &"haze"
-encounter_position = Vector2(1375, 1925)
-encounter_radius = 95.0
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=2033376957]
 z_index = -10
@@ -72,15 +68,6 @@ tile_set = ExtResource("tiles")
 
 [node name="Arrival" type="Marker2D" parent="." unique_id=516033341]
 position = Vector2(1025, 1675)
-
-[node name="Encounter" type="Marker2D" parent="." unique_id=365600935]
-position = Vector2(1375, 1925)
-
-[node name="Challenger" type="AnimatedSprite2D" parent="." unique_id=2040287440]
-position = Vector2(1375, 1885)
-sprite_frames = ExtResource("challenger")
-animation = &"idle"
-autoplay = "idle"
 
 [node name="CaveProps_CaveThing3" type="Node2D" parent="." unique_id=1078750551]
 position = Vector2(150, 1600)

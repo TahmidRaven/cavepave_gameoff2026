@@ -10,6 +10,7 @@ extends Node2D
 @export var opening_zone: StringName = &"village"
 @export var opening_spawn_path: NodePath = ^"Spawns/VillageStart"
 @export var opening_actor_path: NodePath = ^"Exploration/Village/Ker"
+@export_range(0.75, 2.0) var exploration_camera_zoom := 1.25
 
 var _mode: StringName = &"dialogue"
 var _zone: StringName = &"village"
@@ -297,9 +298,10 @@ func _on_dialogue_line_presented(line: DialogueLine) -> void:
 func _update_connected_camera(delta := 0.0) -> void:
 	if _mode in [&"battle", &"puddle_death"]:
 		return
-	var size := get_viewport_rect().size
-	var region := _world.camera_region(_arthur.global_position, size)
-	var zoom := maxf(1.25, maxf(size.x / region.size.x, size.y / region.size.y))
+	# All seven areas share one frame. Per-area limits can clamp the rendered
+	# centre instantly, bypassing smoothing before Arthur even crosses a join.
+	var region := _world.camera_bounds
+	var zoom := exploration_camera_zoom
 	_camera.zoom = Vector2.ONE * zoom
 	_camera.limit_left = ceili(region.position.x)
 	_camera.limit_top = ceili(region.position.y)

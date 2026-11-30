@@ -16,7 +16,6 @@
 [ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_one_shadow.png" id="shadow1"]
 [ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_two_shadow.png" id="shadow2"]
 [ext_resource type="Script" path="res://scripts/environments/ambient_particles.gd" id="particles"]
-[ext_resource type="SpriteFrames" path="res://resources/cavepave/frames/haze.tres" id="challenger"]
 [sub_resource type="RectangleShape2D" id="shape_0"]
 size = Vector2(45.00000000, 14.00000000)
 [sub_resource type="RectangleShape2D" id="shape_1"]
@@ -77,9 +76,6 @@ music = ExtResource("music")
 movement_bounds = Rect2(0, 0, 850, 3300)
 canopy_paths = Array[NodePath]([NodePath("VillageProps_PixilLayer12/Sprite"), NodePath("VillageProps_PixilLayer7/Sprite"), NodePath("VillageProps_PixilLayer5/Sprite"), NodePath("VillageProps_PixilLayer8/Sprite"), NodePath("VillageProps_PixilLayer9/Sprite"), NodePath("VillageProps_PixilLayer6/Sprite"), NodePath("VillageProps_PixilLayer11/Sprite"), NodePath("VillageProps_Tree22/Sprite"), NodePath("VillageProps_Tree23/Sprite"), NodePath("VillageProps_Tree19/Sprite"), NodePath("VillageProps_Tree20/Sprite"), NodePath("VillageProps_Tree21/Sprite"), NodePath("VillageProps_Tree3/Sprite"), NodePath("VillageProps_Tree4/Sprite"), NodePath("VillageProps_Tree11/Sprite"), NodePath("VillageProps_Tree13/Sprite"), NodePath("VillageProps_Tree14/Sprite"), NodePath("VillageProps_Tree12/Sprite"), NodePath("VillageProps_Tree7/Sprite"), NodePath("VillageProps_Tree5/Sprite"), NodePath("VillageProps_Tree9/Sprite"), NodePath("VillageProps_Tree15/Sprite"), NodePath("VillageProps_Tree16/Sprite"), NodePath("VillageProps_Tree17/Sprite"), NodePath("VillageProps_Tree18/Sprite")])
 ambience = ExtResource("ambience")
-encounter_id = &"haze"
-encounter_position = Vector2(575.00000000, 425.00000000)
-encounter_radius = 95.0
 [node name="Ground" type="TileMapLayer" parent="."]
 z_index = -10
 tile_set = ExtResource("tiles")
@@ -93,13 +89,6 @@ visible = false
 position = Vector2(475.00000000, 725.00000000)
 [node name="ScarArrival" type="Marker2D" parent="."]
 position = Vector2(525.00000000, 1075.00000000)
-[node name="Encounter" type="Marker2D" parent="."]
-position = Vector2(575.00000000, 425.00000000)
-[node name="Challenger" type="AnimatedSprite2D" parent="."]
-position = Vector2(575.00000000, 385.00000000)
-sprite_frames = ExtResource("challenger")
-animation = &"idle"
-autoplay = "idle"
 [node name="VillageProps_PixilLayer12" type="Node2D" parent="."]
 position = Vector2(701.00000000, 250.00000000)
 [node name="Sprite" type="Sprite2D" parent="VillageProps_PixilLayer12"]

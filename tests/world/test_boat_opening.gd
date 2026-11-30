@@ -39,8 +39,7 @@ func run() -> void:
 	await frames(45)
 	expect(camera.position.x > early.x and camera.position.x < ker.global_position.x - arthur.global_position.x, "The camera eases toward Ker without snapping to a forced centre")
 	var visible_world: Rect2 = world.get_canvas_transform().affine_inverse() * Rect2(Vector2.ZERO, root.get_visible_rect().size)
-	var region := world.camera_region(arthur.global_position, root.get_visible_rect().size)
-	expect(region.grow(1).encloses(visible_world), "Dialogue panning stays inside the existing area camera limits")
+	expect(world.camera_bounds.grow(1).encloses(visible_world), "Dialogue panning uses the loose whole-world frame, not individual scene clamps")
 	var camera_before := camera.position
 	var text_before: String = demo.get_demo_state().dialogue_text
 	demo.set_menu_suspended(true)

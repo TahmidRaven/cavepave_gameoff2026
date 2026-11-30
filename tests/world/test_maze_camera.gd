@@ -67,15 +67,16 @@ func run() -> void:
 		await frames(40)
 		camera.force_update_scroll()
 		var view: Rect2 = world.get_canvas_transform().affine_inverse() * Rect2(Vector2.ZERO, root.get_visible_rect().size)
-		expect(view.position.y >= rect.position.y - 1 and view.end.y <= rect.end.y + 1,
-			area + " camera stays inside the area's top/bottom terrain edges: " + str(view))
-		if area == "Cave":
-			expect(view.position.x >= rect.position.x - 1, "The shoreline camera never reveals the left exterior void")
+		expect(camera.zoom.is_equal_approx(Vector2.ONE * demo.exploration_camera_zoom),
+			area + " retains the same exploration scale instead of zooming to fit its terrain")
+		expect(world.camera_bounds.grow(1).encloses(view), area + " uses the shared whole-world frame")
+		expect(camera.limit_top == int(world.camera_bounds.position.y) and camera.limit_bottom == int(world.camera_bounds.end.y),
+			area + " never clamps the camera to individual scene edges")
 		await capture(area.to_lower() + "-camera")
 	demo.queue_free()
 	await process_frame
 	if not failed:
-		print("PASS: Full wheat maze wall footprints and area-aware camera frames at shoreline, maze and field edges.")
+		print("PASS: Full wheat maze wall footprints and consistent shared-world camera framing at shoreline, maze and field edges.")
 	quit(1 if failed else 0)
 
 func frames(count: int) -> void:

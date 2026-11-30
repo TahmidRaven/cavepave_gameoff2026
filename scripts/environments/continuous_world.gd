@@ -13,7 +13,6 @@ var _puddles: Dictionary[Vector2i, Dictionary] = {}
 var _terrain_image: Image
 var _surface_materials: Array[ShaderMaterial] = []
 var _surface_time := 0.0
-var _room_bounds: Dictionary[ExplorationRoom, Rect2] = {}
 
 func _ready() -> void:
 	var first := true
@@ -22,8 +21,6 @@ func _ready() -> void:
 		if not child is ExplorationRoom:
 			continue
 		var ground: TileMapLayer = child.get_node("Ground")
-		var used := ground.get_used_rect()
-		_room_bounds[child as ExplorationRoom] = Rect2(ground.to_global(Vector2(used.position) * CELL_SIZE), Vector2(used.size) * CELL_SIZE)
 		if terrain == null:
 			terrain = ground.tile_set.duplicate(true)
 			var atlas := terrain.get_source(0) as TileSetAtlasSource
@@ -156,26 +153,6 @@ func _process(delta: float) -> void:
 
 func room_at(point: Vector2) -> ExplorationRoom:
 	return _floor.get(_cell(point))
-
-func camera_region(point: Vector2, viewport_size: Vector2) -> Rect2:
-	var room := room_at(point)
-	if room == null:
-		return bounds
-	var region: Rect2 = _room_bounds[room]
-	var reach := viewport_size.x / 1.25 * 0.5
-	# Anticipate a narrower neighbour before crossing its seam. Horizontal
-	# context can span scene instances, but the frame fits their common height.
-	for other: Rect2 in _room_bounds.values():
-		if other.end.x < point.x - reach or other.position.x > point.x + reach:
-			continue
-		if point.y < other.position.y or point.y >= other.end.y:
-			continue
-		var top := maxf(region.position.y, other.position.y)
-		var bottom := minf(region.end.y, other.end.y)
-		var left := minf(region.position.x, other.position.x)
-		var right := maxf(region.end.x, other.end.x)
-		region = Rect2(left, top, right - left, bottom - top)
-	return region
 
 func is_walkable(point: Vector2) -> bool:
 	if not _floor.has(_cell(point)) or is_lethal_puddle(point):
