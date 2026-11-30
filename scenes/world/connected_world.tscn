@@ -5,8 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://mhwgfklwool4" path="res://scenes/world/connected/depths.tscn" id="Depths"]
 [ext_resource type="PackedScene" path="res://scenes/world/connected/forest.tscn" id="Forest"]
 [ext_resource type="PackedScene" uid="uid://4qd5mu83dcbt" path="res://scenes/world/connected/village.tscn" id="Village"]
-[ext_resource type="PackedScene" path="res://scenes/world/connected/wheatfield.tscn" id="WheatField"]
-[ext_resource type="PackedScene" path="res://scenes/world/connected/wheatmaze.tscn" id="WheatMaze"]
+[ext_resource type="PackedScene" uid="uid://dh7jfjonnuylk" path="res://scenes/world/connected/wheatfield.tscn" id="WheatField"]
+[ext_resource type="PackedScene" uid="uid://d0bi5bapk8f0o" path="res://scenes/world/connected/wheatmaze.tscn" id="WheatMaze"]
 [ext_resource type="Script" uid="uid://dsgpbeg7wghdg" path="res://scripts/environments/continuous_world.gd" id="world"]
 
 [node name="ConnectedWorld" type="Node2D" unique_id=1924653974]
@@ -38,4 +38,4 @@ position = Vector2(8900, 1900)
 position = Vector2(9750, 1900)
 
 [node name="WheatField" parent="." unique_id=1467001489 instance=ExtResource("WheatField")]
-position = Vector2(10650, 1900)
+position = Vector2(10950, 1800)

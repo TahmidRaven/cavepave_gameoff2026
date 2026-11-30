@@ -1,499 +1,3020 @@
-[gd_scene format=3]
-[ext_resource type="Script" path="res://scripts/environments/exploration_room.gd" id="room"]
-[ext_resource type="TileSet" path="res://resources/cavepave/tiles/connected.tres" id="tiles"]
-[ext_resource type="AudioStream" path="res://assets/cavepave/music/firstbiome.ogg" id="music"]
-[ext_resource type="Texture2D" path="res://assets/tiles/village/wheat_maze.png" id="14_brttx"]
-[ext_resource type="AudioStream" path="res://assets/cavepave/sfx/ambient_biome1.ogg" id="ambience"]
-[ext_resource type="Script" path="res://scripts/environments/canopy_wind.gd" id="wind"]
-[ext_resource type="Material" path="res://resources/cavepave/materials/canopy_wind.tres" id="wind_material"]
-[ext_resource type="Material" path="res://resources/cavepave/materials/falling_leaf.tres" id="leaf_material"]
-[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_one.png" id="leaf1"]
-[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_two.png" id="leaf2"]
-[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_one_shadow.png" id="shadow1"]
-[ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_two_shadow.png" id="shadow2"]
-[ext_resource type="Script" path="res://scripts/environments/ambient_particles.gd" id="particles"]
+[gd_scene format=4 uid="uid://d0bi5bapk8f0o"]
+
+[ext_resource type="Shader" uid="uid://cfh7suy4kn6ti" path="res://shaders/foliage/falling_leaf.gdshader" id="6_xf1oe"]
+[ext_resource type="Texture2D" uid="uid://brtq1ijr01dlk" path="res://assets/tiles/village/wheat_maze.png" id="14_brttx"]
+[ext_resource type="AudioStream" uid="uid://csmge8xmovuyd" path="res://assets/cavepave/sfx/ambient_biome1.ogg" id="ambience"]
 [ext_resource type="SpriteFrames" path="res://resources/cavepave/frames/haze.tres" id="challenger"]
+[ext_resource type="Texture2D" uid="uid://b4o3nx3nmtf7a" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_one.png" id="leaf1"]
+[ext_resource type="Texture2D" uid="uid://c16usnqrbpv3w" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_two.png" id="leaf2"]
+[ext_resource type="AudioStream" uid="uid://dbk500hg5rf14" path="res://assets/cavepave/music/firstbiome.ogg" id="music"]
+[ext_resource type="Script" uid="uid://yff2yli5da6b" path="res://scripts/environments/ambient_particles.gd" id="particles"]
+[ext_resource type="Script" uid="uid://dhrgp1oqb3qv5" path="res://scripts/environments/exploration_room.gd" id="room"]
+[ext_resource type="Texture2D" uid="uid://cdxuulsopwuoi" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_one_shadow.png" id="shadow1"]
+[ext_resource type="Texture2D" uid="uid://yhuqw8y68asx" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_two_shadow.png" id="shadow2"]
+[ext_resource type="TileSet" uid="uid://br0amwplydxox" path="res://resources/cavepave/tiles/connected.tres" id="tiles"]
+
 [sub_resource type="RectangleShape2D" id="shape_0"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_1"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_2"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_3"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_4"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_5"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_6"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_7"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_8"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_9"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_10"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_11"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_12"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_13"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_14"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_15"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_16"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_17"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_18"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_19"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_20"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_21"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_22"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_23"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_24"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_25"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_26"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_27"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_28"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_29"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_30"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_31"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_32"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_33"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_34"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_35"]
-size = Vector2(50.00000000, 50.00000000)
-[sub_resource type="RectangleShape2D" id="shape_36"]
-size = Vector2(50.00000000, 50.00000000)
-[node name="WheatMaze" type="Node2D"]
+size = Vector2(50, 50)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gknhh"]
+resource_local_to_scene = true
+shader = ExtResource("6_xf1oe")
+shader_parameter/animation_time = 0.0
+shader_parameter/shimmer_strength = 0.14
+shader_parameter/sunlight = Color(1, 0.88, 0.63, 1)
+
+[node name="WheatMaze" type="Node2D" unique_id=524159583]
 y_sort_enabled = true
 texture_filter = 1
 script = ExtResource("room")
 display_name = "Wheat Maze"
-biome = &"forest"
-music = ExtResource("music")
 movement_bounds = Rect2(0, 0, 900, 3300)
-canopy_paths = Array[NodePath]([])
+music = ExtResource("music")
 ambience = ExtResource("ambience")
 encounter_id = &"haze"
 encounter_position = Vector2(165, 1025)
 encounter_radius = 95.0
-[node name="Ground" type="TileMapLayer" parent="."]
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=406903982]
 z_index = -10
+tile_map_data = PackedByteArray("AAAAABAAAAAEAAIAAAAAABEAAAAEAAIAAAAAABIAAAAHAAEAAAAAABMAAAAFAAIAAAAAABQAAAAFAAIAAAAAABUAAAAGAAEAAAAAABYAAAAEAAIAAAABABAAAAAEAAIAAAABABEAAAAEAAIAAAABABIAAAAHAAEAAAABABMAAAAFAAIAAAABABQAAAAAAAIAAAABABUAAAAEAAIAAAABABYAAAAEAAIAAAACABAAAAAJAAEAAAACABEAAAAJAAEAAAACABIAAAACAAIAAAACABMAAAAFAAIAAAACABQAAAABAAIAAAACABUAAAAJAAEAAAACABYAAAAJAAEAAAADABAAAAAFAAIAAAADABEAAAAFAAIAAAADABIAAAAFAAIAAAADABMAAAAFAAIAAAADABQAAAAFAAIAAAADABUAAAAFAAIAAAADABYAAAAFAAIAAAAEABAAAAAFAAIAAAAEABEAAAAAAAIAAAAEABIAAAAIAAEAAAAEABMAAAAIAAEAAAAEABQAAAACAAIAAAAEABUAAAAFAAIAAAAEABYAAAAAAAIAAAAFABAAAAAFAAIAAAAFABEAAAAFAAIAAAAFABIAAAAGAAEAAAAFABMAAAAHAAEAAAAFABQAAAAFAAIAAAAFABUAAAAFAAIAAAAFABYAAAAFAAIAAAAGABAAAAADAAIAAAAGABEAAAAFAAIAAAAGABIAAAAGAAEAAAAGABMAAAAHAAEAAAAGABQAAAAFAAIAAAAGABUAAAAAAAIAAAAGABYAAAAIAAEAAAAHABAAAAAFAAIAAAAHABEAAAAFAAIAAAAHABIAAAAGAAEAAAAHABMAAAAHAAEAAAAHABQAAAAFAAIAAAAHABUAAAAFAAIAAAAHABYAAAAFAAIAAAAIABIAAAAEAAIAAAAIABQAAAAFAAIAAAAIABUAAAAAAAIAAAAIABYAAAAIAAEAAAAJABQAAAAFAAIAAAAJABUAAAAFAAIAAAAJABYAAAAFAAIAAAAKABQAAAAFAAIAAAAKABUAAAAAAAIAAAAKABYAAAAFAAIAAAALABAAAAAFAAIAAAALABEAAAAFAAIAAAALABIAAAAGAAEAAAALABMAAAAHAAEAAAALABQAAAAFAAIAAAALABUAAAAGAAEAAAALABYAAAAIAAEAAAAMABAAAAAIAAEAAAAMABYAAAAFAAIAAAANABAAAAAFAAIAAAANABUAAAACAAIAAAANABYAAAAFAAIAAAAOABAAAAAFAAIAAAAOABUAAAAFAAIAAAAOABYAAAAFAAIAAAAPABAAAAAFAAIAAAAPABEAAAAFAAIAAAAPABIAAAAFAAIAAAAPABMAAAAFAAIAAAAPABQAAAAFAAIAAAAPABUAAAAFAAIAAAAPABYAAAAAAAIAAAAQABIAAAAFAAIAAAAQABYAAAAGAAEAAAARABIAAAAFAAIAAAARABQAAAAFAAIAAAARABYAAAAGAAEAAAAFAA8AAAAFAAIAAAAFAA4AAAAFAAIAAAAFAA0AAAAFAAIAAAAEAA0AAAAFAAIAAAADAA0AAAAFAAIAAAADAA4AAAAFAAIAAAAHAA8AAAAFAAIAAAAHAA4AAAAFAAIAAAAIAA4AAAAFAAIAAAAJAA4AAAAFAAIAAAAKAA4AAAAFAAIAAAALAA4AAAAFAAIAAAALAA8AAAAFAAIAAAAJABcAAAAFAAIAAAAJABgAAAAFAAIAAAAJABkAAAAFAAIAAAAKABkAAAAFAAIAAAALABkAAAAFAAIAAAAQAA8AAAAFAAIAAAARAA8AAAAFAAIAAAASAA8AAAAFAAIAAAASAA4AAAAFAAIAAAATAA4AAAAFAAIAAAAUAA4AAAAFAAIAAAAUAA8AAAAFAAIAAAAUABEAAAAFAAIAAAAVABEAAAAFAAIAAAAWABEAAAAFAAIAAAAWABIAAAAFAAIAAAAXABIAAAAFAAIAAAAUABIAAAAFAAIAAAAUABMAAAAFAAIAAAAUABQAAAAFAAIAAAATABQAAAAFAAIAAAASABQAAAAFAAIAAAAJABIAAAAGAAEAAAAMABkAAAAFAAIAAAAMABgAAAAFAAIAAAANABgAAAAFAAIAAAAOABgAAAAFAAIAAAAPABgAAAAFAAIAAAAMABcAAAAFAAIAAAAQABUAAAAFAAIAAAARABUAAAAFAAIAAAARABMAAAAFAAIAAAAQABAAAAAFAAIAAAAKABEAAAAFAAIAAAAJABEAAAAFAAIAAAAFABcAAAAFAAIAAAAFABgAAAAFAAIAAAAEABgAAAAFAAIAAAAEABkAAAAFAAIAAAAEABcAAAACAAIAAAADABcAAAAGAAEAAAADABgAAAAJAAEAAAACABgAAAAEAAIAAAACABcAAAAEAAIAAAACABkAAAAEAAIAAAADABkAAAAJAAEAAAABABcAAAAEAAIAAAABABgAAAAEAAIAAAABABkAAAAEAAIAAAAAABgAAAAEAAIAAAAAABcAAAAEAAIAAAAAABkAAAAEAAIAAAAFABkAAAAAAAIAAAAGABkAAAAEAAIAAAAGABgAAAAIAAEAAAAGABcAAAAIAAEAAAAHABcAAAAGAAEAAAAHABgAAAAEAAIAAAAHABkAAAAEAAIAAAAIABgAAAAJAAEAAAAIABcAAAAJAAEAAAAKABcAAAAAAAIAAAAKABgAAAADAAIAAAALABgAAAACAAIAAAALABcAAAAJAAEAAAANABkAAAAAAAIAAAAOABkAAAAGAAEAAAAPABkAAAAGAAEAAAAQABkAAAAEAAIAAAAQABgAAAAIAAEAAAAQABcAAAAEAAIAAAAPABcAAAAHAAEAAAAOABcAAAAGAAEAAAANABcAAAAAAAIAAAARABcAAAAEAAIAAAARABgAAAAEAAIAAAARABkAAAAEAAIAAAASABkAAAAEAAIAAAASABgAAAAEAAIAAAASABcAAAAEAAIAAAASABYAAAAEAAIAAAASABUAAAAAAAIAAAATABUAAAAGAAEAAAATABYAAAAEAAIAAAATABcAAAAEAAIAAAATABgAAAAEAAIAAAATABkAAAAEAAIAAAAUABkAAAAEAAIAAAAUABgAAAAEAAIAAAAUABcAAAAEAAIAAAAUABYAAAAEAAIAAAAUABUAAAAGAAEAAAAVABUAAAAEAAIAAAAVABYAAAAEAAIAAAAVABcAAAAEAAIAAAAVABgAAAAEAAIAAAAVABkAAAAEAAIAAAAWABkAAAAEAAIAAAAWABgAAAAEAAIAAAAWABcAAAAEAAIAAAAXABkAAAAEAAIAAAAXABgAAAAEAAIAAAAXABcAAAAJAAEAAAAXABYAAAAJAAEAAAAWABUAAAAEAAIAAAAWABQAAAAEAAIAAAAWABYAAAAEAAIAAAAXABUAAAAJAAEAAAAXABQAAAAJAAEAAAAXABMAAAABAAIAAAAWABMAAAAGAAEAAAAVABQAAAAIAAEAAAAVABMAAAAIAAEAAAAVABIAAAAAAAIAAAAXABEAAAAFAAIAAAAXABAAAAAJAAEAAAAXAA8AAAAJAAEAAAAXAA4AAAAJAAEAAAAWAA4AAAAEAAIAAAAWAA8AAAAEAAIAAAAWABAAAAAHAAEAAAAVAA4AAAAIAAEAAAAVAA8AAAAIAAEAAAAVABAAAAAHAAEAAAAUABAAAAAGAAEAAAATABAAAAAEAAIAAAATAA8AAAAAAAIAAAATABEAAAAJAAEAAAATABIAAAAJAAEAAAATABMAAAACAAIAAAASABMAAAADAAIAAAASABIAAAAIAAEAAAASABEAAAAEAAIAAAASABAAAAAGAAEAAAARABAAAAAAAAIAAAARABEAAAAHAAEAAAAQABEAAAAAAAIAAAARAA4AAAACAAIAAAAQAA4AAAAHAAEAAAAPAA4AAAAEAAIAAAAOAA4AAAAEAAIAAAANAA4AAAAEAAIAAAAMAA4AAAAIAAEAAAAMAA8AAAAIAAEAAAANAA8AAAAHAAEAAAAOAA8AAAAHAAEAAAAPAA8AAAACAAIAAAAQABMAAAAAAAIAAAAQABQAAAACAAIAAAAOABMAAAAJAAEAAAAOABQAAAACAAIAAAANABQAAAAEAAIAAAAMABQAAAAIAAEAAAAMABMAAAAEAAIAAAAMABIAAAAEAAIAAAAMABEAAAAIAAEAAAANABEAAAAGAAEAAAANABIAAAAEAAIAAAANABMAAAAEAAIAAAAOABIAAAAJAAEAAAAOABEAAAABAAIAAAAMABUAAAAHAAEAAAAKABIAAAAGAAEAAAAKABMAAAAHAAEAAAAJABMAAAAHAAEAAAAIABMAAAAHAAEAAAAIABEAAAAJAAEAAAAIABAAAAAIAAEAAAAIAA8AAAAAAAIAAAAJAA8AAAAGAAEAAAAKAA8AAAABAAIAAAAKABAAAAACAAIAAAAJABAAAAAHAAEAAAAJABoAAAAGAAEAAAAKABoAAAAGAAEAAAALABoAAAAGAAEAAAAMABoAAAAGAAEAAAAEABoAAAAGAAEAAAAEAA4AAAAAAAIAAAAGAA8AAAAIAAEAAAAGAA4AAAAIAAEAAAAGAA0AAAAIAAEAAAAHAA0AAAAHAAEAAAAIAA0AAAAHAAEAAAAJAA0AAAAHAAEAAAAKAA0AAAAHAAEAAAALAA0AAAAFAAIAAAAMAA0AAAAEAAIAAAANAA0AAAAEAAIAAAAOAA0AAAAEAAIAAAAPAA0AAAAEAAIAAAAQAA0AAAAEAAIAAAARAA0AAAAEAAIAAAASAA0AAAAHAAEAAAATAA0AAAAHAAEAAAAUAA0AAAAHAAEAAAAVAA0AAAAEAAIAAAAWAA0AAAAEAAIAAAAXAA0AAAAJAAEAAAAEAA8AAAACAAIAAAADAA8AAAAGAAEAAAACAA8AAAAEAAIAAAABAA8AAAAEAAIAAAACAA4AAAAJAAEAAAACAA0AAAAJAAEAAAABAA0AAAAEAAIAAAABAA4AAAAEAAIAAAAAAA4AAAAEAAIAAAAAAA8AAAAEAAIAAAAAAA0AAAAEAAIAAAAAAAwAAAAEAAIAAAABAAwAAAAEAAIAAAACAAwAAAAEAAIAAAADAAwAAAAHAAEAAAAEAAwAAAAHAAEAAAAFAAwAAAAHAAEAAAAGAAwAAAAEAAIAAAAHAAwAAAAEAAIAAAAIAAwAAAAEAAIAAAAJAAwAAAAEAAIAAAAKAAwAAAAEAAIAAAALAAwAAAAFAAIAAAAMAAwAAAAEAAIAAAANAAwAAAAEAAIAAAAOAAwAAAAEAAIAAAAPAAwAAAAEAAIAAAAQAAwAAAAEAAIAAAARAAwAAAAEAAIAAAASAAwAAAAEAAIAAAATAAwAAAAEAAIAAAAUAAwAAAAEAAIAAAAVAAwAAAAEAAIAAAAWAAwAAAAEAAIAAAAXAAwAAAAJAAEAAAANABoAAAAEAAIAAAAOABoAAAAEAAIAAAAPABoAAAAEAAIAAAAQABoAAAAEAAIAAAARABoAAAAEAAIAAAASABoAAAAEAAIAAAATABoAAAAEAAIAAAAUABoAAAAEAAIAAAAVABoAAAAEAAIAAAAWABoAAAAEAAIAAAAXABoAAAAEAAIAAAAIABkAAAAJAAEAAAAIABoAAAAEAAIAAAAHABoAAAAEAAIAAAAGABoAAAAEAAIAAAAFABoAAAAEAAIAAAADABoAAAAEAAIAAAACABoAAAAEAAIAAAABABoAAAAEAAIAAAAAABoAAAAEAAIAAAALAAsAAAAFAAIAAAALAAoAAAAFAAIAAAAMAAoAAAAFAAIAAAANAAoAAAAFAAIAAAAOAAoAAAAFAAIAAAAOAAkAAAAFAAIAAAANAAkAAAAFAAIAAAAMAAkAAAAFAAIAAAALAAkAAAAFAAIAAAAKAAkAAAAFAAIAAAAJAAkAAAAFAAIAAAAIAAkAAAAFAAIAAAAJAAgAAAAFAAIAAAAKAAgAAAAFAAIAAAAKAAoAAAAFAAIAAAALAAgAAAAFAAIAAAALAAcAAAAFAAIAAAAMAAcAAAAFAAIAAAANAAcAAAAFAAIAAAANAAYAAAAFAAIAAAANAAUAAAAFAAIAAAAMAAUAAAAFAAIAAAAMAAYAAAAFAAIAAAAMAAgAAAAFAAIAAAALAAYAAAAFAAIAAAALAAUAAAAFAAIAAAALAAQAAAAFAAIAAAAMAAQAAAAFAAIAAAAKAAcAAAAFAAIAAAAKAAsAAAAEAAIAAAAJAAsAAAAEAAIAAAAJAAoAAAAEAAIAAAAIAAoAAAAEAAIAAAAIAAsAAAAEAAIAAAAHAAsAAAAEAAIAAAAHAAoAAAAEAAIAAAAHAAkAAAAEAAIAAAAGAAkAAAAEAAIAAAAHAAgAAAAEAAIAAAAHAAcAAAAEAAIAAAAGAAgAAAAEAAIAAAAGAAoAAAAEAAIAAAAIAAcAAAAEAAIAAAAGAAsAAAAEAAIAAAAGAAcAAAAEAAIAAAAHAAYAAAAEAAIAAAAIAAYAAAAEAAIAAAAIAAUAAAAEAAIAAAAJAAUAAAAEAAIAAAAJAAYAAAAEAAIAAAAIAAgAAAAEAAIAAAAJAAcAAAAEAAIAAAAJAAQAAAAEAAIAAAAJAAMAAAAEAAIAAAAKAAMAAAAEAAIAAAAKAAQAAAAEAAIAAAAKAAUAAAAEAAIAAAAKAAYAAAAEAAIAAAAHAAUAAAAEAAIAAAAHAAQAAAAEAAIAAAAHAAMAAAAEAAIAAAAIAAMAAAAEAAIAAAAIAAQAAAAEAAIAAAAGAAYAAAAEAAIAAAAGAAUAAAAEAAIAAAAGAAQAAAAEAAIAAAAGAAMAAAAEAAIAAAAIAAIAAAAEAAIAAAAJAAIAAAAEAAIAAAAKAAIAAAAEAAIAAAALAAIAAAAEAAIAAAALAAMAAAAEAAIAAAAHAAIAAAAEAAIAAAAMAAIAAAAEAAIAAAANAAMAAAAEAAIAAAAOAAMAAAAEAAIAAAAPAAMAAAAEAAIAAAAQAAMAAAAEAAIAAAAMAAMAAAAEAAIAAAANAAIAAAAEAAIAAAAOAAIAAAAEAAIAAAAPAAIAAAAEAAIAAAAQAAIAAAAEAAIAAAAGAAIAAAAEAAIAAAARAAIAAAAEAAIAAAARAAMAAAAEAAIAAAAOAAQAAAAEAAIAAAANAAQAAAAEAAIAAAAPAAQAAAAEAAIAAAAQAAQAAAAEAAIAAAARAAQAAAAEAAIAAAARAAUAAAAEAAIAAAAQAAUAAAAEAAIAAAAQAAYAAAAEAAIAAAAQAAcAAAAEAAIAAAAPAAYAAAAEAAIAAAAPAAUAAAAEAAIAAAAOAAUAAAAEAAIAAAAOAAYAAAAEAAIAAAAOAAcAAAAEAAIAAAAPAAcAAAAEAAIAAAARAAYAAAAEAAIAAAARAAcAAAAEAAIAAAARAAgAAAAEAAIAAAAQAAgAAAAEAAIAAAAPAAgAAAAEAAIAAAAOAAgAAAAEAAIAAAANAAgAAAAEAAIAAAAQAAkAAAAEAAIAAAAQAAoAAAAEAAIAAAAPAAkAAAAEAAIAAAARAAkAAAAEAAIAAAARAAoAAAAEAAIAAAARAAsAAAAEAAIAAAAQAAsAAAAEAAIAAAAPAAsAAAAEAAIAAAAOAAsAAAAEAAIAAAAPAAoAAAAEAAIAAAANAAsAAAAEAAIAAAAMAAsAAAAFAAIAAAAAAAIAAAAEAAIAAAAAAAMAAAAEAAIAAAAAAAQAAAAEAAIAAAAAAAUAAAAEAAIAAAAAAAYAAAAEAAIAAAAAAAcAAAAEAAIAAAAAAAgAAAAEAAIAAAAAAAkAAAAEAAIAAAAAAAoAAAAEAAIAAAAAAAsAAAAEAAIAAAABAAIAAAAEAAIAAAABAAMAAAAEAAIAAAABAAQAAAAEAAIAAAABAAUAAAAEAAIAAAABAAYAAAAEAAIAAAABAAcAAAAEAAIAAAABAAgAAAAEAAIAAAABAAkAAAAEAAIAAAABAAoAAAAEAAIAAAABAAsAAAAEAAIAAAACAAIAAAAEAAIAAAACAAMAAAAEAAIAAAACAAQAAAAEAAIAAAACAAUAAAAEAAIAAAACAAYAAAAEAAIAAAACAAcAAAAEAAIAAAACAAgAAAAEAAIAAAACAAkAAAAEAAIAAAACAAoAAAAEAAIAAAACAAsAAAAEAAIAAAADAAIAAAAEAAIAAAADAAMAAAAEAAIAAAADAAQAAAAEAAIAAAADAAUAAAAEAAIAAAADAAYAAAAEAAIAAAADAAcAAAAEAAIAAAADAAgAAAAEAAIAAAADAAkAAAAEAAIAAAADAAoAAAAEAAIAAAADAAsAAAAEAAIAAAAEAAIAAAAEAAIAAAAEAAMAAAAEAAIAAAAEAAQAAAAEAAIAAAAEAAUAAAAEAAIAAAAEAAYAAAAEAAIAAAAEAAcAAAAEAAIAAAAEAAgAAAAEAAIAAAAEAAkAAAAEAAIAAAAEAAoAAAAEAAIAAAAEAAsAAAAEAAIAAAAFAAIAAAAEAAIAAAAFAAMAAAAEAAIAAAAFAAQAAAAEAAIAAAAFAAUAAAAEAAIAAAAFAAYAAAAEAAIAAAAFAAcAAAAEAAIAAAAFAAgAAAAEAAIAAAAFAAkAAAAEAAIAAAAFAAoAAAAEAAIAAAAFAAsAAAAEAAIAAAASAAIAAAAEAAIAAAASAAMAAAAEAAIAAAASAAQAAAAEAAIAAAASAAUAAAAEAAIAAAASAAYAAAAEAAIAAAASAAcAAAAEAAIAAAASAAgAAAAEAAIAAAASAAkAAAAEAAIAAAASAAoAAAAEAAIAAAASAAsAAAAEAAIAAAATAAIAAAAEAAIAAAATAAMAAAAEAAIAAAATAAQAAAAEAAIAAAATAAUAAAAEAAIAAAATAAYAAAAEAAIAAAATAAcAAAAEAAIAAAATAAgAAAAEAAIAAAATAAkAAAAEAAIAAAATAAoAAAAEAAIAAAATAAsAAAAEAAIAAAAUAAIAAAAEAAIAAAAUAAMAAAAEAAIAAAAUAAQAAAAEAAIAAAAUAAUAAAAEAAIAAAAUAAYAAAAEAAIAAAAUAAcAAAAEAAIAAAAUAAgAAAAEAAIAAAAUAAkAAAAEAAIAAAAUAAoAAAAEAAIAAAAUAAsAAAAEAAIAAAAVAAIAAAAEAAIAAAAVAAMAAAAEAAIAAAAVAAQAAAAEAAIAAAAVAAUAAAAEAAIAAAAVAAYAAAAEAAIAAAAVAAcAAAAEAAIAAAAVAAgAAAAEAAIAAAAVAAkAAAAEAAIAAAAVAAoAAAAEAAIAAAAVAAsAAAAEAAIAAAAWAAIAAAAEAAIAAAAWAAMAAAAEAAIAAAAWAAQAAAAEAAIAAAAWAAUAAAAEAAIAAAAWAAYAAAAEAAIAAAAWAAcAAAAEAAIAAAAWAAgAAAAEAAIAAAAWAAkAAAAEAAIAAAAWAAoAAAAEAAIAAAAWAAsAAAAEAAIAAAAXAAIAAAAEAAIAAAAXAAMAAAAEAAIAAAAXAAQAAAAEAAIAAAAXAAUAAAAEAAIAAAAXAAYAAAAEAAIAAAAXAAcAAAAEAAIAAAAXAAgAAAAEAAIAAAAXAAkAAAAEAAIAAAAXAAoAAAAEAAIAAAAXAAsAAAAEAAIAAAA=")
 tile_set = ExtResource("tiles")
-tile_map_data = PackedByteArray("AAAAABAAAAAEAAIAAAAAABEAAAAEAAIAAAAAABIAAAAHAAEAAAAAABMAAAAFAAIAAAAAABQAAAAFAAIAAAAAABUAAAAGAAEAAAAAABYAAAAEAAIAAAABABAAAAAEAAIAAAABABEAAAAEAAIAAAABABIAAAAHAAEAAAABABMAAAAFAAIAAAABABQAAAAAAAIAAAABABUAAAAEAAIAAAABABYAAAAEAAIAAAACABAAAAAEAAIAAAACABEAAAAEAAIAAAACABIAAAAEAAIAAAACABMAAAAFAAIAAAACABQAAAAEAAIAAAACABUAAAAEAAIAAAACABYAAAAEAAIAAAADABAAAAAFAAIAAAADABEAAAAFAAIAAAADABIAAAAFAAIAAAADABMAAAAFAAIAAAADABQAAAAFAAIAAAADABUAAAAFAAIAAAADABYAAAAFAAIAAAAEABAAAAAFAAIAAAAEABEAAAAEAAIAAAAEABIAAAAEAAIAAAAEABMAAAAEAAIAAAAEABQAAAAEAAIAAAAEABUAAAAFAAIAAAAEABYAAAAEAAIAAAAFABAAAAAFAAIAAAAFABEAAAAFAAIAAAAFABIAAAAFAAIAAAAFABMAAAAEAAIAAAAFABQAAAAFAAIAAAAFABUAAAAFAAIAAAAFABYAAAAFAAIAAAAGABAAAAAFAAIAAAAGABEAAAAFAAIAAAAGABIAAAAFAAIAAAAGABMAAAAEAAIAAAAGABQAAAAFAAIAAAAGABUAAAAEAAIAAAAGABYAAAAEAAIAAAAHABAAAAAFAAIAAAAHABEAAAAFAAIAAAAHABIAAAAEAAIAAAAHABMAAAAEAAIAAAAHABQAAAAFAAIAAAAHABUAAAAFAAIAAAAHABYAAAAFAAIAAAAIABAAAAAFAAIAAAAIABEAAAAFAAIAAAAIABIAAAAEAAIAAAAIABMAAAAFAAIAAAAIABQAAAAFAAIAAAAIABUAAAAEAAIAAAAIABYAAAAEAAIAAAAJABAAAAAEAAIAAAAJABEAAAAEAAIAAAAJABIAAAAEAAIAAAAJABMAAAAEAAIAAAAJABQAAAAFAAIAAAAJABUAAAAFAAIAAAAJABYAAAAFAAIAAAAKABAAAAAFAAIAAAAKABEAAAAFAAIAAAAKABIAAAAFAAIAAAAKABMAAAAFAAIAAAAKABQAAAAFAAIAAAAKABUAAAAEAAIAAAAKABYAAAAFAAIAAAALABAAAAAFAAIAAAALABEAAAAFAAIAAAALABIAAAAEAAIAAAALABMAAAAEAAIAAAALABQAAAAEAAIAAAALABUAAAAEAAIAAAALABYAAAAEAAIAAAAMABAAAAAEAAIAAAAMABEAAAAFAAIAAAAMABIAAAAFAAIAAAAMABMAAAAFAAIAAAAMABQAAAAFAAIAAAAMABUAAAAFAAIAAAAMABYAAAAFAAIAAAANABAAAAAFAAIAAAANABEAAAAFAAIAAAANABIAAAAFAAIAAAANABMAAAAEAAIAAAANABQAAAAFAAIAAAANABUAAAAEAAIAAAANABYAAAAFAAIAAAAOABAAAAAFAAIAAAAOABEAAAAEAAIAAAAOABIAAAAEAAIAAAAOABMAAAAFAAIAAAAOABQAAAAFAAIAAAAOABUAAAAEAAIAAAAOABYAAAAEAAIAAAAPABAAAAAEAAIAAAAPABEAAAAHAAEAAAAPABIAAAAFAAIAAAAPABMAAAAFAAIAAAAPABQAAAAFAAIAAAAPABUAAAAFAAIAAAAPABYAAAAGAAEAAAAQABAAAAAEAAIAAAAQABEAAAAHAAEAAAAQABIAAAAFAAIAAAAQABMAAAAFAAIAAAAQABQAAAAFAAIAAAAQABUAAAAFAAIAAAAQABYAAAAGAAEAAAARABAAAAAEAAIAAAARABEAAAAHAAEAAAARABIAAAAFAAIAAAARABMAAAAFAAIAAAARABQAAAAFAAIAAAARABUAAAAFAAIAAAARABYAAAAGAAEAAAA=")
-[node name="Limits" type="TileMapLayer" parent="."]
-z_index = -10
-tile_set = ExtResource("tiles")
-tile_map_data = PackedByteArray("AAAAAAIAAAAGAAQAAAAAAAMAAAAGAAQAAAAAAAQAAAAGAAQAAAAAAAUAAAAGAAQAAAAAAAYAAAAGAAQAAAAAAAcAAAAGAAQAAAAAAAgAAAAGAAQAAAAAAAkAAAAGAAQAAAAAAAoAAAAGAAQAAAAAAAsAAAAGAAQAAAAAAAwAAAAGAAQAAAAAAA0AAAAGAAQAAAAAAA4AAAAGAAQAAAAAAA8AAAAGAAQAAAAAABcAAAAGAAQAAAAAABgAAAAGAAQAAAAAABkAAAAGAAQAAAAAABoAAAAGAAQAAAAAABsAAAAGAAQAAAAAABwAAAAGAAQAAAAAAB0AAAAGAAQAAAABAA8AAAAGAAQAAAABABcAAAAGAAQAAAACAA8AAAAGAAQAAAACABcAAAAGAAQAAAADAA8AAAAGAAQAAAADABcAAAAGAAQAAAAEAA8AAAAGAAQAAAAEABcAAAAGAAQAAAAFAA8AAAAGAAQAAAAFABcAAAAGAAQAAAAGAA8AAAAGAAQAAAAGABcAAAAGAAQAAAAHAA8AAAAGAAQAAAAHABcAAAAGAAQAAAAIAA8AAAAGAAQAAAAIABcAAAAGAAQAAAAJAA8AAAAGAAQAAAAJABcAAAAGAAQAAAAKAA8AAAAGAAQAAAAKABcAAAAGAAQAAAALAA8AAAAGAAQAAAALABcAAAAGAAQAAAAMAA8AAAAGAAQAAAAMABcAAAAGAAQAAAANAA8AAAAGAAQAAAANABcAAAAGAAQAAAAOAA8AAAAGAAQAAAAOABcAAAAGAAQAAAAPAA8AAAAGAAQAAAAPABcAAAAGAAQAAAAQAA8AAAAGAAQAAAAQABcAAAAGAAQAAAARAA8AAAAGAAQAAAARABcAAAAGAAQAAAARABgAAAAGAAQAAAA=")
+
+[node name="Limits" type="TileMapLayer" parent="." unique_id=866799562]
 visible = false
-[node name="Arrival" type="Marker2D" parent="."]
-position = Vector2(375.00000000, 1025.00000000)
-[node name="Encounter" type="Marker2D" parent="."]
-position = Vector2(165, 1025)
-[node name="Challenger" type="AnimatedSprite2D" parent="."]
-position = Vector2(165, 985)
+z_index = -10
+tile_map_data = PackedByteArray("AAAAAAIAAAAGAAQAAAAAAAMAAAAGAAQAAAAAAAQAAAAGAAQAAAAAAAUAAAAGAAQAAAAAAAYAAAAGAAQAAAAAAAcAAAAGAAQAAAAAAAgAAAAGAAQAAAAAAAkAAAAGAAQAAAAAAAoAAAAGAAQAAAAAAAsAAAAGAAQAAAAAAAwAAAAGAAQAAAAAAA0AAAAGAAQAAAAAAA4AAAAGAAQAAAAAAA8AAAAGAAQAAAAAABgAAAAGAAQAAAAAABkAAAAGAAQAAAAAABoAAAAGAAQAAAAAABsAAAAGAAQAAAAAABwAAAAGAAQAAAAAAB0AAAAGAAQAAAABABsAAAAGAAQAAAACABsAAAAGAAQAAAADABsAAAAGAAQAAAAEABsAAAAGAAQAAAAFABsAAAAGAAQAAAAGABsAAAAGAAQAAAAHABsAAAAGAAQAAAAIABsAAAAGAAQAAAAJABsAAAAGAAQAAAAKABsAAAAGAAQAAAALABsAAAAGAAQAAAAMABsAAAAGAAQAAAANABsAAAAGAAQAAAAOABsAAAAGAAQAAAAPABsAAAAGAAQAAAAQABsAAAAGAAQAAAARABsAAAAGAAQAAAASABsAAAAGAAQAAAATABsAAAAGAAQAAAAUABsAAAAGAAQAAAAVABsAAAAGAAQAAAAWABsAAAAGAAQAAAAXABsAAAAGAAQAAAABAAsAAAAGAAQAAAACAAsAAAAGAAQAAAADAAsAAAAGAAQAAAAEAAsAAAAGAAQAAAAFAAsAAAAGAAQAAAAGAAsAAAAGAAQAAAARAAsAAAAGAAQAAAASAAsAAAAGAAQAAAATAAsAAAAGAAQAAAAUAAsAAAAGAAQAAAAVAAsAAAAGAAQAAAAWAAsAAAAGAAQAAAAXAAsAAAAGAAQAAAAYAAsAAAAGAAQAAAAYAAwAAAAGAAQAAAAYAA0AAAAGAAQAAAAYAA4AAAAGAAQAAAAYAA8AAAAGAAQAAAAYABAAAAAGAAQAAAAYABEAAAAGAAQAAAAYABoAAAAGAAQAAAAYABkAAAAGAAQAAAAYABgAAAAGAAQAAAAYABcAAAAGAAQAAAAYABYAAAAGAAQAAAAYABUAAAAGAAQAAAAYABQAAAAGAAQAAAAYABsAAAAGAAQAAAAYABMAAAAGAAQAAAAAABcAAAAGAAQAAAAGAAoAAAAGAAQAAAAGAAkAAAAGAAQAAAAGAAgAAAAGAAQAAAAGAAcAAAAGAAQAAAAGAAYAAAAGAAQAAAAGAAUAAAAGAAQAAAAGAAQAAAAGAAQAAAAGAAMAAAAGAAQAAAAGAAIAAAAGAAQAAAAHAAIAAAAGAAQAAAAIAAIAAAAGAAQAAAAJAAIAAAAGAAQAAAAKAAIAAAAGAAQAAAALAAIAAAAGAAQAAAAMAAIAAAAGAAQAAAANAAIAAAAGAAQAAAAOAAIAAAAGAAQAAAAPAAIAAAAGAAQAAAAQAAIAAAAGAAQAAAAQAAMAAAAGAAQAAAAQAAQAAAAGAAQAAAAQAAUAAAAGAAQAAAAQAAYAAAAGAAQAAAAQAAcAAAAGAAQAAAAQAAgAAAAGAAQAAAAQAAkAAAAGAAQAAAAQAAoAAAAGAAQAAAAQAAsAAAAGAAQAAAA=")
+tile_set = ExtResource("tiles")
+
+[node name="Encounter" type="Marker2D" parent="." unique_id=1550478078]
+position = Vector2(175, 1025)
+
+[node name="Challenger" type="AnimatedSprite2D" parent="." unique_id=89004786]
+position = Vector2(175, 985)
 sprite_frames = ExtResource("challenger")
 animation = &"idle"
 autoplay = "idle"
-[node name="MazeWheat_WheatMaze" type="Node2D" parent="."]
-position = Vector2(125.00000000, 1049.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Arrival" type="Marker2D" parent="." unique_id=1366290140]
+position = Vector2(375, 1025)
+
+[node name="MazeWheat_WheatMaze" type="Node2D" parent="." unique_id=74158687]
+position = Vector2(125, 1049)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze" unique_id=1471941092]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze/Body"]
-position = Vector2(0.00000000, -24.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze" unique_id=852807588]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze/Body" unique_id=935708418]
+position = Vector2(0, -24)
 shape = SubResource("shape_0")
-[node name="MazeWheat_WheatMaze3" type="Node2D" parent="."]
-position = Vector2(125.00000000, 1099.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze3"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="MazeWheat_WheatMaze2" type="Node2D" parent="." unique_id=506596531]
+position = Vector2(75, 1050)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze2" unique_id=1079203499]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze3"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze3/Body"]
-position = Vector2(0.00000000, -24.00000000)
-shape = SubResource("shape_1")
-[node name="MazeWheat_WheatMaze2" type="Node2D" parent="."]
-position = Vector2(125.00000000, 1149.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze2"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze2" unique_id=289907195]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze2/Body" unique_id=678427216]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze3" type="Node2D" parent="." unique_id=1210167824]
+position = Vector2(25, 1100)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze3" unique_id=543910140]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze2"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze2/Body"]
-position = Vector2(0.00000000, -24.00000000)
-shape = SubResource("shape_2")
-[node name="MazeWheat_WheatMaze7" type="Node2D" parent="."]
-position = Vector2(225.00000000, 1150.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze7"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze3" unique_id=892685327]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze3/Body" unique_id=1123647305]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze223" type="Node2D" parent="." unique_id=903910560]
+position = Vector2(25, 1150)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze223" unique_id=1954944778]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze7"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze7/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_3")
-[node name="MazeWheat_WheatMaze8" type="Node2D" parent="."]
-position = Vector2(325.00000000, 1100.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze8"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze223" unique_id=1137507088]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze223/Body" unique_id=996336975]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze224" type="Node2D" parent="." unique_id=69538900]
+position = Vector2(25, 1200)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze224" unique_id=451774335]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze8"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze8/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_4")
-[node name="MazeWheat_WheatMaze9" type="Node2D" parent="."]
-position = Vector2(325.00000000, 1150.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze9"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze224" unique_id=1160614642]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze224/Body" unique_id=1474064188]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze225" type="Node2D" parent="." unique_id=53392610]
+position = Vector2(25, 1250)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze225" unique_id=455820222]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze9"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze9/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_5")
-[node name="MazeWheat_WheatMaze31" type="Node2D" parent="."]
-position = Vector2(325.00000000, 1000.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze31"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze225" unique_id=938744591]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze225/Body" unique_id=1327721038]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze226" type="Node2D" parent="." unique_id=1877714554]
+position = Vector2(25, 1300)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze226" unique_id=125355956]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze31"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze31/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_6")
-[node name="MazeWheat_WheatMaze32" type="Node2D" parent="."]
-position = Vector2(275.00000000, 1000.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze32"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze226" unique_id=2024363301]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze226/Body" unique_id=303444134]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze227" type="Node2D" parent="." unique_id=1682031809]
+position = Vector2(25, 1350)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze227" unique_id=224816096]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze32"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze32/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_7")
-[node name="MazeWheat_WheatMaze10" type="Node2D" parent="."]
-position = Vector2(425.00000000, 1100.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze10"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze227" unique_id=1108765194]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze227/Body" unique_id=1265260020]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze4" type="Node2D" parent="." unique_id=1278434905]
+position = Vector2(25, 950)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze4" unique_id=417054129]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze10"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze10/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_8")
-[node name="MazeWheat_WheatMaze11" type="Node2D" parent="."]
-position = Vector2(425.00000000, 1150.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze11"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze4" unique_id=413962076]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze4/Body" unique_id=839826546]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze28" type="Node2D" parent="." unique_id=1288188066]
+position = Vector2(25, 900)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze28" unique_id=1818796020]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze11"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze11/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_9")
-[node name="MazeWheat_WheatMaze34" type="Node2D" parent="."]
-position = Vector2(525.00000000, 1100.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze34"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze28" unique_id=1325780419]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze28/Body" unique_id=456033611]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze207" type="Node2D" parent="." unique_id=1094478302]
+position = Vector2(25, 800)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze207" unique_id=821798946]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze34"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze34/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_10")
-[node name="MazeWheat_WheatMaze38" type="Node2D" parent="."]
-position = Vector2(675.00000000, 1100.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze38"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze207" unique_id=394886591]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze207/Body" unique_id=934970593]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze208" type="Node2D" parent="." unique_id=2037641033]
+position = Vector2(25, 850)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze208" unique_id=1958246356]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze38"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze38/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_11")
-[node name="MazeWheat_WheatMaze24" type="Node2D" parent="."]
-position = Vector2(375.00000000, 950.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze24"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze208" unique_id=89701447]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze208/Body" unique_id=132896387]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze209" type="Node2D" parent="." unique_id=1521409961]
+position = Vector2(25, 750)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze209" unique_id=1613223718]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze24"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze24/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_12")
-[node name="MazeWheat_WheatMaze33" type="Node2D" parent="."]
-position = Vector2(425.00000000, 950.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze33"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze209" unique_id=1945846010]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze209/Body" unique_id=127674944]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze210" type="Node2D" parent="." unique_id=112479650]
+position = Vector2(25, 700)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze210" unique_id=1380122225]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze33"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze33/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_13")
-[node name="MazeWheat_WheatMaze35" type="Node2D" parent="."]
-position = Vector2(625.00000000, 850.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze35"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze210" unique_id=1480206862]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze210/Body" unique_id=700966867]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze211" type="Node2D" parent="." unique_id=719510866]
+position = Vector2(25, 650)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze211" unique_id=1885795876]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze35"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze35/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_14")
-[node name="MazeWheat_WheatMaze37" type="Node2D" parent="."]
-position = Vector2(675.00000000, 1000.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze37"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze211" unique_id=238693546]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze211/Body" unique_id=76416285]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze212" type="Node2D" parent="." unique_id=272166504]
+position = Vector2(25, 600)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze212" unique_id=923942175]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze37"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze37/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_15")
-[node name="MazeWheat_WheatMaze30" type="Node2D" parent="."]
-position = Vector2(375.00000000, 1000.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze30"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze212" unique_id=1863010431]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze212/Body" unique_id=983936406]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze213" type="Node2D" parent="." unique_id=1941565279]
+position = Vector2(25, 550)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze213" unique_id=213888144]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze30"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze30/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_16")
-[node name="MazeWheat_WheatMaze20" type="Node2D" parent="."]
-position = Vector2(725.00000000, 1100.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze20"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze213" unique_id=1397451286]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze213/Body" unique_id=372648511]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze214" type="Node2D" parent="." unique_id=963089656]
+position = Vector2(25, 500)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze214" unique_id=752909796]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze20"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze20/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_17")
-[node name="MazeWheat_WheatMaze21" type="Node2D" parent="."]
-position = Vector2(725.00000000, 1150.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze21"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze214" unique_id=1146482550]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze214/Body" unique_id=446736142]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze215" type="Node2D" parent="." unique_id=16642234]
+position = Vector2(25, 450)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze215" unique_id=2074290348]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze21"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze21/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_18")
-[node name="MazeWheat_WheatMaze22" type="Node2D" parent="."]
-position = Vector2(725.00000000, 900.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze22"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze215" unique_id=297772974]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze215/Body" unique_id=964550692]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze216" type="Node2D" parent="." unique_id=1579982270]
+position = Vector2(25, 400)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze216" unique_id=275107763]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze22"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze22/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_19")
-[node name="MazeWheat_WheatMaze23" type="Node2D" parent="."]
-position = Vector2(725.00000000, 950.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze23"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze216" unique_id=244362129]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze216/Body" unique_id=1193344331]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze217" type="Node2D" parent="." unique_id=1619470136]
+position = Vector2(25, 350)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze217" unique_id=1924259305]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze23"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze23/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_20")
-[node name="MazeWheat_WheatMaze12" type="Node2D" parent="."]
-position = Vector2(225.00000000, 900.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze12"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze217" unique_id=1064792802]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze217/Body" unique_id=1643399883]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze218" type="Node2D" parent="." unique_id=2124636439]
+position = Vector2(25, 300)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze218" unique_id=565472975]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze12"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze12/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_21")
-[node name="MazeWheat_WheatMaze13" type="Node2D" parent="."]
-position = Vector2(225.00000000, 950.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze13"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze218" unique_id=92173457]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze218/Body" unique_id=1380430209]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze219" type="Node2D" parent="." unique_id=1988280705]
+position = Vector2(25, 300)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze219" unique_id=1382968360]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze13"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze13/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_22")
-[node name="MazeWheat_WheatMaze14" type="Node2D" parent="."]
-position = Vector2(225.00000000, 1000.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze14"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze219" unique_id=1408949135]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze219/Body" unique_id=116613941]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze220" type="Node2D" parent="." unique_id=326569581]
+position = Vector2(25, 250)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze220" unique_id=1024225256]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze14"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze14/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_23")
-[node name="MazeWheat_WheatMaze15" type="Node2D" parent="."]
-position = Vector2(225.00000000, 1050.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze15"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze220" unique_id=481370530]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze220/Body" unique_id=1676304408]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze221" type="Node2D" parent="." unique_id=1350868413]
+position = Vector2(25, 200)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze221" unique_id=544168856]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze15"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze15/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_24")
-[node name="MazeWheat_WheatMaze16" type="Node2D" parent="."]
-position = Vector2(475.00000000, 850.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze16"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze221" unique_id=1295403384]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze221/Body" unique_id=1119742104]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze222" type="Node2D" parent="." unique_id=750101170]
+position = Vector2(25, 150)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze222" unique_id=1923352095]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze16"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze16/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_25")
-[node name="MazeWheat_WheatMaze17" type="Node2D" parent="."]
-position = Vector2(475.00000000, 900.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze17"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze222" unique_id=1808246890]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze222/Body" unique_id=1921743620]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze5" type="Node2D" parent="." unique_id=650053034]
+position = Vector2(75, 950)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze5" unique_id=526777259]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze17"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze17/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_26")
-[node name="MazeWheat_WheatMaze18" type="Node2D" parent="."]
-position = Vector2(475.00000000, 950.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze18"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze5" unique_id=753341752]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze5/Body" unique_id=1696973708]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze6" type="Node2D" parent="." unique_id=1351934868]
+position = Vector2(125, 950)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze6" unique_id=509628116]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze18"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze18/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_27")
-[node name="MazeWheat_WheatMaze19" type="Node2D" parent="."]
-position = Vector2(475.00000000, 1000.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze19"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze6" unique_id=1747341412]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze6/Body" unique_id=432812601]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze7" type="Node2D" parent="." unique_id=984388912]
+position = Vector2(125, 900)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze7" unique_id=484437125]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze19"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze19/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_28")
-[node name="MazeWheat_WheatMaze25" type="Node2D" parent="."]
-position = Vector2(575.00000000, 950.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze25"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze7" unique_id=382608873]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze7/Body" unique_id=1983985301]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze8" type="Node2D" parent="." unique_id=1292775595]
+position = Vector2(125, 850)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze8" unique_id=1118666041]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze25"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze25/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_29")
-[node name="MazeWheat_WheatMaze26" type="Node2D" parent="."]
-position = Vector2(575.00000000, 1000.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze26"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze8" unique_id=617228671]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze8/Body" unique_id=1684253701]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze9" type="Node2D" parent="." unique_id=801465669]
+position = Vector2(175, 800)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze9" unique_id=950803923]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze26"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze26/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_30")
-[node name="MazeWheat_WheatMaze28" type="Node2D" parent="."]
-position = Vector2(575.00000000, 1050.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze28"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze9" unique_id=346075591]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze9/Body" unique_id=1139549370]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze10" type="Node2D" parent="." unique_id=243667378]
+position = Vector2(225, 800)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze10" unique_id=1806377625]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze28"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze28/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_31")
-[node name="MazeWheat_WheatMaze29" type="Node2D" parent="."]
-position = Vector2(575.00000000, 1100.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze29"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze10" unique_id=900465621]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze10/Body" unique_id=964842641]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze11" type="Node2D" parent="." unique_id=1361722201]
+position = Vector2(225, 750)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze11" unique_id=1569883335]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze29"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze29/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_32")
-[node name="MazeWheat_WheatMaze27" type="Node2D" parent="."]
-position = Vector2(575.00000000, 1150.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze27"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze11" unique_id=566292452]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze11/Body" unique_id=219374134]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze12" type="Node2D" parent="." unique_id=1094740322]
+position = Vector2(125, 800)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze12" unique_id=740070013]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze27"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze27/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_33")
-[node name="MazeWheat_WheatMaze4" type="Node2D" parent="."]
-position = Vector2(125.00000000, 850.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze4"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze12" unique_id=692849676]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze12/Body" unique_id=1112718022]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze13" type="Node2D" parent="." unique_id=1500199559]
+position = Vector2(125, 750)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze13" unique_id=1181732041]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze4"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze4/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_34")
-[node name="MazeWheat_WheatMaze5" type="Node2D" parent="."]
-position = Vector2(125.00000000, 900.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze5"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze13" unique_id=2080065810]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze13/Body" unique_id=1740250251]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze14" type="Node2D" parent="." unique_id=118248681]
+position = Vector2(125, 700)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze14" unique_id=607196955]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze5"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze5/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_35")
-[node name="MazeWheat_WheatMaze6" type="Node2D" parent="."]
-position = Vector2(125.00000000, 950.00000000)
-[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze6"]
-position = Vector2(0.00000000, -30.00000000)
-scale = Vector2(1.00000000, 1.00000000)
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze14" unique_id=2083626534]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze14/Body" unique_id=848234890]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze15" type="Node2D" parent="." unique_id=450457469]
+position = Vector2(175, 650)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze15" unique_id=771235673]
+position = Vector2(0, -30)
 texture = ExtResource("14_brttx")
-[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze6"]
-[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze6/Body"]
-position = Vector2(0.00000000, -25.00000000)
-shape = SubResource("shape_36")
-[node name="Leaves" type="Node2D" parent="."]
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze15" unique_id=1412162230]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze15/Body" unique_id=58576558]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze16" type="Node2D" parent="." unique_id=1714200494]
+position = Vector2(125, 650)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze16" unique_id=380270503]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze16" unique_id=951355971]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze16/Body" unique_id=807968046]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze17" type="Node2D" parent="." unique_id=1881232838]
+position = Vector2(225, 650)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze17" unique_id=1760014347]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze17" unique_id=1028151954]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze17/Body" unique_id=1987324691]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze18" type="Node2D" parent="." unique_id=1031272794]
+position = Vector2(275, 650)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze18" unique_id=260649315]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze18" unique_id=805993678]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze18/Body" unique_id=1699557106]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze19" type="Node2D" parent="." unique_id=1432258974]
+position = Vector2(325, 700)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze19" unique_id=284706660]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze19" unique_id=76560351]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze19/Body" unique_id=1250303201]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze20" type="Node2D" parent="." unique_id=461260281]
+position = Vector2(325, 650)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze20" unique_id=450110899]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze20" unique_id=1369397622]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze20/Body" unique_id=1608824693]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze21" type="Node2D" parent="." unique_id=916492861]
+position = Vector2(325, 750)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze21" unique_id=2061944480]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze21" unique_id=530257928]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze21/Body" unique_id=185249508]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze22" type="Node2D" parent="." unique_id=898770557]
+position = Vector2(325, 800)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze22" unique_id=1212987683]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze22" unique_id=1359735138]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze22/Body" unique_id=1113257526]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze23" type="Node2D" parent="." unique_id=833920474]
+position = Vector2(325, 850)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze23" unique_id=1693794275]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze23" unique_id=1728899268]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze23/Body" unique_id=873012337]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze24" type="Node2D" parent="." unique_id=2034668569]
+position = Vector2(375, 700)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze24" unique_id=196812789]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze24" unique_id=639836346]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze24/Body" unique_id=1590527464]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze25" type="Node2D" parent="." unique_id=993338939]
+position = Vector2(425, 700)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze25" unique_id=387923611]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze25" unique_id=728098615]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze25/Body" unique_id=15401125]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze26" type="Node2D" parent="." unique_id=1266638833]
+position = Vector2(475, 700)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze26" unique_id=1494308598]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze26" unique_id=1396594839]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze26/Body" unique_id=1208774681]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze27" type="Node2D" parent="." unique_id=788209977]
+position = Vector2(525, 700)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze27" unique_id=2035397482]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze27" unique_id=1486394898]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze27/Body" unique_id=297888698]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze131" type="Node2D" parent="." unique_id=1194388755]
+position = Vector2(525, 650)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze131" unique_id=1193328613]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze131" unique_id=2135801148]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze131/Body" unique_id=618337910]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze172" type="Node2D" parent="." unique_id=974202022]
+position = Vector2(525, 600)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze172" unique_id=1876296249]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze172" unique_id=1009993281]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze172/Body" unique_id=2019321085]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze173" type="Node2D" parent="." unique_id=697625752]
+position = Vector2(475, 550)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze173" unique_id=1316787324]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze173" unique_id=802181574]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze173/Body" unique_id=2009492635]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze174" type="Node2D" parent="." unique_id=137929093]
+position = Vector2(475, 600)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze174" unique_id=1938845727]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze174" unique_id=2029265213]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze174/Body" unique_id=1911365422]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze175" type="Node2D" parent="." unique_id=996802489]
+position = Vector2(425, 550)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze175" unique_id=435315272]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze175" unique_id=1355453336]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze175/Body" unique_id=824920489]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze176" type="Node2D" parent="." unique_id=344920434]
+position = Vector2(375, 500)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze176" unique_id=530865672]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze176" unique_id=695064186]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze176/Body" unique_id=830485116]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze177" type="Node2D" parent="." unique_id=2010250110]
+position = Vector2(375, 550)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze177" unique_id=1984558847]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze177" unique_id=2033704951]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze177/Body" unique_id=1472771892]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze178" type="Node2D" parent="." unique_id=504110662]
+position = Vector2(375, 450)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze178" unique_id=98519891]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze178" unique_id=1394548759]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze178/Body" unique_id=1244017097]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze179" type="Node2D" parent="." unique_id=819512437]
+position = Vector2(425, 450)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze179" unique_id=2032401708]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze179" unique_id=630309225]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze179/Body" unique_id=1448142760]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze180" type="Node2D" parent="." unique_id=568256521]
+position = Vector2(625, 650)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze180" unique_id=1721760765]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze180" unique_id=315913426]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze180/Body" unique_id=409480066]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze181" type="Node2D" parent="." unique_id=2073603365]
+position = Vector2(675, 650)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze181" unique_id=1856565238]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze181" unique_id=474957771]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze181/Body" unique_id=1877476038]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze182" type="Node2D" parent="." unique_id=1660186583]
+position = Vector2(675, 600)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze182" unique_id=736893202]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze182" unique_id=650537770]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze182/Body" unique_id=507751996]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze183" type="Node2D" parent="." unique_id=53628693]
+position = Vector2(725, 600)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze183" unique_id=1398857188]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze183" unique_id=1183113413]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze183/Body" unique_id=1728135404]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze184" type="Node2D" parent="." unique_id=335869685]
+position = Vector2(775, 550)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze184" unique_id=471811793]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze184" unique_id=492789660]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze184/Body" unique_id=1349623525]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze185" type="Node2D" parent="." unique_id=1301629473]
+position = Vector2(775, 600)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze185" unique_id=932850485]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze185" unique_id=1855018144]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze185/Body" unique_id=1243788988]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze186" type="Node2D" parent="." unique_id=945331590]
+position = Vector2(775, 500)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze186" unique_id=136390076]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze186" unique_id=2061588477]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze186/Body" unique_id=943845632]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze187" type="Node2D" parent="." unique_id=989481442]
+position = Vector2(725, 450)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze187" unique_id=1925646413]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze187" unique_id=869138512]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze187/Body" unique_id=1299242684]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze188" type="Node2D" parent="." unique_id=60794941]
+position = Vector2(775, 450)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze188" unique_id=126756819]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze188" unique_id=926537426]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze188/Body" unique_id=1556989938]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze190" type="Node2D" parent="." unique_id=1130845414]
+position = Vector2(725, 400)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze190" unique_id=1487493008]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze190" unique_id=641192524]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze190/Body" unique_id=709582]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze191" type="Node2D" parent="." unique_id=416059303]
+position = Vector2(725, 350)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze191" unique_id=1739224546]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze191" unique_id=1789812932]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze191/Body" unique_id=265067749]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze192" type="Node2D" parent="." unique_id=1685891853]
+position = Vector2(725, 300)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze192" unique_id=571314957]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze192" unique_id=247371614]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze192/Body" unique_id=1734789471]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze193" type="Node2D" parent="." unique_id=855269962]
+position = Vector2(725, 250)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze193" unique_id=70323440]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze193" unique_id=973534306]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze193/Body" unique_id=1311091033]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze194" type="Node2D" parent="." unique_id=205313048]
+position = Vector2(675, 250)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze194" unique_id=67005558]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze194" unique_id=242098487]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze194/Body" unique_id=933001320]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze195" type="Node2D" parent="." unique_id=183151854]
+position = Vector2(675, 200)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze195" unique_id=952769283]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze195" unique_id=14888251]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze195/Body" unique_id=544224727]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze196" type="Node2D" parent="." unique_id=462804504]
+position = Vector2(625, 200)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze196" unique_id=186431712]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze196" unique_id=1836500312]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze196/Body" unique_id=640032602]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze197" type="Node2D" parent="." unique_id=306689693]
+position = Vector2(575, 200)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze197" unique_id=1924834664]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze197" unique_id=1666737263]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze197/Body" unique_id=1204451366]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze198" type="Node2D" parent="." unique_id=1035827816]
+position = Vector2(525, 200)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze198" unique_id=1952367085]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze198" unique_id=524682893]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze198/Body" unique_id=582141025]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze199" type="Node2D" parent="." unique_id=1073447880]
+position = Vector2(525, 250)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze199" unique_id=1431367652]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze199" unique_id=1320469163]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze199/Body" unique_id=356141206]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze200" type="Node2D" parent="." unique_id=464728229]
+position = Vector2(525, 300)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze200" unique_id=1309272467]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze200" unique_id=522455947]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze200/Body" unique_id=1033303186]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze201" type="Node2D" parent="." unique_id=212631986]
+position = Vector2(525, 350)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze201" unique_id=301966834]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze201" unique_id=27489304]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze201/Body" unique_id=1808250649]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze202" type="Node2D" parent="." unique_id=1261977769]
+position = Vector2(475, 350)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze202" unique_id=1623415120]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze202" unique_id=280482415]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze202/Body" unique_id=73255905]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze203" type="Node2D" parent="." unique_id=1707610223]
+position = Vector2(475, 400)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze203" unique_id=1677558480]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze203" unique_id=1897459326]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze203/Body" unique_id=173808331]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze204" type="Node2D" parent="." unique_id=169730876]
+position = Vector2(425, 400)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze204" unique_id=2075803549]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze204" unique_id=1346785595]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze204/Body" unique_id=214191688]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze189" type="Node2D" parent="." unique_id=1087656433]
+position = Vector2(675, 450)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze189" unique_id=2096372204]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze189" unique_id=1453462109]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze189/Body" unique_id=411469780]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze29" type="Node2D" parent="." unique_id=2009678892]
+position = Vector2(625, 700)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze29" unique_id=2091672074]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze29" unique_id=833937795]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze29/Body" unique_id=741208392]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze30" type="Node2D" parent="." unique_id=1925546178]
+position = Vector2(625, 750)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze30" unique_id=472638512]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze30" unique_id=2079094125]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze30/Body" unique_id=914303349]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze31" type="Node2D" parent="." unique_id=441924165]
+position = Vector2(625, 800)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze31" unique_id=476938458]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze31" unique_id=1204208618]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze31/Body" unique_id=197564730]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze32" type="Node2D" parent="." unique_id=1537164252]
+position = Vector2(625, 850)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze32" unique_id=906001228]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze32" unique_id=337853492]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze32/Body" unique_id=1757987318]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze33" type="Node2D" parent="." unique_id=788650361]
+position = Vector2(625, 900)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze33" unique_id=74757525]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze33" unique_id=2023948334]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze33/Body" unique_id=824860932]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze34" type="Node2D" parent="." unique_id=1222873367]
+position = Vector2(625, 950)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze34" unique_id=978279442]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze34" unique_id=818599389]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze34/Body" unique_id=1882990854]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze35" type="Node2D" parent="." unique_id=487260161]
+position = Vector2(575, 950)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze35" unique_id=1558367111]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze35" unique_id=2116031407]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze35/Body" unique_id=2131721849]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze36" type="Node2D" parent="." unique_id=2112597495]
+position = Vector2(525, 950)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze36" unique_id=132468040]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze36" unique_id=146808993]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze36/Body" unique_id=1494845851]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze37" type="Node2D" parent="." unique_id=260457673]
+position = Vector2(475, 950)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze37" unique_id=138191233]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze37" unique_id=1517405045]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze37/Body" unique_id=982724328]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze38" type="Node2D" parent="." unique_id=914126972]
+position = Vector2(425, 950)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze38" unique_id=801368848]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze38" unique_id=606175008]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze38/Body" unique_id=917330500]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze39" type="Node2D" parent="." unique_id=1442709034]
+position = Vector2(425, 900)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze39" unique_id=73145820]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze39" unique_id=586124970]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze39/Body" unique_id=1526334476]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze40" type="Node2D" parent="." unique_id=786774207]
+position = Vector2(425, 850)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze40" unique_id=485250195]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze40" unique_id=2039424842]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze40/Body" unique_id=696233694]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze41" type="Node2D" parent="." unique_id=1511569609]
+position = Vector2(425, 800)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze41" unique_id=56532015]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze41" unique_id=1978857292]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze41/Body" unique_id=1937074939]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze42" type="Node2D" parent="." unique_id=486395315]
+position = Vector2(525, 800)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze42" unique_id=964395190]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze42" unique_id=424989193]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze42/Body" unique_id=2036782467]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze43" type="Node2D" parent="." unique_id=1667024283]
+position = Vector2(475, 800)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze43" unique_id=421535219]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze43" unique_id=714413918]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze43/Body" unique_id=317260156]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze44" type="Node2D" parent="." unique_id=515600388]
+position = Vector2(475, 850)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze44" unique_id=132358719]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze44" unique_id=621129680]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze44/Body" unique_id=1574726914]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze45" type="Node2D" parent="." unique_id=132508253]
+position = Vector2(525, 850)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze45" unique_id=1019041640]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze45" unique_id=786199088]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze45/Body" unique_id=1884350938]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze46" type="Node2D" parent="." unique_id=280000576]
+position = Vector2(375, 950)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze46" unique_id=354595555]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze46" unique_id=1331865232]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze46/Body" unique_id=9032297]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze47" type="Node2D" parent="." unique_id=206683285]
+position = Vector2(325, 950)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze47" unique_id=145289223]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze47" unique_id=1091335031]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze47/Body" unique_id=807550249]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze48" type="Node2D" parent="." unique_id=494089646]
+position = Vector2(275, 950)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze48" unique_id=1485554428]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze48" unique_id=78398783]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze48/Body" unique_id=624214991]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze49" type="Node2D" parent="." unique_id=2145942936]
+position = Vector2(225, 900)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze49" unique_id=128853105]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze49" unique_id=1826881724]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze49/Body" unique_id=1300374390]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze50" type="Node2D" parent="." unique_id=667554717]
+position = Vector2(225, 950)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze50" unique_id=1633411006]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze50" unique_id=361978400]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze50/Body" unique_id=1907718985]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze51" type="Node2D" parent="." unique_id=150636641]
+position = Vector2(225, 1000)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze51" unique_id=1658727589]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze51" unique_id=749080568]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze51/Body" unique_id=1137288870]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze52" type="Node2D" parent="." unique_id=1585764129]
+position = Vector2(225, 1050)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze52" unique_id=64728759]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze52" unique_id=1414864558]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze52/Body" unique_id=132041262]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze53" type="Node2D" parent="." unique_id=2095968857]
+position = Vector2(275, 1000)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze53" unique_id=857963765]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze53" unique_id=67459112]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze53/Body" unique_id=1450161268]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze54" type="Node2D" parent="." unique_id=770339563]
+position = Vector2(325, 1000)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze54" unique_id=1290830913]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze54" unique_id=1857095781]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze54/Body" unique_id=1441009192]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze55" type="Node2D" parent="." unique_id=1950925898]
+position = Vector2(375, 1000)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze55" unique_id=1382359275]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze55" unique_id=339415715]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze55/Body" unique_id=1794970500]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze56" type="Node2D" parent="." unique_id=1313815173]
+position = Vector2(425, 1000)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze56" unique_id=2048123708]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze56" unique_id=1653700434]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze56/Body" unique_id=1167664142]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze57" type="Node2D" parent="." unique_id=516200726]
+position = Vector2(475, 1000)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze57" unique_id=1563434984]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze57" unique_id=125109660]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze57/Body" unique_id=2133540205]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze58" type="Node2D" parent="." unique_id=51110426]
+position = Vector2(525, 1000)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze58" unique_id=1725312606]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze58" unique_id=549237081]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze58/Body" unique_id=1142822937]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze59" type="Node2D" parent="." unique_id=1477203863]
+position = Vector2(575, 1000)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze59" unique_id=1814318308]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze59" unique_id=756935774]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze59/Body" unique_id=1375407895]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze60" type="Node2D" parent="." unique_id=1908760793]
+position = Vector2(625, 1000)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze60" unique_id=2050992649]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze60" unique_id=10914785]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze60/Body" unique_id=738445805]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze61" type="Node2D" parent="." unique_id=1616478444]
+position = Vector2(625, 1050)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze61" unique_id=1889593247]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze61" unique_id=2107619451]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze61/Body" unique_id=201304019]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze62" type="Node2D" parent="." unique_id=414913105]
+position = Vector2(625, 1100)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze62" unique_id=1384282101]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze62" unique_id=909415477]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze62/Body" unique_id=1813284813]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze63" type="Node2D" parent="." unique_id=225438606]
+position = Vector2(575, 1100)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze63" unique_id=1422178327]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze63" unique_id=2037595818]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze63/Body" unique_id=779248054]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze64" type="Node2D" parent="." unique_id=1282609242]
+position = Vector2(525, 1100)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze64" unique_id=1995079826]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze64" unique_id=1900715560]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze64/Body" unique_id=622553027]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze65" type="Node2D" parent="." unique_id=2037019214]
+position = Vector2(575, 1150)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze65" unique_id=437205671]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze65" unique_id=1735672930]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze65/Body" unique_id=1146328008]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze66" type="Node2D" parent="." unique_id=1698908113]
+position = Vector2(575, 1200)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze66" unique_id=567059535]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze66" unique_id=446177133]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze66/Body" unique_id=1890766401]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze67" type="Node2D" parent="." unique_id=942404172]
+position = Vector2(525, 1200)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze67" unique_id=1613187344]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze67" unique_id=90382577]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze67/Body" unique_id=1202185573]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze68" type="Node2D" parent="." unique_id=311548963]
+position = Vector2(525, 1250)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze68" unique_id=1300336617]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze68" unique_id=1642365620]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze68/Body" unique_id=1768025763]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze69" type="Node2D" parent="." unique_id=1349500635]
+position = Vector2(575, 1250)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze69" unique_id=1711586639]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze69" unique_id=286366853]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze69/Body" unique_id=1949679232]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze70" type="Node2D" parent="." unique_id=1784278910]
+position = Vector2(675, 1100)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze70" unique_id=1756927384]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze70" unique_id=1636761629]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze70/Body" unique_id=1891161571]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze71" type="Node2D" parent="." unique_id=1534899687]
+position = Vector2(725, 1050)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze71" unique_id=117885641]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze71" unique_id=1551708718]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze71/Body" unique_id=1625198971]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze72" type="Node2D" parent="." unique_id=1078756670]
+position = Vector2(725, 1000)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze72" unique_id=1696185956]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze72" unique_id=384752521]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze72/Body" unique_id=182960177]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze73" type="Node2D" parent="." unique_id=1590794930]
+position = Vector2(675, 1050)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze73" unique_id=17566082]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze73" unique_id=1165411148]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze73/Body" unique_id=275673864]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze74" type="Node2D" parent="." unique_id=19530142]
+position = Vector2(725, 950)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze74" unique_id=693176392]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze74" unique_id=863070483]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze74/Body" unique_id=1306321221]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze75" type="Node2D" parent="." unique_id=376730311]
+position = Vector2(725, 900)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze75" unique_id=848760130]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze75" unique_id=1849250327]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze75/Body" unique_id=863798330]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze76" type="Node2D" parent="." unique_id=123855242]
+position = Vector2(675, 900)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze76" unique_id=1059157178]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze76" unique_id=1037016748]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze76/Body" unique_id=1812115034]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze205" type="Node2D" parent="." unique_id=1357622691]
+position = Vector2(675, 950)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze205" unique_id=1590328529]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze205" unique_id=1658066010]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze205/Body" unique_id=1354752189]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze206" type="Node2D" parent="." unique_id=1596616869]
+position = Vector2(675, 1000)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze206" unique_id=490941158]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze206" unique_id=1687853973]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze206/Body" unique_id=37840154]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze77" type="Node2D" parent="." unique_id=416970522]
+position = Vector2(825, 1000)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze77" unique_id=164371747]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze77" unique_id=51272485]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze77/Body" unique_id=1173022717]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze78" type="Node2D" parent="." unique_id=2016610576]
+position = Vector2(825, 1050)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze78" unique_id=292916402]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze78" unique_id=704425753]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze78/Body" unique_id=566876917]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze79" type="Node2D" parent="." unique_id=1253926782]
+position = Vector2(775, 1150)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze79" unique_id=66286353]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze79" unique_id=1518527686]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze79/Body" unique_id=799185124]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze80" type="Node2D" parent="." unique_id=1215628772]
+position = Vector2(725, 1200)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze80" unique_id=1213310490]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze80" unique_id=1029969846]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze80/Body" unique_id=1321790896]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze81" type="Node2D" parent="." unique_id=195605277]
+position = Vector2(675, 1200)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze81" unique_id=1086807389]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze81" unique_id=1489896684]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze81/Body" unique_id=619075525]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze82" type="Node2D" parent="." unique_id=521419821]
+position = Vector2(775, 1200)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze82" unique_id=1387787304]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze82" unique_id=1286107639]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze82/Body" unique_id=734428076]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze83" type="Node2D" parent="." unique_id=535478347]
+position = Vector2(825, 1150)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze83" unique_id=138363126]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze83" unique_id=133733774]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze83/Body" unique_id=1020422501]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze84" type="Node2D" parent="." unique_id=1866792990]
+position = Vector2(825, 1250)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze84" unique_id=2026634406]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze84" unique_id=213779779]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze84/Body" unique_id=1121781666]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze85" type="Node2D" parent="." unique_id=454224576]
+position = Vector2(825, 1200)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze85" unique_id=2025153777]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze85" unique_id=980932547]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze85/Body" unique_id=1195918239]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze86" type="Node2D" parent="." unique_id=424070587]
+position = Vector2(825, 1300)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze86" unique_id=677515759]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze86" unique_id=49266729]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze86/Body" unique_id=142086903]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze87" type="Node2D" parent="." unique_id=595256801]
+position = Vector2(775, 1300)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze87" unique_id=23425033]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze87" unique_id=328211785]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze87/Body" unique_id=1966540507]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze88" type="Node2D" parent="." unique_id=1811488288]
+position = Vector2(725, 1300)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze88" unique_id=2146822082]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze88" unique_id=2099603612]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze88/Body" unique_id=1754496270]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze89" type="Node2D" parent="." unique_id=1343346549]
+position = Vector2(675, 1300)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze89" unique_id=2125475113]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze89" unique_id=1350216381]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze89/Body" unique_id=2026908810]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze90" type="Node2D" parent="." unique_id=1074122496]
+position = Vector2(675, 1350)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze90" unique_id=546473602]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze90" unique_id=875487702]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze90/Body" unique_id=630259784]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze91" type="Node2D" parent="." unique_id=1219030765]
+position = Vector2(625, 1350)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze91" unique_id=169339535]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze91" unique_id=1041878232]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze91/Body" unique_id=1592064960]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze92" type="Node2D" parent="." unique_id=1488541611]
+position = Vector2(575, 1350)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze92" unique_id=599576559]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze92" unique_id=98134789]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze92/Body" unique_id=1133565100]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze93" type="Node2D" parent="." unique_id=1419949470]
+position = Vector2(525, 1350)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze93" unique_id=465557924]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze93" unique_id=2145693468]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze93/Body" unique_id=416050616]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze94" type="Node2D" parent="." unique_id=1811564008]
+position = Vector2(475, 1350)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze94" unique_id=131736674]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze94" unique_id=320130279]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze94/Body" unique_id=1190274770]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze95" type="Node2D" parent="." unique_id=166187513]
+position = Vector2(425, 1350)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze95" unique_id=1750357337]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze95" unique_id=1404548399]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze95/Body" unique_id=470502749]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze96" type="Node2D" parent="." unique_id=704982977]
+position = Vector2(425, 1300)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze96" unique_id=1201082891]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze96" unique_id=568466951]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze96/Body" unique_id=872368154]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze97" type="Node2D" parent="." unique_id=218457846]
+position = Vector2(425, 1250)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze97" unique_id=381967240]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze97" unique_id=1647975508]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze97/Body" unique_id=1181000705]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze98" type="Node2D" parent="." unique_id=1219603558]
+position = Vector2(425, 1200)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze98" unique_id=196970330]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze98" unique_id=2106207573]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze98/Body" unique_id=1133184370]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze99" type="Node2D" parent="." unique_id=1897731416]
+position = Vector2(425, 1150)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze99" unique_id=1039051892]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze99" unique_id=1633288830]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze99/Body" unique_id=1777204577]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze100" type="Node2D" parent="." unique_id=2141954465]
+position = Vector2(425, 1100)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze100" unique_id=138774261]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze100" unique_id=634721208]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze100/Body" unique_id=1627804235]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze101" type="Node2D" parent="." unique_id=1821515989]
+position = Vector2(375, 1200)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze101" unique_id=1282425615]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze101" unique_id=1473543742]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze101/Body" unique_id=843493861]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze102" type="Node2D" parent="." unique_id=1283008017]
+position = Vector2(325, 1200)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze102" unique_id=1502272383]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze102" unique_id=1866051749]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze102/Body" unique_id=376130158]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze103" type="Node2D" parent="." unique_id=266199397]
+position = Vector2(325, 1150)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze103" unique_id=609792422]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze103" unique_id=880497327]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze103/Body" unique_id=1632812673]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze104" type="Node2D" parent="." unique_id=979453177]
+position = Vector2(325, 1100)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze104" unique_id=1737565807]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze104" unique_id=1861449760]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze104/Body" unique_id=1443050292]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze105" type="Node2D" parent="." unique_id=273150852]
+position = Vector2(225, 1150)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze105" unique_id=826055837]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze105" unique_id=1080398926]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze105/Body" unique_id=1201007516]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze106" type="Node2D" parent="." unique_id=1479900340]
+position = Vector2(225, 1200)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze106" unique_id=1241425137]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze106" unique_id=501270459]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze106/Body" unique_id=914743038]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze107" type="Node2D" parent="." unique_id=2134659756]
+position = Vector2(175, 1200)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze107" unique_id=1974484043]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze107" unique_id=1781151835]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze107/Body" unique_id=1431294473]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze108" type="Node2D" parent="." unique_id=334500615]
+position = Vector2(175, 1250)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze108" unique_id=236914631]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze108" unique_id=1065107168]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze108/Body" unique_id=210865644]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze109" type="Node2D" parent="." unique_id=1050753878]
+position = Vector2(175, 1300)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze109" unique_id=810970946]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze109" unique_id=810478955]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze109/Body" unique_id=192340154]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze110" type="Node2D" parent="." unique_id=434325522]
+position = Vector2(175, 1350)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze110" unique_id=1361176915]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze110" unique_id=959998846]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze110/Body" unique_id=1122568559]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze111" type="Node2D" parent="." unique_id=444456336]
+position = Vector2(225, 1350)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze111" unique_id=998040203]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze111" unique_id=406631994]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze111/Body" unique_id=1424584764]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze112" type="Node2D" parent="." unique_id=405888861]
+position = Vector2(275, 1350)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze112" unique_id=1749551568]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze112" unique_id=1743286779]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze112/Body" unique_id=780389595]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze113" type="Node2D" parent="." unique_id=1211790806]
+position = Vector2(275, 1300)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze113" unique_id=680915374]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze113" unique_id=353483033]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze113/Body" unique_id=722272324]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze114" type="Node2D" parent="." unique_id=443605574]
+position = Vector2(325, 1300)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze114" unique_id=2146359440]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze114" unique_id=37469745]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze114/Body" unique_id=559688628]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze115" type="Node2D" parent="." unique_id=820687975]
+position = Vector2(325, 1250)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze115" unique_id=276360081]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze115" unique_id=751749017]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze115/Body" unique_id=861934440]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze116" type="Node2D" parent="." unique_id=1432710507]
+position = Vector2(125, 1200)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze116" unique_id=1938116348]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze116" unique_id=2112458757]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze116/Body" unique_id=1878066444]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze117" type="Node2D" parent="." unique_id=1892470584]
+position = Vector2(125, 1150)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze117" unique_id=953668239]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze117" unique_id=1122770493]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze117/Body" unique_id=1610138352]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze118" type="Node2D" parent="." unique_id=53733028]
+position = Vector2(125, 1100)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze118" unique_id=1447377142]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze118" unique_id=664397685]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze118/Body" unique_id=244811653]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze119" type="Node2D" parent="." unique_id=1511346226]
+position = Vector2(75, 1100)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze119" unique_id=234387957]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze119" unique_id=630873601]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze119/Body" unique_id=1779825754]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze120" type="Node2D" parent="." unique_id=1870783356]
+position = Vector2(875, 1150)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze120" unique_id=2088413629]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze120" unique_id=355487984]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze120/Body" unique_id=166320557]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze121" type="Node2D" parent="." unique_id=96368333]
+position = Vector2(925, 1100)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze121" unique_id=529417562]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze121" unique_id=479026710]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze121/Body" unique_id=187830688]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze122" type="Node2D" parent="." unique_id=837036846]
+position = Vector2(925, 1150)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze122" unique_id=1747150226]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze122" unique_id=1037367754]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze122/Body" unique_id=485089849]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze123" type="Node2D" parent="." unique_id=298522620]
+position = Vector2(975, 1100)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze123" unique_id=164880598]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze123" unique_id=145306314]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze123/Body" unique_id=1999978356]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze124" type="Node2D" parent="." unique_id=85426999]
+position = Vector2(1025, 1100)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze124" unique_id=1309294942]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze124" unique_id=441816275]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze124/Body" unique_id=1022890553]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze125" type="Node2D" parent="." unique_id=324044359]
+position = Vector2(1075, 1100)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze125" unique_id=1354016563]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze125" unique_id=147339241]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze125/Body" unique_id=254809994]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze126" type="Node2D" parent="." unique_id=1740715787]
+position = Vector2(1075, 1050)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze126" unique_id=171178535]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze126" unique_id=916450556]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze126/Body" unique_id=1954265674]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze127" type="Node2D" parent="." unique_id=459023344]
+position = Vector2(1075, 1000)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze127" unique_id=1709056707]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze127" unique_id=2088040527]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze127/Body" unique_id=1536390126]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze128" type="Node2D" parent="." unique_id=1128890934]
+position = Vector2(1075, 950)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze128" unique_id=167921217]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze128" unique_id=411646069]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze128/Body" unique_id=1191313281]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze129" type="Node2D" parent="." unique_id=2053904122]
+position = Vector2(1125, 1000)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze129" unique_id=1186653211]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze129" unique_id=1182535312]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze129/Body" unique_id=294814637]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze130" type="Node2D" parent="." unique_id=1134003484]
+position = Vector2(1175, 1000)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze130" unique_id=1060730168]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze130" unique_id=1040089361]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze130/Body" unique_id=1203207752]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze132" type="Node2D" parent="." unique_id=627058005]
+position = Vector2(1175, 850)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze132" unique_id=2097746906]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze132" unique_id=1849850062]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze132/Body" unique_id=1698881328]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze161" type="Node2D" parent="." unique_id=1290378003]
+position = Vector2(1175, 800)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze161" unique_id=1360370456]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze161" unique_id=297268335]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze161/Body" unique_id=190180393]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze162" type="Node2D" parent="." unique_id=1886065525]
+position = Vector2(1175, 750)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze162" unique_id=2079709494]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze162" unique_id=2018750386]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze162/Body" unique_id=78418677]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze163" type="Node2D" parent="." unique_id=1450098907]
+position = Vector2(1175, 700)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze163" unique_id=317087579]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze163" unique_id=1269735567]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze163/Body" unique_id=847910475]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze164" type="Node2D" parent="." unique_id=793616075]
+position = Vector2(1175, 650)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze164" unique_id=73002037]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze164" unique_id=633755669]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze164/Body" unique_id=588868021]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze165" type="Node2D" parent="." unique_id=1474943742]
+position = Vector2(1175, 1050)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze165" unique_id=1878264987]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze165" unique_id=604126668]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze165/Body" unique_id=389121996]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze166" type="Node2D" parent="." unique_id=623533566]
+position = Vector2(1175, 1150)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze166" unique_id=704718867]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze166" unique_id=878994381]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze166/Body" unique_id=839649540]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze167" type="Node2D" parent="." unique_id=1125129230]
+position = Vector2(1175, 1100)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze167" unique_id=1683713131]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze167" unique_id=456495986]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze167/Body" unique_id=1141723792]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze168" type="Node2D" parent="." unique_id=739131341]
+position = Vector2(1175, 1200)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze168" unique_id=213494086]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze168" unique_id=819132734]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze168/Body" unique_id=1490776513]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze169" type="Node2D" parent="." unique_id=426823250]
+position = Vector2(1175, 1250)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze169" unique_id=614640908]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze169" unique_id=2001736203]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze169/Body" unique_id=809420082]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze170" type="Node2D" parent="." unique_id=718688769]
+position = Vector2(1175, 1300)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze170" unique_id=952535391]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze170" unique_id=858883314]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze170/Body" unique_id=277745353]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze171" type="Node2D" parent="." unique_id=595849580]
+position = Vector2(1175, 1350)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze171" unique_id=1819488674]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze171" unique_id=183326743]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze171/Body" unique_id=638195212]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze133" type="Node2D" parent="." unique_id=273427660]
+position = Vector2(1125, 850)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze133" unique_id=1556215742]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze133" unique_id=496016323]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze133/Body" unique_id=2083466973]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze134" type="Node2D" parent="." unique_id=448464790]
+position = Vector2(1075, 850)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze134" unique_id=373019739]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze134" unique_id=1945830224]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze134/Body" unique_id=1354655742]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze135" type="Node2D" parent="." unique_id=144391497]
+position = Vector2(1025, 850)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze135" unique_id=344448142]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze135" unique_id=570782913]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze135/Body" unique_id=2118087140]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze136" type="Node2D" parent="." unique_id=1640532466]
+position = Vector2(975, 850)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze136" unique_id=622733410]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze136" unique_id=1191761718]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze136/Body" unique_id=1639474495]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze137" type="Node2D" parent="." unique_id=2109413488]
+position = Vector2(975, 900)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze137" unique_id=1407183905]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze137" unique_id=385262473]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze137/Body" unique_id=1759620371]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze138" type="Node2D" parent="." unique_id=661162872]
+position = Vector2(975, 950)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze138" unique_id=806593076]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze138" unique_id=1954033707]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze138/Body" unique_id=1969965409]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze139" type="Node2D" parent="." unique_id=1123095515]
+position = Vector2(975, 1000)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze139" unique_id=2026666126]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze139" unique_id=1604243029]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze139/Body" unique_id=1362257126]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze140" type="Node2D" parent="." unique_id=1729146372]
+position = Vector2(925, 1000)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze140" unique_id=2051720852]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze140" unique_id=1026362952]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze140/Body" unique_id=1901546313]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze141" type="Node2D" parent="." unique_id=672072453]
+position = Vector2(925, 950)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze141" unique_id=145628306]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze141" unique_id=1730631616]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze141/Body" unique_id=815390810]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze142" type="Node2D" parent="." unique_id=1298896187]
+position = Vector2(925, 900)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze142" unique_id=740942700]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze142" unique_id=1414365993]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze142/Body" unique_id=1870015862]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze143" type="Node2D" parent="." unique_id=1559496149]
+position = Vector2(875, 900)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze143" unique_id=2044319673]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze143" unique_id=1968183859]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze143/Body" unique_id=103046173]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze144" type="Node2D" parent="." unique_id=1034539710]
+position = Vector2(825, 900)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze144" unique_id=6680242]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze144" unique_id=2041781996]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze144/Body" unique_id=1542146370]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze145" type="Node2D" parent="." unique_id=16085153]
+position = Vector2(875, 850)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze145" unique_id=825403814]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze145" unique_id=200601859]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze145/Body" unique_id=68106436]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze146" type="Node2D" parent="." unique_id=1040671822]
+position = Vector2(925, 850)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze146" unique_id=346214028]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze146" unique_id=1815240631]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze146/Body" unique_id=505633351]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze147" type="Node2D" parent="." unique_id=868895161]
+position = Vector2(975, 800)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze147" unique_id=192017501]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze147" unique_id=526487104]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze147/Body" unique_id=1927240597]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze148" type="Node2D" parent="." unique_id=409267135]
+position = Vector2(1075, 800)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze148" unique_id=478728416]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze148" unique_id=1238674801]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze148/Body" unique_id=45665388]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze149" type="Node2D" parent="." unique_id=716830013]
+position = Vector2(1075, 750)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze149" unique_id=1931998511]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze149" unique_id=1870842258]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze149/Body" unique_id=1437819159]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze150" type="Node2D" parent="." unique_id=272090290]
+position = Vector2(1075, 700)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze150" unique_id=536038455]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze150" unique_id=2062548547]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze150/Body" unique_id=1035806016]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze151" type="Node2D" parent="." unique_id=1881101218]
+position = Vector2(1025, 700)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze151" unique_id=692851036]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze151" unique_id=1185647344]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze151/Body" unique_id=912165425]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze152" type="Node2D" parent="." unique_id=1693679123]
+position = Vector2(975, 700)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze152" unique_id=1743650550]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze152" unique_id=1675162440]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze152/Body" unique_id=1374123722]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze153" type="Node2D" parent="." unique_id=146250097]
+position = Vector2(925, 700)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze153" unique_id=768077]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze153" unique_id=1567992576]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze153/Body" unique_id=1503955811]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze154" type="Node2D" parent="." unique_id=1797643784]
+position = Vector2(875, 700)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze154" unique_id=1602734541]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze154" unique_id=713501037]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze154/Body" unique_id=796868890]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze155" type="Node2D" parent="." unique_id=1887576847]
+position = Vector2(875, 750)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze155" unique_id=1882710813]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze155" unique_id=1450682915]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze155/Body" unique_id=1056031690]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze156" type="Node2D" parent="." unique_id=84999013]
+position = Vector2(825, 750)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze156" unique_id=288043126]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze156" unique_id=246342793]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze156/Body" unique_id=420943073]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze157" type="Node2D" parent="." unique_id=875050385]
+position = Vector2(775, 750)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze157" unique_id=1214348186]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze157" unique_id=972330224]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze157/Body" unique_id=1391483552]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze158" type="Node2D" parent="." unique_id=794515403]
+position = Vector2(775, 800)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze158" unique_id=1350171814]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze158" unique_id=531434744]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze158/Body" unique_id=255363879]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze159" type="Node2D" parent="." unique_id=618099494]
+position = Vector2(725, 800)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze159" unique_id=1292833397]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze159" unique_id=1531028283]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze159/Body" unique_id=404393785]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="MazeWheat_WheatMaze160" type="Node2D" parent="." unique_id=889191538]
+position = Vector2(675, 800)
+
+[node name="Sprite" type="Sprite2D" parent="MazeWheat_WheatMaze160" unique_id=218853077]
+position = Vector2(0, -30)
+texture = ExtResource("14_brttx")
+
+[node name="Body" type="StaticBody2D" parent="MazeWheat_WheatMaze160" unique_id=484546629]
+
+[node name="Collision" type="CollisionShape2D" parent="MazeWheat_WheatMaze160/Body" unique_id=1652703984]
+position = Vector2(0, -24)
+shape = SubResource("shape_0")
+
+[node name="Leaves" type="Node2D" parent="." unique_id=103277680]
 z_index = 8
+material = SubResource("ShaderMaterial_gknhh")
 script = ExtResource("particles")
-region = Rect2(0, 0, 900, 3300)
-amount = 46
-material = ExtResource("leaf_material")
 textures = Array[Texture2D]([ExtResource("leaf1"), ExtResource("leaf2")])
-shadow_textures = Array[Texture2D]([ExtResource("shadow1"), ExtResource("shadow2")])
+amount = 46
+region = Rect2(0, 0, 900, 3300)
 particle_scale = 0.6
+shadow_textures = Array[Texture2D]([ExtResource("shadow1"), ExtResource("shadow2")])
