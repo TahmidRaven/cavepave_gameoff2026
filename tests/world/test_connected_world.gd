@@ -45,7 +45,7 @@ func run() -> void:
 		var room: ExplorationRoom = world.get_node(area)
 		expect(room.scene_file_path.begins_with("res://scenes/world/connected/"), area + " stays a separately instanced scene")
 		expect(room.visible and room.get_node("Ground").collision_enabled, area + " remains present and collidable across joins")
-	await capture("01-village")
+	await capture("01-shoreline")
 	for area in ["Forest", "WheatMaze", "WheatField", "Village", "Depths", "Cavern", "Cave", "Village"]:
 		await walk_to(world.get_node(area + "/Arrival").global_position)
 		if failed:

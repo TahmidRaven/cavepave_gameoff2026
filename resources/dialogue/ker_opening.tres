@@ -5,5 +5,6 @@
 [resource]
 script = ExtResource("line")
 speaker = "Ker"
+page_expressions = PackedStringArray("normal", "normal", "surprised", "scold", "surprised", "normal", "scold", "scold", "normal", "normal", "normal")
 text = "I'm Ker, I'm rare\nI care for the village\nWelcome to this passage\n\nYou dare, my dear friend?\nIt's nightmare and warfare\nDon't compare your world and my world\nThis world is old and cold.\n\n\n\n If you get into my mind's gateway...\nI'm sure you get away\nIf you resume you assume\nyou're in a museum\n\n\nMy creation is my grenade\ni made or explode my inside\n​And they say stay and stray\nthat way I slay\nthis way my light\nbright my inside\n\nMy amateur homie\nHas field only\nHis name Raze and he has craze\nCall him lazy, a few crazy and wavy"
 lines_per_page = 2

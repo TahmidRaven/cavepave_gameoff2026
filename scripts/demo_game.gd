@@ -7,6 +7,9 @@ extends Node2D
 @export var movement_bounds := Rect2(70, 635, 1140, 55)
 @export var scar_interaction_radius := 150.0
 @export var connected_world := false
+@export var opening_zone: StringName = &"village"
+@export var opening_spawn_path: NodePath = ^"Spawns/VillageStart"
+@export var opening_actor_path: NodePath = ^"Exploration/Village/Ker"
 
 var _mode: StringName = &"dialogue"
 var _zone: StringName = &"village"
@@ -32,21 +35,25 @@ var _room: ExplorationRoom
 var _opponent: StringName = &"scar"
 var _puddle_death: Control
 var _puddle_respawn := Vector2.ZERO
+var _dialogue_focus: Node2D
 
 func _ready() -> void:
 	get_window().theme = preload("res://assets/ui/demo_theme.tres")
 	for child in $Exploration.get_children():
 		if child is ExplorationRoom:
 			_rooms[StringName(child.name.to_lower())] = child
-	$Exploration/Village/Ker.face_left(true)
 	_dialogue.finished.connect(_on_dialogue_finished)
+	_dialogue.line_presented.connect(_on_dialogue_line_presented)
 	_battle.return_requested.connect(_on_battle_return)
 	if connected_world:
 		_puddle_death = preload("res://scenes/ui/puddle_death.tscn").instantiate()
 		$UI.add_child(_puddle_death)
 		_puddle_death.get_node("Center/Panel/Margin/Rows/Retry").pressed.connect(retry_puddle)
 		_arthur.puddle_entered.connect(_on_puddle_entered)
-	_set_zone(&"village", $Spawns/VillageStart.position)
+	_set_zone(opening_zone, get_node(opening_spawn_path).global_position)
+	var ker: Node2D = get_node(opening_actor_path)
+	ker.face_left(ker.global_position.x > _arthur.global_position.x)
+	_arthur.animated_sprite.flip_h = ker.global_position.x < _arthur.global_position.x
 	_arthur.set_physics_process(false)
 	_dialogue.open(opening_lines)
 	_update_prompt()
@@ -227,6 +234,7 @@ func _apply_room_audio() -> void:
 
 func _on_dialogue_finished() -> void:
 	_mode = _after_dialogue
+	_dialogue_focus = null
 	_play_music(_room.music.resource_path)
 	_arthur.velocity = Vector2.ZERO
 	_arthur.set_physics_process(_mode == &"exploration")
@@ -253,7 +261,7 @@ func _on_battle_return(outcome: StringName) -> void:
 		line.text = "Back in %s. The challenger can be faced again." % _room.display_name
 		_open_dialogue([line], &"exploration")
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not _resume_blocked_actions.is_empty():
 		# Input delivered during a physics-frame signal can tag its edge for
 		# the following tick. Do not unblock within that same input frame.
@@ -271,9 +279,24 @@ func _physics_process(_delta: float) -> void:
 			_zone = StringName(_room.name.to_lower())
 			_apply_room_audio()
 	if connected_world:
-		_update_connected_camera()
+		_update_connected_camera(delta)
 
-func _update_connected_camera() -> void:
+func _on_dialogue_line_presented(line: DialogueLine) -> void:
+	_dialogue_focus = null
+	if line.speaker == "Arthur":
+		_dialogue_focus = _arthur
+	elif line.speaker == "Ker":
+		_dialogue_focus = get_node(opening_actor_path)
+	elif line.speaker == "Scar" and _zone == &"forest":
+		_dialogue_focus = _scar
+	elif _room != null and line.speaker.to_lower() == str(_room.encounter_id):
+		_dialogue_focus = _room.get_node_or_null("Challenger")
+	if is_instance_valid(_dialogue_focus) and _dialogue_focus.global_position.distance_to(_arthur.global_position) > 600:
+		_dialogue_focus = null
+
+func _update_connected_camera(delta := 0.0) -> void:
+	if _mode in [&"battle", &"puddle_death"]:
+		return
 	var size := get_viewport_rect().size
 	var region := _world.camera_region(_arthur.global_position, size)
 	var zoom := maxf(1.25, maxf(size.x / region.size.x, size.y / region.size.y))
@@ -282,7 +305,11 @@ func _update_connected_camera() -> void:
 	_camera.limit_top = ceili(region.position.y)
 	_camera.limit_right = floori(region.end.x)
 	_camera.limit_bottom = floori(region.end.y)
-	_camera.position = Vector2.ZERO
+	var target := Vector2.ZERO
+	if _mode == &"dialogue" and is_instance_valid(_dialogue_focus):
+		target = (_dialogue_focus.global_position - _arthur.global_position) * 0.55
+		target.y += _dialogue.box_height * 0.5 / zoom
+	_camera.position = _camera.position.lerp(target, 1.0 - exp(-delta * 5.0)) if delta > 0 else target
 
 func _process(delta: float) -> void:
 	if _room != null:

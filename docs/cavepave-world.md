@@ -13,8 +13,10 @@ area joins**:
 
 **Lantern Quay ↔ Ember Cavern ↔ Sunken Chambers ↔ Autumn Village ↔ Fluttering Grove ↔ Wheat Maze ↔ Wheat Field**.
 
-Arthur starts in the village. Walk east for the grove/wheat areas and west for
-the caves/shoreline. Every join works in both directions without teleporting or
+Arthur starts on safe shore beside the boat in Lantern Quay, with Ker nearby.
+His approved introduction plays there; Ker remains at the boat afterwards.
+Walk east through the cave network, village and grove to the wheat areas.
+Every join works in both directions without teleporting or
 resetting the camera. Scar remains in the grove. Haze appears in the grove,
 quay and cavern; Thrantis is in the depths. E near a challenger starts a battle.
 Haze and Thrantis currently share Scar's 800-HP mechanical encounter template;
@@ -68,6 +70,36 @@ resume retain the existing combat contract.
 - Regenerate only deliberately: `python tools/build_connected_world.py --replace-generated`.
   This overwrites the connected scenes and manual edits; an ordinary rerun refuses
   to overwrite them. Importing or playing does not require Python or the generator.
+
+### Boat opening and visual-novel dialogue
+
+The merged PR #3 level edits are kept as authored. Moving the opening adds
+`Cave/BoatStart` at local `(425, 1825)` and moves Ker from Village to local
+`Cave/Ker (575, 1825)` without regenerating any terrain, props or collisions.
+The production scene configures `opening_zone`, `opening_spawn_path` and
+`opening_actor_path`; the older `demo.tscn` fixture retains its village opening.
+
+`UI/DialoguePortraits` draws the unchanged supplied talking PNGs above the world
+and behind the 200px opaque foreground text box. Arthur is on the left, the current
+conversation partner on the right; active speakers are bright, listeners subdued.
+Transparent margins are cropped through in-memory AtlasTextures and portraits
+share a bottom baseline, including the differently sized Thrantis artwork.
+Narration hides the stage and conversation completion clears both portraits.
+
+`DialogueLine.expression` selects a supplied variant with a normal-pose fallback.
+`page_expressions` can specify expressions for paginated verse; Ker's introduction
+uses normal, surprised and scold poses without changing the approved wording or
+eleven-page order. Haze's angry/tired and Thrantis's angry/flattered variants are
+registered for authored dialogue; they are not new dialogue lines or story events.
+
+During connected-world dialogue the camera eases partway toward a nearby matching
+world actor, accounts for the text-box height, and retains the existing area limits.
+It returns smoothly to Arthur after dialogue. Menu suspension freezes the pan;
+no speaking sprite can pull the camera across the map or outside the scene bounds.
+
+PR #3's accepted navigation-island and three older generated-layout snapshot
+failures are tracked separately; this change does not silently regenerate or undo
+the authored levels to satisfy those historical expectations.
 
 ### Cavern puddle death
 

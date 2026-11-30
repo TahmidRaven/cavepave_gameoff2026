@@ -76,7 +76,7 @@ func _run() -> void:
 		quit(1)
 		return
 	var game = screen.get_node("Game").get_child(0)
-	expect(game.get_demo_state().mode == &"dialogue" and game.get_node("Exploration/Village/Ker").is_visible_in_tree(),
+	expect(game.get_demo_state().mode == &"dialogue" and game.get_node("Exploration/Cave/Ker").is_visible_in_tree(),
 		"Play enters the approved Ker opening, not a standalone fight")
 	expect(game.get_demo_state().music.muted and game.get_demo_state().music.playing and not music.playing,
 		"The menu stops its track and carries mute into the game's original music")

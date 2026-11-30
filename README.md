@@ -12,9 +12,12 @@ shuffle. Space is an optional ranged weapon, not the whole combat loop.
 ## Play
 
 Open `project.godot` in **Godot 4.7.2 stable** and press **F5**.
-Choose the artist's **START** button and advance Ker's dialogue with **E**.
-Walk east through the grove to the wheat maze and field, or west through the
-cave network to the shoreline. Area joins need no interaction key or teleport.
+Choose the artist's **START** button. Arthur begins on the shore beside the boat,
+with Ker nearby; advance his unchanged introduction with **E**. Large talking
+portraits sit behind the text box, with speaker highlighting and authored expressions.
+The camera eases toward the speaker, then returns to exploration framing.
+Walk east through the caves to the village, grove, wheat maze and field.
+Area joins need no interaction key or teleport. Ker stays at the boat afterwards.
 Press **E** near a challenger. Scar remains in the grove;
 Haze and Thrantis use the current encounter rules with their supplied animations.
 Large cavern/depths puddles kill Arthur on entry; **Retry** returns him to safe
@@ -41,6 +44,7 @@ progress; **Credits** shows the team and asset sources.
 
 - `scenes/ui/main_screen.tscn` — main menu and credits
 - `scenes/connected_demo.tscn` — production exploration and dialogue
+- `scenes/ui/dialogue_portraits.tscn` — bottom-anchored VN-style talking artwork
 - `scenes/world/connected_world.tscn` — parent world with seven individual area instances
 - `scenes/combat/battle.tscn` — combat and HUD
 - `resources/combat/` — editable stats, spells and attack patterns
@@ -70,7 +74,8 @@ Open `scenes/combat/arena.tscn` and edit its Resources in the Inspector.
 | Board size, split territories, cracked/broken tiles and repair time | `resources/combat/arena_layout.tres` |
 | Fighter spawn cells and attack order | `scenes/combat/arena.tscn` |
 | Terrain textures and combat effects | `resources/combat/presentation/` / `scenes/combat/effects/` |
-| Ker's opening text and pagination | `resources/dialogue/ker_opening.tres` |
+| Ker's opening text, pagination and page expressions | `resources/dialogue/ker_opening.tres` |
+| Boat start and Ker's opening position | `scenes/world/connected/cave.tscn` (`BoatStart`, `Ker`) |
 
 Use **Make Unique** when a shared Resource should change for only one instance.
 Restart the fight after tuning; press **F6** on `battle.tscn` to test combat directly.
@@ -82,12 +87,13 @@ See the [combat guide](docs/combat-authoring.md) and
 This is a playable prototype, not the complete chapter. Shops, inventory,
 Raze/Ker battles and save-to-disk persistence are not implemented.
 
-The local HTML5 preview is
+The previous local HTML5 preview is
 `builds/CavePave-2026-11-28-html5-v2.zip` (not uploaded or published).
 It includes the fully stitched seven-scene world, updated combat animations,
 lethal cavern puddles with Retry, animated water, safe collisions and battle returns.
-The latest revision fixes full wheat-wall collisions and area-aware camera framing,
+That package fixes full wheat-wall collisions and area-aware camera framing,
 removes the duplicate procedural slash, and gives puddles/coast distinct shaders.
+It predates merged PR #3 and the boat/VN-dialogue changes in the current project.
 See [build notes](docs/builds/itch-html5.md) for details and verification limits.
 
 [Credits](CREDITS.md) · [Tasks](TODO.md) · [Tests](tests/README.md) ·

@@ -1,9 +1,13 @@
 extends Control
 
 signal finished
+signal opened
+signal line_presented(line: DialogueLine)
 
 @export_range(1.0, 120.0) var characters_per_second := 48.0
 @export var context_hint := ""
+@export var inline_portrait := true
+@export_range(144.0, 280.0) var box_height := 144.0
 
 var _lines: Array[DialogueLine] = []
 var _index := 0
@@ -16,6 +20,8 @@ var _touch_controls := false
 var _portrait: TextureRect
 
 func _ready() -> void:
+	$DockBacking.offset_top = -box_height
+	$Panel.offset_top = -box_height + 10
 	_portrait = TextureRect.new()
 	_portrait.position = Vector2(62, 24)
 	_portrait.size = Vector2(76, 76)
@@ -38,29 +44,36 @@ func open(lines: Array[DialogueLine]) -> void:
 			_lines.append(line.duplicate())
 			continue
 		var page := PackedStringArray()
+		var page_index := 0
 		for verse_line in line.text.split("\n"):
 			if verse_line.is_empty():
-				_append_page(line, page)
+				if not page.is_empty():
+					_append_page(line, page, page_index)
+					page_index += 1
 				page.clear()
 				continue
 			page.append(verse_line)
 			if page.size() == line.lines_per_page:
-				_append_page(line, page)
+				_append_page(line, page, page_index)
+				page_index += 1
 				page.clear()
-		_append_page(line, page)
+		_append_page(line, page, page_index)
 	_index = 0
 	if _lines.is_empty():
 		finished.emit()
 		return
 	visible = true
 	set_process(true)
+	opened.emit()
 	_show_line()
 
-func _append_page(source: DialogueLine, verses: PackedStringArray) -> void:
+func _append_page(source: DialogueLine, verses: PackedStringArray, page_index: int) -> void:
 	if verses.is_empty():
 		return
 	var page: DialogueLine = source.duplicate()
 	page.text = "\n".join(verses)
+	if page_index < source.page_expressions.size():
+		page.expression = source.page_expressions[page_index]
 	_lines.append(page)
 
 func advance() -> bool:
@@ -90,10 +103,11 @@ func _show_line() -> void:
 	_speaker.text = line.speaker
 	var portraits := {"Ker": "ker_sprites/ker_normal.png", "Haze": "haze_sprites/haze_normal.png", "Thrantis": "thrantis_normal.png"}
 	_portrait.texture = load("res://assets/cavepave/talking_sprites/" + portraits[line.speaker]) if portraits.has(line.speaker) else null
-	_portrait.visible = _portrait.texture != null
+	_portrait.visible = inline_portrait and _portrait.texture != null
 	_text.text = line.text
 	_text.visible_characters = 0
 	_revealed = 0.0
+	line_presented.emit(line)
 
 func _process(delta: float) -> void:
 	_revealed = minf(_text.text.length(), _revealed + characters_per_second * delta)

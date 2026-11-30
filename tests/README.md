@@ -19,6 +19,17 @@ for all 26 new PNG hashes, effect ordering/nonlooping clips and CavePave brandin
 All three Python suites together contain 21 tests; ten catalogue-only tests skip
 inside the isolated snapshot, where the generated catalogue is intentionally absent.
 
+The boat/VN opening verification on November 30 passed **28/29 Godot suites**
+and **18/21 Python checks**. The remaining failures match the accepted PR #3
+baseline: `test_connected_world` finds one isolated navigation cell, and the
+`test_all_source_sprite_transforms_including_eight_rotations`,
+`test_cave_terrain_and_hazards_translate_without_getting_filled` and
+`test_only_layout_gutters_and_cave_door_cells_change` snapshots predate its
+authored level edits. Do not regenerate the scenes to erase those edits.
+Six native rendered suites passed, including the boat opening, menu resume,
+camera edges, puddle death, main screen and dialogue occlusion. Logs/captures are
+under `builds/qa-boat-dialogue-2026-11-30/`; no new release ZIP was built.
+
 Use **Godot 4.7.2 stable**. Import first:
 
 ```sh
@@ -30,6 +41,7 @@ Run each scene suite with `godot --headless --path . --script res://<path>`:
 | Suite | Public behavior |
 | --- | --- |
 | `tests/world/test_main_screen.gd` | Project startup, native main/credits/back controls, exact five-person ordered roster/roles, imported source/license links, scroll/focus/music/mute, keyboard Play into actual Ker, duplicate guard/config diagnostics and native Quit |
+| `tests/world/test_boat_opening.gd` | Production START beside the actual boat with one Ker on safe shore, walk-away/return route, unchanged eleven-page verse, large bottom-anchored portraits, foreground-box occlusion, all supplied expression families/fallbacks, speaker highlighting, narration/completion cleanup and bounded camera pan/restore/pause |
 | `tests/world/test_menu_resume.gd` | Actual full-game Escape menu/credits/Resume in dialogue, exploration and combat; frozen progress/typewriter/hazards/audio, same instance, two-way mute, no Space-jump or held move/fire leak |
 | `tests/world/test_connected_world.gd` | Actual START into seven individually instanced areas; real-input round trip without teleports or E gates, area music, house/void recovery, Scar/Haze/Thrantis combat returns, menu/shader pause; rendered mode checks Arthur's visible pixels in each area |
 | `tests/world/test_maze_camera.gd` | All wheat wall upper/middle/lower footprints, four native run/hop collision approaches, and actual shoreline/maze/field camera frames staying inside terrain edges |
