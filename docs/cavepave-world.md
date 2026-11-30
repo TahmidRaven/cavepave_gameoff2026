@@ -120,6 +120,27 @@ Thrantis and Scar stay in their existing positions. Authored terrain, prop
 collisions and original artwork are untouched. The older `demo.tscn` fixture
 retains its historical room-flow encounters; it is not the production main scene.
 
+### Doorway collision edges
+
+The Depths → Village doorway has a one-tile difference in its upper floor edge.
+Approaching near that edge previously caught Arthur's rectangular footprint on
+`Village/Ground` while his feet remained on valid floor, even with movement held.
+The camera and area-state change were not responsible.
+
+`ContinuousWorld` now creates collision-only alternatives for exposed solid-black
+boundary corners beside a shared room opening. A 16px bevel lets native
+`move_and_slide` carry Arthur around the lip without teleporting or steering input.
+Only the cloned runtime TileSet/cells change: source TileMap payloads, textures,
+walkability, props, wheat, water and hazards remain intact. Solid straight boundary
+faces outside the doorway still block movement. No camera behavior changes.
+
+`tests/world/test_depths_village_join.gd` exercises normal approaches, every shared
+doorway row, off-centre upper/lower edges, both directions and walking/running.
+It checks zero stopped ticks, bounded per-frame displacement, unchanged source
+collision data and the solid boundary above the opening. The local playtest starts
+just west of the formerly sticky upper edge, without changing the production spawn.
+The user confirmed that the sticking is gone in that local playtest.
+
 ### Cavern puddle death
 
 In Cavern and Depths, connected purple puddles spanning more than two terrain

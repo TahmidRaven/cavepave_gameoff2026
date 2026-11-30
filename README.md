@@ -90,9 +90,11 @@ See the [combat guide](docs/combat-authoring.md) and
 This is a playable prototype, not the complete chapter. Shops, inventory,
 Raze/Ker battles and save-to-disk persistence are not implemented.
 
-The latest local HTML5 preview is `builds/CavePave-2026-11-30-html5.zip`.
+The latest local HTML5 preview is `builds/CavePave-2026-11-30-html5-v2.zip`.
 It includes the boat/VN opening, smooth shared-world camera framing and a single
-Haze in Wheat Maze. Tests retain the explicitly recorded PR #3 baseline failures;
+Haze in Wheat Maze, plus the confirmed Depths/Village doorway sticking fix.
+The proposed visual framing remains a mockup, not a level change.
+Tests retain the explicitly recorded PR #3 baseline failures;
 no new regression failures were found. The archive is local, not published.
 
 The previous local HTML5 preview is

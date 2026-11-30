@@ -138,7 +138,7 @@ def main() -> None:
     packed_checks = []
     for relative in ("world/test_main_screen", "world/test_dialogue_occlusion", "world/test_foliage_shaders",
                      "world/test_village_house_bounds", "world/test_connected_world", "world/test_maze_camera", "world/test_puddle_death", "world/test_water_shaders",
-                     "world/test_boat_opening", "world/test_camera_transitions", "world/test_haze_placement", "world/test_menu_resume",
+                     "world/test_boat_opening", "world/test_camera_transitions", "world/test_depths_village_join", "world/test_haze_placement", "world/test_menu_resume",
                      "combat/test_artist_combat_update"):
         name = Path(relative).name
         script = stage / "tests" / (relative + ".gd")
@@ -169,6 +169,8 @@ def main() -> None:
         "Haze appears once in the maze's western entrance corridor; Scar is in the grove,\n"
         "and Thrantis is in Sunken Chambers. Encounters remain repeatable.\n"
         "The camera keeps a consistent exploration scale without per-scene clamps.\n"
+        "Exposed doorway collision corners are beveled so Arthur does not catch\n"
+        "at the Depths/Village join. The proposed visual framing is not applied.\n"
         "Movement: WASD/arrows. Exploration: Shift run, Space hop.\n"
         "Combat: Q/C spells, Space weapon, R shuffle. Esc menu; M music mute.\n\n"
         "Updated Arthur taser and artist combat effects are included.\n"

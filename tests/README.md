@@ -63,6 +63,18 @@ failures. See `builds/CavePave-2026-11-30-html5-qa/` and
 `builds/qa-haze-maze-2026-11-30/`; [build notes](../docs/builds/itch-html5.md)
 record the archive hash, browser-startup smoke test and verification limits.
 
+The subsequent local doorway-corner fix passes **31/32 Godot suites**, all **six
+native rendered checks** (doorway movement, camera transitions, Haze placement,
+house bounds, maze framing and puddle death), and **18/21 Python checks**. Only
+the same accepted PR #3 failures remain. The formerly stuck off-centre approach
+now records zero stopped ticks. Authored scenes/resources/artwork are unchanged.
+QA: `builds/qa-depths-village-2026-11-30/`. The local human playtest confirmed that
+the sticking is gone; the visual framing mockup remains unapplied.
+The v2 archive also passes **31/32 source Godot suites** and **13/14 native
+exported-PCK rendered suites**, including the doorway regression. Only the same
+accepted PR #3 graph/snapshot failures are recorded separately. Build QA:
+`builds/CavePave-2026-11-30-html5-v2-qa/`.
+
 Use **Godot 4.7.2 stable**. Import first:
 
 ```sh
@@ -76,6 +88,7 @@ Run each scene suite with `godot --headless --path . --script res://<path>`:
 | `tests/world/test_main_screen.gd` | Project startup, native main/credits/back controls, exact five-person ordered roster/roles, imported source/license links, scroll/focus/music/mute, keyboard Play into actual Ker, duplicate guard/config diagnostics and native Quit |
 | `tests/world/test_boat_opening.gd` | Production START beside the actual boat with one Ker on safe shore, walk-away/return route, unchanged eleven-page verse, large bottom-anchored portraits, foreground-box occlusion, all supplied expression families/fallbacks, speaker highlighting, narration/completion cleanup and bounded camera pan/restore/pause |
 | `tests/world/test_camera_transitions.gd` | Actual run input across all six joins in both directions and the former grove framing discontinuity; visible-camera displacement/constant scale, dialogue speaker/narration/return easing and menu freeze |
+| `tests/world/test_depths_village_join.gd` | Actual two-way approach and held walk/run across all shared doorway rows and off-centre edge cases; zero stuck ticks, no teleports, preserved source boundary collision and solid walls outside the opening |
 | `tests/world/test_haze_placement.gd` | Exactly one production Haze in Wheat Maze's arrival corridor, no shore/cavern/grove copies or triggers, safe actual-input approach, separate Scar interaction radius, correct portrait/maze-biome battle/return, and rendered sprite visibility compared with an unoccluded reference |
 | `tests/world/test_menu_resume.gd` | Actual full-game Escape menu/credits/Resume in dialogue, exploration and combat; frozen progress/typewriter/hazards/audio, same instance, two-way mute, no Space-jump or held move/fire leak |
 | `tests/world/test_connected_world.gd` | Actual START into seven individually instanced areas; real-input round trip without teleports or E gates, area music, house/void recovery, Scar/Haze/Thrantis combat returns, menu/shader pause; rendered mode checks Arthur's visible pixels in each area |

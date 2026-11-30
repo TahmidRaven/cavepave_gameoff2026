@@ -3,7 +3,41 @@
 Requested target: browser-playable ZIP, not a Windows download. Building a package
 does not authorize uploading or publishing it to itch.io.
 
-## Current CavePave boat, camera and maze update · November 30
+## Current CavePave doorway collision fix · November 30, v2
+
+- **ZIP:** `builds/CavePave-2026-11-30-html5-v2.zip` — **30,131,205 bytes**.
+- **SHA-256:** `22bb9d70da909bad11c66bb8957b2a75b1b9c47c376093124ade7ea5349bcaab`.
+- **Manifest:** `builds/CavePave-2026-11-30-html5-v2.build.json`.
+- Includes the confirmed Depths/Village doorway fix. Arthur's footprint previously
+  snagged the square solid-boundary corner near the opening's upper edge. Small
+  collision-only bevels in the cloned runtime TileSet let native sliding clear the
+  lip, without teleporting, repainting the authored scenes or changing the camera.
+- The user confirmed the local sticking was gone. Both walking and running,
+  both directions, all doorway rows and off-centre upper/lower approaches pass;
+  source boundary collision data and solid walls outside the opening remain intact.
+- **Validation:** clean isolated import and Web export; **31/32 source Godot suites**
+  and **13/14 native exported-PCK rendered checks** pass. The only Godot failure in
+  each set is the separately recorded, accepted PR #3 navigation-graph assertion.
+  Snapshot Python results remain **8 passed, 3 known PR #3 failures, 10 deliberate
+  catalogue-only skips**. No new failures were accepted.
+- All prior boat/VN, camera and single-Haze maze changes remain included. The visual
+  black-framing/cave-mouth proposal is **not applied**. Original artwork, authored
+  TileMap payloads, props, dialogue and credits are unchanged.
+- ZIP CRC/root layout, licenses and runtime-source fingerprint match are verified.
+  Previous archives remain intact. QA: `builds/CavePave-2026-11-30-html5-v2-qa/`
+  and `builds/qa-depths-village-2026-11-30/`.
+- Native PCK rendering is not a full WebAssembly/hosted-iframe gameplay test.
+  Accelerated resource/ObjectDB teardown warnings remain in the logs. No itch.io
+  upload or publication was performed; this is a local archive with source pushed
+  separately, built from the working tree based on `ca3b9ab` before its source commit.
+
+```sh
+python tools/build_playable_demo.py --name CavePave-2026-11-30-html5-v2 --allow-pr3-baseline
+```
+
+Choose a new name when reproducing the build; existing deliveries are never overwritten.
+
+## Previous CavePave boat, camera and maze update · November 30
 
 - **ZIP:** `builds/CavePave-2026-11-30-html5.zip` — **30,129,602 bytes**.
 - **SHA-256:** `8111023468acd38b7efa136ec120f6ef27a904c24a8aedb513686073824b9a7b`.

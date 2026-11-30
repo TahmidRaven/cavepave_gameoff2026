@@ -83,6 +83,52 @@ func _ready() -> void:
 		var point := _navigation.get_point_position(cell)
 		var blocked := _puddles.has(cell) or _blocks_navigation(point)
 		_navigation.set_point_solid(cell, blocked)
+	_soften_join_corners()
+
+func _soften_join_corners() -> void:
+	# A one-tile height change at a room join leaves a square black boundary
+	# corner beside otherwise open floor. Arthur's footprint catches that lip
+	# before his feet cross the scene boundary. Bevel only those exposed corners;
+	# authored tile payloads, walkability, props and ordinary walls stay intact.
+	var variants: Dictionary[Vector2i, int] = {}
+	for left: Vector2i in _floor:
+		var right := left + Vector2i.RIGHT
+		if not _floor.has(right) or _floor[left] == _floor[right]:
+			continue
+		for side in [Vector2i.UP, Vector2i.DOWN]:
+			if _floor.has(left + side) and not _floor.has(right + side):
+				_bevel_join_boundary(_floor[right], right + side, Vector2i(-1, -side.y), variants)
+			elif _floor.has(right + side) and not _floor.has(left + side):
+				_bevel_join_boundary(_floor[left], left + side, Vector2i(1, -side.y), variants)
+
+func _bevel_join_boundary(room: ExplorationRoom, world_cell: Vector2i, corner: Vector2i, variants: Dictionary[Vector2i, int]) -> void:
+	var ground: TileMapLayer = room.get_node("Ground")
+	var cell := ground.local_to_map(ground.to_local(Vector2(world_cell) * CELL_SIZE + Vector2.ONE * CELL_SIZE * 0.5))
+	var source_id := ground.get_cell_source_id(cell)
+	var atlas := ground.get_cell_atlas_coords(cell)
+	# Only the solid black boundary tile, never water, pits, wheat or props.
+	if source_id != 0 or atlas != Vector2i(6, 4) or ground.get_cell_alternative_tile(cell) != 0:
+		return
+	var source := ground.tile_set.get_source(source_id) as TileSetAtlasSource
+	if not variants.has(corner):
+		var alternative := source.create_alternative_tile(atlas)
+		var original := source.get_tile_data(atlas, 0)
+		var data := source.get_tile_data(atlas, alternative)
+		for property in [&"texture_origin", &"material", &"modulate", &"z_index", &"y_sort_origin"]:
+			data.set(property, original.get(property))
+		var vertices := PackedVector2Array([Vector2(-25, -25), Vector2(25, -25), Vector2(25, 25), Vector2(-25, 25)])
+		var points := PackedVector2Array()
+		for index in range(vertices.size()):
+			var vertex := vertices[index]
+			if vertex == Vector2(corner) * CELL_SIZE * 0.5:
+				points.append(vertex.move_toward(vertices[(index + 3) % 4], 16.0))
+				points.append(vertex.move_toward(vertices[(index + 1) % 4], 16.0))
+			else:
+				points.append(vertex)
+		data.set_collision_polygons_count(0, 1)
+		data.set_collision_polygon_points(0, 0, points)
+		variants[corner] = alternative
+	ground.set_cell(cell, source_id, atlas, variants[corner])
 
 func _build_puddle_mask() -> void:
 	if _puddles.is_empty():
