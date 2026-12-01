@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://cdxuulsopwuoi" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_one_shadow.png" id="shadow1"]
 [ext_resource type="Texture2D" uid="uid://yhuqw8y68asx" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_two_shadow.png" id="shadow2"]
 [ext_resource type="TileSet" uid="uid://br0amwplydxox" path="res://resources/cavepave/tiles/connected.tres" id="tiles"]
+[ext_resource type="PackedScene" path="res://scenes/characters/thrantis.tscn" id="thrantis"]
 [ext_resource type="Script" uid="uid://sf1h46cfpgxs" path="res://scripts/environments/canopy_wind.gd" id="wind"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vt8hd"]
@@ -331,6 +332,9 @@ display_name = "Autumn Village"
 movement_bounds = Rect2(0, 0, 1200, 3300)
 music = ExtResource("music")
 ambience = ExtResource("ambience")
+encounter_id = &"thrantis"
+encounter_radius = 95.0
+encounter_actor_path = NodePath("Thrantis")
 canopy_paths = Array[NodePath]([NodePath("VillageProps_PixilLayer17/Sprite"), NodePath("VillageProps_PixilLayer16/Sprite"), NodePath("VillageProps_PixilLayer14/Sprite"), NodePath("VillageProps_PixilLayer15/Sprite"), NodePath("VillageProps_PixilLayer10/Sprite"), NodePath("VillageProps_PixilLayer13/Sprite"), NodePath("VillageProps_PixilFrame0/Sprite"), NodePath("VillageProps_PixilFrame1/Sprite"), NodePath("VillageProps_PixilFrame2/Sprite"), NodePath("VillageProps_Tree1/Sprite"), NodePath("VillageProps_Tree2/Sprite"), NodePath("VillageProps_Tree10/Sprite"), NodePath("VillageProps_Tree30/Sprite"), NodePath("VillageProps_Tree32/Sprite"), NodePath("VillageProps_Tree8/Sprite"), NodePath("VillageProps_Tree28/Sprite"), NodePath("VillageProps_Tree31/Sprite"), NodePath("VillageProps_Tree27/Sprite"), NodePath("VillageProps_Tree29/Sprite"), NodePath("VillageProps_Tree33/Sprite"), NodePath("VillageProps_Tree34/Sprite"), NodePath("VillageProps_Tree25/Sprite"), NodePath("VillageProps_Tree24/Sprite"), NodePath("VillageProps_Tree26/Sprite"), NodePath("VillageProps_Tree6/Sprite")])
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=1102643808]
@@ -341,11 +345,14 @@ tile_set = ExtResource("tiles")
 [node name="Limits" type="TileMapLayer" parent="." unique_id=615578567]
 visible = false
 z_index = -10
-tile_map_data = PackedByteArray("AAAAAAIAAAAGAAQAAAAAAAMAAAAGAAQAAAAAAAQAAAAGAAQAAAAAAAUAAAAGAAQAAAAAAAYAAAAGAAQAAAAAAAcAAAAGAAQAAAAAAAgAAAAGAAQAAAAAAAkAAAAGAAQAAAAAAAoAAAAGAAQAAAAAAAsAAAAGAAQAAAAAAAwAAAAGAAQAAAAAAA0AAAAGAAQAAAAAAA4AAAAGAAQAAAAAAA8AAAAGAAQAAAAAABAAAAAGAAQAAAABAAEAAAAGAAQAAAABABcAAAAGAAQAAAACAAEAAAAGAAQAAAACABcAAAAGAAQAAAADAAEAAAAGAAQAAAADABcAAAAGAAQAAAAEAAEAAAAGAAQAAAAEABcAAAAGAAQAAAAFAAEAAAAGAAQAAAAFABcAAAAGAAQAAAAGAAEAAAAGAAQAAAAGABcAAAAGAAQAAAAHAAEAAAAGAAQAAAAHABcAAAAGAAQAAAAIAAEAAAAGAAQAAAAIABcAAAAGAAQAAAAJAAEAAAAGAAQAAAAJABcAAAAGAAQAAAAKAAEAAAAGAAQAAAAKABcAAAAGAAQAAAAKABgAAAAGAAQAAAAKABkAAAAGAAQAAAAKABoAAAAGAAQAAAAKABsAAAAGAAQAAAAKABwAAAAGAAQAAAAKAB0AAAAGAAQAAAALAAEAAAAGAAQAAAALAB4AAAAGAAQAAAAMAAEAAAAGAAQAAAAMAB4AAAAGAAQAAAANAAEAAAAGAAQAAAANAB4AAAAGAAQAAAAOAAEAAAAGAAQAAAAOAB4AAAAGAAQAAAAPAAEAAAAGAAQAAAAPAB4AAAAGAAQAAAAQAAEAAAAGAAQAAAAQAB4AAAAGAAQAAAARAAEAAAAGAAQAAAARAB4AAAAGAAQAAAASAAEAAAAGAAQAAAASAB4AAAAGAAQAAAATAAEAAAAGAAQAAAATAB4AAAAGAAQAAAAUAAEAAAAGAAQAAAAUAB4AAAAGAAQAAAAVAAEAAAAGAAQAAAAVAB4AAAAGAAQAAAAWAAEAAAAGAAQAAAAWAB4AAAAGAAQAAAAXAAEAAAAGAAQAAAAXAB4AAAAGAAQAAAA=")
+tile_map_data = PackedByteArray("AAAAAAIAAAAGAAQAAAAAAAMAAAAGAAQAAAAAAAQAAAAGAAQAAAAAAAUAAAAGAAQAAAAAAAYAAAAGAAQAAAAAAAcAAAAGAAQAAAAAAAgAAAAGAAQAAAAAAAkAAAAGAAQAAAAAAAoAAAAGAAQAAAAAAAsAAAAGAAQAAAAAAAwAAAAGAAQAAAAAAA0AAAAGAAQAAAAAAA4AAAAGAAQAAAAAAA8AAAAGAAQAAAAAABAAAAAGAAQAAAABAAEAAAAGAAQAAAABABcAAAAGAAQAAAACAAEAAAAGAAQAAAACABcAAAAGAAQAAAADAAEAAAAGAAQAAAADABcAAAAGAAQAAAAEAAEAAAAGAAQAAAAEABcAAAAGAAQAAAAFAAEAAAAGAAQAAAAFABcAAAAGAAQAAAAGAAEAAAAGAAQAAAAGABcAAAAGAAQAAAAHAAEAAAAGAAQAAAAHABcAAAAGAAQAAAAIAAEAAAAGAAQAAAAIABcAAAAGAAQAAAAJAAEAAAAGAAQAAAAJABcAAAAGAAQAAAAKAAEAAAAGAAQAAAAKABcAAAAGAAQAAAAKABgAAAAGAAQAAAAKABkAAAAGAAQAAAAKABoAAAAGAAQAAAAKABsAAAAGAAQAAAAKABwAAAAGAAQAAAAKAB0AAAAGAAQAAAALAAEAAAAGAAQAAAAMAAEAAAAGAAQAAAANAAEAAAAGAAQAAAAOAAEAAAAGAAQAAAAPAAEAAAAGAAQAAAAQAAEAAAAGAAQAAAARAAEAAAAGAAQAAAASAAEAAAAGAAQAAAATAAEAAAAGAAQAAAAUAAEAAAAGAAQAAAAVAAEAAAAGAAQAAAAWAAEAAAAGAAQAAAAXAAEAAAAGAAQAAAA=")
 tile_set = ExtResource("tiles")
 
 [node name="Arrival" type="Marker2D" parent="." unique_id=643078040]
 position = Vector2(875, 425)
+
+[node name="Thrantis" parent="." instance=ExtResource("thrantis")]
+position = Vector2(775, 1675)
 
 [node name="VillageProps_PixilLayer17" type="Node2D" parent="." unique_id=1451068465]
 position = Vector2(501, 150)

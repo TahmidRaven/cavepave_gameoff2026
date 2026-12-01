@@ -3,7 +3,7 @@
 [ext_resource type="Shader" uid="uid://cfh7suy4kn6ti" path="res://shaders/foliage/falling_leaf.gdshader" id="6_xf1oe"]
 [ext_resource type="Texture2D" uid="uid://brtq1ijr01dlk" path="res://assets/tiles/village/wheat_maze.png" id="14_brttx"]
 [ext_resource type="AudioStream" uid="uid://csmge8xmovuyd" path="res://assets/cavepave/sfx/ambient_biome1.ogg" id="ambience"]
-[ext_resource type="SpriteFrames" path="res://resources/cavepave/frames/haze.tres" id="challenger"]
+[ext_resource type="PackedScene" path="res://scenes/characters/scar.tscn" id="scar"]
 [ext_resource type="Texture2D" uid="uid://b4o3nx3nmtf7a" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_one.png" id="leaf1"]
 [ext_resource type="Texture2D" uid="uid://c16usnqrbpv3w" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_two.png" id="leaf2"]
 [ext_resource type="AudioStream" uid="uid://dbk500hg5rf14" path="res://assets/cavepave/music/firstbiome.ogg" id="music"]
@@ -31,9 +31,9 @@ display_name = "Wheat Maze"
 movement_bounds = Rect2(0, 0, 900, 3300)
 music = ExtResource("music")
 ambience = ExtResource("ambience")
-encounter_id = &"haze"
-encounter_position = Vector2(165, 1025)
-encounter_radius = 95.0
+encounter_id = &"scar"
+encounter_radius = 150.0
+encounter_actor_path = NodePath("Scar")
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=406903982]
 z_index = -10
@@ -46,14 +46,9 @@ z_index = -10
 tile_map_data = PackedByteArray("AAAAAAIAAAAGAAQAAAAAAAMAAAAGAAQAAAAAAAQAAAAGAAQAAAAAAAUAAAAGAAQAAAAAAAYAAAAGAAQAAAAAAAcAAAAGAAQAAAAAAAgAAAAGAAQAAAAAAAkAAAAGAAQAAAAAAAoAAAAGAAQAAAAAAAsAAAAGAAQAAAAAAAwAAAAGAAQAAAAAAA0AAAAGAAQAAAAAAA4AAAAGAAQAAAAAAA8AAAAGAAQAAAAAABgAAAAGAAQAAAAAABkAAAAGAAQAAAAAABoAAAAGAAQAAAAAABsAAAAGAAQAAAAAABwAAAAGAAQAAAAAAB0AAAAGAAQAAAABABsAAAAGAAQAAAACABsAAAAGAAQAAAADABsAAAAGAAQAAAAEABsAAAAGAAQAAAAFABsAAAAGAAQAAAAGABsAAAAGAAQAAAAHABsAAAAGAAQAAAAIABsAAAAGAAQAAAAJABsAAAAGAAQAAAAKABsAAAAGAAQAAAALABsAAAAGAAQAAAAMABsAAAAGAAQAAAANABsAAAAGAAQAAAAOABsAAAAGAAQAAAAPABsAAAAGAAQAAAAQABsAAAAGAAQAAAARABsAAAAGAAQAAAASABsAAAAGAAQAAAATABsAAAAGAAQAAAAUABsAAAAGAAQAAAAVABsAAAAGAAQAAAAWABsAAAAGAAQAAAAXABsAAAAGAAQAAAABAAsAAAAGAAQAAAACAAsAAAAGAAQAAAADAAsAAAAGAAQAAAAEAAsAAAAGAAQAAAAFAAsAAAAGAAQAAAAGAAsAAAAGAAQAAAARAAsAAAAGAAQAAAASAAsAAAAGAAQAAAATAAsAAAAGAAQAAAAUAAsAAAAGAAQAAAAVAAsAAAAGAAQAAAAWAAsAAAAGAAQAAAAXAAsAAAAGAAQAAAAYAAsAAAAGAAQAAAAYAAwAAAAGAAQAAAAYAA0AAAAGAAQAAAAYAA4AAAAGAAQAAAAYAA8AAAAGAAQAAAAYABAAAAAGAAQAAAAYABEAAAAGAAQAAAAYABoAAAAGAAQAAAAYABkAAAAGAAQAAAAYABgAAAAGAAQAAAAYABcAAAAGAAQAAAAYABYAAAAGAAQAAAAYABUAAAAGAAQAAAAYABQAAAAGAAQAAAAYABsAAAAGAAQAAAAYABMAAAAGAAQAAAAAABcAAAAGAAQAAAAGAAoAAAAGAAQAAAAGAAkAAAAGAAQAAAAGAAgAAAAGAAQAAAAGAAcAAAAGAAQAAAAGAAYAAAAGAAQAAAAGAAUAAAAGAAQAAAAGAAQAAAAGAAQAAAAGAAMAAAAGAAQAAAAGAAIAAAAGAAQAAAAHAAIAAAAGAAQAAAAIAAIAAAAGAAQAAAAJAAIAAAAGAAQAAAAKAAIAAAAGAAQAAAALAAIAAAAGAAQAAAAMAAIAAAAGAAQAAAANAAIAAAAGAAQAAAAOAAIAAAAGAAQAAAAPAAIAAAAGAAQAAAAQAAIAAAAGAAQAAAAQAAMAAAAGAAQAAAAQAAQAAAAGAAQAAAAQAAUAAAAGAAQAAAAQAAYAAAAGAAQAAAAQAAcAAAAGAAQAAAAQAAgAAAAGAAQAAAAQAAkAAAAGAAQAAAAQAAoAAAAGAAQAAAAQAAsAAAAGAAQAAAA=")
 tile_set = ExtResource("tiles")
 
-[node name="Encounter" type="Marker2D" parent="." unique_id=1550478078]
-position = Vector2(175, 1025)
-
-[node name="Challenger" type="AnimatedSprite2D" parent="." unique_id=89004786]
-position = Vector2(175, 985)
-sprite_frames = ExtResource("challenger")
-animation = &"idle"
-autoplay = "idle"
+[node name="Scar" parent="." instance=ExtResource("scar")]
+position = Vector2(625, 375)
+scale = Vector2(1.15, 1.15)
 
 [node name="Arrival" type="Marker2D" parent="." unique_id=1366290140]
 position = Vector2(375, 1025)

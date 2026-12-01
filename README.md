@@ -20,9 +20,10 @@ Exploration keeps one consistent scale across areas, without scene-edge clamps
 or automatic zoom-to-fit changes.
 Walk east through the caves to the village, grove, wheat maze and field.
 Area joins need no interaction key or teleport. Ker stays at the boat afterwards.
-Press **E** near a challenger. Scar remains in the grove;
-Haze appears once in Wheat Maze's arrival corridor, and Thrantis is
-in Sunken Chambers. Both use the current encounter rules and supplied animations.
+Press **E** near a challenger. Scar is in the maze's upper chamber, Haze is at
+the far end of the long wheat room, and Thrantis is in the southern village clearing.
+Each is an editable node in its area scene, using the current encounter rules
+and supplied animations.
 Large cavern/depths puddles kill Arthur on entry; **Retry** returns him to safe
 ground. Puddles and shoreline water have animated, pixel-preserving shaders.
 Combat includes the new six-frame Arthur taser and artist-drawn impact/slash effects.
@@ -79,6 +80,7 @@ Open `scenes/combat/arena.tscn` and edit its Resources in the Inspector.
 | Terrain textures and combat effects | `resources/combat/presentation/` / `scenes/combat/effects/` |
 | Ker's opening text, pagination and page expressions | `resources/dialogue/ker_opening.tres` |
 | Boat start and Ker's opening position | `scenes/world/connected/cave.tscn` (`BoatStart`, `Ker`) |
+| Marked enemy positions and interaction bindings | `scenes/world/connected/wheatmaze.tscn` (`Scar`), `scenes/world/connected/wheatfield.tscn` (`Haze`), `scenes/world/connected/village.tscn` (`Thrantis`); area `encounter_actor_path` |
 
 Use **Make Unique** when a shared Resource should change for only one instance.
 Restart the fight after tuning; press **F6** on `battle.tscn` to test combat directly.
@@ -96,6 +98,8 @@ Haze in Wheat Maze, plus the confirmed Depths/Village doorway sticking fix.
 The proposed visual framing remains a mockup, not a level change.
 Tests retain the explicitly recorded PR #3 baseline failures;
 no new regression failures were found. The archive is local, not published.
+That archive predates PR #4 and the new marked enemy placements; run the current
+Godot project for those changes.
 
 The previous local HTML5 preview is
 `builds/CavePave-2026-11-28-html5-v2.zip` (not uploaded or published).

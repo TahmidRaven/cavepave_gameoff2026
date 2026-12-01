@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/actor_view.gd" id="view"]
+[ext_resource type="SpriteFrames" path="res://resources/cavepave/frames/thrantis.tres" id="frames"]
+
+[node name="Thrantis" type="Node2D"]
+script = ExtResource("view")
+ground_anchor = Vector2(115, 158)
+ranged_anchor = Vector2(115, 158)
+native_facing_left = true
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(-115, -158)
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+autoplay = "idle"
+centered = false

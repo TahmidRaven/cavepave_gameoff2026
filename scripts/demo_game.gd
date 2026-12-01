@@ -23,7 +23,7 @@ var _resume_blocked_actions: Array[StringName] = []
 var _resume_input_frame := -1
 
 @onready var _arthur = $Exploration/Arthur
-@onready var _scar = $Exploration/Scar
+@onready var _scar = get_node_or_null("Exploration/Scar")
 @onready var _dialogue = $UI/DialogueDock/DialogueBox
 @onready var _battle = $UI/Battle
 @onready var _prompt: Label = %InteractionPrompt
@@ -43,6 +43,9 @@ func _ready() -> void:
 	for child in $Exploration.get_children():
 		if child is ExplorationRoom:
 			_rooms[StringName(child.name.to_lower())] = child
+			var actor := child.get_encounter_actor() as Node2D
+			if actor != null and actor.has_method("face_left"):
+				actor.face_left(true)
 	_dialogue.finished.connect(_on_dialogue_finished)
 	_dialogue.line_presented.connect(_on_dialogue_line_presented)
 	_battle.return_requested.connect(_on_battle_return)
@@ -116,12 +119,15 @@ func interact() -> bool:
 	if exit != null:
 		_set_zone(exit.destination, exit.arrival)
 		return true
-	if _zone == &"forest" and _arthur.position.distance_to(_scar.position) < scar_interaction_radius:
+	if not connected_world and _zone == &"forest" and _arthur.position.distance_to(_scar.position) < scar_interaction_radius:
 		_opponent = &"scar"
 		_open_dialogue(encounter_lines, &"battle")
 		return true
 	if _room.encounter_near(_arthur.global_position):
 		_opponent = _room.encounter_id
+		if _opponent == &"scar":
+			_open_dialogue(encounter_lines, &"battle")
+			return true
 		var line := DialogueLine.new()
 		line.speaker = str(_opponent).capitalize()
 		line.text = "A challenger in %s. Ready your spells." % _room.display_name
@@ -184,7 +190,6 @@ func _set_zone(zone: StringName, position_in_zone: Vector2) -> void:
 		_arthur.velocity = Vector2.ZERO
 		movement_bounds = _world.bounds
 		_arthur.movement_bounds = movement_bounds
-		_scar.face_left(true)
 		_update_connected_camera()
 		_camera.reset_smoothing()
 		_apply_room_audio()
@@ -288,10 +293,12 @@ func _on_dialogue_line_presented(line: DialogueLine) -> void:
 		_dialogue_focus = _arthur
 	elif line.speaker == "Ker":
 		_dialogue_focus = get_node(opening_actor_path)
-	elif line.speaker == "Scar" and _zone == &"forest":
+	elif line.speaker == "Scar" and not connected_world and _zone == &"forest":
 		_dialogue_focus = _scar
 	elif _room != null and line.speaker.to_lower() == str(_room.encounter_id):
-		_dialogue_focus = _room.get_node_or_null("Challenger")
+		_dialogue_focus = _room.get_encounter_actor()
+		if _dialogue_focus == null and _room.encounter_actor_path.is_empty():
+			_dialogue_focus = _room.get_node_or_null("Challenger")
 	if is_instance_valid(_dialogue_focus) and _dialogue_focus.global_position.distance_to(_arthur.global_position) > 600:
 		_dialogue_focus = null
 
@@ -330,7 +337,7 @@ func _update_prompt() -> void:
 		var exit := _room.exit_near(_arthur.global_position)
 		if exit != null:
 			_prompt.text = "Press E · " + exit.label
-		elif _zone == &"forest" and _arthur.position.distance_to(_scar.position) < scar_interaction_radius:
+		elif not connected_world and _zone == &"forest" and _arthur.position.distance_to(_scar.position) < scar_interaction_radius:
 			_prompt.text = "Press E to talk to Scar."
 		elif _room.encounter_near(_arthur.global_position):
 			_prompt.text = "Press E · Challenge " + str(_room.encounter_id).capitalize()

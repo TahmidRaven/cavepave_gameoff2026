@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://hmhwk14hh4rt" path="res://assets/tiles/terrain/bottomless pit corner 1.png" id="17_51251"]
 [ext_resource type="Texture2D" uid="uid://yadditgmg0ku" path="res://assets/tiles/terrain/bottomless pit corner 2.png" id="18_wy5al"]
 [ext_resource type="Texture2D" uid="uid://qj2t13pe3jws" path="res://assets/tiles/terrain/bottomless pit 2.png" id="19_kc586"]
-[ext_resource type="SpriteFrames" path="res://resources/cavepave/frames/thrantis.tres" id="challenger"]
 [ext_resource type="AudioStream" uid="uid://w03tc6oe7jyj" path="res://assets/cavepave/music/cave.ogg" id="music"]
 [ext_resource type="Script" uid="uid://yff2yli5da6b" path="res://scripts/environments/ambient_particles.gd" id="particles"]
 [ext_resource type="Script" uid="uid://dhrgp1oqb3qv5" path="res://scripts/environments/exploration_room.gd" id="room"]
@@ -53,9 +52,6 @@ biome = &"cave"
 movement_bounds = Rect2(0, 0, 1950, 3300)
 music = ExtResource("music")
 canopy_paths = Array[NodePath]([NodePath("CaveProps_CaveThing18/Sprite"), NodePath("CaveProps_CaveThing17/Sprite"), NodePath("CaveProps_CaveThing15/Sprite"), NodePath("CaveProps_CaveThing19/Sprite"), NodePath("CaveProps_CaveThing14/Sprite"), NodePath("CaveProps_CaveThing16/Sprite")])
-encounter_id = &"thrantis"
-encounter_position = Vector2(1325, 1225)
-encounter_radius = 95.0
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=148309867]
 z_index = -10
@@ -69,15 +65,6 @@ tile_set = ExtResource("tiles")
 
 [node name="Arrival" type="Marker2D" parent="." unique_id=522577422]
 position = Vector2(825, 1225)
-
-[node name="Encounter" type="Marker2D" parent="." unique_id=1643058632]
-position = Vector2(1325, 1225)
-
-[node name="Challenger" type="AnimatedSprite2D" parent="." unique_id=1294514931]
-position = Vector2(1325, 1185)
-sprite_frames = ExtResource("challenger")
-animation = &"idle"
-autoplay = "idle"
 
 [node name="CaveProps_CaveThing18" type="Node2D" parent="." unique_id=398141666]
 position = Vector2(1708, 1250)

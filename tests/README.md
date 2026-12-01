@@ -1,5 +1,27 @@
 # Godot tests
 
+## Current verification · December 1, marked PR #4 rooms
+
+**32/33 Godot suites** and **5/5 native rendered suites** pass, including all three
+scene-authored placements, Haze visibility, menu resume, camera transitions and
+the Depths/Village collision regression. The remaining Godot failure is the inherited
+navigation-component assertion. An isolated untouched PR #4 baseline was captured
+before editing: 30/32 suites passed, with that assertion and the old Haze marker
+desynchronization; the actor-bound placement removes the latter.
+
+Local Python checks pass **17/21**: the three old layout snapshots and one stale
+catalogue asset-hash expectation also fail in untouched PR #4 when supplied with
+the same generated catalogue. PR #4 intentionally replaced the village PNGs;
+their accepted bytes are preserved, not reverted to satisfy the old catalogue.
+The catalogue-free baseline records eight passes, three failures and ten skips.
+
+QA/captures: `builds/qa-marked-enemies-2026-12-01/`. All seven Ground payloads,
+existing props, fences, assets and credits match merged PR #4. The only boundary
+edit removes 13 stale invisible `Village/Limits` row-30 cells blocking the newly
+painted southern clearing. No new release archive was requested or built.
+
+## Earlier checks and running the suites
+
 The local animation catalogue has separate Python checks after regeneration:
 `python -m unittest discover -s tests/tools -p test_animation_catalog.py`.
 These cover source-byte preservation, complete clip coverage, attribution, frame
@@ -89,7 +111,8 @@ Run each scene suite with `godot --headless --path . --script res://<path>`:
 | `tests/world/test_boat_opening.gd` | Production START beside the actual boat with one Ker on safe shore, walk-away/return route, unchanged eleven-page verse, large bottom-anchored portraits, foreground-box occlusion, all supplied expression families/fallbacks, speaker highlighting, narration/completion cleanup and bounded camera pan/restore/pause |
 | `tests/world/test_camera_transitions.gd` | Actual run input across all six joins in both directions and the former grove framing discontinuity; visible-camera displacement/constant scale, dialogue speaker/narration/return easing and menu freeze |
 | `tests/world/test_depths_village_join.gd` | Actual two-way approach and held walk/run across all shared doorway rows and off-centre edge cases; zero stuck ticks, no teleports, preserved source boundary collision and solid walls outside the opening |
-| `tests/world/test_haze_placement.gd` | Exactly one production Haze in Wheat Maze's arrival corridor, no shore/cavern/grove copies or triggers, safe actual-input approach, separate Scar interaction radius, correct portrait/maze-biome battle/return, and rendered sprite visibility compared with an unoccluded reference |
+| `tests/world/test_haze_placement.gd` | One scene-authored Haze at the marked far end of the long wheat room, actor-bound interaction position, safe actual-input approach, correct portrait/area-biome battle/return, and rendered visibility compared with an unoccluded reference |
+| `tests/world/test_marked_enemy_placements.gd` | All three marked PR #4 placements as standalone editable area-scene instances; unique actors, triggers following dragged nodes, safe movement from area arrivals, rendered screenshots and correct Scar/Haze/Thrantis battle returns |
 | `tests/world/test_menu_resume.gd` | Actual full-game Escape menu/credits/Resume in dialogue, exploration and combat; frozen progress/typewriter/hazards/audio, same instance, two-way mute, no Space-jump or held move/fire leak |
 | `tests/world/test_connected_world.gd` | Actual START into seven individually instanced areas; real-input round trip without teleports or E gates, area music, house/void recovery, Scar/Haze/Thrantis combat returns, menu/shader pause; rendered mode checks Arthur's visible pixels in each area |
 | `tests/world/test_maze_camera.gd` | All wheat wall upper/middle/lower footprints, four native run/hop collision approaches, and constant-scale whole-world camera framing at shoreline/maze/field edges without per-scene clamps |

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/actor_view.gd" id="view"]
+[ext_resource type="SpriteFrames" path="res://resources/cavepave/frames/haze.tres" id="frames"]
+
+[node name="Haze" type="Node2D"]
+script = ExtResource("view")
+ground_anchor = Vector2(50, 96)
+ranged_anchor = Vector2(50, 96)
+native_facing_left = true
+clip_anchors = {&"attack": Vector2(75, 121)}
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(-50, -96)
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+autoplay = "idle"
+centered = false

@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://cdxuulsopwuoi" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_one_shadow.png" id="shadow1"]
 [ext_resource type="Texture2D" uid="uid://yhuqw8y68asx" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_two_shadow.png" id="shadow2"]
 [ext_resource type="TileSet" uid="uid://br0amwplydxox" path="res://resources/cavepave/tiles/connected.tres" id="tiles"]
+[ext_resource type="PackedScene" path="res://scenes/characters/haze.tscn" id="haze"]
 
 [sub_resource type="RectangleShape2D" id="shape_0"]
 size = Vector2(50, 50)
@@ -698,6 +699,9 @@ display_name = "Wheat Field"
 movement_bounds = Rect2(0, 0, 1500, 3300)
 music = ExtResource("music")
 ambience = ExtResource("ambience")
+encounter_id = &"haze"
+encounter_radius = 95.0
+encounter_actor_path = NodePath("Haze")
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=788620057]
 z_index = -10
@@ -712,6 +716,9 @@ tile_set = ExtResource("tiles")
 
 [node name="Arrival" type="Marker2D" parent="." unique_id=1809138465]
 position = Vector2(625, 975)
+
+[node name="Haze" parent="." instance=ExtResource("haze")]
+position = Vector2(1125, 1025)
 
 [node name="Wheat_WheatMaze36" type="Node2D" parent="." unique_id=84184456]
 position = Vector2(25, 760)

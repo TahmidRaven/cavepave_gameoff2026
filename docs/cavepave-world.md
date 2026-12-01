@@ -17,9 +17,9 @@ Arthur starts on safe shore beside the boat in Lantern Quay, with Ker nearby.
 His approved introduction plays there; Ker remains at the boat afterwards.
 Walk east through the cave network, village and grove to the wheat areas.
 Every join works in both directions without teleporting or
-resetting the camera. Scar remains in the grove. Haze appears once in Wheat Maze's
-arrival corridor; the quay/cavern placeholder copies and grove placement are
-removed. Thrantis is in the depths. E near a challenger starts a battle.
+resetting the camera. The PR #4 marked rooms now own the enemies: Scar in the
+upper maze chamber, Haze at the far end of the long wheat room, and Thrantis in
+the southern village clearing. Each appears once. E near a challenger starts a battle.
 Haze and Thrantis currently share Scar's 800-HP mechanical encounter template;
 their supplied sprites, entry cards, names and biome presentation are distinct,
 not new independently balanced boss AI. Retry/return and same-instance Esc-menu
@@ -109,16 +109,37 @@ PR #3's accepted navigation-island and three older generated-layout snapshot
 failures are tracked separately; this change does not silently regenerate or undo
 the authored levels to satisfy those historical expectations.
 
-### Maze encounter placement
+### Scene-authored enemy placements
 
-Production has one Haze: `WheatMaze/Encounter` at local `(165, 1025)` / world
-`(9915, 2925)`, in the walkable entrance corridor west of the maze's arrival marker.
-`WheatMaze/Challenger` retains its 40px visual-centre offset above that ground marker.
-The encounter radius remains 95px and does not overlap Scar's interaction radius.
-Both the artwork and encounter triggers are removed from Cave, Cavern and Forest;
-Thrantis and Scar stay in their existing positions. Authored terrain, prop
-collisions and original artwork are untouched. The older `demo.tscn` fixture
-retains its historical room-flow encounters; it is not the production main scene.
+The marked PR #4 rooms contain editable character-scene instances:
+
+| Area scene | Enemy node | Local position | World position |
+| --- | --- | --- | --- |
+| `connected/wheatmaze.tscn` | `Scar` | `(625, 375)` | `(10375, 2275)` |
+| `connected/wheatfield.tscn` | `Haze` | `(1125, 1025)` | `(12075, 2825)` |
+| `connected/village.tscn` | `Thrantis` | `(775, 1675)` | `(8475, 3575)` |
+
+Open an area in Godot's 2D editor and select the named enemy to move it. The
+area's `encounter_actor_path` binds interaction and dialogue camera focus directly
+to that node, so dragging the enemy also moves its trigger. There is no second
+coordinate to keep in sync. `encounter_id` and `encounter_radius` remain editable
+on the area; Scar uses 150px and the others 95px.
+
+`scenes/characters/haze.tscn` and `thrantis.tscn` are reusable, ground-anchored
+actors using the existing supplied frames; Scar reuses its existing character
+scene. All three exist in their individual area PackedScenes without the game
+controller. No enemy is positioned or spawned from hardcoded production coordinates.
+The old global Scar, maze Haze and depths Thrantis are removed, not duplicated.
+PR #4's terrain, fences, prop collisions and artwork remain as merged.
+
+The old invisible `Village/Limits` border at row 30, columns 11–23, crossed the
+new southern clearing's entrance and blocked the approach even in the untouched
+PR #4 baseline. Those 13 stale boundary cells are removed to open the already
+painted room; all Ground payloads, artwork, fences and other boundary cells are
+unchanged.
+
+The older `demo.tscn` fixture retains its historical room-flow encounters and
+static `encounter_position` fallback; it is not the production main scene.
 
 ### Doorway collision edges
 

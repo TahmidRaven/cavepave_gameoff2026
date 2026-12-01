@@ -8,7 +8,6 @@
 [ext_resource type="Resource" path="res://resources/dialogue/ker_opening.tres" id="ker_opening"]
 [ext_resource type="Script" uid="uid://cho0acsudg458" path="res://scripts/ui/dialogue_line.gd" id="line"]
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_portraits.tscn" id="portraits"]
-[ext_resource type="PackedScene" path="res://scenes/characters/scar.tscn" id="scar"]
 [ext_resource type="Theme" path="res://assets/ui/demo_theme.tres" id="theme"]
 [ext_resource type="PackedScene" uid="uid://ct2cd5tuy20ma" path="res://scenes/world/connected_world.tscn" id="world"]
 
@@ -32,7 +31,7 @@ text = "Scar is disabled. The path to the field is clear."
 [sub_resource type="Resource" id="return"]
 script = ExtResource("line")
 page_expressions = null
-text = "Back in the forest. Scar is ready for another test when I am."
+text = "Back in the maze. Scar is ready for another test when I am."
 
 [node name="ConnectedDemo" type="Node2D" unique_id=1615768413]
 script = ExtResource("1")
@@ -63,10 +62,6 @@ position = Vector2(9375, 2525)
 position = Vector2(8575, 2225)
 
 [node name="Exploration" parent="." unique_id=1928309786 instance=ExtResource("world")]
-
-[node name="Scar" parent="Exploration" unique_id=687354746 instance=ExtResource("scar")]
-position = Vector2(9425, 2875)
-scale = Vector2(1.15, 1.15)
 
 [node name="Arthur" parent="Exploration" unique_id=1329158067 instance=ExtResource("arthur")]
 z_index = 1

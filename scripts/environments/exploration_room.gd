@@ -13,9 +13,19 @@ extends Node2D
 @export var encounter_id: StringName = &""
 @export var encounter_position := Vector2.ZERO
 @export var encounter_radius := 145.0
+@export var encounter_actor_path: NodePath
+
+func get_encounter_actor() -> Node2D:
+	return get_node_or_null(encounter_actor_path) as Node2D if not encounter_actor_path.is_empty() else null
+
+func encounter_world_position() -> Vector2:
+	var actor := get_encounter_actor()
+	return actor.global_position if actor != null else to_global(encounter_position)
 
 func encounter_near(point: Vector2) -> bool:
-	return not encounter_id.is_empty() and to_global(encounter_position).distance_to(point) < encounter_radius
+	if encounter_id.is_empty() or (not encounter_actor_path.is_empty() and get_encounter_actor() == null):
+		return false
+	return encounter_world_position().distance_to(point) < encounter_radius
 
 func exit_near(point: Vector2) -> WorldExit:
 	var nearest: WorldExit
