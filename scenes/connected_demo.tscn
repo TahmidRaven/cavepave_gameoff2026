@@ -7,27 +7,31 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="dialogue"]
 [ext_resource type="Resource" path="res://resources/dialogue/ker_opening.tres" id="ker_opening"]
 [ext_resource type="Script" uid="uid://cho0acsudg458" path="res://scripts/ui/dialogue_line.gd" id="line"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_portraits.tscn" id="portraits"]
 [ext_resource type="PackedScene" path="res://scenes/characters/scar.tscn" id="scar"]
 [ext_resource type="Theme" path="res://assets/ui/demo_theme.tres" id="theme"]
-[ext_resource type="PackedScene" path="res://scenes/world/connected_world.tscn" id="world"]
-[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_portraits.tscn" id="portraits"]
+[ext_resource type="PackedScene" uid="uid://ct2cd5tuy20ma" path="res://scenes/world/connected_world.tscn" id="world"]
 
 [sub_resource type="Resource" id="scar_line"]
 script = ExtResource("line")
+page_expressions = null
 text = "Scar's cannon is waking up. The marked tiles show where the next shot will land."
 
 [sub_resource type="Resource" id="combat_notes"]
 script = ExtResource("line")
 speaker = "Field notes"
+page_expressions = null
 text = "WASD moves. Q / C cast spells; hold Space to fire.
 R shuffles. Dodge red tiles; empty decks reload automatically."
 
 [sub_resource type="Resource" id="victory"]
 script = ExtResource("line")
+page_expressions = null
 text = "Scar is disabled. The path to the field is clear."
 
 [sub_resource type="Resource" id="return"]
 script = ExtResource("line")
+page_expressions = null
 text = "Back in the forest. Scar is ready for another test when I am."
 
 [node name="ConnectedDemo" type="Node2D" unique_id=1615768413]
@@ -65,6 +69,7 @@ position = Vector2(9425, 2875)
 scale = Vector2(1.15, 1.15)
 
 [node name="Arthur" parent="Exploration" unique_id=1329158067 instance=ExtResource("arthur")]
+z_index = 1
 position = Vector2(1825, 3625)
 
 [node name="AnimatedSprite2D" parent="Exploration/Arthur" index="1" unique_id=2057271870]
@@ -82,7 +87,7 @@ position_smoothing_speed = 7.0
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1142228644]
 
-[node name="DialoguePortraits" parent="UI" instance=ExtResource("portraits")]
+[node name="DialoguePortraits" parent="UI" unique_id=1712726244 instance=ExtResource("portraits")]
 
 [node name="DialogueDock" type="Control" parent="UI" unique_id=629179156]
 clip_contents = true
