@@ -33,7 +33,7 @@ An optional roaming elite in the Abandoned Village, distinct from Scar's mandato
 The village merchants from whom Arthur can buy agricultural products.
 
 **Hand**:
-The two loaded spell slots. Q casts the left slot; C casts the right slot.
+The two loaded spell slots.
 
 **Occupancy**:
 The actor currently standing on a tile. Another actor cannot enter that tile.

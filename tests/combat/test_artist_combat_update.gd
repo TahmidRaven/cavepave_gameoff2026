@@ -20,7 +20,7 @@ func run() -> void:
 	Input.action_press(&"combat_fire")
 	await frames(2)
 	Input.action_release(&"combat_fire")
-	expect(sprite.animation == &"taser" and sprite.position == Vector2(-50, -94), "Space selects the new taser clip with planted feet")
+	expect(sprite.animation == &"taser" and sprite.position == Vector2(-50, -94), "Basic fire selects the new taser clip with planted feet")
 	expect(arena.get_state().weapon_shots == 1 and arena.get_node("Projectiles").get_child_count() == 1, "The taser animation does not delay or duplicate the weapon shot")
 	await capture("arthur-taser")
 	var effects = arena.get_node("Effects")

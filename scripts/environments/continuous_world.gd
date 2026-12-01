@@ -13,6 +13,9 @@ var _puddles: Dictionary[Vector2i, Dictionary] = {}
 var _terrain_image: Image
 var _surface_materials: Array[ShaderMaterial] = []
 var _surface_time := 0.0
+var _puddle_contact_position := Vector2.ZERO
+var _puddle_contact_active := false
+var _puddle_contact_strength := 0.0
 
 func _ready() -> void:
 	var first := true
@@ -51,23 +54,6 @@ func _ready() -> void:
 				var size: Vector2 = collision.shape.size
 				_obstacles.append(collision.global_transform * Rect2(-size * 0.5, size))
 	_build_puddle_mask()
-	# Tiny (one/two tile) puddles keep their old safe-ground constraint.
-	var pending := _puddles.duplicate()
-	while not pending.is_empty():
-		var group: Array[Vector2i] = []
-		var queue: Array[Vector2i] = [pending.keys()[0]]
-		pending.erase(queue[0])
-		while not queue.is_empty():
-			var cell: Vector2i = queue.pop_back()
-			group.append(cell)
-			for direction in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-				var next: Vector2i = cell + direction
-				if pending.has(next):
-					pending.erase(next)
-					queue.append(next)
-		if group.size() <= 2:
-			for cell in group:
-				_puddles.erase(cell)
 	for cell in _floor:
 		var rect := Rect2(Vector2(cell) * CELL_SIZE, Vector2.ONE * CELL_SIZE)
 		bounds = rect if first else bounds.merge(rect)
@@ -81,7 +67,7 @@ func _ready() -> void:
 	_navigation.fill_solid_region(_navigation.region)
 	for cell in _floor:
 		var point := _navigation.get_point_position(cell)
-		var blocked := _puddles.has(cell) or _blocks_navigation(point)
+		var blocked := _blocks_navigation(point)
 		_navigation.set_point_solid(cell, blocked)
 	_soften_join_corners()
 
@@ -143,6 +129,7 @@ func _build_puddle_mask() -> void:
 	var mask := Image.create(region.size.x * 25, region.size.y * 25, false, Image.FORMAT_R8)
 	mask.fill(Color.BLACK)
 	var tiles := {}
+	var wet_tiles := {}
 	for cell in _puddles:
 		var record: Dictionary = _puddles[cell]
 		var ground: TileMapLayer = record.ground
@@ -151,6 +138,7 @@ func _build_puddle_mask() -> void:
 		var key := Vector3i(atlas.x, atlas.y, alternative)
 		if not tiles.has(key):
 			var tile := Image.create(25, 25, false, Image.FORMAT_R8)
+			wet_tiles[key] = false
 			for y in range(25):
 				for x in range(25):
 					var pixel := Vector2i(x * 2 + 1, y * 2 + 1)
@@ -162,8 +150,14 @@ func _build_puddle_mask() -> void:
 						pixel.y = 49 - pixel.y
 					var color := _terrain_image.get_pixelv(atlas * 50 + pixel)
 					var wet := color.b > color.r * 1.3 and color.b > color.g * 1.3 and color.b > 20.0 / 255.0
+					if wet:
+						wet_tiles[key] = true
 					tile.set_pixel(x, y, Color.WHITE if wet else Color.BLACK)
 			tiles[key] = tile
+		# Purple pools are shallow floor now. Do not open blue deep-water tiles
+		# which happen to share the old "puddle" authoring tag.
+		if wet_tiles[key]:
+			_floor[cell] = ground.get_parent() as ExplorationRoom
 		mask.blit_rect(tiles[key], Rect2i(0, 0, 25, 25), (cell - region.position) * 25)
 	var texture := ImageTexture.create_from_image(mask)
 	for surface in _surface_materials:
@@ -194,21 +188,30 @@ func _blocks_navigation(point: Vector2) -> bool:
 
 func _process(delta: float) -> void:
 	_surface_time += delta
+	_puddle_contact_strength = move_toward(_puddle_contact_strength, 1.0 if _puddle_contact_active else 0.0, delta * 6.0)
 	for surface in _surface_materials:
 		surface.set_shader_parameter("animation_time", _surface_time)
+		if surface.shader.resource_path.ends_with("puddle_surface.gdshader"):
+			surface.set_shader_parameter("player_position", _puddle_contact_position)
+			surface.set_shader_parameter("player_contact", _puddle_contact_strength)
+
+func update_puddle_contact(point: Vector2, grounded: bool) -> void:
+	_puddle_contact_active = grounded and is_puddle(point)
+	if _puddle_contact_active:
+		_puddle_contact_position = point
 
 func room_at(point: Vector2) -> ExplorationRoom:
 	return _floor.get(_cell(point))
 
 func is_walkable(point: Vector2) -> bool:
-	if not _floor.has(_cell(point)) or is_lethal_puddle(point):
+	if not _floor.has(_cell(point)):
 		return false
 	for obstacle in _obstacles:
 		if obstacle.grow(0.5).has_point(point):
 			return false
 	return true
 
-func is_lethal_puddle(point: Vector2) -> bool:
+func is_puddle(point: Vector2) -> bool:
 	var record: Dictionary = _puddles.get(_cell(point), {})
 	if record.is_empty():
 		return false

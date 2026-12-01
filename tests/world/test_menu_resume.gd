@@ -60,7 +60,7 @@ func _run() -> void:
 	expect(game.get_demo_state().zone == &"wheatmaze", "Walking between scene instances reaches Scar's authored maze chamber after resuming")
 	expect(game.interact(), "Scar still opens the actual encounter dialogue")
 	finish_dialogue(game)
-	press_key(KEY_SPACE, true)
+	press_key(KEY_L, true)
 	await frames(2)
 	send_key(KEY_ESCAPE)
 	await frames(2)
@@ -87,20 +87,31 @@ func _run() -> void:
 	await frames(30)
 	var resumed: Dictionary = game.get_demo_state()
 	expect(resumed.battle.arthur == battle.battle.arthur and resumed.battle.scar_hp >= battle.battle.scar_hp - old_shots * damage,
-		"Resume blocks transition-held D/Space until release instead of moving or auto-firing")
+		"Resume blocks transition-held D/L until release instead of moving or auto-firing")
 	press_key(KEY_D, false)
-	press_key(KEY_SPACE, false)
+	press_key(KEY_L, false)
 	await frames(2)
-	press_key(KEY_SPACE, true)
+	press_key(KEY_L, true)
 	await frames(30)
-	press_key(KEY_SPACE, false)
+	press_key(KEY_L, false)
 	var fired := false
 	for shot: Dictionary in game.get_demo_state().battle.projectiles:
 		if shot.team == 0:
 			fired = true
 	expect(fired and game.get_demo_state().battle.deck.shuffles == 0,
-		"Fresh Space fires normally after release, without a shuffle or encounter reset")
+		"Fresh L fires normally after release, without a shuffle or encounter reset")
 	await capture("03-resumed-combat")
+	send_key(KEY_ESCAPE)
+	await frames(2)
+	send_key(KEY_SPACE)
+	await frames(8)
+	expect(screen.get_menu_state().view == &"game" and game.get_demo_state().battle.deck.shuffles == 0,
+		"Space used for keyboard Resume cannot leak into a combat shuffle")
+	press_key(KEY_SPACE, true)
+	await frames(2)
+	press_key(KEY_SPACE, false)
+	expect(game.get_demo_state().battle.deck.shuffles == 1,
+		"A fresh Space shuffles normally once gameplay resumes")
 	screen.queue_free()
 	await process_frame
 	await create_timer(0.1, true, false, true).timeout

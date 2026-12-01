@@ -8,8 +8,14 @@ signal fired
 @export var firing_clip: StringName = &""
 @export var firing_frame := -1
 @export var clip_anchors: Dictionary = {}
+@export var blocks_exploration := true:
+	set(value):
+		blocks_exploration = value
+		if is_node_ready():
+			_sync_footprint()
 
 @onready var _sprite: AnimatedSprite2D = $Sprite
+@onready var _footprint: StaticBody2D = get_node_or_null("Footprint")
 var sprite_frames: SpriteFrames:
 	get:
 		return $Sprite.sprite_frames
@@ -17,9 +23,15 @@ var _facing_left := false
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	visibility_changed.connect(_sync_footprint)
+	_sync_footprint()
 	_sprite.frame_changed.connect(_on_frame_changed)
 	_sprite.animation_finished.connect(func(): play_clip(&"idle"))
 	play_clip(&"idle")
+
+func _sync_footprint() -> void:
+	if _footprint != null:
+		_footprint.collision_layer = 1 if blocks_exploration and is_visible_in_tree() else 0
 
 func play_clip(animation: StringName, speed := 1.0) -> void:
 	if not sprite_frames.has_animation(animation):

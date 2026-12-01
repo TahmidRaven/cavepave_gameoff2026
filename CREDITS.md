@@ -22,6 +22,11 @@ The November 28 Arthur taser and combat-effects handoff is preserved byte-for-by
 under `assets/cavepave/animations/combat_update/`; ordered source hashes are in
 `assets/cavepave/combat_update_manifest.json`. Artist credit remains with Steaksubs.
 
+The December 1 `music_sfx` update is imported separately under
+`assets/cavepave/audio_update/`; its manifest records all 24 source and runtime
+hashes. One-shot WAV bytes are preserved, with Vorbis derivatives for long tracks.
+Earlier deliveries remain unchanged. Music credit remains with mergan.
+
 ## Online assets and font
 
 | Work | Creator | License declaration | Original source |

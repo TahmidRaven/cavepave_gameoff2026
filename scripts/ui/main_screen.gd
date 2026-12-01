@@ -1,13 +1,20 @@
 extends Node
 
 @export var game_scene: PackedScene
+@export var in_game_menu_music: AudioStream = preload("res://assets/cavepave/audio_update/music/mainmenu.ogg")
+
+const START_BREATHE_SECONDS := 2.4
 
 var _game: Node
 var _music_muted := false
+var _start_breathe_time := 0.0
 
 @onready var _music: AudioStreamPlayer = $Music
+@onready var _start_artwork: TextureRect = %PlayButton.get_node("StartArtwork")
 
 func _ready() -> void:
+	_start_artwork.resized.connect(_center_start_artwork)
+	_center_start_artwork()
 	get_window().theme = preload("res://assets/ui/demo_theme.tres")
 	%PlayButton.pressed.connect(play_game)
 	%ResumeButton.pressed.connect(resume_game)
@@ -27,6 +34,17 @@ func _ready() -> void:
 	_music.play()
 	%PlayButton.grab_focus()
 
+func _center_start_artwork() -> void:
+	_start_artwork.pivot_offset = _start_artwork.size * 0.5
+
+func _process(delta: float) -> void:
+	if not _start_artwork.is_visible_in_tree():
+		return
+	_start_breathe_time = fmod(_start_breathe_time + delta, START_BREATHE_SECONDS)
+	var breathe := 1.0 - 0.1 * cos(TAU * _start_breathe_time / START_BREATHE_SECONDS)
+	# Animate only the supplied lettering; the button's click target stays fixed.
+	_start_artwork.scale = Vector2.ONE * breathe
+
 func get_menu_state() -> Dictionary:
 	var view: StringName = &"game"
 	if $MenuUI.visible:
@@ -45,6 +63,9 @@ func open_menu() -> bool:
 	%PlayButton.hide()
 	%ResumeButton.show()
 	$MenuUI.visible = true
+	var track := in_game_menu_music.duplicate() as AudioStream
+	track.loop = true
+	_music.stream = track
 	_music.play()
 	%ResumeButton.grab_focus()
 	return true
@@ -89,6 +110,7 @@ func play_game() -> bool:
 		%MenuStatus.show()
 		return false
 	_game = candidate
+	set_process(false)
 	_music.stop()
 	$Game.add_child(_game)
 	_game.set_music_muted(_music_muted)

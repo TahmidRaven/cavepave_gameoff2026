@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://d0hp207338ia0"]
 
 [ext_resource type="Script" uid="uid://cdy85nv5qr2hj" path="res://scripts/audio/audio_player.gd" id="6_51vel"]
-[ext_resource type="AudioStream" path="res://assets/cavepave/sfx/button1.wav" id="7_s4t25"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/audio_update/ui/ui_button1.wav" id="7_s4t25"]
 [ext_resource type="PackedScene" path="res://scenes/connected_demo.tscn" id="game"]
-[ext_resource type="AudioStream" path="res://assets/cavepave/music/titlescreen.ogg" id="music"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/audio_update/music/titlescreen.ogg" id="music"]
 [ext_resource type="Script" uid="uid://dcgdx8u7fj8y1" path="res://scripts/ui/main_screen.gd" id="screen"]
 [ext_resource type="Theme" path="res://assets/ui/demo_theme.tres" id="theme"]
 [ext_resource type="PackedScene" path="res://scenes/ui/title_artwork.tscn" id="village"]
@@ -175,12 +175,23 @@ offset_bottom = 588.0
 theme_override_styles/normal = SubResource("empty")
 theme_override_styles/hover = SubResource("empty")
 theme_override_styles/pressed = SubResource("empty")
+theme_override_styles/focus = SubResource("empty")
 tooltip_text = "Start game · Enter"
-icon = SubResource("start_crop")
-icon_alignment = 1
-expand_icon = true
 script = ExtResource("6_51vel")
 sound = ExtResource("7_s4t25")
+
+[node name="StartArtwork" type="TextureRect" parent="MenuUI/Screen/MainPanel/Column/Buttons/PlayButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.9, 0.9)
+mouse_filter = 2
+texture = SubResource("start_crop")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="MenuStatus" type="Label" parent="MenuUI/Screen/MainPanel/Column" unique_id=392948653]
 unique_name_in_owner = true
@@ -302,7 +313,11 @@ icon = SubResource("gear_crop")
 icon_alignment = 1
 expand_icon = true
 tooltip_text = "Music: on / M"
+script = ExtResource("6_51vel")
+sound = ExtResource("7_s4t25")
 
+[connection signal="pressed" from="MenuUI/Screen/MusicButton" to="MenuUI/Screen/MusicButton" method="_on_pressed"]
+[connection signal="pressed" from="MenuUI/Screen/CreditsPanel/Column/BackButton" to="MenuUI/Screen/CreditsPanel/Column/BackButton" method="_on_pressed"]
 [connection signal="pressed" from="MenuUI/Screen/MainPanel/Column/Buttons/ResumeButton" to="MenuUI/Screen/MainPanel/Column/Buttons/ResumeButton" method="_on_pressed"]
 [connection signal="pressed" from="MenuUI/Screen/MainPanel/Column/Buttons/CreditsButton" to="MenuUI/Screen/MainPanel/Column/Buttons/CreditsButton" method="_on_pressed"]
 [connection signal="pressed" from="MenuUI/Screen/MainPanel/Column/Buttons/QuitButton" to="MenuUI/Screen/MainPanel/Column/Buttons/QuitButton" method="_on_pressed"]

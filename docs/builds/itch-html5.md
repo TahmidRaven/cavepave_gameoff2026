@@ -3,7 +3,43 @@
 Requested target: browser-playable ZIP, not a Windows download. Building a package
 does not authorize uploading or publishing it to itch.io.
 
-## Current CavePave doorway collision fix · November 30, v2
+## Current CavePave audio and interaction update · December 1
+
+- **ZIP:** `builds/CavePave-2026-12-01-html5.zip` — **40,093,914 bytes**.
+- **SHA-256:** `0369a9a92ad16f2e8fe65bd8d63c89072099b28c6ae81ec445da12a35a4fb69a`.
+- **Manifest:** `builds/CavePave-2026-12-01-html5.build.json`.
+- Includes merged PR #4's authored layout and the scene-owned Scar/Haze/Thrantis
+  placements, all 24 updated audio imports and matching runtime routes, safe
+  puddles with player-contact ripples, J/K spells, L fire and Space/R shuffle.
+  START breathes between 0.9× and 1.1× without a focus rectangle. Ker and all three
+  enemies have solid foot-level collision; E interactions remain reachable.
+- The boat/VN opening, smooth camera and confirmed doorway fix remain intact.
+  Original terrain, artwork, fences, props and character positions are preserved.
+  Enemy-specific movesets and mandatory victory gates are not implemented.
+- **Validation:** clean isolated import and Web export; **34/35 source Godot
+  suites** and **15/16 native exported-PCK rendered checks** pass. The only Godot
+  failure in each set is the recorded inherited navigation-component assertion.
+  Snapshot Python results: **12 passed, 3 known layout failures, 10 deliberate
+  catalogue-only skips**. The catalogue's stale local asset-hash check is not run
+  in the isolated snapshot, which has no generated catalogue. No new failures
+  were accepted or silently converted into passes.
+- ZIP CRC, required credits/licenses, flat itch.io upload layout and SHA-256 are
+  verified. All 1,325 runtime source files match the checked working-tree snapshot,
+  based on `a02199a` before the source commit. The November 30 v2 ZIP retains its
+  original size and hash; earlier deliveries are not overwritten.
+- QA: `builds/CavePave-2026-12-01-html5-qa/`. Native PCK checks are not a full
+  WebAssembly/hosted-iframe playtest or human audio/balance approval. Accelerated
+  ObjectDB/resource-at-exit warnings remain in the logs.
+- The archive and generated manifest stay local under `/builds/`, as specified by
+  `.gitignore`; no itch.io upload, publication or Git release was performed.
+
+```sh
+python tools/build_playable_demo.py --name CavePave-2026-12-01-html5 --allow-pr3-baseline
+```
+
+Choose a different name to reproduce without overwriting this delivery.
+
+## Previous CavePave doorway collision fix · November 30, v2
 
 - **ZIP:** `builds/CavePave-2026-11-30-html5-v2.zip` — **30,131,205 bytes**.
 - **SHA-256:** `22bb9d70da909bad11c66bb8957b2a75b1b9c47c376093124ade7ea5349bcaab`.

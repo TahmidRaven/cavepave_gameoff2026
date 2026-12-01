@@ -7,7 +7,7 @@ opening dialogue, and real-time spell combat.
 Combat uses Eden-inspired split 4×4 territories: move forward for a melee cleave,
 mark delayed Starfall blasts, or root Scar with a persistent Thorn Sigil trap.
 Cycle two spells while mana regenerates; Scar keeps moving and attacking during
-shuffle. Space is an optional ranged weapon, not the whole combat loop.
+shuffle. L fires an optional ranged weapon, not the whole combat loop.
 
 ## Play
 
@@ -23,10 +23,15 @@ Area joins need no interaction key or teleport. Ker stays at the boat afterwards
 Press **E** near a challenger. Scar is in the maze's upper chamber, Haze is at
 the far end of the long wheat room, and Thrantis is in the southern village clearing.
 Each is an editable node in its area scene, using the current encounter rules
-and supplied animations.
-Large cavern/depths puddles kill Arthur on entry; **Retry** returns him to safe
-ground. Puddles and shoreline water have animated, pixel-preserving shaders.
+and supplied animations. Ker and the enemies have solid foot-level collision;
+walk around them rather than through them, including while hopping.
+Cavern/depths puddles are safe to walk through; grounded contact creates
+player-following shader ripples. Deep shoreline water still blocks movement.
+Puddles and shoreline water have distinct, pixel-preserving shaders.
 Combat includes the new six-frame Arthur taser and artist-drawn impact/slash effects.
+The December audio handoff supplies new area/menu music, Scar's battle theme,
+forest ambience, biome footsteps, dialogue blips and combat sounds.
+See the [audio routing and tuning guide](docs/audio-update.md).
 
 Press **Esc** during play to open the menu. **Resume** continues without resetting
 progress; **Credits** shows the team and asset sources.
@@ -38,9 +43,9 @@ progress; **Credits** shows the team and asset sources.
 | Move | WASD / arrows |
 | Run / hop in exploration | Shift / Space |
 | Interact / advance dialogue | E |
-| Cast left / right spell | Q / C |
-| Fire weapon | Hold Space |
-| Shuffle deck | R; automatic when empty |
+| Cast left / right spell | J / K |
+| Fire weapon | Hold L |
+| Shuffle deck | Space or R; automatic when empty |
 | Menu | Esc |
 | Mute music | M |
 
@@ -57,6 +62,7 @@ progress; **Credits** shows the team and asset sources.
 - `scenes/demo.tscn` / older `scenes/world/` rooms — legacy flow fixtures and battle scenery
 - `resources/cavepave/` — updated animations, TileSets and battle biomes
 - `assets/cavepave/` — November 26/28 handoffs and source-hash manifests
+- `assets/cavepave/audio_update/` — December 1 audio and source/derivative hashes
 - `shaders/foliage/` — wind-sway canopies and falling-leaf lighting
 - `shaders/puddle_surface.gdshader` — soft mauve puddle rims and slow circular ripples
 - `shaders/shoreline_surface.gdshader` — directional coastal waves and pale foam
@@ -92,16 +98,25 @@ See the [combat guide](docs/combat-authoring.md) and
 This is a playable prototype, not the complete chapter. Shops, inventory,
 Raze/Ker battles and save-to-disk persistence are not implemented.
 
-The latest local HTML5 preview is `builds/CavePave-2026-11-30-html5-v2.zip`.
+The latest local HTML5 preview is `builds/CavePave-2026-12-01-html5.zip`.
+It includes merged PR #4, the marked enemy placements, updated music/SFX and
+dialogue blips, safe puddles with contact ripples, J/K/L combat controls with
+Space/R shuffle, breathing START artwork without its focus rectangle, and solid
+character footprints. The verified ZIP is local and remains excluded from Git.
+The isolated build passed 34/35 source suites and 15/16 native exported-PCK checks;
+only the recorded navigation assertion remains. See the build notes below for
+the separate accepted Python snapshots and verification limits.
+
+The previous local HTML5 preview is `builds/CavePave-2026-11-30-html5-v2.zip`.
 It includes the boat/VN opening, smooth shared-world camera framing and a single
 Haze in Wheat Maze, plus the confirmed Depths/Village doorway sticking fix.
 The proposed visual framing remains a mockup, not a level change.
 Tests retain the explicitly recorded PR #3 baseline failures;
 no new regression failures were found. The archive is local, not published.
-That archive predates PR #4 and the new marked enemy placements; run the current
+That archive predates PR #4, the new marked enemy placements and the updated audio; run the current
 Godot project for those changes.
 
-The previous local HTML5 preview is
+An earlier local HTML5 preview is
 `builds/CavePave-2026-11-28-html5-v2.zip` (not uploaded or published).
 It includes the fully stitched seven-scene world, updated combat animations,
 lethal cavern puddles with Retry, animated water, safe collisions and battle returns.

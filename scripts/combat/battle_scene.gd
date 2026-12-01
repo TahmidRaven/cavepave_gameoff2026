@@ -2,6 +2,8 @@ extends Control
 
 signal return_requested(outcome: StringName)
 
+@export var scar_music: AudioStream = preload("res://assets/cavepave/audio_update/music/scar.ogg")
+
 var _running := false
 var _encounter_valid := false
 var biome: BattleBiome
@@ -9,6 +11,9 @@ var _biome_view: Node2D
 var _opponent: StringName = &"scar"
 var _entry_cards: Array[AnimatedSprite2D] = []
 var _base_enemy_stats: FighterStats
+
+func encounter_music(opponent: StringName) -> AudioStream:
+	return scar_music if opponent == &"scar" else biome.music
 
 func set_opponent(id: StringName) -> void:
 	assert(id in [&"scar", &"haze", &"thrantis"])
@@ -181,8 +186,8 @@ func _update_hud() -> void:
 		%DeckStatus.text += "\n" + "  ".join(buffs)
 	if deck.shuffle_remaining > 0:
 		%DeckStatus.text += "\nRELOAD %.1fs" % deck.shuffle_remaining
-	_update_card(%LeftSpell, "Q", 0, deck)
-	_update_card(%RightSpell, "C", 1, deck)
+	_update_card(%LeftSpell, "J", 0, deck)
+	_update_card(%RightSpell, "K", 1, deck)
 	if state.chrono_remaining > 0:
 		%Threat.text = "TIME STOP %.1fs" % state.chrono_remaining
 	elif not state.warning.cells.is_empty():

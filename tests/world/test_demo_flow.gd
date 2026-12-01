@@ -122,14 +122,29 @@ func _run() -> void:
 	quit(1 if failed else 0)
 
 func walk_right(demo, target: float) -> void:
-	Input.action_press(&"move_right")
-	Input.action_press(&"run")
-	for frame in range(500):
-		if demo.get_demo_state().arthur_position.x >= target:
-			break
-		await physics_frame
-	Input.action_release(&"move_right")
-	Input.action_release(&"run")
+	var start: Vector2 = demo.get_demo_state().arthur_position
+	var points: Array[Vector2] = []
+	if demo.get_demo_state().zone == &"village":
+		var ker: Node2D = demo.get_node("Exploration/Village/Ker")
+		if start.x < ker.position.x and target > ker.position.x:
+			# Walk around the newly solid Ker, without moving the authored actor.
+			points.assign([Vector2(start.x, ker.position.y + 80), ker.position + Vector2(80, 80), Vector2(ker.position.x + 80, start.y)])
+	points.append(Vector2(target, start.y))
+	for point in points:
+		for frame in range(500):
+			var difference: Vector2 = point - demo.get_demo_state().arthur_position
+			if difference.length() < 6:
+				break
+			var direction := difference.normalized() * minf(1.0, difference.length() / 24.0)
+			for item in [[&"move_right", direction.x], [&"move_left", -direction.x], [&"move_down", direction.y], [&"move_up", -direction.y]]:
+				if item[1] > 0:
+					Input.action_press(item[0], item[1])
+				else:
+					Input.action_release(item[0])
+			Input.action_press(&"run")
+			await physics_frame
+	for action in [&"move_right", &"move_left", &"move_down", &"move_up", &"run"]:
+		Input.action_release(action)
 	await frames(3)
 
 func frames(count: int) -> void:

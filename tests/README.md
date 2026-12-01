@@ -1,6 +1,56 @@
 # Godot tests
 
-## Current verification · December 1, marked PR #4 rooms
+## Current verification · December 1 START outline and character collision
+
+START's default focus rectangle is removed without losing keyboard activation or
+the 0.9×–1.1× breathing artwork. Ker, Scar, Haze and Thrantis now have authored
+ground-level bodies. The new `test_character_boundaries.gd` first reproduced all
+five failures, then passed actual running/hopping approaches from all four sides,
+hidden/presentation-only body handling and production collision/navigation/E battles.
+Older room-flow tests walk around Ker/Scar rather than through their feet.
+
+**34/35 Godot suites**, **7/7 native rendered checks**, and **21/25 Python checks**
+pass. Only the previously documented navigation assertion and four old Python
+snapshot/catalogue failures remain. Native teardown warnings stay in the logs.
+QA, before/after logs and screenshots: `builds/qa-character-boundaries-2026-12-01/`.
+No release archive was rebuilt.
+
+## Earlier verification · December 1 combat bindings
+
+Combat now uses **J/K spells, held L fire, Space/R shuffle**, with WASD/arrows
+and Esc unchanged. Exploration bindings are byte-identical to the prior input
+map. Physical-key regressions cover the actual left/right card, retired Q/C/X,
+held-Space single shuffle, and keyboard Resume without a jump or shuffle leak.
+The cards, combat footer and pre-fight control hints use the same new keys.
+
+**33/34 Godot suites** and **4/4 rendered checks** pass; only the inherited
+navigation-component assertion remains. Native checks cover combat HUD/tooltips,
+the realtime fight, menu resume and the breathing START screen. Accelerated
+resource-at-exit warnings remain recorded in the logs. QA/screenshots:
+`builds/qa-combat-bindings-2026-12-01/`. No new export was built.
+
+## Earlier verification · December 1 audio and safe puddles
+
+**33/34 Godot suites** and **7/7 native rendered suites** pass. The new
+`tests/audio/test_audio_update.gd` covers all 24 imports, duration/looping,
+distinct title/in-game-menu music, biome audio, speaker blips, real launch/impact
+timing, music-only mute, pause/resume and cleanup. Rendered checks also exercise
+safe puddle entry/interior/exit, GPU contact masks, marked enemies, menu resume,
+boat opening and the Depths/Village doorway. Puddle death/Retry is removed from
+production; the renamed interaction suite replaces the old death expectations.
+All four new Python audio-provenance checks pass; combined Python results are
+**21/25**, retaining the same three layout snapshots and stale catalogue hash
+failure described below. The remaining Godot failure is the same inherited
+navigation-component assertion. No accepted layout or artwork was reverted.
+
+QA: `builds/qa-audio-update-2026-12-01/` and
+`builds/qa-safe-puddles-2026-12-01/`. Some fast native fixture runs still report
+ObjectDB/resource-at-exit warnings; their log entries are retained rather than
+treated as proof of perfect resource teardown. These are source/native routing checks,
+not a new exported release or human listening approval of the mix. See
+[audio routing](../docs/audio-update.md) for reserved assets and encoding.
+
+## Earlier verification · December 1, marked PR #4 rooms
 
 **32/33 Godot suites** and **5/5 native rendered suites** pass, including all three
 scene-authored placements, Haze visibility, menu resume, camera transitions and
@@ -107,22 +157,24 @@ Run each scene suite with `godot --headless --path . --script res://<path>`:
 
 | Suite | Public behavior |
 | --- | --- |
+| `tests/world/test_character_boundaries.gd` | No START focus rectangle; real Ker/Scar/Haze/Thrantis collisions from all sides while running/hopping, hidden/view-only bodies, production navigation and reachable E encounters |
+| `tests/audio/test_audio_update.gd` | Updated audio imports, looping, music ownership, biome/speaker routes, real combat launch/impact timing, mute, pause and bounded teardown |
 | `tests/world/test_main_screen.gd` | Project startup, native main/credits/back controls, exact five-person ordered roster/roles, imported source/license links, scroll/focus/music/mute, keyboard Play into actual Ker, duplicate guard/config diagnostics and native Quit |
 | `tests/world/test_boat_opening.gd` | Production START beside the actual boat with one Ker on safe shore, walk-away/return route, unchanged eleven-page verse, large bottom-anchored portraits, foreground-box occlusion, all supplied expression families/fallbacks, speaker highlighting, narration/completion cleanup and bounded camera pan/restore/pause |
 | `tests/world/test_camera_transitions.gd` | Actual run input across all six joins in both directions and the former grove framing discontinuity; visible-camera displacement/constant scale, dialogue speaker/narration/return easing and menu freeze |
 | `tests/world/test_depths_village_join.gd` | Actual two-way approach and held walk/run across all shared doorway rows and off-centre edge cases; zero stuck ticks, no teleports, preserved source boundary collision and solid walls outside the opening |
 | `tests/world/test_haze_placement.gd` | One scene-authored Haze at the marked far end of the long wheat room, actor-bound interaction position, safe actual-input approach, correct portrait/area-biome battle/return, and rendered visibility compared with an unoccluded reference |
 | `tests/world/test_marked_enemy_placements.gd` | All three marked PR #4 placements as standalone editable area-scene instances; unique actors, triggers following dragged nodes, safe movement from area arrivals, rendered screenshots and correct Scar/Haze/Thrantis battle returns |
-| `tests/world/test_menu_resume.gd` | Actual full-game Escape menu/credits/Resume in dialogue, exploration and combat; frozen progress/typewriter/hazards/audio, same instance, two-way mute, no Space-jump or held move/fire leak |
+| `tests/world/test_menu_resume.gd` | Actual full-game Escape menu/credits/Resume in dialogue, exploration and combat; frozen state/audio, same instance, two-way mute, no Space-jump/shuffle or held D/L leak |
 | `tests/world/test_connected_world.gd` | Actual START into seven individually instanced areas; real-input round trip without teleports or E gates, area music, house/void recovery, Scar/Haze/Thrantis combat returns, menu/shader pause; rendered mode checks Arthur's visible pixels in each area |
 | `tests/world/test_maze_camera.gd` | All wheat wall upper/middle/lower footprints, four native run/hop collision approaches, and constant-scale whole-world camera framing at shoreline/maze/field edges without per-scene clamps |
-| `tests/world/test_puddle_death.gd` | Actual movement/hop into a large puddle, death popup, frozen controls, menu suspension, actual Retry button, safe respawn and held-input release gate |
-| `tests/world/test_water_shaders.gd` | Distinct puddle/coast programs, world-cell puddle rim mask, independent clocks and menu/death/battle freeze; GPU checks animation, edge-specific puddle treatment and byte-identical dry terrain/alpha |
-| `tests/combat/test_artist_combat_update.gd` | Six taser frames/anchor/cue, actual Space and spell input, five artist effect triggers, rendered visibility and no duplicate procedural slash, pause, completion/cap/Retry cleanup and unchanged shot timing |
+| `tests/world/test_puddle_interaction.gd` | Actual safe puddle entry/exit without death or Retry, player-following shader, hop/landing contact, pause/resume and unchanged deep-water blocking |
+| `tests/world/test_water_shaders.gd` | Distinct puddle/coast programs, world-cell puddle rim mask, independent clocks and menu/battle freeze; GPU checks animation, player-contact locality/removal, edge-specific treatment and unchanged dry terrain/alpha |
+| `tests/combat/test_artist_combat_update.gd` | Six taser frames/anchor/cue, actual weapon and spell input, five artist effect triggers, rendered visibility and no duplicate procedural slash, pause, completion/cap/Retry cleanup and unchanged shot timing |
 | `tests/characters/test_animation_imports.gd` | Arthur/Haze/Ker frames, order, transparency, loops |
 | `tests/characters/test_arthur_controller.gd` | Existing exploration input/movement/animation lifecycle |
 | `tests/characters/test_demo_assets.gd` | Original ranged frame count, current taser/Scar playback and firing cues |
-| `tests/combat/test_realtime_arena.gd` | Split-territory boundaries, immediate direction interruption/held fallback, physical WASD/Q/C, Space fire, R shuffle, retired X, forward facing and terrain |
+| `tests/combat/test_realtime_arena.gd` | Split-territory boundaries, immediate direction interruption/held fallback, physical WASD/J/K/L, Space/R shuffle, held-Space single activation, retired Q/C/X, forward facing and terrain |
 | `tests/combat/test_spell_deck.gd` | Two slots, right-slot compaction, empty-slot keys, costs, regeneration, manual/automatic shuffle |
 | `tests/combat/test_spell_effects.gd` | Power/burst scaling, shield loss, explicit shuffle artifact timing, targeted strike, healing cap, reset |
 | `tests/combat/test_realtime_encounter.gd` | Locked melee sweep/rain warnings, independent territorial Scar patrol, live shuffle pressure, cardinal splits and terrain damage |
@@ -135,7 +187,7 @@ Run each scene suite with `godot --headless --path . --script res://<path>`:
 | `tests/combat/test_realtime_playthrough.gd` | Full production-default victory, retry, defeat via actual running battle |
 | `tests/world/test_demo_flow.gd` | Preserved dialogue/music/exploration, bottom pipe-separated controls, full-width center/shared edges/baselines, immediate prompts and rendered touch/floor fit |
 | `tests/world/test_ker_opening.gd` | Actual opening uses Ker and the supplied verse minus only the user-removed first-page line; exact approved source, eleven pages, speaker, compact fit and exploration handoff |
-| `tests/world/test_realtime_flow.gd` | Actual village/forest → compact realtime fight, held E, physical Space/pause, focus, 600-HP retry/return/replay |
+| `tests/world/test_realtime_flow.gd` | Actual village/forest → compact realtime fight, held E, physical L/pause, focus, 600-HP retry/return/replay |
 | `tests/world/test_cavepave_world.gd` | Actual-movement five-room round trip, shoreline collision, displacement-only footsteps, Haze/Thrantis biome encounters and pause/return/music, offscreen room isolation, updated Arthur clips and all 300 imported hashes |
 | `tests/world/test_foliage_shaders.gd` | Independent canopy/leaf shader clocks, menu/room/battle pause and resume, shadows and cave isolation; rendered mode additionally verifies moving canopy pixels, exactly stationary trunks and preserved fade alpha |
 | `tests/world/test_dialogue_occlusion.gd` | Both outdoor leaf counts increased to 46; opaque dialogue backing covers the full dock and hides with dialogue; rendered mode compares actual dock pixels with the foreground tree visible versus hidden |

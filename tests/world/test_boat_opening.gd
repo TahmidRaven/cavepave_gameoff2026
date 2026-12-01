@@ -21,7 +21,7 @@ func run() -> void:
 	await frames(2)
 	expect(demo.get_demo_state().zone == &"cave" and demo.get_demo_state().mode == &"dialogue", "The opening context is Lantern Quay, not a remote village conversation")
 	expect(arthur.global_position == spawn.global_position and world.is_walkable(arthur.global_position), "Arthur starts on the authored safe shore marker")
-	expect(world.is_walkable(ker.global_position) and arthur.global_position.distance_to(ker.global_position) <= 200, "Ker stands on safe shore beside Arthur")
+	expect(world.room_at(ker.global_position) == world.get_node("Cave") and not world.is_walkable(ker.global_position) and arthur.global_position.distance_to(ker.global_position) <= 200, "Ker occupies safe shore beside Arthur with a solid foot-level footprint")
 	expect(arthur.global_position.distance_to(boat.global_position) < 350, "The starting conversation is beside the actual boat")
 	expect(not world.has_node("Village/Ker"), "Ker is moved, not duplicated in the village")
 	expect(demo.get_demo_state().music.track.ends_with("cave.ogg"), "The opening uses the shoreline soundtrack")

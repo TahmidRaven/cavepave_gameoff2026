@@ -20,8 +20,8 @@ text = "Scar's cannon is waking up. The marked tiles show where the next shot wi
 script = ExtResource("line")
 speaker = "Field notes"
 page_expressions = null
-text = "WASD moves. Q / C cast spells; hold Space to fire.
-R shuffles. Dodge red tiles; empty decks reload automatically."
+text = "WASD moves. J / K cast spells; hold L to fire.
+Space or R shuffles. Dodge red tiles; empty decks reload automatically."
 
 [sub_resource type="Resource" id="victory"]
 script = ExtResource("line")

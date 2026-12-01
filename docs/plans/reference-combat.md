@@ -1,5 +1,9 @@
 # Reference-based combat replacement
 
+**December 1 control update:** current source uses WASD/arrows movement, J/K spell
+slots, held L weapon fire, Space/R shuffle and Esc menu. This supersedes the older
+key layouts recorded below; exploration controls and older exports are unchanged.
+
 ## Authority and scope
 
 **November 24, 2026 revision:** the user asked for combat closer to ordinary

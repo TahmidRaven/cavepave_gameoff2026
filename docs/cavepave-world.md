@@ -141,6 +141,21 @@ unchanged.
 The older `demo.tscn` fixture retains its historical room-flow encounters and
 static `encounter_position` fallback; it is not the production main scene.
 
+### Character footprints
+
+Ker, Scar, Haze and Thrantis now contain a reusable
+`scenes/characters/character_footprint.tscn` StaticBody2D at ground level. Its
+36×16 rectangle is scaled slightly wider for Scar and the larger Thrantis, not
+stretched over their entire sprites. Arthur's ordinary physics movement stops
+against these feet while walking, running or hopping. The world navigation and
+safe-position checks already collect these authored rectangular shapes, so routes
+avoid occupied character ground while E encounters remain reachable from beside it.
+
+The artwork, ground anchors and authored positions are unchanged. Actor views
+disable the body while hidden, and `blocks_exploration = false` disables it for
+the reused combat view. Older room-flow tests now physically walk around Ker/Scar
+instead of relying on passing through them.
+
 ### Doorway collision edges
 
 The Depths → Village doorway has a one-tile difference in its upper floor edge.
@@ -162,18 +177,21 @@ collision data and the solid boundary above the opening. The local playtest star
 just west of the formerly sticky upper edge, without changing the production spawn.
 The user confirmed that the sticking is gone in that local playtest.
 
-### Cavern puddle death
+### Safe cavern puddles and player contact
 
-In Cavern and Depths, connected purple puddles spanning more than two terrain
-tiles are lethal when Arthur's ground position enters the visible purple pixels.
-Red ground within mixed edge tiles is safe; tile flips/transposition are respected.
-Safe navigation avoids the entire puddle edge so automatic route checks do not
-clip a purple corner. Small one/two-tile puddles retain their safe-ground constraint;
-shoreline water remains solid. A hop does not bypass the hazard.
+Cavern and Depths purple puddles are now shallow, traversable water, including
+small puddles and their formerly nonwalkable purple interiors. They never kill
+Arthur, freeze exploration, teleport him or open Retry. Runtime navigation includes
+the shallow pool tiles, while deep blue shoreline water and solid boundaries
+remain blocked. No authored TileMap data or artwork is repainted.
 
-Death freezes exploration and opens `scenes/ui/puddle_death.tscn`. Retry restores
-the last safe ground position, resets jump/velocity, and waits for held movement,
-run and jump controls to be released. Esc/menu suspension preserves the death state.
+`ContinuousWorld.is_puddle()` tests actual purple pixels, respecting tile flips
+and transposition. Grounded contact sends Arthur's world-space feet position to
+the puddle shader, producing small flattened mauve ripple rings. The contact
+effect eases in/out, follows walking, fades while airborne and returns on landing.
+Only purple water pixels are shaded; dry red rock, alpha and painted pool outlines
+are unchanged. The old death popup scene is retained as an unused historical
+asset, but production no longer instantiates it or enters a puddle-death mode.
 
 Puddles and shoreline have different shaders, not tinted versions of one effect:
 
@@ -181,19 +199,20 @@ Puddles and shoreline have different shaders, not tinted versions of one effect:
   meniscus and sparse, slow circular ripples. A two-world-pixel mask is assembled
   at runtime from the actual edited pool tiles, respecting flips/transposition.
   It samples real neighbouring world cells, avoiding false rims along atlas seams.
+  Player contact adds local ripple rings within roughly 50 world pixels of the feet.
 - `shaders/shoreline_surface.gdshader`: directional travelling wave bands and pale
   sand-edge foam/backwash. No concentric cavern ripples or purple meniscus.
 
 Neither shader displaces geometry, UVs or collision boundaries. Dry sand/red rock
 and alpha remain unchanged. ShaderMaterials live under `resources/cavepave/materials/`;
-each world duplicates its TileSet/materials and drives explicit clocks, so menu,
-death and battle suspension freeze water as well. Original PNG bytes stay intact.
+each world duplicates its TileSet/materials and drives explicit clocks, so menu
+and battle suspension freeze water as well. Original PNG bytes stay intact.
 
 ### November 28 combat animation update
 
 - `tools/import_combat_update.py` copies all 26 delivered PNGs unchanged and records
   their source paths and SHA-256 hashes in `assets/cavepave/combat_update_manifest.json`.
-- Space fires using Arthur's six-frame `taser` clip, anchor `(50, 94)` and cue frame
+- Basic fire (L) uses Arthur's six-frame `taser` clip, anchor `(50, 94)` and cue frame
   3. Projectile spells retain the existing `ranged` pose. Damage, shot cadence,
   projectile collision and spell windup remain independent of sprite playback.
 - `resources/cavepave/frames/combat_effects.tres`: taze on basic-weapon hits,

@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3]
+[gd_scene load_steps=31 format=3]
 
 [ext_resource type="Script" path="res://scripts/combat/arena.gd" id="arena"]
 [ext_resource type="Script" path="res://scripts/combat/arena_board.gd" id="board"]
@@ -27,9 +27,13 @@
 [ext_resource type="Resource" path="res://resources/combat/scar_sweep.tres" id="sweep"]
 [ext_resource type="Resource" path="res://resources/combat/scar_eruption.tres" id="eruption"]
 [ext_resource type="Script" path="res://scripts/audio/battle_audio.gd" id="audio"]
-[ext_resource type="AudioStream" path="res://assets/cavepave/sfx/gunshot.wav" id="gun"]
-[ext_resource type="AudioStream" path="res://assets/cavepave/sfx/damagesound.wav" id="damage"]
-[ext_resource type="AudioStream" path="res://assets/cavepave/sfx/button2.wav" id="cast"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/audio_update/sfx/sfx_gunshot.wav" id="gun"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/audio_update/sfx/sfx_damagesound.wav" id="damage"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/audio_update/ui/ui_button2.wav" id="cast"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/audio_update/sfx/sfx_hitsound.wav" id="hit"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/audio_update/sfx/sfx_sword.wav" id="sword"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/audio_update/sfx/sfx_explode.wav" id="explosion"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/audio_update/sfx/sfx_fallingblocks.wav" id="collapse"]
 
 [node name="Arena" type="Control"]
 layout_mode = 3
@@ -82,6 +86,7 @@ team = 1
 spawn_cell = Vector2i(6, 2)
 
 [node name="View" parent="Fighters/Scar" instance=ExtResource("scar_view")]
+blocks_exploration = false
 
 [node name="MoveClock" type="Timer" parent="."]
 process_callback = 0
@@ -119,12 +124,28 @@ script = ExtResource("audio")
 
 [node name="Weapon" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("gun")
-volume_db = -18.0
+volume_db = -3.0
 
 [node name="Damage" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("damage")
-volume_db = -12.0
+volume_db = 0.0
 
 [node name="Cast" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("cast")
-volume_db = -14.0
+volume_db = -3.0
+
+[node name="Hit" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("hit")
+volume_db = -3.0
+
+[node name="Sword" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("sword")
+volume_db = 0.0
+
+[node name="Explosion" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("explosion")
+volume_db = 0.0
+
+[node name="Collapse" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("collapse")
+volume_db = 3.0

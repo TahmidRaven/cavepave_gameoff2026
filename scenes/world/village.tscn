@@ -7,8 +7,8 @@
 [ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/leaf_effects/leaf_two_shadow.png" id="shadow_two"]
 
 [ext_resource type="Script" path="res://scripts/environments/exploration_room.gd" id="1_f4xul"]
-[ext_resource type="AudioStream" path="res://assets/cavepave/music/firstbiome.ogg" id="2_wix6n"]
-[ext_resource type="AudioStream" path="res://assets/cavepave/sfx/ambient_biome1.ogg" id="3_wgypd"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/audio_update/music/firstbiome.ogg" id="2_wix6n"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/audio_update/ambient/ambient_forest.ogg" id="3_wgypd"]
 [ext_resource type="Script" path="res://scripts/environments/world_exit.gd" id="4_c7uv7"]
 [ext_resource type="TileSet" path="res://resources/cavepave/tiles/village.tres" id="5_rkhpp"]
 [ext_resource type="Script" path="res://scripts/environments/ambient_particles.gd" id="6_kveux"]

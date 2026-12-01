@@ -34,14 +34,14 @@ func run() -> void:
 	world.process_mode = Node.PROCESS_MODE_DISABLED
 	time = world._surface_time
 	await frames(8)
-	expect(world._surface_time == time, "Death and combat exploration suspension freeze water")
+	expect(world._surface_time == time, "Combat exploration suspension freezes water")
 	demo.queue_free()
 	second.queue_free()
 	await process_frame
 	if DisplayServer.get_name() != "headless":
 		await rendered_masks()
 	if not failed:
-		print("PASS: Production water materials, independent clocks and menu/death/battle freeze; GPU mode checks animated water, unchanged sand/rock/alpha and native pixel edges.")
+		print("PASS: Production water materials, independent clocks and menu/battle freeze; GPU mode checks animated water, player contact, unchanged sand/rock/alpha and native pixel edges.")
 	quit(1 if failed else 0)
 
 func rendered_masks() -> void:
@@ -97,6 +97,27 @@ func rendered_masks() -> void:
 		expect(damaged_alpha == 0, "Terrain alpha and boundaries stay unchanged: " + kind)
 		if kind == "puddle":
 			expect(treated_puddle_edges > 200, "The puddle shader specifically softens/tints its inner rim, not only the middle")
+			sprite.material.set_shader_parameter("player_position", Vector2(20, 220))
+			sprite.material.set_shader_parameter("player_contact", 1.0)
+			await RenderingServer.frame_post_draw
+			var contact := viewport.get_texture().get_image()
+			var contact_pixels := 0
+			var contact_dry := 0
+			var contact_far := 0
+			for y in range(250):
+				for x in range(500):
+					if contact.get_pixel(x, y) == after.get_pixel(x, y):
+						continue
+					contact_pixels += 1
+					var original := source.get_pixel(x, y)
+					if not (original.b > original.r * 1.3 and original.b > original.g * 1.3 and original.b > 20.0 / 255.0) or contact.get_pixel(x, y).a != after.get_pixel(x, y).a:
+						contact_dry += 1
+					if Vector2(x, y).distance_to(Vector2(20, 220)) > 52.0:
+						contact_far += 1
+			expect(contact_pixels > 50 and contact_dry == 0 and contact_far == 0, "GPU player-contact ripples change only nearby purple water, never dry ground/alpha")
+			sprite.material.set_shader_parameter("player_contact", 0.0)
+			await RenderingServer.frame_post_draw
+			expect(viewport.get_texture().get_image().get_data() == after.get_data(), "Removing player contact restores the original surface shader exactly")
 		if not OS.get_cmdline_user_args().is_empty():
 			var folder := OS.get_cmdline_user_args()[0]
 			DirAccess.make_dir_recursive_absolute(folder)

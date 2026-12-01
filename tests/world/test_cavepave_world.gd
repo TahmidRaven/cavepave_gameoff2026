@@ -18,9 +18,15 @@ func run() -> void:
 	expect(footsteps == 0, "Dialogue and idle input do not trigger footsteps")
 	finish_dialogue()
 	await capture("01-village")
+	# Ker is now solid: use the open ground below his feet, not his body.
+	await walk_to(Vector2(160, 790))
+	await walk_to(Vector2(440, 790))
 	await walk_to(Vector2(1080, 710))
 	expect(footsteps > 0, "Actual displacement triggers supplied footsteps")
 	expect(demo.interact() and demo.get_demo_state().zone == &"forest", "Walk into the forest through its native exit")
+	# The old straight line crossed Scar; keep the round trip physically valid.
+	await walk_to(Vector2(860, 790))
+	await walk_to(Vector2(1080, 790))
 	await walk_to(Vector2(1450, 710))
 	await capture("02-forest")
 	await walk_to(Vector2(1450, 430))
@@ -63,6 +69,8 @@ func run() -> void:
 	await walk_to(Vector2(680, 800))
 	expect(demo.interact() and demo.get_demo_state().zone == &"forest", "Quay returns to the grove")
 	await walk_to(Vector2(1450, 710))
+	await walk_to(Vector2(1450, 790))
+	await walk_to(Vector2(860, 790))
 	await walk_to(Vector2(170, 710))
 	expect(demo.interact() and demo.get_demo_state().zone == &"village", "The whole expedition returns to the village")
 	# Inactive rooms must not collide, animate, or play ambience offscreen.

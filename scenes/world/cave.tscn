@@ -1,7 +1,7 @@
 [gd_scene format=4]
 
 [ext_resource type="Script" path="res://scripts/environments/exploration_room.gd" id="1_0u5wu"]
-[ext_resource type="AudioStream" path="res://assets/cavepave/music/cave.ogg" id="2_b4ou3"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/audio_update/music/cave.ogg" id="2_b4ou3"]
 [ext_resource type="Script" path="res://scripts/environments/world_exit.gd" id="3_j1bsl"]
 [ext_resource type="TileSet" path="res://resources/cavepave/tiles/cave.tres" id="4_n0eid"]
 [ext_resource type="Script" path="res://scripts/environments/ambient_particles.gd" id="5_am733"]

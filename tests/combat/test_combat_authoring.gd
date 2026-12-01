@@ -69,7 +69,7 @@ func _run() -> void:
 	expect(battle.find_child("LeftDescription", true, false) == null and battle.find_child("RightDescription", true, false) == null,
 		"Loaded cards show concise names/costs, not paragraphs under each card")
 	var controls: Label = battle.get_node("Footer/Column/Controls")
-	expect(controls.text.contains("Space") and controls.text.contains("R") and not controls.text.contains("X"),
+	expect(controls.text == "WASD move | J / K cast | L fire | Space / R shuffle | Esc menu",
 		"The compact control reminder uses the new shoot/shuffle keys")
 	expect(controls.text.count("|") == 4, "Pipes separate all five fight-control groups")
 	root.add_child(battle)
@@ -84,6 +84,8 @@ func _run() -> void:
 		"The authored mana meter reflects the current pool without a permanent reload meter")
 	expect(battle.get_node("Threat").text == "REAPING ARC", "Attack text is only a short warning name")
 	var spell: Label = battle.find_child("LeftSpell", true, false)
+	expect(spell.text.begins_with("J  /") and battle.find_child("RightSpell", true, false).text.begins_with("K  /"),
+		"The actual loaded spell cards show J and K")
 	expect(not spell.tooltip_text.is_empty() and not spell.text.contains("MANA"),
 		"Spell details remain available on hover instead of permanent descriptive text")
 	await process_frame
@@ -104,6 +106,8 @@ func _run() -> void:
 	await process_frame
 	expect(reload_bar.visible and reload_bar.value > 0 and reload_bar.value < 1,
 		"Manual shuffle displays actual reload progress while combat keeps running")
+	expect(spell.text == "J  /  RELOADING" and battle.find_child("RightSpell", true, false).text == "K  /  RELOADING",
+		"Reloading spell cards retain the new J/K key labels")
 	battle.get_node("Arena/Fighters/Arthur").stats = null
 	expect(battle.start_battle() == false, "The battle screen propagates an invalid encounter rather than pretending to run")
 	expect(battle.get_node("Menu").visible and battle.get_node("Menu/Panel/Column/MenuDescription").text.contains("Arthur"),

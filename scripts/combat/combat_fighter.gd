@@ -41,7 +41,7 @@ func shoot(interval: float) -> void:
 
 func cast_spell(effect: SpellCard.Effect) -> void:
 	if effect in [SpellCard.Effect.BOLT, SpellCard.Effect.BURST]:
-		# Spell projectiles retain the gun pose; Space uses the new taser pose.
+		# Spell projectiles retain the gun pose; basic fire uses the taser pose.
 		if _cast_pose_remaining <= 0:
 			_play_timed(&"ranged" if team == 0 else _view.firing_clip, stats.fire_interval)
 	elif effect == SpellCard.Effect.SLASH:

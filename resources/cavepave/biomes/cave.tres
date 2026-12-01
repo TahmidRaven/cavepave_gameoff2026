@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/cavern.tscn" id="1_lmt0r"]
 [ext_resource type="Texture2D" path="res://resources/combat/presentation/cracked_floor.tres" id="2_7ox75"]
 [ext_resource type="Texture2D" path="res://assets/cavepave/tiles_and_props/current_tile_sets/beach_set/pixil_frame_1.png" id="3_ksi4p"]
-[ext_resource type="AudioStream" path="res://assets/cavepave/music/raze.ogg" id="4_gol7k"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/audio_update/music/raze.ogg" id="4_gol7k"]
 [ext_resource type="Script" path="res://scripts/combat/battle_biome.gd" id="5_fuq2b"]
 
 [resource]

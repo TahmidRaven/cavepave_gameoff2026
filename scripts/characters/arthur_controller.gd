@@ -2,7 +2,6 @@ extends CharacterBody2D
 
 signal state_changed(previous_state: int, current_state: int)
 signal footstep
-signal puddle_entered(safe_position: Vector2)
 
 enum State { IDLE, WALK, RUN, JUMP }
 
@@ -24,6 +23,12 @@ var jump_velocity := 0.0
 var _step_distance := 0.0
 var _footsteps: AudioStreamPlayer
 var movement_world: ContinuousWorld
+const FOOTSTEPS := {
+	&"default": preload("res://assets/cavepave/audio_update/sfx/sfx_footstep.wav"),
+	&"forest": preload("res://assets/cavepave/audio_update/sfx/sfx_grassfootstep.wav"),
+	&"shore": preload("res://assets/cavepave/audio_update/sfx/sfx_sandfootstep.wav"),
+	&"cave": preload("res://assets/cavepave/audio_update/sfx/sfx_cavefootstep.wav"),
+}
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var ground_shadow: Polygon2D = $GroundShadow
@@ -31,10 +36,14 @@ var movement_world: ContinuousWorld
 
 func _ready() -> void:
 	_footsteps = AudioStreamPlayer.new()
-	_footsteps.stream = preload("res://assets/cavepave/sfx/footstep_oneshot.wav")
-	_footsteps.volume_db = -15
+	_footsteps.name = "Footsteps"
+	_footsteps.stream = FOOTSTEPS[&"default"]
+	_footsteps.volume_db = -3.0
 	add_child(_footsteps)
 	update_visuals()
+
+func set_footstep_biome(biome: StringName) -> void:
+	_footsteps.stream = FOOTSTEPS.get(biome, FOOTSTEPS[&"default"])
 
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -47,16 +56,15 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	clamp_to_movement_bounds()
 	if movement_world != null:
-		if movement_world.is_lethal_puddle(global_position):
-			velocity = Vector2.ZERO
-			set_physics_process(false)
-			puddle_entered.emit(before)
-			return
 		global_position = movement_world.constrain_position(global_position, before)
 	if not is_airborne:
 		_step_distance += global_position.distance_to(before)
 		if _step_distance >= 48:
 			_step_distance = 0
+			if movement_world != null:
+				var room := movement_world.room_at(global_position)
+				if room != null:
+					set_footstep_biome(room.biome)
 			_footsteps.pitch_scale = 1.08 if running else 1.0
 			_footsteps.play()
 			footstep.emit()

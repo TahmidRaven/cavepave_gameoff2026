@@ -177,7 +177,7 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 1
-text = "Q  /  LEFT SPELL"
+text = "J  /  LEFT SPELL"
 
 [node name="RightCard" type="PanelContainer" parent="Footer/Column/Hand"]
 custom_minimum_size = Vector2(0, 48)
@@ -193,7 +193,7 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 1
-text = "C  /  RIGHT SPELL"
+text = "K  /  RIGHT SPELL"
 
 [node name="ManaBar" type="ProgressBar" parent="Footer/Column"]
 unique_name_in_owner = true
@@ -219,7 +219,7 @@ show_percentage = false
 
 [node name="Controls" type="Label" parent="Footer/Column"]
 layout_mode = 2
-text = "WASD move | Q / C cast | Space fire | R shuffle | Esc menu"
+text = "WASD move | J / K cast | L fire | Space / R shuffle | Esc menu"
 horizontal_alignment = 1
 
 [node name="Menu" type="CenterContainer" parent="."]

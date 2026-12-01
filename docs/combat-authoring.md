@@ -68,7 +68,7 @@ Escape during full-game play opens the same menu with Resume instead of Play.
 The shell calls the game's public `set_menu_suspended()` contract to freeze the
 entire subtree, its dialogue/typewriter and current track. Resume restores the
 same game instance/track, with release gating for held controls (including the
-shared Space jump/fire key); menu and game mute choices stay synchronized.
+shared Space jump/shuffle key); menu and game mute choices stay synchronized.
 Direct F6 on the demo/battle scenes still bypasses the menu for authoring.
 The full-game wrapper consumes Escape before the standalone battle pause handler;
 direct F6 retains that handler. Game-scene substitutions must provide
@@ -83,8 +83,10 @@ Card labels, stats and pause/results are actual Controls in
 Cards show key/name/cost; spell descriptions are hover tooltips. The coaching
 panel/timer and its skip flow are removed. Warning names are short; there is no
 idle slogan or deck counter. Shield/power only appear while active, and reload
-status only while shuffling. One compact controls line names Space fire and R
-shuffle, with `|` separators between control groups. Exploration Space/E remain unchanged.
+status only while shuffling. Combat uses WASD/arrows to move, J/K for the two
+spell slots, held L for basic fire, Space or R to shuffle, and Esc for the menu.
+The spell cards show J/K and one compact controls line uses `|` separators between
+control groups. Exploration Space/E remain unchanged.
 The blue meter under the hand shows actual mana; the gold reload meter only
 appears during shuffle. Loaded targeted strikes show gold crosshairs on the board.
 Blue/red tile borders and a center divider distinguish movement territories;

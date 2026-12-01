@@ -27,7 +27,7 @@ func run() -> void:
 		expect(actor.position == item[2] and actor.scene_file_path == "res://scenes/characters/" + item[1].to_lower() + ".tscn", "The marked " + item[1] + " is an authored character-scene instance")
 		expect(world.find_children(item[1], "Node2D", true, false).size() == 1, "Exactly one world " + item[1] + " exists")
 		expect(room.encounter_id == StringName(item[1].to_lower()) and room.get_encounter_actor() == actor, "The area binds its encounter to the editable " + item[1] + " node")
-		expect(world.is_walkable(actor.global_position), item[1] + " stands on safe ground in the marked room")
+		expect(world.room_at(actor.global_position) == room and not world.is_walkable(actor.global_position), item[1] + " occupies real floor with a solid foot-level footprint")
 		var standalone: Node2D = load(room.scene_file_path).instantiate()
 		expect(standalone.has_node(item[1]) and standalone.get_node(item[1]).owner == standalone, item[1] + " exists when its area scene is opened independently of the game controller")
 		standalone.free()

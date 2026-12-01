@@ -2,7 +2,7 @@ shader_type canvas_item;
 render_mode unshaded;
 
 // Still cavern pools: a soft inner meniscus and occasional slow circular rings.
-// Only existing purple pixels change; the lethal boundary stays exactly put.
+// Only existing purple pixels change; painted boundaries stay exactly put.
 uniform float animation_time = 0.0;
 uniform float edge_strength : hint_range(0.0, 1.0) = 0.65;
 uniform float ripple_strength : hint_range(0.0, 1.0) = 0.32;
@@ -12,6 +12,8 @@ uniform sampler2D puddle_mask : filter_linear, repeat_disable;
 uniform vec2 mask_origin = vec2(0.0);
 uniform vec2 mask_extent = vec2(1.0);
 uniform bool use_world_mask = false;
+uniform vec2 player_position = vec2(0.0);
+uniform float player_contact : hint_range(0.0, 1.0) = 0.0;
 varying vec2 world_position;
 varying vec4 tile_tint;
 
@@ -73,6 +75,18 @@ void fragment() {
 		float distance = length(p - center);
 		float ring = (1.0 - smoothstep(0.8, 2.0, abs(distance - age))) * (1.0 - age / 110.0);
 		surface += vec3(0.13, 0.065, 0.18) * ring * ripple_strength * (1.0 - shoulder * 0.7);
+		// Shallow water reacts at Arthur's feet, never over dry rock or his art.
+		// Pixel-quantized, flattened rings read as a small ground-plane wake.
+		vec2 contact_offset = (p - player_position) * vec2(1.0, 1.65);
+		float contact_distance = length(contact_offset);
+		float wake = 0.0;
+		for (int i = 0; i < 2; i++) {
+			float radius = mod(animation_time * 32.0 + float(i) * 23.0, 46.0);
+			wake += (1.0 - smoothstep(1.0, 3.0, abs(contact_distance - radius)))
+				* (1.0 - radius / 46.0);
+		}
+		float foot_ring = (1.0 - smoothstep(1.0, 3.0, abs(contact_distance - 10.0))) * 0.3;
+		surface += vec3(0.3, 0.17, 0.4) * (wake + foot_ring) * player_contact;
 	}
 	COLOR = vec4(surface, original.a) * tile_tint;
 }

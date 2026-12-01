@@ -4,6 +4,8 @@ signal finished(outcome: StringName)
 signal weapon_fired
 signal spell_fired(effect: int)
 signal fighter_hit(team: int)
+signal bomb_exploded
+signal tile_collapsed
 
 const HELD_ACTIONS: Array[StringName] = [&"combat_left", &"combat_right", &"combat_up", &"combat_down", &"combat_fire", &"cast_left", &"cast_right", &"combat_shuffle"]
 
@@ -233,6 +235,7 @@ func _physics_process(delta: float) -> void:
 	for shot in _pending_shots.duplicate():
 		shot.remaining -= delta
 		if shot.remaining <= 0:
+			weapon_fired.emit()
 			_launch(_player, _player.cell, _player.facing, shot.damage, shot.speed, shot.color)
 			_pending_shots.erase(shot)
 	if _pressed(&"combat_fire") and _fire_clock.is_stopped():
@@ -299,6 +302,7 @@ func _fire_pattern(step: Dictionary, pattern: AttackPattern) -> void:
 		_fields.place(step.field_kind, _typed_cells(step.cells), _enemy.team, pattern.damage,
 			0.0, 0.3, Color("ff8a76"), step.origin, step.facing)
 	elif step.has("shots"):
+		weapon_fired.emit()
 		var push: Vector2i = step.get("push", Vector2i.ZERO)
 		var axis := Vector2i(signi(push.x), signi(push.y))
 		for index in range(absi(push.x) + absi(push.y)):
@@ -364,6 +368,7 @@ func _damage(fighter: Node2D, amount: int, impact_clip: StringName = &"") -> voi
 		else:
 			_effects.artist(impact_clip, _board.fighter_center(fighter.cell) - Vector2(0, 40))
 	if fighter is CombatBomb and fighter.hp == 0:
+		bomb_exploded.emit()
 		_effects.explode(_board.cell_center(Vector2(fighter.cell)) - Vector2(0, _board.cell_size().y * 0.2))
 		for axis in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
 			_launch_vector(-1, Vector2(fighter.cell), axis, fighter.damage, fighter.projectile_speed, Color("f5c875"))
@@ -377,6 +382,7 @@ func _bomb_at(cell: Vector2i) -> CombatBomb:
 
 func _leave_tile(cell: Vector2i) -> void:
 	if _cracked.has(cell):
+		tile_collapsed.emit()
 		_cracked.erase(cell)
 		_broken[cell] = layout.repair_seconds
 		_effects.spark(_board.cell_center(Vector2(cell)) - Vector2(0, _board.cell_size().y * 0.2), Color("c0b4a3"), 3.0)

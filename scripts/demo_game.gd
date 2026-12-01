@@ -34,8 +34,6 @@ var _resume_input_frame := -1
 var _rooms: Dictionary = {}
 var _room: ExplorationRoom
 var _opponent: StringName = &"scar"
-var _puddle_death: Control
-var _puddle_respawn := Vector2.ZERO
 var _dialogue_focus: Node2D
 
 func _ready() -> void:
@@ -49,11 +47,6 @@ func _ready() -> void:
 	_dialogue.finished.connect(_on_dialogue_finished)
 	_dialogue.line_presented.connect(_on_dialogue_line_presented)
 	_battle.return_requested.connect(_on_battle_return)
-	if connected_world:
-		_puddle_death = preload("res://scenes/ui/puddle_death.tscn").instantiate()
-		$UI.add_child(_puddle_death)
-		_puddle_death.get_node("Center/Panel/Margin/Rows/Retry").pressed.connect(retry_puddle)
-		_arthur.puddle_entered.connect(_on_puddle_entered)
 	_set_zone(opening_zone, get_node(opening_spawn_path).global_position)
 	var ker: Node2D = get_node(opening_actor_path)
 	ker.face_left(ker.global_position.x > _arthur.global_position.x)
@@ -85,13 +78,15 @@ func set_menu_suspended(value: bool) -> void:
 	_ambience.stream_paused = value
 	for player in find_children("*", "AudioStreamPlayer", true, false):
 		player.stream_paused = value
+	# Outdoor ambience stays silent when resuming a battle through the main menu.
+	_ambience.stream_paused = value or _mode == &"battle"
 	$Exploration.visible = not value
 	$UI.visible = not value
 
 func set_music_muted(muted: bool) -> void:
 	_music_muted = muted
 	_music.volume_db = -80.0 if muted else -12.0
-	_ambience.volume_db = -80.0 if muted else -22.0
+	_ambience.volume_db = -80.0 if muted else -6.0
 
 func _play_music(path: String) -> void:
 	if _music_track == path:
@@ -137,36 +132,6 @@ func interact() -> bool:
 
 func retry_battle() -> bool:
 	return _battle.retry_encounter() if _mode == &"battle" and not _menu_suspended else false
-
-func _on_puddle_entered(safe_position: Vector2) -> void:
-	if _mode != &"exploration":
-		return
-	_puddle_respawn = _world.constrain_position(safe_position, safe_position)
-	_mode = &"puddle_death"
-	_arthur.velocity = Vector2.ZERO
-	_arthur.set_physics_process(false)
-	$Exploration.process_mode = Node.PROCESS_MODE_DISABLED
-	_puddle_death.show()
-	_puddle_death.get_node("Center/Panel/Margin/Rows/Retry").grab_focus()
-	_update_prompt()
-
-func retry_puddle() -> bool:
-	if _mode != &"puddle_death" or _menu_suspended:
-		return false
-	_puddle_death.hide()
-	_arthur.global_position = _puddle_respawn
-	_arthur.jump_height = 0.0
-	_arthur.jump_velocity = 0.0
-	_arthur.is_airborne = false
-	_arthur.velocity = Vector2.ZERO
-	_arthur.update_state(false)
-	_arthur.update_visuals()
-	$Exploration.process_mode = Node.PROCESS_MODE_INHERIT
-	_mode = &"exploration"
-	# Reuse the menu's release gate so held movement cannot cause an instant death.
-	_menu_suspended = true
-	set_menu_suspended(false)
-	return true
 
 func return_from_battle() -> bool:
 	return _battle.request_return() if _mode == &"battle" and not _menu_suspended else false
@@ -226,6 +191,7 @@ func _set_zone(zone: StringName, position_in_zone: Vector2) -> void:
 	_update_prompt()
 
 func _apply_room_audio() -> void:
+	_arthur.set_footstep_biome(_room.biome)
 	_play_music(_room.music.resource_path)
 	var ambience_path := _room.ambience.resource_path if _room.ambience != null else ""
 	if _ambience_track == ambience_path:
@@ -247,7 +213,7 @@ func _on_dialogue_finished() -> void:
 	if _mode == &"battle":
 		$Exploration.process_mode = Node.PROCESS_MODE_DISABLED
 		_battle.set_biome(load("res://resources/cavepave/biomes/" + str(_room.biome) + ".tres"))
-		_play_music(_battle.biome.music.resource_path)
+		_play_music(_battle.encounter_music(_opponent).resource_path)
 		_ambience.stream_paused = true
 		_battle.show()
 		_battle.start_battle(_opponent)
@@ -285,6 +251,7 @@ func _physics_process(delta: float) -> void:
 			_zone = StringName(_room.name.to_lower())
 			_apply_room_audio()
 	if connected_world:
+		_world.update_puddle_contact(_arthur.global_position, not _arthur.is_airborne)
 		_update_connected_camera(delta)
 
 func _on_dialogue_line_presented(line: DialogueLine) -> void:
@@ -303,7 +270,7 @@ func _on_dialogue_line_presented(line: DialogueLine) -> void:
 		_dialogue_focus = null
 
 func _update_connected_camera(delta := 0.0) -> void:
-	if _mode in [&"battle", &"puddle_death"]:
+	if _mode == &"battle":
 		return
 	# All seven areas share one frame. Per-area limits can clamp the rendered
 	# centre instantly, bypassing smoothing before Arthur even crosses a join.

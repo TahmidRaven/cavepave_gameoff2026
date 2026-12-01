@@ -22,13 +22,30 @@ func _run() -> void:
 	var credits: Button = screen.find_child("CreditsButton", true, false)
 	var back: Button = screen.find_child("BackButton", true, false)
 	expect(play.has_focus(), "Keyboard focus begins on Play")
+	expect(play.get_theme_stylebox("focus") is StyleBoxEmpty, "Focused START has no rectangular outline")
+	var artwork: TextureRect = play.get_node("StartArtwork")
+	var hitbox := play.get_global_rect()
+	var smallest := 2.0
+	var largest := 0.0
+	for frame in range(150):
+		await process_frame
+		smallest = minf(smallest, artwork.scale.x)
+		largest = maxf(largest, artwork.scale.x)
+		expect(artwork.scale.x >= 0.9 - 0.00001 and artwork.scale.x <= 1.1 + 0.00001 and artwork.scale.x == artwork.scale.y, "START breathes uniformly within 0.9x–1.1x")
+		expect(play.get_global_rect() == hitbox and (artwork.get_global_transform() * (artwork.size * 0.5)).is_equal_approx(hitbox.get_center()), "Breathing stays centered without moving or resizing the click target")
+	expect(smallest < 0.901 and largest > 1.099, "The live animation reaches both breathing extremes")
+	expect(artwork.mouse_filter == Control.MOUSE_FILTER_IGNORE, "START artwork never intercepts the button's mouse input")
 	var music: AudioStreamPlayer = screen.get_node("Music")
 	var original_stream := music.stream
 	expect(music.playing and music.stream is AudioStreamOggVorbis and music.stream.loop,
-		"The main screen loops the November 26 title-music derivative")
+		"The main screen loops the updated title-music derivative")
 	await capture("01-main-screen")
 	await click(credits)
 	expect(screen.get_menu_state().view == &"credits" and back.has_focus(), "Pointer input opens Credits and focuses Back")
+	var hidden_scale := artwork.scale
+	for frame in range(12):
+		await process_frame
+	expect(artwork.scale == hidden_scale, "Hidden START artwork does not animate behind Credits")
 	expect(music.playing and music.stream == original_stream, "Credits does not duplicate or restart the title track")
 	var body: RichTextLabel = screen.find_child("CreditsBody", true, false)
 	var text := body.get_parsed_text()
@@ -70,6 +87,7 @@ func _run() -> void:
 	await layout()
 	expect(screen.get_menu_state().view == &"game" and screen.get_node("Game").get_child_count() == 1,
 		"Keyboard Play starts exactly one actual game instance")
+	expect(not screen.is_processing(), "The title breathing animation stops once gameplay starts")
 	if screen.get_node("Game").get_child_count() != 1:
 		screen.queue_free()
 		await process_frame
@@ -109,7 +127,7 @@ func _run() -> void:
 	var closing = load(MAIN).instantiate()
 	root.add_child(closing)
 	await layout()
-	print("PASS: Authored main screen, actual credits/back/music/mute, Play into Ker and native Quit.")
+	print("PASS: Centered 0.9x–1.1x START breathing with fixed hitbox; actual credits/back/music/mute, Play into Ker and native Quit.")
 	create_timer(1.0).timeout.connect(func():
 		push_error("FAIL: Native Quit did not close the game")
 		quit(1))

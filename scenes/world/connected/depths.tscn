@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://hmhwk14hh4rt" path="res://assets/tiles/terrain/bottomless pit corner 1.png" id="17_51251"]
 [ext_resource type="Texture2D" uid="uid://yadditgmg0ku" path="res://assets/tiles/terrain/bottomless pit corner 2.png" id="18_wy5al"]
 [ext_resource type="Texture2D" uid="uid://qj2t13pe3jws" path="res://assets/tiles/terrain/bottomless pit 2.png" id="19_kc586"]
-[ext_resource type="AudioStream" uid="uid://w03tc6oe7jyj" path="res://assets/cavepave/music/cave.ogg" id="music"]
+[ext_resource type="AudioStream" path="res://assets/cavepave/audio_update/music/cave.ogg" id="music"]
 [ext_resource type="Script" uid="uid://yff2yli5da6b" path="res://scripts/environments/ambient_particles.gd" id="particles"]
 [ext_resource type="Script" uid="uid://dhrgp1oqb3qv5" path="res://scripts/environments/exploration_room.gd" id="room"]
 [ext_resource type="TileSet" uid="uid://br0amwplydxox" path="res://resources/cavepave/tiles/connected.tres" id="tiles"]

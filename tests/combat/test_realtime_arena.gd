@@ -6,6 +6,18 @@ func _initialize() -> void:
 	_run.call_deferred()
 
 func _run() -> void:
+	var bindings := {
+		&"combat_left": [KEY_A, KEY_LEFT], &"combat_right": [KEY_D, KEY_RIGHT],
+		&"combat_up": [KEY_W, KEY_UP], &"combat_down": [KEY_S, KEY_DOWN],
+		&"cast_left": [KEY_J], &"cast_right": [KEY_K], &"combat_fire": [KEY_L],
+		&"combat_shuffle": [KEY_SPACE, KEY_R], &"combat_pause": [KEY_ESCAPE],
+	}
+	for action in bindings:
+		var keys := []
+		for event in InputMap.action_get_events(action):
+			if event is InputEventKey:
+				keys.append(event.physical_keycode)
+		expect(keys == bindings[action], "The authored physical combat keys match " + str(action))
 	var arena = load("res://scenes/combat/arena.tscn").instantiate()
 	arena.patterns.clear()
 	arena.get_node("Fighters/Arthur").spawn_cell = Vector2i(1, 0)
@@ -49,18 +61,27 @@ func _run() -> void:
 	expect(arena.get_state().arthur == Vector2i(2, 1), "Physical S moves down")
 	await tap_key(KEY_A)
 	expect(arena.get_state().arthur == Vector2i(1, 1), "Physical A moves left")
-	await tap_key(KEY_Q)
-	await tap_key(KEY_C)
+	var left_spell: StringName = arena.get_state().deck.hand[0].id
+	await tap_key(KEY_J)
+	expect(arena.get_state().deck.cast_counts.get(left_spell, 0) == 1, "Physical J casts the actual left-hand card")
+	var right_spell: StringName = arena.get_state().deck.hand[1].id
+	await tap_key(KEY_K)
+	expect(arena.get_state().deck.cast_counts.get(right_spell, 0) == 1, "Physical K casts the actual right-hand card")
 	expect(arena.get_state().deck.casts == 2 and arena.get_state().arthur == Vector2i(1, 1),
-		"Physical Q and C cast the two loaded spells without moving Arthur")
+		"Physical J and K cast the two loaded spells without moving Arthur")
 	arena.get_node("Fighters/Arthur").spawn_cell = Vector2i(1, 2)
 	arena.start()
-	await tap_key(KEY_X)
-	expect(arena.get_state().projectiles.is_empty() and arena.get_state().scar_hp == 800,
-		"The old X binding no longer fires")
-	await tap_key(KEY_SPACE, 30)
+	for retired in [KEY_X, KEY_Q, KEY_C]:
+		await tap_key(retired)
+	expect(arena.get_state().projectiles.is_empty() and arena.get_state().scar_hp == 800 and arena.get_state().deck.casts == 0 and arena.get_state().deck.shuffles == 0,
+		"Retired Q/C/X bindings do not cast, fire or shuffle")
+	await tap_key(KEY_L, 30)
 	expect(arena.get_state().scar_hp < 800 and arena.get_state().deck.shuffles == 0 and arena.get_state().deck.casts == 0,
-		"Holding physical Space fires repeatedly without shuffling or casting")
+		"Holding physical L fires repeatedly without shuffling or casting")
+	arena.start()
+	await tap_key(KEY_SPACE, 180)
+	expect(arena.get_state().deck.shuffles == 1 and arena.get_state().weapon_shots == 0 and arena.get_state().deck.casts == 0,
+		"Physical Space shuffles exactly once even when held past reload, without firing or casting")
 	arena.start()
 	await tap_key(KEY_R)
 	expect(arena.get_state().deck.shuffles == 1 and arena.get_state().projectiles.is_empty(),
@@ -100,7 +121,7 @@ func _run() -> void:
 	arena.queue_free()
 	await process_frame
 	if not failed:
-		print("PASS: Split territories, responsive cardinal input, fixed forward aim and terrain.")
+		print("PASS: Split territories, physical WASD/J/K/L and Space/R, retired keys, responsive cardinal input, fixed forward aim and terrain.")
 	quit(1 if failed else 0)
 
 func frames(count: int) -> void:

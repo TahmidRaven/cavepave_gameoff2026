@@ -137,8 +137,8 @@ def main() -> None:
     # Exercise the actual exported resources/bytecode, not a second source launch.
     packed_checks = []
     for relative in ("world/test_main_screen", "world/test_dialogue_occlusion", "world/test_foliage_shaders",
-                     "world/test_village_house_bounds", "world/test_connected_world", "world/test_maze_camera", "world/test_puddle_death", "world/test_water_shaders",
-                     "world/test_boat_opening", "world/test_camera_transitions", "world/test_depths_village_join", "world/test_haze_placement", "world/test_marked_enemy_placements", "world/test_menu_resume",
+                     "world/test_village_house_bounds", "world/test_connected_world", "world/test_maze_camera", "world/test_puddle_interaction", "world/test_water_shaders",
+                     "world/test_boat_opening", "world/test_camera_transitions", "world/test_depths_village_join", "world/test_haze_placement", "world/test_marked_enemy_placements", "world/test_character_boundaries", "world/test_menu_resume",
                      "combat/test_artist_combat_update"):
         name = Path(relative).name
         script = stage / "tests" / (relative + ".gd")
@@ -173,9 +173,9 @@ def main() -> None:
         "Exposed doorway collision corners are beveled so Arthur does not catch\n"
         "at the Depths/Village join. The proposed visual framing is not applied.\n"
         "Movement: WASD/arrows. Exploration: Shift run, Space hop.\n"
-        "Combat: Q/C spells, Space weapon, R shuffle. Esc menu; M music mute.\n\n"
+        "Combat: J/K spells, L weapon, Space/R shuffle. Esc menu; M music mute.\n\n"
         "Updated Arthur taser and artist combat effects are included.\n"
-        "Entering large cavern/depths puddles is lethal; Retry restores safe ground.\n"
+        "Cavern/depths puddles are safe; walking through them creates shader ripples.\n"
         "Haze/Thrantis use the existing encounter mechanics; unique boss AI, shops\n"
         "and save-to-disk progression are not implemented in this prototype.\n"
         + ("\nKnown PR #3 baseline failures are recorded in the build manifest, not reported\n"

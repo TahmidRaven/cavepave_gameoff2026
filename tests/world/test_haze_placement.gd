@@ -24,7 +24,7 @@ func run() -> void:
 		var room: ExplorationRoom = world.get_node(area)
 		expect(room.encounter_id.is_empty() and not room.has_node("Challenger") and not room.has_node("Encounter"), "No invisible trigger or duplicate Haze remains in " + area)
 	expect(field.get_encounter_actor() == haze and field.encounter_world_position() == haze.global_position, "Haze's authored node controls both the artwork and interaction position")
-	expect(world.is_walkable(haze.global_position), "Haze stands on safe walkable ground")
+	expect(world.room_at(haze.global_position) == field and not world.is_walkable(haze.global_position), "Haze stands on real floor with a solid character footprint")
 	expect(haze.position == Vector2(1125, 1025), "Haze occupies the marked far end of the long wheat room")
 	var scar: Node2D = world.get_node("WheatMaze/Scar")
 	expect(haze.global_position.distance_to(scar.global_position) > demo.scar_interaction_radius + field.encounter_radius, "Haze's interaction area does not overlap Scar's")
