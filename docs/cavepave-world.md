@@ -16,14 +16,49 @@ area joins**:
 Arthur starts on safe shore beside the boat in Lantern Quay, with Ker nearby.
 His approved introduction plays there; Ker remains at the boat afterwards.
 Walk east through the cave network, village and grove to the wheat areas.
-Every join works in both directions without teleporting or
-resetting the camera. The PR #4 marked rooms now own the enemies: Scar in the
+Open joins work in both directions without teleporting or
+resetting the camera; rune seals gate the final two connections until their
+linked fights finish (see below). The PR #4 marked rooms now own the enemies: Scar in the
 upper maze chamber, Haze at the far end of the long wheat room, and Thrantis in
 the southern village clearing. Each appears once. E near a challenger starts a battle.
 Haze and Thrantis currently share Scar's 800-HP mechanical encounter template;
 their supplied sprites, entry cards, names and biome presentation are distinct,
 not new independently balanced boss AI. Retry/return and same-instance Esc-menu
 resume retain the existing combat contract.
+
+### Rune seals and run progress
+
+Two reusable `scenes/world/rune_gate.tscn` instances in `connected_world.tscn`
+implement three seals:
+
+| Connection | Requirement |
+| --- | --- |
+| Grove → Maze, `(9750, 2900)` | Finish Thrantis's fight |
+| Maze → Field, `(10950, 2800)` | Finish Scar's fight |
+| Field → Maze, same doorway | After safe entry, return seals until Haze's fight finishes |
+
+Either **victory or defeat** counts. Conversation, combat entry and leaving an
+unfinished fight do not. The battle's actual completion signal awards progress
+immediately; retries, battle returns, menu and credits do not relock it. Progress
+belongs to the current game instance, resets with a new run, and is not saved to disk.
+Haze's return seal arms only beyond the doorway's east side, not on Arthur's body.
+The village/grove boundary remains open: its many crossings cannot be sealed by
+one small gate without adding new fences.
+
+The supplied inactive gate PNG remains visible after the four-frame energy loop
+fades out. Physical barriers block walking/running/hopping while locked; opening
+updates nearby navigation cells without leaving a cached invisible obstacle.
+`tools/import_gate_assets.py` preserves all five original PNG byte streams and
+records source hashes in `assets/cavepave/rune_gates/manifest.json`.
+
+The maze's old invisible `Limits` cells overlapped the field's already painted
+entrance (including maze-local `(24,19)` and `(24,20)`). At runtime, only black
+`Limits` cells over another room's walkable floor and directly adjacent to their
+owner's walkable floor are cleared. Ground payloads, artwork, wheat, fences and
+ordinary perimeter walls stay authored; source scene resources are not rewritten.
+`test_shared_join_limits.gd` verifies that scope; `test_rune_gates.gd` exercises
+actual KO outcomes, physical crossings, no bypass/hop, safe resealing and run lifecycle.
+Camera/menu/geometry fixtures explicitly seed progression when measuring open routes.
 
 ## Continuous world authoring
 

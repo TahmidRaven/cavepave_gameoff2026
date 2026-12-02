@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dh7jfjonnuylk" path="res://scenes/world/connected/wheatfield.tscn" id="WheatField"]
 [ext_resource type="PackedScene" uid="uid://d0bi5bapk8f0o" path="res://scenes/world/connected/wheatmaze.tscn" id="WheatMaze"]
 [ext_resource type="Script" uid="uid://dsgpbeg7wghdg" path="res://scripts/environments/continuous_world.gd" id="world"]
+[ext_resource type="PackedScene" path="res://scenes/world/rune_gate.tscn" id="rune_gate"]
 
 [node name="ConnectedWorld" type="Node2D" unique_id=1924653974]
 y_sort_enabled = true
@@ -39,3 +40,12 @@ position = Vector2(9750, 1900)
 
 [node name="WheatField" parent="." unique_id=1467001489 instance=ExtResource("WheatField")]
 position = Vector2(10950, 1800)
+
+[node name="GroveMazeGate" parent="." instance=ExtResource("rune_gate")]
+position = Vector2(9750, 2900)
+encounter_id = &"thrantis"
+
+[node name="FieldGate" parent="." instance=ExtResource("rune_gate")]
+position = Vector2(10950, 2800)
+encounter_id = &"scar"
+return_encounter_id = &"haze"

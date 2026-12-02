@@ -22,6 +22,10 @@ func run() -> void:
 	world = demo.get_node("Exploration")
 	arthur = world.get_node("Arthur")
 	arthur.footstep.connect(func(): footsteps += 1)
+	# Geometry round trip uses completed progression. The independent gate
+	# fixture verifies fresh-run locks and awards from real arena outcomes.
+	for id in [&"thrantis", &"scar", &"haze"]:
+		demo.record_encounter_result(id, &"victory")
 	var safe_cells := {}
 	for cell in world._floor:
 		if not world._navigation.is_point_solid(cell):

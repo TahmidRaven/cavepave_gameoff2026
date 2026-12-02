@@ -1,6 +1,7 @@
 extends Control
 
 signal return_requested(outcome: StringName)
+signal encounter_finished(opponent: StringName, outcome: StringName)
 
 @export var scar_music: AudioStream = preload("res://assets/cavepave/audio_update/music/scar.ogg")
 
@@ -158,6 +159,7 @@ func _on_finished(outcome: StringName) -> void:
 	_menu.show()
 	%Retry.grab_focus()
 	_update_hud()
+	encounter_finished.emit(_opponent, outcome)
 
 func _process(_delta: float) -> void:
 	if _running and _encounter_valid:

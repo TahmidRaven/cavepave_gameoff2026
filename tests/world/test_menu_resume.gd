@@ -56,6 +56,8 @@ func _run() -> void:
 	await frames(8)
 	expect(screen.get_menu_state().view == &"game" and game.get_demo_state().arthur_position == position and not game.get_node("Exploration/Arthur").is_airborne,
 		"Keyboard Resume preserves position without leaking Space into a jump (view %s, position %s -> %s, airborne %s)" % [screen.get_menu_state().view, position, game.get_demo_state().arthur_position, game.get_node("Exploration/Arthur").is_airborne])
+	# Menu coverage needs access to Scar; real progression is tested separately.
+	game.record_encounter_result(&"thrantis", &"victory")
 	await walk_to(game, game.get_node("Exploration/WheatMaze/Scar").global_position + Vector2(0, 90))
 	expect(game.get_demo_state().zone == &"wheatmaze", "Walking between scene instances reaches Scar's authored maze chamber after resuming")
 	expect(game.interact(), "Scar still opens the actual encounter dialogue")

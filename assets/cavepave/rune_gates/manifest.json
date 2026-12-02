@@ -1,0 +1,51 @@
+{
+  "delivery": "CavePave Assets / Tiles and Props / props / gate",
+  "modification": "Unmodified artist PNG bytes",
+  "files": [
+    {
+      "source": "gate off.png",
+      "asset": "assets/cavepave/rune_gates/gate_off.png",
+      "source_sha256": "52810ed9b5af2958fc38f9f383001717d2c8cec9d091327140abe0af25737c35",
+      "sha256": "52810ed9b5af2958fc38f9f383001717d2c8cec9d091327140abe0af25737c35",
+      "bytes": 6799,
+      "width": 100,
+      "height": 200
+    },
+    {
+      "source": "gate_animation/pixil-frame-0.png",
+      "asset": "assets/cavepave/rune_gates/frame_0.png",
+      "source_sha256": "4c447d36f9531c1fd7a7a493f036860d444d68121cfc4c8189fc687cc6994706",
+      "sha256": "4c447d36f9531c1fd7a7a493f036860d444d68121cfc4c8189fc687cc6994706",
+      "bytes": 28958,
+      "width": 100,
+      "height": 200
+    },
+    {
+      "source": "gate_animation/pixil-frame-1.png",
+      "asset": "assets/cavepave/rune_gates/frame_1.png",
+      "source_sha256": "2173efb010ea57f51260c2766858a27bcd93210688f9774e46533de2d6049b02",
+      "sha256": "2173efb010ea57f51260c2766858a27bcd93210688f9774e46533de2d6049b02",
+      "bytes": 23750,
+      "width": 100,
+      "height": 200
+    },
+    {
+      "source": "gate_animation/pixil-frame-2.png",
+      "asset": "assets/cavepave/rune_gates/frame_2.png",
+      "source_sha256": "367f40ca68add24fde091b228551d2d3e94c58d3ba199fa8246dd49b36a87975",
+      "sha256": "367f40ca68add24fde091b228551d2d3e94c58d3ba199fa8246dd49b36a87975",
+      "bytes": 25557,
+      "width": 100,
+      "height": 200
+    },
+    {
+      "source": "gate_animation/pixil-frame-3.png",
+      "asset": "assets/cavepave/rune_gates/frame_3.png",
+      "source_sha256": "ce1c32baf18f8575b1e94a02e424cd28dfe0ed7eb0c28331794bc7549af0c310",
+      "sha256": "ce1c32baf18f8575b1e94a02e424cd28dfe0ed7eb0c28331794bc7549af0c310",
+      "bytes": 23808,
+      "width": 100,
+      "height": 200
+    }
+  ]
+}

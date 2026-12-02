@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/environments/rune_gate.gd" id="gate"]
+[ext_resource type="Texture2D" path="res://assets/cavepave/rune_gates/gate_off.png" id="frame"]
+[ext_resource type="SpriteFrames" path="res://resources/cavepave/frames/rune_gate.tres" id="energy"]
+[ext_resource type="Theme" path="res://assets/ui/demo_theme.tres" id="theme"]
+
+[sub_resource type="RectangleShape2D" id="barrier"]
+size = Vector2(24, 200)
+
+[node name="RuneGate" type="Node2D"]
+z_index = 2
+texture_filter = 1
+script = ExtResource("gate")
+
+[node name="Frame" type="Sprite2D" parent="."]
+texture = ExtResource("frame")
+
+[node name="Energy" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("energy")
+animation = &"locked"
+autoplay = "locked"
+
+[node name="Barrier" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Barrier"]
+shape = SubResource("barrier")
+
+[node name="SealName" type="Label" parent="."]
+visible = false
+offset_left = -160.0
+offset_top = -135.0
+offset_right = 160.0
+offset_bottom = -107.0
+mouse_filter = 2
+theme = ExtResource("theme")
+theme_override_colors/font_color = Color(1, 0.94, 0.36, 1)
+theme_override_colors/font_outline_color = Color(0.025, 0.02, 0.015, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1

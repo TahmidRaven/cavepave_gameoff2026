@@ -35,6 +35,7 @@ var _rooms: Dictionary = {}
 var _room: ExplorationRoom
 var _opponent: StringName = &"scar"
 var _dialogue_focus: Node2D
+var _completed_encounters: Dictionary[StringName, bool] = {}
 
 func _ready() -> void:
 	get_window().theme = preload("res://assets/ui/demo_theme.tres")
@@ -47,6 +48,7 @@ func _ready() -> void:
 	_dialogue.finished.connect(_on_dialogue_finished)
 	_dialogue.line_presented.connect(_on_dialogue_line_presented)
 	_battle.return_requested.connect(_on_battle_return)
+	_battle.encounter_finished.connect(_on_encounter_finished)
 	_set_zone(opening_zone, get_node(opening_spawn_path).global_position)
 	var ker: Node2D = get_node(opening_actor_path)
 	ker.face_left(ker.global_position.x > _arthur.global_position.x)
@@ -56,7 +58,21 @@ func _ready() -> void:
 	_update_prompt()
 
 func get_demo_state() -> Dictionary:
-	return {"mode": _mode, "zone": _zone, "arthur_position": _arthur.position, "dialogue_active": _dialogue.is_active(), "dialogue_text": _dialogue.get_current_text(), "battle": _battle.get_state(), "menu_suspended": _menu_suspended, "music": {"track": _music_track, "playing": _music.playing, "muted": _music_muted, "paused": _music.stream_paused}}
+	return {"mode": _mode, "zone": _zone, "arthur_position": _arthur.position, "dialogue_active": _dialogue.is_active(), "dialogue_text": _dialogue.get_current_text(), "battle": _battle.get_state(), "menu_suspended": _menu_suspended, "music": {"track": _music_track, "playing": _music.playing, "muted": _music_muted, "paused": _music.stream_paused}, "completed_encounters": _completed_encounters.duplicate(), "gates": _world.get_gate_states() if connected_world else {}}
+
+func record_encounter_result(opponent: StringName, outcome: StringName) -> bool:
+	if opponent not in [&"scar", &"haze", &"thrantis"] or outcome not in [&"victory", &"defeat"]:
+		return false
+	if _completed_encounters.has(opponent):
+		return false
+	_completed_encounters[opponent] = true
+	if connected_world:
+		_world.set_encounter_progress(_completed_encounters)
+	return true
+
+func _on_encounter_finished(opponent: StringName, outcome: StringName) -> void:
+	if _mode == &"battle":
+		record_encounter_result(opponent, outcome)
 
 func set_menu_suspended(value: bool) -> void:
 	if value == _menu_suspended:
@@ -251,6 +267,8 @@ func _physics_process(delta: float) -> void:
 			_zone = StringName(_room.name.to_lower())
 			_apply_room_audio()
 	if connected_world:
+		if _mode == &"exploration":
+			_world.update_gate_proximity(_arthur.global_position)
 		_world.update_puddle_contact(_arthur.global_position, not _arthur.is_airborne)
 		_update_connected_camera(delta)
 
@@ -309,7 +327,7 @@ func _update_prompt() -> void:
 		elif _room.encounter_near(_arthur.global_position):
 			_prompt.text = "Press E · Challenge " + str(_room.encounter_id).capitalize()
 		else:
-			_prompt.text = ""
+			_prompt.text = _world.gate_hint_at(_arthur.global_position) if connected_world else ""
 	_prompt.visible = not _prompt.text.is_empty()
 	var screen_point: Vector2 = _arthur.get_global_transform_with_canvas().origin
 	_prompt.position = Vector2(clampf(screen_point.x - _prompt.size.x * 0.5, 16.0, 1280.0 - _prompt.size.x - 16.0), clampf(screen_point.y - _arthur.jump_height - 132.0, 16, 670))

@@ -16,8 +16,13 @@ var _surface_time := 0.0
 var _puddle_contact_position := Vector2.ZERO
 var _puddle_contact_active := false
 var _puddle_contact_strength := 0.0
+var _rune_gates: Array[RuneGate] = []
 
 func _ready() -> void:
+	for child in get_children():
+		if child is RuneGate:
+			_rune_gates.append(child)
+			child.gate_changed.connect(_refresh_gate_navigation.bind(child))
 	var first := true
 	var terrain: TileSet
 	for child in get_children():
@@ -54,6 +59,7 @@ func _ready() -> void:
 				var size: Vector2 = collision.shape.size
 				_obstacles.append(collision.global_transform * Rect2(-size * 0.5, size))
 	_build_puddle_mask()
+	_clear_join_limits()
 	for cell in _floor:
 		var rect := Rect2(Vector2(cell) * CELL_SIZE, Vector2.ONE * CELL_SIZE)
 		bounds = rect if first else bounds.merge(rect)
@@ -70,6 +76,27 @@ func _ready() -> void:
 		var blocked := _blocks_navigation(point)
 		_navigation.set_point_solid(cell, blocked)
 	_soften_join_corners()
+
+func _clear_join_limits() -> void:
+	# Independently authored rooms can retain an invisible outer wall over a
+	# neighbour's floor. Clear only black Limits cells on shared walkable joins;
+	# never repaint Ground or remove scenery/ordinary perimeter collisions.
+	for room in get_children():
+		if not room is ExplorationRoom:
+			continue
+		var limits := room.get_node_or_null("Limits") as TileMapLayer
+		if limits == null:
+			continue
+		for cell in limits.get_used_cells():
+			if limits.get_cell_source_id(cell) != 0 or limits.get_cell_atlas_coords(cell) != Vector2i(6, 4):
+				continue
+			var world_cell := _cell(limits.to_global(limits.map_to_local(cell)))
+			if not _floor.has(world_cell) or _floor[world_cell] == room:
+				continue
+			for direction in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+				if _floor.get(world_cell + direction) == room:
+					limits.erase_cell(cell)
+					break
 
 func _soften_join_corners() -> void:
 	# A one-tile height change at a room join leaves a square black boundary
@@ -168,6 +195,9 @@ func _build_puddle_mask() -> void:
 			surface.set_shader_parameter("use_world_mask", true)
 
 func _blocks_navigation(point: Vector2) -> bool:
+	for gate in _rune_gates:
+		if gate.is_locked() and gate.barrier_rect().grow(16.0).has_point(point):
+			return true
 	for footprint in _obstacles:
 		var obstacle := footprint.grow(16)
 		if obstacle.has_point(point):
@@ -185,6 +215,45 @@ func _blocks_navigation(point: Vector2) -> bool:
 			if crosses:
 				return true
 	return false
+
+func set_encounter_progress(completed: Dictionary, animate := true) -> void:
+	for gate in _rune_gates:
+		gate.set_progress(bool(completed.get(gate.encounter_id, false)),
+			bool(completed.get(gate.return_encounter_id, false)), animate)
+
+func update_gate_proximity(point: Vector2) -> void:
+	for gate in _rune_gates:
+		gate.update_player(point)
+
+func gate_hint_at(point: Vector2) -> String:
+	var nearest: RuneGate
+	var distance := 180.0
+	for gate in _rune_gates:
+		var candidate := point.distance_to(gate.global_position)
+		if gate.is_locked() and candidate < distance:
+			nearest = gate
+			distance = candidate
+	if nearest == null:
+		return ""
+	return "Finish %s's fight · win or lose opens this seal" % str(nearest.required_encounter()).capitalize()
+
+func get_gate_states() -> Dictionary:
+	var result := {}
+	for gate in _rune_gates:
+		result[str(gate.name)] = gate.get_state()
+	return result
+
+func _refresh_gate_navigation(gate: RuneGate) -> void:
+	# Gate bodies are live obstacles, not entries in the cached scenery list.
+	# Refresh only their nearby cells so unlocking never leaves an invisible wall.
+	var region := gate.barrier_rect().grow(CELL_SIZE + 16.0)
+	var first := _cell(region.position)
+	var last := _cell(region.end)
+	for y in range(first.y, last.y + 1):
+		for x in range(first.x, last.x + 1):
+			var cell := Vector2i(x, y)
+			if _navigation.region.has_point(cell):
+				_navigation.set_point_solid(cell, not _floor.has(cell) or _blocks_navigation(_navigation.get_point_position(cell)))
 
 func _process(delta: float) -> void:
 	_surface_time += delta
@@ -206,6 +275,9 @@ func room_at(point: Vector2) -> ExplorationRoom:
 func is_walkable(point: Vector2) -> bool:
 	if not _floor.has(_cell(point)):
 		return false
+	for gate in _rune_gates:
+		if gate.is_locked() and gate.barrier_rect().grow(0.5).has_point(point):
+			return false
 	for obstacle in _obstacles:
 		if obstacle.grow(0.5).has_point(point):
 			return false

@@ -12,6 +12,10 @@ func run() -> void:
 		if demo.get_demo_state().mode == &"dialogue":
 			demo.advance_dialogue()
 	var world: ContinuousWorld = demo.get_node("Exploration")
+	# This fixture measures framing at open joins, not fresh-run progression.
+	# Locked routes and real encounter outcomes are covered by test_rune_gates.
+	for id in [&"thrantis", &"scar", &"haze"]:
+		demo.record_encounter_result(id, &"victory")
 	var arthur: CharacterBody2D = world.get_node("Arthur")
 	var camera: Camera2D = arthur.get_node("Camera")
 	var seams := {}
